@@ -1,5 +1,5 @@
 import type { routing } from "@/i18n/routing";
-import type messages from "../messages/pt.json";
+import type messages from "./i18n/translations/pt.json";
 
 declare module "next-intl" {
   interface AppConfig {
