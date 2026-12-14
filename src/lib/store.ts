@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { create } from "zustand";
-import type { MindMap, MindNode, Side } from "./types";
+import type { DiagramEdge, DiagramShape, MindMap, MindNode, Side } from "./types";
 
 export { isMindMap } from "./validate";
 
@@ -17,6 +17,7 @@ interface MapsState {
   deleteMap: (mapId: string) => void;
   renameMap: (mapId: string, title: string) => void;
   importMap: (map: MindMap) => string;
+  createDiagram: (title: string, content?: Pick<MindMap, "shapes" | "edges">) => string;
 
   addChild: (mapId: string, parentId: string, text: string) => string | null;
   addSibling: (mapId: string, nodeId: string, text: string) => string | null;
@@ -25,7 +26,17 @@ interface MapsState {
   toggleCollapse: (mapId: string, nodeId: string, value?: boolean) => void;
   setOffset: (mapId: string, nodeId: string, offset: { x: number; y: number }) => void;
   setColor: (mapId: string, nodeId: string, color: string | undefined) => void;
+  setIcon: (mapId: string, nodeId: string, icon: string | undefined) => void;
   resetLayout: (mapId: string) => void;
+
+  // ---- Diagrams ----
+  addShape: (mapId: string, shape: Omit<DiagramShape, "id">) => string | null;
+  updateShape: (mapId: string, shapeId: string, patch: Partial<Omit<DiagramShape, "id">>) => void;
+  moveShapes: (mapId: string, positions: Record<string, { x: number; y: number }>) => void;
+  /** Removes shapes (with every connection touching them) and connections. */
+  deleteElements: (mapId: string, shapeIds: string[], edgeIds?: string[]) => void;
+  addEdge: (mapId: string, source: string, target: string, init?: Partial<Omit<DiagramEdge, "id" | "source" | "target">>) => string | null;
+  updateEdge: (mapId: string, edgeId: string, patch: Partial<Omit<DiagramEdge, "id">>) => void;
 }
 
 /** Applies a mutation to a copy of one map's nodes and bumps updatedAt. */
@@ -41,6 +52,20 @@ function mutate(
   return { maps: { ...state.maps, [mapId]: { ...map, nodes, updatedAt: Date.now() } } };
 }
 
+/** Like `mutate`, for a diagram's shapes and edges. */
+function mutateDiagram(
+  state: MapsState,
+  mapId: string,
+  fn: (shapes: Record<string, DiagramShape>, edges: Record<string, DiagramEdge>) => void,
+): Partial<MapsState> {
+  const map = state.maps[mapId];
+  if (!map || map.kind !== "diagram") return {};
+  const shapes = { ...map.shapes };
+  const edges = { ...map.edges };
+  fn(shapes, edges);
+  return { maps: { ...state.maps, [mapId]: { ...map, shapes, edges, updatedAt: Date.now() } } };
+}
+
 function pickRootSide(nodes: Record<string, MindNode>, root: MindNode): Side {
   let left = 0;
   let right = 0;
@@ -52,7 +77,7 @@ function pickRootSide(nodes: Record<string, MindNode>, root: MindNode): Side {
 }
 
 export function getTitle(map: MindMap, fallback: string) {
-  return map.nodes[map.rootId]?.text || fallback;
+  return (map.kind === "diagram" ? map.title : map.nodes[map.rootId]?.text) || fallback;
 }
 
 export const useMaps = create<MapsState>()(
@@ -97,11 +122,15 @@ export const useMaps = create<MapsState>()(
       }),
 
     renameMap: (mapId, title) =>
-      set((s) =>
-        mutate(s, mapId, (nodes, map) => {
+      set((s) => {
+        const map = s.maps[mapId];
+        if (map?.kind === "diagram") {
+          return { maps: { ...s.maps, [mapId]: { ...map, title, updatedAt: Date.now() } } };
+        }
+        return mutate(s, mapId, (nodes, map) => {
           nodes[map.rootId] = { ...nodes[map.rootId], text: title };
-        }),
-      ),
+        });
+      }),
 
     importMap: (incoming) => {
       const id = uid();
@@ -120,6 +149,24 @@ export const useMaps = create<MapsState>()(
         };
       }
       const map: MindMap = { ...incoming, id, rootId: re(incoming.rootId), nodes, createdAt: now, updatedAt: now };
+      set((s) => ({ maps: { ...s.maps, [id]: map } }));
+      return id;
+    },
+
+    createDiagram: (title, content) => {
+      const id = uid();
+      const now = Date.now();
+      const map: MindMap = {
+        id,
+        kind: "diagram",
+        title,
+        rootId: "",
+        nodes: {},
+        shapes: content?.shapes ?? {},
+        edges: content?.edges ?? {},
+        createdAt: now,
+        updatedAt: now,
+      };
       set((s) => ({ maps: { ...s.maps, [id]: map } }));
       return id;
     },
@@ -205,6 +252,73 @@ export const useMaps = create<MapsState>()(
       set((s) =>
         mutate(s, mapId, (nodes) => {
           if (nodes[nodeId]) nodes[nodeId] = { ...nodes[nodeId], color };
+        }),
+      ),
+
+    setIcon: (mapId, nodeId, icon) =>
+      set((s) =>
+        mutate(s, mapId, (nodes) => {
+          if (nodes[nodeId]) nodes[nodeId] = { ...nodes[nodeId], icon };
+        }),
+      ),
+
+    addShape: (mapId, shape) => {
+      if (get().maps[mapId]?.kind !== "diagram") return null;
+      const id = uid();
+      set((s) =>
+        mutateDiagram(s, mapId, (shapes) => {
+          shapes[id] = { ...shape, id };
+        }),
+      );
+      return id;
+    },
+
+    updateShape: (mapId, shapeId, patch) =>
+      set((s) =>
+        mutateDiagram(s, mapId, (shapes) => {
+          if (shapes[shapeId]) shapes[shapeId] = { ...shapes[shapeId], ...patch };
+        }),
+      ),
+
+    moveShapes: (mapId, positions) =>
+      set((s) =>
+        mutateDiagram(s, mapId, (shapes) => {
+          for (const [id, p] of Object.entries(positions)) {
+            if (shapes[id]) shapes[id] = { ...shapes[id], x: p.x, y: p.y };
+          }
+        }),
+      ),
+
+    deleteElements: (mapId, shapeIds, edgeIds = []) =>
+      set((s) =>
+        mutateDiagram(s, mapId, (shapes, edges) => {
+          const gone = new Set(shapeIds);
+          for (const id of shapeIds) delete shapes[id];
+          for (const id of edgeIds) delete edges[id];
+          for (const [id, e] of Object.entries(edges)) {
+            if (gone.has(e.source) || gone.has(e.target)) delete edges[id];
+          }
+        }),
+      ),
+
+    addEdge: (mapId, source, target, init) => {
+      const map = get().maps[mapId];
+      if (map?.kind !== "diagram" || source === target || !map.shapes?.[source] || !map.shapes?.[target]) return null;
+      const existing = Object.values(map.edges ?? {}).find((e) => e.source === source && e.target === target);
+      if (existing) return existing.id;
+      const id = uid();
+      set((s) =>
+        mutateDiagram(s, mapId, (_shapes, edges) => {
+          edges[id] = { ...init, id, source, target };
+        }),
+      );
+      return id;
+    },
+
+    updateEdge: (mapId, edgeId, patch) =>
+      set((s) =>
+        mutateDiagram(s, mapId, (_shapes, edges) => {
+          if (edges[edgeId]) edges[edgeId] = { ...edges[edgeId], ...patch };
         }),
       ),
 

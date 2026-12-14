@@ -1,0 +1,244 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
+import { CATEGORY_IDS, DIAGRAM_COLORS, isShapeType, shapeDef, shapeIdsOf } from "@/lib/diagram/catalog";
+import type { DiagramEdge, DiagramShape, EdgeArrow, EdgeRouting, EdgeStyle } from "@/lib/types";
+import { TechIcon } from "./icons";
+import { DEFAULT_EDGE_COLOR } from "./DiagramEdges";
+
+const input =
+  "w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-sm text-slate-800 outline-none focus:border-sky-400 focus:bg-white";
+
+function Field({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <label className="block">
+      <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-slate-400">{label}</span>
+      {children}
+    </label>
+  );
+}
+
+function Segmented<T extends string>({ value, options, onChange }: { value: T; options: { value: T; label: ReactNode; title: string }[]; onChange: (v: T) => void }) {
+  return (
+    <div className="flex rounded-lg bg-slate-100 p-0.5">
+      {options.map((o) => (
+        <button
+          key={o.value}
+          type="button"
+          title={o.title}
+          onClick={() => onChange(o.value)}
+          className={`flex flex-1 items-center justify-center rounded-md px-2 py-1 text-xs ${
+            value === o.value ? "bg-white font-medium text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-800"
+          }`}
+        >
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Colors({ value, auto, onChange, autoLabel }: { value?: string; auto: string; onChange: (c: string | undefined) => void; autoLabel: string }) {
+  const current = value ?? auto;
+  return (
+    <div className="flex flex-wrap items-center gap-1.5">
+      {DIAGRAM_COLORS.map((c) => (
+        <button
+          key={c}
+          type="button"
+          onClick={() => onChange(c)}
+          className={`h-5 w-5 rounded-full ${current === c ? "ring-2 ring-slate-400 ring-offset-1" : ""}`}
+          style={{ background: c }}
+        />
+      ))}
+      <button type="button" onClick={() => onChange(undefined)} className={`ml-1 text-xs ${value ? "text-slate-500 hover:text-slate-800" : "font-semibold text-slate-800"}`}>
+        {autoLabel}
+      </button>
+    </div>
+  );
+}
+
+const svgIcon = (d: string) => (
+  <svg viewBox="0 0 24 16" className="h-3.5 w-6" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round">
+    <path d={d} />
+  </svg>
+);
+
+const Card = ({ children }: { children: ReactNode }) => (
+  <div className="flex max-h-[calc(100vh-7rem)] w-72 flex-col gap-3.5 overflow-y-auto rounded-xl border border-slate-200 bg-white/95 p-4 shadow-lg backdrop-blur">{children}</div>
+);
+
+export function ShapeInspector({
+  shape,
+  onChange,
+  onDuplicate,
+  onDelete,
+}: {
+  shape: DiagramShape;
+  onChange: (patch: Partial<DiagramShape>) => void;
+  onDuplicate: () => void;
+  onDelete: () => void;
+}) {
+  const t = useTranslations("diagram");
+  const ti = useTranslations("diagram.inspector");
+  const def = shapeDef(shape.type);
+  const typeName = isShapeType(shape.type) ? t(`shapes.${shape.type}`) : shape.type;
+  const sameKind = CATEGORY_IDS.map((cat) => ({ cat, ids: shapeIdsOf(cat).filter((id) => shapeDef(id).kind === def.kind) })).filter((g) => g.ids.length);
+
+  return (
+    <Card>
+      <div className="flex items-center gap-2">
+        <span className="flex h-8 w-8 items-center justify-center rounded-lg" style={{ color: shape.color ?? def.color, background: `color-mix(in srgb, ${shape.color ?? def.color} 13%, white)` }}>
+          <TechIcon name={def.icon} className="h-[18px] w-[18px]" />
+        </span>
+        <span className="text-sm font-semibold text-slate-900">{typeName}</span>
+      </div>
+
+      {def.kind === "code" ? (
+        <>
+          <Field label={ti("fileName")}>
+            <input className={`${input} font-mono`} value={shape.label} onChange={(e) => onChange({ label: e.target.value })} />
+          </Field>
+          <Field label={ti("code")}>
+            <textarea
+              className={`${input} min-h-40 resize-y font-mono text-xs leading-relaxed`}
+              spellCheck={false}
+              value={shape.detail ?? ""}
+              onChange={(e) => onChange({ detail: e.target.value })}
+            />
+          </Field>
+        </>
+      ) : (
+        <>
+          <Field label={def.kind === "note" ? ti("text") : ti("label")}>
+            {def.kind === "note" || def.kind === "text" ? (
+              <textarea className={`${input} min-h-20 resize-y`} value={shape.label} onChange={(e) => onChange({ label: e.target.value })} />
+            ) : (
+              <input className={input} value={shape.label} onChange={(e) => onChange({ label: e.target.value })} />
+            )}
+          </Field>
+          {(def.kind === "component" || def.kind === "zone") && (
+            <Field label={ti("detail")}>
+              <input
+                className={`${input} font-mono text-xs`}
+                placeholder={def.kind === "zone" ? "10.0.0.0/16" : "PostgreSQL 16 · t3.large"}
+                value={shape.detail ?? ""}
+                onChange={(e) => onChange({ detail: e.target.value || undefined })}
+              />
+            </Field>
+          )}
+          {(def.kind === "component" || def.kind === "zone") && (
+            <Field label={ti("type")}>
+              <select className={input} value={shape.type} onChange={(e) => onChange({ type: e.target.value })}>
+                {!isShapeType(shape.type) && <option value={shape.type}>{shape.type}</option>}
+                {sameKind.map(({ cat, ids }) => (
+                  <optgroup key={cat} label={t(`categories.${cat}`)}>
+                    {ids.map((id) => (
+                      <option key={id} value={id}>
+                        {t(`shapes.${id}`)}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+            </Field>
+          )}
+        </>
+      )}
+
+      <Field label={ti("color")}>
+        <Colors value={shape.color} auto={def.color} onChange={(color) => onChange({ color })} autoLabel={ti("auto")} />
+      </Field>
+
+      <div className="flex gap-2 border-t border-slate-100 pt-3">
+        <button type="button" onClick={onDuplicate} className="flex-1 rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100" title="⌘/Ctrl + D">
+          {ti("duplicate")}
+        </button>
+        <button type="button" onClick={onDelete} className="flex-1 rounded-lg px-3 py-1.5 text-sm text-red-600 hover:bg-red-50" title="Delete">
+          {ti("delete")}
+        </button>
+      </div>
+    </Card>
+  );
+}
+
+export function EdgeInspector({
+  edge,
+  sourceLabel,
+  targetLabel,
+  onChange,
+  onDelete,
+}: {
+  edge: DiagramEdge;
+  sourceLabel: string;
+  targetLabel: string;
+  onChange: (patch: Partial<DiagramEdge>) => void;
+  onDelete: () => void;
+}) {
+  const ti = useTranslations("diagram.inspector");
+  return (
+    <Card>
+      <div>
+        <div className="text-sm font-semibold text-slate-900">{ti("connection")}</div>
+        <div className="mt-0.5 truncate text-xs text-slate-500">
+          {sourceLabel} → {targetLabel}
+        </div>
+      </div>
+      <Field label={ti("label")}>
+        <input className={input} placeholder="HTTPS · gRPC · TCP 5432" value={edge.label ?? ""} onChange={(e) => onChange({ label: e.target.value || undefined })} />
+      </Field>
+      <Field label={ti("routing")}>
+        <Segmented<EdgeRouting>
+          value={edge.routing ?? "curved"}
+          onChange={(routing) => onChange({ routing })}
+          options={[
+            { value: "curved", title: ti("curved"), label: svgIcon("M2 13C10 13 14 3 22 3") },
+            { value: "straight", title: ti("straight"), label: svgIcon("M2 13 22 3") },
+            { value: "orthogonal", title: ti("orthogonal"), label: svgIcon("M2 13h10V3h10") },
+          ]}
+        />
+      </Field>
+      <Field label={ti("line")}>
+        <Segmented<EdgeStyle>
+          value={edge.style ?? "solid"}
+          onChange={(style) => onChange({ style })}
+          options={[
+            { value: "solid", title: ti("solid"), label: svgIcon("M2 8h20") },
+            { value: "dashed", title: ti("dashed"), label: svgIcon("M2 8h5M10 8h5M18 8h4") },
+            { value: "dotted", title: ti("dotted"), label: svgIcon("M2 8h.5M7 8h.5M12 8h.5M17 8h.5M22 8h.5") },
+          ]}
+        />
+      </Field>
+      <Field label={ti("arrow")}>
+        <Segmented<EdgeArrow>
+          value={edge.arrow ?? "end"}
+          onChange={(arrow) => onChange({ arrow })}
+          options={[
+            { value: "none", title: ti("none"), label: svgIcon("M2 8h20") },
+            { value: "end", title: ti("end"), label: svgIcon("M2 8h19M16 4l5 4-5 4") },
+            { value: "both", title: ti("both"), label: svgIcon("M3 8h18M8 4 3 8l5 4M16 4l5 4-5 4") },
+          ]}
+        />
+      </Field>
+      <label className="flex cursor-pointer items-center justify-between gap-3 text-sm text-slate-700">
+        <span>
+          {ti("animated")}
+          <span className="block text-xs text-slate-400">{ti("animatedHint")}</span>
+        </span>
+        <input type="checkbox" className="h-4 w-4 accent-sky-500" checked={!!edge.animated} onChange={(e) => onChange({ animated: e.target.checked || undefined })} />
+      </label>
+      <Field label={ti("color")}>
+        <Colors value={edge.color} auto={DEFAULT_EDGE_COLOR} onChange={(color) => onChange({ color })} autoLabel={ti("auto")} />
+      </Field>
+      <div className="flex gap-2 border-t border-slate-100 pt-3">
+        <button type="button" onClick={() => onChange({ source: edge.target, target: edge.source })} className="flex-1 rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100">
+          {ti("reverse")}
+        </button>
+        <button type="button" onClick={onDelete} className="flex-1 rounded-lg px-3 py-1.5 text-sm text-red-600 hover:bg-red-50">
+          {ti("delete")}
+        </button>
+      </div>
+    </Card>
+  );
+}

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Sinapsi",
-    "description": "Cartes mentales infinies"
+    "description": "Cartes mentales et diagrammes techniques infinis"
   },
   "common": {
     "loading": "Chargement…",
@@ -11,10 +11,11 @@
   "defaults": {
     "rootTopic": "Idée centrale",
     "newTopic": "Nouveau sujet",
-    "untitled": "Sans titre"
+    "untitled": "Sans titre",
+    "diagramTitle": "Nouveau diagramme"
   },
   "home": {
-    "tagline": "Des cartes mentales infinies pour organiser vos idées.",
+    "tagline": "Cartes mentales et diagrammes techniques pour organiser idées, architectures et projets tech.",
     "importJson": "Importer JSON",
     "newMap": "+ Nouvelle carte",
     "importError": "Importation impossible : le fichier n'est pas une carte Sinapsi valide.",
@@ -27,7 +28,42 @@
     "deleteConfirm": "Supprimer ?",
     "yes": "Oui",
     "no": "Non",
-    "delete": "Supprimer"
+    "delete": "Supprimer",
+    "chooserTitle": "Que voulez-vous créer ?",
+    "mindMap": "Carte mentale",
+    "mindMapDesc": "Organisez idées, exigences, roadmaps et notes en arbre, avec des icônes techniques.",
+    "diagram": "Diagramme technique",
+    "diagramDesc": "Architecture, infrastructure cloud, réseaux, pipelines et code — avec composants, zones et liaisons libres.",
+    "cancel": "Fermer",
+    "badgeDiagram": "Diagramme",
+    "badgeMind": "Carte mentale",
+    "diagramSummary": "{count, plural, one {# composant} other {# composants}} · {edges, plural, one {# liaison} other {# liaisons}} · modifié {date}",
+    "templates": {
+      "blank": {
+        "name": "Vierge",
+        "desc": "Partez de zéro avec la palette de composants."
+      },
+      "webApp": {
+        "name": "Application web 3-tiers",
+        "desc": "CDN, répartiteur, serveurs, cache et base répliquée dans un VPC."
+      },
+      "microservices": {
+        "name": "Microservices",
+        "desc": "Passerelle API, services avec leur base et bus d'événements."
+      },
+      "cicd": {
+        "name": "Pipeline CI/CD",
+        "desc": "Du git push au déploiement en préprod et prod, avec supervision."
+      },
+      "kubernetes": {
+        "name": "Cluster Kubernetes",
+        "desc": "Ingress, services, deployments, secrets et base managée."
+      },
+      "network": {
+        "name": "Réseau d'entreprise",
+        "desc": "Internet, pare-feu, routeur, VLAN et accès distant par VPN."
+      }
+    }
   },
   "editor": {
     "notFound": "Carte introuvable.",
@@ -55,7 +91,10 @@
     "exportPng": "Image (PNG)",
     "exportJson": "Fichier (JSON)",
     "expand": "Déplier",
-    "collapse": "Replier"
+    "collapse": "Replier",
+    "icon": "Icône",
+    "iconTitle": "Icône du sujet",
+    "noIcon": "Retirer l'icône"
   },
   "shortcuts": {
     "heading": "Raccourcis clavier",
@@ -72,6 +111,153 @@
       "esc": { "key": "Échap", "action": "Annuler / désélectionner" },
       "drag": { "key": "Glisser le fond", "action": "Déplacer le canevas" },
       "zoom": { "key": "Ctrl/⌘ + défilement", "action": "Zoom" }
+    }
+  },
+  "diagram": {
+    "badge": "Diagramme",
+    "components": "Composants",
+    "componentsTitle": "Afficher/masquer la palette de composants",
+    "search": "Rechercher un composant…",
+    "noResults": "Aucun résultat",
+    "quickAdd": "Ajouter un composant…",
+    "snap": "Grille",
+    "snapTitle": "Aligner sur la grille en déplaçant",
+    "hint": "Glissez depuis la palette · Tirez les points bleus pour relier · Double-clic pour éditer ou ajouter",
+    "connectTitle": "Glisser pour relier",
+    "renameTitle": "Cliquer pour renommer",
+    "emptyTitle": "Diagramme vide",
+    "emptyText": "Glissez des composants depuis la palette ou double-cliquez sur le canevas pour en ajouter.",
+    "defaults": {
+      "note": "Écrivez une note…",
+      "code": "// votre code ici",
+      "codeFile": "exemple.ts"
+    },
+    "inspector": {
+      "label": "Libellé",
+      "detail": "Détail",
+      "text": "Texte",
+      "type": "Type",
+      "color": "Couleur",
+      "auto": "auto",
+      "duplicate": "Dupliquer",
+      "delete": "Supprimer",
+      "connection": "Connexion",
+      "routing": "Tracé",
+      "curved": "Courbe",
+      "straight": "Droit",
+      "orthogonal": "Orthogonal",
+      "line": "Ligne",
+      "solid": "Continue",
+      "dashed": "Tirets",
+      "dotted": "Pointillés",
+      "arrow": "Flèche",
+      "none": "Aucune",
+      "end": "À la cible",
+      "both": "Aux deux bouts",
+      "animated": "Flux animé",
+      "animatedHint": "Montre le sens des données",
+      "reverse": "Inverser",
+      "fileName": "Nom du fichier",
+      "code": "Code"
+    },
+    "categories": {
+      "clients": "Clients",
+      "network": "Réseau",
+      "compute": "Calcul",
+      "data": "Données",
+      "devops": "DevOps",
+      "software": "Logiciel",
+      "zones": "Zones et groupes",
+      "annotations": "Annotations"
+    },
+    "shapes": {
+      "user": "Utilisateur",
+      "users": "Utilisateurs",
+      "browser": "Navigateur",
+      "mobile": "App mobile",
+      "desktop": "Poste de travail",
+      "iot": "Objet IoT",
+      "internet": "Internet",
+      "dns": "DNS",
+      "cdn": "CDN",
+      "loadBalancer": "Répartiteur de charge",
+      "apiGateway": "Passerelle API",
+      "firewall": "Pare-feu",
+      "router": "Routeur",
+      "switch": "Commutateur",
+      "vpn": "VPN",
+      "wifi": "Wi-Fi",
+      "server": "Serveur",
+      "vm": "Machine virtuelle",
+      "container": "Conteneur",
+      "kubernetes": "Kubernetes",
+      "function": "Fonction serverless",
+      "service": "Microservice",
+      "worker": "Worker",
+      "gpu": "GPU / CPU",
+      "database": "Base de données",
+      "cache": "Cache",
+      "queue": "File d'attente",
+      "stream": "Flux d'événements",
+      "storage": "Disque",
+      "bucket": "Stockage objet",
+      "search": "Recherche",
+      "analytics": "Analytique",
+      "git": "Branche Git",
+      "repo": "Dépôt",
+      "pipeline": "Pipeline CI/CD",
+      "build": "Build",
+      "deploy": "Déploiement",
+      "registry": "Registre",
+      "monitoring": "Supervision",
+      "logs": "Journaux",
+      "alert": "Alerte",
+      "secrets": "Secrets",
+      "iac": "Infra as code",
+      "terminal": "Terminal",
+      "api": "API",
+      "module": "Module",
+      "sourceFile": "Fichier source",
+      "test": "Tests",
+      "bug": "Bug",
+      "ai": "IA / ML",
+      "auth": "Authentification",
+      "email": "E-mail",
+      "payment": "Paiements",
+      "zone": "Groupe",
+      "cloud": "Cloud",
+      "region": "Région",
+      "vpc": "VPC / Réseau",
+      "subnet": "Sous-réseau",
+      "cluster": "Cluster",
+      "datacenter": "Datacenter",
+      "note": "Note",
+      "code": "Bloc de code",
+      "text": "Texte"
+    },
+    "words": {
+      "cloudProvider": "Fournisseur cloud",
+      "publicSubnet": "Sous-réseau public",
+      "privateSubnet": "Sous-réseau privé",
+      "primary": "Primaire",
+      "replica": "Réplica",
+      "replication": "réplication",
+      "eventBus": "Bus d'événements",
+      "publish": "publie",
+      "consume": "consomme",
+      "metrics": "métriques",
+      "ciPipeline": "Pipeline CI",
+      "developer": "Développeur",
+      "staging": "Préproduction",
+      "production": "Production",
+      "onCall": "Astreinte",
+      "approval": "validation",
+      "managed": "managé",
+      "office": "Bureau",
+      "fileServer": "Serveur de fichiers",
+      "workstations": "Postes de travail",
+      "remoteUsers": "Utilisateurs distants",
+      "tunnel": "tunnel"
     }
   }
 }

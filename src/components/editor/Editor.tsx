@@ -1,12 +1,13 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { toPng } from "html-to-image";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useStore } from "zustand";
 import { getTitle, useEditor, useMaps, useMapsStatus } from "@/lib/store";
-import { computeLayout, type LayoutBox, type Size } from "@/lib/layout";
+import { exportJson as saveJson, exportPng as savePng } from "@/lib/export";
+import { computeLayout, type LayoutBox } from "@/lib/layout";
 import { BRANCH_COLORS } from "@/lib/colors";
+import { MIND_ICONS } from "@/lib/diagram/catalog";
 import type { MindMap } from "@/lib/types";
 import { Link } from "@/i18n/navigation";
 import Loading from "@/components/Loading";
@@ -17,6 +18,9 @@ import { Background, Controls, Panel } from "@/components/canvas/widgets";
 import { boundsOf, createViewport, ViewportContext, type Point } from "@/components/canvas/viewport";
 import { MindNodeView } from "./MindNodeView";
 import { MindEdges } from "./MindEdges";
+import { NodeFrame, useMeasuredSizes } from "@/components/canvas/NodeFrame";
+import { TechIcon } from "@/components/diagram/icons";
+import DiagramEditor from "@/components/diagram/DiagramEditor";
 
 const FIT = { padding: 0.3, maxZoom: 1 };
 
@@ -24,14 +28,14 @@ const SHORTCUTS = ["tab", "enter", "shiftEnter", "f2", "doubleClick", "delete", 
 
 export default function Editor({ mapId }: { mapId: string }) {
   const status = useMapsStatus();
-  const exists = useMaps((s) => !!s.maps[mapId]);
+  const kind = useMaps((s) => s.maps[mapId] && (s.maps[mapId].kind ?? "mind"));
   const t = useTranslations("editor");
   const tCommon = useTranslations("common");
 
   if (status === "idle" || status === "loading") {
     return <Loading />;
   }
-  if (status === "error" || !exists) {
+  if (status === "error" || !kind) {
     return (
       <div className="flex h-screen flex-col items-center justify-center gap-4 text-slate-600">
         <p>{status === "error" ? tCommon("loadError") : t("notFound")}</p>
@@ -41,25 +45,7 @@ export default function Editor({ mapId }: { mapId: string }) {
       </div>
     );
   }
-  return <Canvas key={mapId} mapId={mapId} />;
-}
-
-function download(filename: string, href: string) {
-  const a = document.createElement("a");
-  a.href = href;
-  a.download = filename;
-  a.click();
-}
-
-function slugify(s: string) {
-  return (
-    s
-      .normalize("NFD")
-      .replace(/[̀-ͯ]/g, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "") || "sinapsi"
-  );
+  return kind === "diagram" ? <DiagramEditor key={mapId} mapId={mapId} /> : <Canvas key={mapId} mapId={mapId} />;
 }
 
 /** Finds the node reached by an arrow key from `id`. */
@@ -84,38 +70,11 @@ function navigate(map: MindMap, layout: Record<string, LayoutBox>, id: string, k
   return next ?? null;
 }
 
-/** Positions a node in world space; the observer reports its rendered size. */
-const NodeFrame = memo(function NodeFrame({
-  id,
-  x,
-  y,
-  observer,
-  children,
-}: {
-  id: string;
-  x: number;
-  y: number;
-  observer: ResizeObserver | null;
-  children: ReactNode;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !observer) return;
-    observer.observe(el);
-    return () => observer.unobserve(el);
-  }, [observer]);
-  return (
-    <div ref={ref} data-node-id={id} className="absolute left-0 top-0 w-max cursor-pointer" style={{ transform: `translate(${x}px, ${y}px)` }}>
-      {children}
-    </div>
-  );
-});
-
 function Canvas({ mapId }: { mapId: string }) {
   const map = useMaps((s) => s.maps[mapId]);
   const selectedId = useEditor((s) => s.selectedId);
-  const [sizes, setSizes] = useState<Record<string, Size>>({});
+  const { sizes, observer } = useMeasuredSizes();
+  const [iconsOpen, setIconsOpen] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const [vp] = useState(() => createViewport({ minZoom: 0.1, maxZoom: 2.5 }));
@@ -134,29 +93,6 @@ function Canvas({ mapId }: { mapId: string }) {
   useEffect(() => {
     useEditor.getState().reset();
   }, [mapId]);
-
-  // One observer for every node; measured sizes feed back into the layout.
-  const [observer] = useState(() =>
-    typeof ResizeObserver === "undefined"
-      ? null
-      : new ResizeObserver((entries) => {
-          setSizes((prev) => {
-            let next = prev;
-            for (const entry of entries) {
-              const el = entry.target as HTMLElement;
-              const id = el.dataset.nodeId!;
-              const w = el.offsetWidth;
-              const h = el.offsetHeight;
-              const cur = prev[id];
-              if (cur && cur.w === w && cur.h === h) continue;
-              if (next === prev) next = { ...prev };
-              next[id] = { w, h };
-            }
-            return next;
-          });
-        }),
-  );
-  useEffect(() => () => observer?.disconnect(), [observer]);
 
   const fitView = useCallback(
     (duration?: number) => {
@@ -252,10 +188,7 @@ function Canvas({ mapId }: { mapId: string }) {
   const selectedNode = selectedId ? map.nodes[selectedId] : undefined;
 
   const exportJson = () => {
-    const blob = new Blob([JSON.stringify(map, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    download(`${slugify(title)}.sinapsi.json`, url);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    saveJson(map, title);
     setExportOpen(false);
   };
 
@@ -266,26 +199,7 @@ function Canvas({ mapId }: { mapId: string }) {
     if (!viewport || !bounds) return;
     // Hide the selection ring from the exported image.
     useEditor.getState().select(null);
-    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-    const pad = 80;
-    const width = Math.ceil(bounds.w + pad * 2);
-    const height = Math.ceil(bounds.h + pad * 2);
-    const opts = {
-      backgroundColor: "#f8fafc",
-      width,
-      height,
-      pixelRatio: 2,
-      style: {
-        width: `${width}px`,
-        height: `${height}px`,
-        transform: `translate(${pad - bounds.x}px, ${pad - bounds.y}px) scale(1)`,
-      },
-    };
-    try {
-      download(`${slugify(title)}.png`, await toPng(viewport, opts));
-    } catch {
-      download(`${slugify(title)}.png`, await toPng(viewport, { ...opts, skipFonts: true }));
-    }
+    await savePng(viewport, bounds, title);
   };
 
   const btn =
@@ -315,6 +229,7 @@ function Canvas({ mapId }: { mapId: string }) {
                   id={id}
                   mapId={mapId}
                   text={n.text}
+                  icon={n.icon}
                   depth={b.depth}
                   side={b.side}
                   color={b.color}
@@ -398,6 +313,50 @@ function Canvas({ mapId }: { mapId: string }) {
                     >
                       {t("autoColor")}
                     </button>
+                  )}
+                </div>
+              </>
+            )}
+
+            {selectedNode && (
+              <>
+                <div className="mx-1 h-5 w-px bg-slate-200" />
+                <div className="relative">
+                  <button className={`${btn} flex items-center gap-1.5`} title={t("iconTitle")} onClick={() => setIconsOpen((v) => !v)}>
+                    <TechIcon name={selectedNode.icon ?? "sparkles"} className="h-4 w-4" />
+                    {t("icon")}
+                  </button>
+                  {iconsOpen && (
+                    <div className="absolute left-1/2 top-full z-20 mt-2 w-[296px] -translate-x-1/2 rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
+                      <div className="grid grid-cols-9 gap-1">
+                        {MIND_ICONS.map((name) => (
+                          <button
+                            key={name}
+                            title={name}
+                            onClick={() => {
+                              useMaps.getState().setIcon(mapId, selectedId!, name);
+                              setIconsOpen(false);
+                            }}
+                            className={`flex h-7 w-7 items-center justify-center rounded-md text-slate-700 hover:bg-slate-100 ${
+                              selectedNode.icon === name ? "bg-sky-100 text-sky-700" : ""
+                            }`}
+                          >
+                            <TechIcon name={name} className="h-4 w-4" />
+                          </button>
+                        ))}
+                      </div>
+                      {selectedNode.icon && (
+                        <button
+                          className="mt-2 w-full rounded-md py-1 text-xs text-slate-500 hover:bg-slate-100"
+                          onClick={() => {
+                            useMaps.getState().setIcon(mapId, selectedId!, undefined);
+                            setIconsOpen(false);
+                          }}
+                        >
+                          {t("noIcon")}
+                        </button>
+                      )}
+                    </div>
                   )}
                 </div>
               </>

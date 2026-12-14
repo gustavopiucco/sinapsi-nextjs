@@ -5,6 +5,8 @@ import { useMemo, useRef, useState } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
 import { getTitle, isMindMap, useMaps, useMapsStatus } from "@/lib/store";
+import { instantiateTemplate, TEMPLATE_IDS, TEMPLATES, type TemplateId } from "@/lib/diagram/templates";
+import { TechIcon } from "@/components/diagram/icons";
 
 export default function MapList() {
   const t = useTranslations("home");
@@ -20,11 +22,21 @@ export default function MapList() {
   const [renaming, setRenaming] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [choosing, setChoosing] = useState(false);
+  const tDiagram = useTranslations("diagram");
+  const tWords = useTranslations("diagram.words") as unknown as (key: string) => string;
 
   const list = Object.values(maps).sort((a, b) => b.updatedAt - a.updatedAt);
 
   const createMap = () => {
     const id = useMaps.getState().createMap(tDefaults("rootTopic"));
+    router.push(`/map/${id}`);
+  };
+
+  const createDiagram = (template: TemplateId) => {
+    const content = instantiateTemplate(template, { shape: (type) => tDiagram(`shapes.${type}`), word: tWords }, () => crypto.randomUUID());
+    const title = template === "blank" ? tDefaults("diagramTitle") : t(`templates.${template}.name`);
+    const id = useMaps.getState().createDiagram(title, content);
     router.push(`/map/${id}`);
   };
 
@@ -58,7 +70,7 @@ export default function MapList() {
             {t("importJson")}
           </button>
           <button
-            onClick={createMap}
+            onClick={() => setChoosing(true)}
             className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700"
           >
             {t("newMap")}
@@ -88,7 +100,7 @@ export default function MapList() {
           <p className="text-lg font-medium text-slate-700">{t("emptyTitle")}</p>
           <p className="mt-1 text-slate-500">{t("emptyText")}</p>
           <button
-            onClick={createMap}
+            onClick={() => setChoosing(true)}
             className="mt-6 rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-slate-700"
           >
             {t("createMap")}
@@ -98,7 +110,8 @@ export default function MapList() {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((m) => {
             const title = getTitle(m, tDefaults("untitled"));
-            const count = Object.keys(m.nodes).length;
+            const diagram = m.kind === "diagram";
+            const count = Object.keys(diagram ? (m.shapes ?? {}) : m.nodes).length;
             return (
               <li
                 key={m.id}
@@ -127,8 +140,19 @@ export default function MapList() {
                     {title}
                   </Link>
                 )}
-                <p className="mt-1 text-sm text-slate-500">
-                  {t("summary", { count, date: dateFmt.format(m.updatedAt) })}
+                <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-500">
+                  <span
+                    className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                      diagram ? "bg-violet-100 text-violet-700" : "bg-sky-100 text-sky-700"
+                    }`}
+                  >
+                    {diagram ? t("badgeDiagram") : t("badgeMind")}
+                  </span>
+                  <span>
+                    {diagram
+                      ? t("diagramSummary", { count, edges: Object.keys(m.edges ?? {}).length, date: dateFmt.format(m.updatedAt) })
+                      : t("summary", { count, date: dateFmt.format(m.updatedAt) })}
+                  </span>
                 </p>
                 <div className="mt-5 flex items-center gap-2 text-sm">
                   <Link href={`/map/${m.id}`} className="rounded-md bg-slate-100 px-3 py-1.5 font-medium text-slate-800 hover:bg-slate-200">
@@ -166,6 +190,54 @@ export default function MapList() {
             );
           })}
         </ul>
+      )}
+
+      {choosing && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-sm"
+          onClick={(e) => e.target === e.currentTarget && setChoosing(false)}
+          onKeyDown={(e) => e.key === "Escape" && setChoosing(false)}
+        >
+          <div role="dialog" aria-modal className="max-h-full w-full max-w-3xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
+            <div className="mb-5 flex items-start justify-between gap-4">
+              <h2 className="text-xl font-bold text-slate-900">{t("chooserTitle")}</h2>
+              <button autoFocus className="text-slate-400 hover:text-slate-700" aria-label={t("cancel")} onClick={() => setChoosing(false)}>
+                ✕
+              </button>
+            </div>
+
+            <button
+              onClick={createMap}
+              className="flex w-full items-center gap-4 rounded-xl border border-slate-200 p-4 text-left transition hover:border-sky-400 hover:bg-sky-50/50"
+            >
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-600">
+                <TechIcon name="lightbulb" className="h-6 w-6" />
+              </span>
+              <span>
+                <span className="block font-semibold text-slate-900">{t("mindMap")}</span>
+                <span className="block text-sm text-slate-500">{t("mindMapDesc")}</span>
+              </span>
+            </button>
+
+            <h3 className="mt-6 font-semibold text-slate-900">{t("diagram")}</h3>
+            <p className="mb-3 text-sm text-slate-500">{t("diagramDesc")}</p>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {TEMPLATE_IDS.map((id) => (
+                <button
+                  key={id}
+                  onClick={() => createDiagram(id)}
+                  className="flex flex-col items-start rounded-xl border border-slate-200 p-4 text-left transition hover:border-violet-400 hover:bg-violet-50/50"
+                >
+                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-violet-100 text-violet-600">
+                    <TechIcon name={TEMPLATES[id].icon} className="h-5 w-5" />
+                  </span>
+                  <span className="mt-3 font-semibold text-slate-900">{t(`templates.${id}.name`)}</span>
+                  <span className="mt-0.5 text-sm leading-snug text-slate-500">{t(`templates.${id}.desc`)}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
       )}
     </main>
   );

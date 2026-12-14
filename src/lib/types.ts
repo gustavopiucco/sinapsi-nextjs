@@ -9,15 +9,62 @@ export interface MindNode {
   side?: Side;
   /** Manual color override (otherwise inherited from the branch). */
   color?: string;
+  /** Optional icon from the tech catalog (see lib/diagram/catalog). */
+  icon?: string;
   collapsed?: boolean;
   /** Manual offset from the auto-layout position, applied to the whole subtree. */
   offset?: { x: number; y: number };
 }
 
+/** "mind" = classic mind map (tree), "diagram" = free-form tech diagram (architecture, network, pipelines…). */
+export type MapKind = "mind" | "diagram";
+
+export type EdgeRouting = "curved" | "straight" | "orthogonal";
+export type EdgeStyle = "solid" | "dashed" | "dotted";
+export type EdgeArrow = "none" | "end" | "both";
+
+/** One element of a tech diagram: a component, a zone (group), a note, a code block or free text. */
+export interface DiagramShape {
+  id: string;
+  /** Catalog id (see lib/diagram/catalog). */
+  type: string;
+  /** Top-left corner in world coordinates. */
+  x: number;
+  y: number;
+  /** Only for zones (groups); other shapes are sized by their content. */
+  w?: number;
+  h?: number;
+  label: string;
+  /** Secondary line (technology, version, CIDR…) — or the body of a code block. */
+  detail?: string;
+  color?: string;
+}
+
+export interface DiagramEdge {
+  id: string;
+  source: string;
+  target: string;
+  label?: string;
+  routing?: EdgeRouting;
+  style?: EdgeStyle;
+  arrow?: EdgeArrow;
+  /** Animated dashes showing the direction of the flow. */
+  animated?: boolean;
+  color?: string;
+}
+
 export interface MindMap {
   id: string;
+  /** Missing on maps created before diagrams existed: those are mind maps. */
+  kind?: MapKind;
+  /** Title of a diagram (a mind map's title is its root node's text). */
+  title?: string;
+  /** Mind maps only: root of the tree. Empty for diagrams. */
   rootId: string;
   nodes: Record<string, MindNode>;
+  /** Diagrams only. */
+  shapes?: Record<string, DiagramShape>;
+  edges?: Record<string, DiagramEdge>;
   createdAt: number;
   updatedAt: number;
 }

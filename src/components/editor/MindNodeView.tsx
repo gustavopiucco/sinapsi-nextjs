@@ -4,11 +4,13 @@ import { useTranslations } from "next-intl";
 import { memo, useEffect, useRef, useState } from "react";
 import { useEditor, useMaps } from "@/lib/store";
 import type { Side } from "@/lib/types";
+import { TechIcon } from "@/components/diagram/icons";
 
 export type MindNodeProps = {
   id: string;
   mapId: string;
   text: string;
+  icon?: string;
   depth: number;
   side: Side | "center";
   color: string;
@@ -86,7 +88,7 @@ function NodeEditor({ mapId, id, initial, seed, className }: { mapId: string; id
   );
 }
 
-function MindNodeViewInner({ id, mapId, text, depth, side, color, childCount, collapsed }: MindNodeProps) {
+function MindNodeViewInner({ id, mapId, text, icon, depth, side, color, childCount, collapsed }: MindNodeProps) {
   const selected = useEditor((s) => s.selectedId === id);
   const editing = useEditor((s) => (s.editing?.id === id ? s.editing : null));
   const isRoot = depth === 0;
@@ -114,11 +116,16 @@ function MindNodeViewInner({ id, mapId, text, depth, side, color, childCount, co
         className={`${boxClass} max-w-[300px] min-w-[48px] transition-shadow ${selected ? "ring-2 ring-sky-500 ring-offset-2" : ""}`}
         style={boxStyle}
       >
-        {editing ? (
-          <NodeEditor mapId={mapId} id={id} initial={text} seed={editing.seed} className={textClass} />
-        ) : (
-          <div className={`whitespace-pre-wrap break-words ${textClass}`}>{text || " "}</div>
-        )}
+        <div className="flex items-start gap-2">
+          {icon && <TechIcon name={icon} className={`shrink-0 ${isRoot ? "mt-0.5 h-6 w-6" : depth === 1 ? "mt-0.5 h-[18px] w-[18px]" : "mt-0.5 h-4 w-4"}`} style={depth > 1 ? { color } : undefined} />}
+          <div className="min-w-0 flex-1">
+            {editing ? (
+              <NodeEditor mapId={mapId} id={id} initial={text} seed={editing.seed} className={textClass} />
+            ) : (
+              <div className={`whitespace-pre-wrap break-words ${textClass}`}>{text || " "}</div>
+            )}
+          </div>
+        </div>
       </div>
 
       {!isRoot && childCount > 0 && (

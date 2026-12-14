@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Sinapsi",
-    "description": "Mapas mentais infinitos"
+    "description": "Mapas mentais e diagramas técnicos infinitos"
   },
   "common": {
     "loading": "Carregando…",
@@ -11,10 +11,11 @@
   "defaults": {
     "rootTopic": "Ideia central",
     "newTopic": "Novo tópico",
-    "untitled": "Sem título"
+    "untitled": "Sem título",
+    "diagramTitle": "Novo diagrama"
   },
   "home": {
-    "tagline": "Mapas mentais infinitos para organizar suas ideias.",
+    "tagline": "Mapas mentais e diagramas técnicos para organizar ideias, arquitetura e projetos de tecnologia.",
     "importJson": "Importar JSON",
     "newMap": "+ Novo mapa",
     "importError": "Não foi possível importar: o arquivo não é um mapa do Sinapsi válido.",
@@ -27,7 +28,42 @@
     "deleteConfirm": "Excluir?",
     "yes": "Sim",
     "no": "Não",
-    "delete": "Excluir"
+    "delete": "Excluir",
+    "chooserTitle": "O que você quer criar?",
+    "mindMap": "Mapa mental",
+    "mindMapDesc": "Organize ideias, requisitos, roadmaps e estudos em árvore, com ícones técnicos.",
+    "diagram": "Diagrama técnico",
+    "diagramDesc": "Arquitetura, infraestrutura cloud, redes, pipelines e código — com componentes, zonas e conexões livres.",
+    "cancel": "Fechar",
+    "badgeDiagram": "Diagrama",
+    "badgeMind": "Mapa mental",
+    "diagramSummary": "{count, plural, one {# componente} other {# componentes}} · {edges, plural, one {# conexão} other {# conexões}} · editado {date}",
+    "templates": {
+      "blank": {
+        "name": "Em branco",
+        "desc": "Comece do zero com a paleta de componentes."
+      },
+      "webApp": {
+        "name": "Aplicação web em 3 camadas",
+        "desc": "CDN, load balancer, servidores, cache e banco com réplica numa VPC."
+      },
+      "microservices": {
+        "name": "Microsserviços",
+        "desc": "API Gateway, serviços com banco próprio e barramento de eventos."
+      },
+      "cicd": {
+        "name": "Pipeline CI/CD",
+        "desc": "Do git push ao deploy em homologação e produção, com monitoramento."
+      },
+      "kubernetes": {
+        "name": "Cluster Kubernetes",
+        "desc": "Ingress, services, deployments, segredos e banco gerenciado."
+      },
+      "network": {
+        "name": "Rede corporativa",
+        "desc": "Internet, firewall, roteador, VLANs e acesso remoto por VPN."
+      }
+    }
   },
   "editor": {
     "notFound": "Mapa não encontrado.",
@@ -55,7 +91,10 @@
     "exportPng": "Imagem (PNG)",
     "exportJson": "Arquivo (JSON)",
     "expand": "Expandir",
-    "collapse": "Recolher"
+    "collapse": "Recolher",
+    "icon": "Ícone",
+    "iconTitle": "Ícone do tópico",
+    "noIcon": "Remover ícone"
   },
   "shortcuts": {
     "heading": "Atalhos de teclado",
@@ -72,6 +111,153 @@
       "esc": { "key": "Esc", "action": "Cancelar / desmarcar" },
       "drag": { "key": "Arrastar fundo", "action": "Mover o canvas" },
       "zoom": { "key": "Ctrl/⌘ + scroll", "action": "Zoom" }
+    }
+  },
+  "diagram": {
+    "badge": "Diagrama",
+    "components": "Componentes",
+    "componentsTitle": "Mostrar/ocultar a paleta de componentes",
+    "search": "Buscar componente…",
+    "noResults": "Nada encontrado",
+    "quickAdd": "Adicionar componente…",
+    "snap": "Grade",
+    "snapTitle": "Alinhar à grade ao arrastar",
+    "hint": "Arraste da paleta · Puxe os pontos azuis para conectar · Duplo clique para editar ou adicionar",
+    "connectTitle": "Arraste para conectar",
+    "renameTitle": "Clique para renomear",
+    "emptyTitle": "Diagrama em branco",
+    "emptyText": "Arraste componentes da paleta ou dê um duplo clique no canvas para adicionar.",
+    "defaults": {
+      "note": "Escreva uma nota…",
+      "code": "// seu código aqui",
+      "codeFile": "exemplo.ts"
+    },
+    "inspector": {
+      "label": "Nome",
+      "detail": "Detalhe",
+      "text": "Texto",
+      "type": "Tipo",
+      "color": "Cor",
+      "auto": "auto",
+      "duplicate": "Duplicar",
+      "delete": "Excluir",
+      "connection": "Conexão",
+      "routing": "Traçado",
+      "curved": "Curvo",
+      "straight": "Reto",
+      "orthogonal": "Ortogonal",
+      "line": "Linha",
+      "solid": "Contínua",
+      "dashed": "Tracejada",
+      "dotted": "Pontilhada",
+      "arrow": "Seta",
+      "none": "Nenhuma",
+      "end": "No destino",
+      "both": "Nas duas pontas",
+      "animated": "Fluxo animado",
+      "animatedHint": "Mostra a direção dos dados",
+      "reverse": "Inverter",
+      "fileName": "Arquivo",
+      "code": "Código"
+    },
+    "categories": {
+      "clients": "Clientes",
+      "network": "Rede",
+      "compute": "Computação",
+      "data": "Dados",
+      "devops": "DevOps",
+      "software": "Software",
+      "zones": "Zonas e grupos",
+      "annotations": "Anotações"
+    },
+    "shapes": {
+      "user": "Usuário",
+      "users": "Usuários",
+      "browser": "Navegador",
+      "mobile": "App mobile",
+      "desktop": "Desktop",
+      "iot": "Dispositivo IoT",
+      "internet": "Internet",
+      "dns": "DNS",
+      "cdn": "CDN",
+      "loadBalancer": "Load balancer",
+      "apiGateway": "API Gateway",
+      "firewall": "Firewall",
+      "router": "Roteador",
+      "switch": "Switch",
+      "vpn": "VPN",
+      "wifi": "Wi-Fi",
+      "server": "Servidor",
+      "vm": "Máquina virtual",
+      "container": "Container",
+      "kubernetes": "Kubernetes",
+      "function": "Função serverless",
+      "service": "Microsserviço",
+      "worker": "Worker",
+      "gpu": "GPU / CPU",
+      "database": "Banco de dados",
+      "cache": "Cache",
+      "queue": "Fila",
+      "stream": "Stream de eventos",
+      "storage": "Disco",
+      "bucket": "Object storage",
+      "search": "Busca",
+      "analytics": "Analytics",
+      "git": "Branch Git",
+      "repo": "Repositório",
+      "pipeline": "Pipeline CI/CD",
+      "build": "Build",
+      "deploy": "Deploy",
+      "registry": "Registry",
+      "monitoring": "Monitoramento",
+      "logs": "Logs",
+      "alert": "Alerta",
+      "secrets": "Segredos",
+      "iac": "Infra como código",
+      "terminal": "Terminal",
+      "api": "API",
+      "module": "Módulo",
+      "sourceFile": "Código-fonte",
+      "test": "Testes",
+      "bug": "Bug",
+      "ai": "IA / ML",
+      "auth": "Autenticação",
+      "email": "E-mail",
+      "payment": "Pagamentos",
+      "zone": "Grupo",
+      "cloud": "Nuvem",
+      "region": "Região",
+      "vpc": "VPC / Rede",
+      "subnet": "Sub-rede",
+      "cluster": "Cluster",
+      "datacenter": "Data center",
+      "note": "Nota",
+      "code": "Bloco de código",
+      "text": "Texto"
+    },
+    "words": {
+      "cloudProvider": "Provedor de nuvem",
+      "publicSubnet": "Sub-rede pública",
+      "privateSubnet": "Sub-rede privada",
+      "primary": "Primário",
+      "replica": "Réplica",
+      "replication": "replicação",
+      "eventBus": "Barramento de eventos",
+      "publish": "publica",
+      "consume": "consome",
+      "metrics": "métricas",
+      "ciPipeline": "Pipeline de CI",
+      "developer": "Dev",
+      "staging": "Homologação",
+      "production": "Produção",
+      "onCall": "Plantão",
+      "approval": "aprovação",
+      "managed": "gerenciado",
+      "office": "Escritório",
+      "fileServer": "Servidor de arquivos",
+      "workstations": "Estações de trabalho",
+      "remoteUsers": "Usuários remotos",
+      "tunnel": "túnel"
     }
   }
 }
