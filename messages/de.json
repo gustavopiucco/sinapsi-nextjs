@@ -47,6 +47,8 @@
     "reorganizeTitle": "Entfernt manuelle Positionsanpassungen",
     "center": "Zentrieren",
     "centerTitle": "Map zentrieren",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern",
     "shortcuts": "Tastenkürzel",
     "shortcutsTitle": "Tastenkürzel (?)",
     "export": "Exportieren ▾",

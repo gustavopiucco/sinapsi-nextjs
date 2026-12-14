@@ -47,6 +47,8 @@
     "reorganizeTitle": "Supprime les ajustements manuels de position",
     "center": "Centrer",
     "centerTitle": "Centrer la carte",
+    "zoomIn": "Zoom avant",
+    "zoomOut": "Zoom arrière",
     "shortcuts": "Raccourcis",
     "shortcutsTitle": "Raccourcis (?)",
     "export": "Exporter ▾",

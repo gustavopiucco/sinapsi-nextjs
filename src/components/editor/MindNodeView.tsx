@@ -2,11 +2,11 @@
 
 import { useTranslations } from "next-intl";
 import { memo, useEffect, useRef, useState } from "react";
-import { Handle, Position, type Node, type NodeProps } from "@xyflow/react";
 import { useEditor, useMaps } from "@/lib/store";
 import type { Side } from "@/lib/types";
 
-export type MindNodeData = {
+export type MindNodeProps = {
+  id: string;
   mapId: string;
   text: string;
   depth: number;
@@ -16,18 +16,14 @@ export type MindNodeData = {
   collapsed: boolean;
 };
 
-export type MindFlowNode = Node<MindNodeData, "mind">;
-
-const hiddenHandle = { opacity: 0, pointerEvents: "none" as const, width: 1, height: 1, minWidth: 0, minHeight: 0, border: 0 };
-
 function NodeEditor({ mapId, id, initial, seed, className }: { mapId: string; id: string; initial: string; seed?: string; className: string }) {
   const [value, setValue] = useState(seed ?? initial);
   const newTopic = useTranslations("defaults")("newTopic");
   const ref = useRef<HTMLTextAreaElement>(null);
   const done = useRef(false);
 
-  // A freshly created node stays hidden until React Flow measures it, and hidden
-  // elements can't take focus, so retry for a few frames.
+  // The canvas may still be hidden (before its first fit), and hidden elements
+  // can't take focus, so retry for a few frames.
   useEffect(() => {
     let frame = 0;
     let tries = 0;
@@ -84,14 +80,13 @@ function NodeEditor({ mapId, id, initial, seed, className }: { mapId: string; id
             if (newId) useEditor.getState().startEdit(newId);
           }
         }}
-        className={`nodrag nopan nowheel col-start-1 row-start-1 w-full min-w-0 resize-none overflow-hidden bg-transparent outline-none ${className}`}
+        className={`nodrag nowheel col-start-1 select-text row-start-1 w-full min-w-0 resize-none overflow-hidden bg-transparent outline-none ${className}`}
       />
     </div>
   );
 }
 
-function MindNodeViewInner({ id, data }: NodeProps<MindFlowNode>) {
-  const { mapId, text, depth, side, color, childCount, collapsed } = data;
+function MindNodeViewInner({ id, mapId, text, depth, side, color, childCount, collapsed }: MindNodeProps) {
   const selected = useEditor((s) => s.selectedId === id);
   const editing = useEditor((s) => (s.editing?.id === id ? s.editing : null));
   const isRoot = depth === 0;
@@ -143,11 +138,6 @@ function MindNodeViewInner({ id, data }: NodeProps<MindFlowNode>) {
           {collapsed ? childCount : "−"}
         </button>
       )}
-
-      <Handle type="source" id="sr" position={Position.Right} isConnectable={false} style={hiddenHandle} />
-      <Handle type="source" id="sl" position={Position.Left} isConnectable={false} style={hiddenHandle} />
-      <Handle type="target" id="tl" position={Position.Left} isConnectable={false} style={hiddenHandle} />
-      <Handle type="target" id="tr" position={Position.Right} isConnectable={false} style={hiddenHandle} />
     </div>
   );
 }

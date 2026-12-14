@@ -47,6 +47,8 @@
     "reorganizeTitle": "Rimuove le regolazioni manuali di posizione",
     "center": "Centra",
     "centerTitle": "Centra la mappa",
+    "zoomIn": "Aumenta zoom",
+    "zoomOut": "Riduci zoom",
     "shortcuts": "Scorciatoie",
     "shortcutsTitle": "Scorciatoie (?)",
     "export": "Esporta ▾",

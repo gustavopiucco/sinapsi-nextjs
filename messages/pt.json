@@ -47,6 +47,8 @@
     "reorganizeTitle": "Remove os ajustes manuais de posição",
     "center": "Centralizar",
     "centerTitle": "Centralizar mapa",
+    "zoomIn": "Aumentar zoom",
+    "zoomOut": "Diminuir zoom",
     "shortcuts": "Atalhos",
     "shortcutsTitle": "Atalhos (?)",
     "export": "Exportar ▾",

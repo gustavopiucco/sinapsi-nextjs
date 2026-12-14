@@ -47,6 +47,8 @@
     "reorganizeTitle": "Removes manual position adjustments",
     "center": "Center",
     "centerTitle": "Center map",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
     "shortcuts": "Shortcuts",
     "shortcutsTitle": "Shortcuts (?)",
     "export": "Export ▾",

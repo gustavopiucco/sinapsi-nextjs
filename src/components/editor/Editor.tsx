@@ -1,22 +1,9 @@
 "use client";
 
-import "@xyflow/react/dist/style.css";
-
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import {
-  Background,
-  BackgroundVariant,
-  Controls,
-  MiniMap,
-  type NodeChangeset,
-  Panel,
-  ReactFlow,
-  ReactFlowProvider,
-  useReactFlow,
-  type Edge,
-} from "@xyflow/react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { toPng } from "html-to-image";
+import { useStore } from "zustand";
 import { getTitle, useEditor, useMaps, useMapsStatus } from "@/lib/store";
 import { computeLayout, type LayoutBox, type Size } from "@/lib/layout";
 import { BRANCH_COLORS } from "@/lib/colors";
@@ -24,9 +11,14 @@ import type { MindMap } from "@/lib/types";
 import { Link } from "@/i18n/navigation";
 import Loading from "@/components/Loading";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
-import { MindNodeView, type MindFlowNode } from "./MindNodeView";
+import { PanZoomPane } from "@/components/canvas/PanZoomPane";
+import { MiniMap } from "@/components/canvas/MiniMap";
+import { Background, Controls, Panel } from "@/components/canvas/widgets";
+import { boundsOf, createViewport, ViewportContext, type Point } from "@/components/canvas/viewport";
+import { MindNodeView } from "./MindNodeView";
+import { MindEdges } from "./MindEdges";
 
-const nodeTypes = { mind: MindNodeView };
+const FIT = { padding: 0.3, maxZoom: 1 };
 
 const SHORTCUTS = ["tab", "enter", "shiftEnter", "f2", "doubleClick", "delete", "space", "arrows", "esc", "drag", "zoom"] as const;
 
@@ -49,11 +41,7 @@ export default function Editor({ mapId }: { mapId: string }) {
       </div>
     );
   }
-  return (
-    <ReactFlowProvider>
-      <Canvas mapId={mapId} />
-    </ReactFlowProvider>
-  );
+  return <Canvas key={mapId} mapId={mapId} />;
 }
 
 function download(filename: string, href: string) {
@@ -96,13 +84,42 @@ function navigate(map: MindMap, layout: Record<string, LayoutBox>, id: string, k
   return next ?? null;
 }
 
+/** Positions a node in world space; the observer reports its rendered size. */
+const NodeFrame = memo(function NodeFrame({
+  id,
+  x,
+  y,
+  observer,
+  children,
+}: {
+  id: string;
+  x: number;
+  y: number;
+  observer: ResizeObserver | null;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !observer) return;
+    observer.observe(el);
+    return () => observer.unobserve(el);
+  }, [observer]);
+  return (
+    <div ref={ref} data-node-id={id} className="absolute left-0 top-0 w-max cursor-pointer" style={{ transform: `translate(${x}px, ${y}px)` }}>
+      {children}
+    </div>
+  );
+});
+
 function Canvas({ mapId }: { mapId: string }) {
   const map = useMaps((s) => s.maps[mapId]);
   const selectedId = useEditor((s) => s.selectedId);
   const [sizes, setSizes] = useState<Record<string, Size>>({});
   const [showHelp, setShowHelp] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
-  const rf = useReactFlow<MindFlowNode, Edge>();
+  const [vp] = useState(() => createViewport({ minZoom: 0.1, maxZoom: 2.5 }));
+  const viewportRef = useRef<HTMLDivElement>(null);
   const t = useTranslations("editor");
   const tShortcuts = useTranslations("shortcuts");
   const tDefaults = useTranslations("defaults");
@@ -118,81 +135,55 @@ function Canvas({ mapId }: { mapId: string }) {
     useEditor.getState().reset();
   }, [mapId]);
 
-  const nodes = useMemo<MindFlowNode[]>(
-    () =>
-      Object.entries(layout).map(([id, b]) => {
-        const n = map.nodes[id];
-        const size = sizes[id];
-        return {
-          id,
-          type: "mind",
-          position: { x: b.x, y: b.y },
-          draggable: id !== map.rootId,
-          selectable: false,
-          measured: size ? { width: size.w, height: size.h } : undefined,
-          data: {
-            mapId,
-            text: n.text,
-            depth: b.depth,
-            side: b.side,
-            color: b.color,
-            childCount: n.children.length,
-            collapsed: !!n.collapsed,
-          },
-        };
-      }),
-    [layout, map, sizes, mapId],
-  );
-
-  const edges = useMemo<Edge[]>(
-    () =>
-      Object.entries(layout)
-        .filter(([id]) => id !== map.rootId)
-        .map(([id, b]) => {
-          const parentId = map.nodes[id].parentId!;
-          const right = b.side === "right";
-          return {
-            id: `${parentId}->${id}`,
-            source: parentId,
-            target: id,
-            sourceHandle: right ? "sr" : "sl",
-            targetHandle: right ? "tl" : "tr",
-            selectable: false,
-            focusable: false,
-            style: { stroke: b.color, strokeWidth: b.depth === 1 ? 3 : 2 },
-          };
+  // One observer for every node; measured sizes feed back into the layout.
+  const [observer] = useState(() =>
+    typeof ResizeObserver === "undefined"
+      ? null
+      : new ResizeObserver((entries) => {
+          setSizes((prev) => {
+            let next = prev;
+            for (const entry of entries) {
+              const el = entry.target as HTMLElement;
+              const id = el.dataset.nodeId!;
+              const w = el.offsetWidth;
+              const h = el.offsetHeight;
+              const cur = prev[id];
+              if (cur && cur.w === w && cur.h === h) continue;
+              if (next === prev) next = { ...prev };
+              next[id] = { w, h };
+            }
+            return next;
+          });
         }),
-    [layout, map],
+  );
+  useEffect(() => () => observer?.disconnect(), [observer]);
+
+  const fitView = useCallback(
+    (duration?: number) => {
+      const b = boundsOf(Object.values(layoutRef.current));
+      if (b) vp.fitBounds(b, { ...FIT, duration });
+    },
+    [vp],
   );
 
-  const onNodesChange = useCallback(
-    (changes: NodeChangeset<MindFlowNode>) => {
-      const dims = changes.getByType("dimensions");
-      if (dims.length) {
-        setSizes((prev) => {
-          let next = prev;
-          for (const d of dims) {
-            if (!d.dimensions) continue;
-            const cur = prev[d.id];
-            const { width, height } = d.dimensions;
-            if (cur && cur.w === width && cur.h === height) continue;
-            if (next === prev) next = { ...prev };
-            next[d.id] = { w: width, h: height };
-          }
-          return next;
-        });
-      }
-      for (const p of changes.getByType("position")) {
-        const box = layoutRef.current[p.id];
-        if (!p.position || !box) continue;
-        useMaps.getState().setOffset(mapId, p.id, {
-          x: p.position.x - box.baseX,
-          y: p.position.y - box.baseY,
-        });
-      }
+  // First fit once every visible node has been measured and the pane has a size.
+  const paneWidth = useStore(vp.store, (s) => s.width);
+  const fitted = useStore(vp.store, (s) => s.fitted);
+  useEffect(() => {
+    if (!vp.get().fitted && paneWidth && Object.keys(layout).every((id) => sizes[id])) fitView();
+  }, [vp, paneWidth, layout, sizes, fitView]);
+
+  const getNodePosition = useCallback((id: string): Point | undefined => layoutRef.current[id], []);
+  const isNodeDraggable = useCallback((id: string) => id !== map.rootId, [map.rootId]);
+  const onNodeDrag = useCallback(
+    (id: string, pos: Point) => {
+      const box = layoutRef.current[id];
+      if (box) useMaps.getState().setOffset(mapId, id, { x: pos.x - box.baseX, y: pos.y - box.baseY });
     },
     [mapId],
   );
+
+  const miniNodes = useMemo(() => Object.entries(layout).map(([id, b]) => ({ id, ...b })), [layout]);
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -270,15 +261,15 @@ function Canvas({ mapId }: { mapId: string }) {
 
   const exportPng = async () => {
     setExportOpen(false);
-    const viewport = document.querySelector<HTMLElement>(".react-flow__viewport");
-    if (!viewport) return;
+    const viewport = viewportRef.current;
+    const bounds = boundsOf(Object.values(layoutRef.current));
+    if (!viewport || !bounds) return;
     // Hide the selection ring from the exported image.
     useEditor.getState().select(null);
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-    const bounds = rf.getNodesBounds(rf.getNodes());
     const pad = 80;
-    const width = Math.ceil(bounds.width + pad * 2);
-    const height = Math.ceil(bounds.height + pad * 2);
+    const width = Math.ceil(bounds.w + pad * 2);
+    const height = Math.ceil(bounds.h + pad * 2);
     const opts = {
       backgroundColor: "#f8fafc",
       width,
@@ -301,41 +292,41 @@ function Canvas({ mapId }: { mapId: string }) {
     "rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:hover:bg-transparent";
 
   return (
-    <div className="h-screen w-screen bg-slate-50">
-      <ReactFlow<MindFlowNode, Edge>
-        nodes={nodes}
-        edges={edges}
-        nodeTypes={nodeTypes}
-        onNodesChange={onNodesChange}
-        onNodeClick={(_, node) => useEditor.getState().select(node.id)}
-        onNodeDoubleClick={(_, node) => useEditor.getState().startEdit(node.id)}
-        onNodeDragStart={(_, node) => useEditor.getState().select(node.id)}
-        onPaneClick={() => useEditor.getState().select(null)}
-        fitView
-        fitViewOptions={{ padding: 0.3, maxZoom: 1 }}
-        minZoom={0.1}
-        maxZoom={2.5}
-        panOnScroll
-        zoomOnDoubleClick={false}
-        deleteKeyCode={null}
-        selectionKeyCode={null}
-        multiSelectionKeyCode={null}
-        nodesConnectable={false}
-        nodesFocusable={false}
-        edgesFocusable={false}
-        elementsSelectable={false}
-        disableKeyboardA11y
-        attributionPosition="bottom-center"
-      >
-        <Background variant={BackgroundVariant.Dots} gap={24} size={1.2} color="#cbd5e1" />
-        <Controls showInteractive={false} position="bottom-left" />
-        <MiniMap
-          position="bottom-right"
-          pannable
-          zoomable
-          nodeColor={(n) => (n as MindFlowNode).data.color}
-          nodeBorderRadius={6}
-        />
+    <ViewportContext value={vp}>
+      <div className="relative h-screen w-screen overflow-hidden bg-slate-50">
+        <Background gap={24} size={1.2} color="#cbd5e1" />
+        <PanZoomPane
+          viewportRef={viewportRef}
+          hidden={!fitted}
+          getNodePosition={getNodePosition}
+          isNodeDraggable={isNodeDraggable}
+          onNodeClick={selectNode}
+          onNodeDragStart={selectNode}
+          onNodeDoubleClick={startEdit}
+          onNodeDrag={onNodeDrag}
+          onPaneClick={clearSelection}
+        >
+          <MindEdges map={map} layout={layout} />
+          {Object.entries(layout).map(([id, b]) => {
+            const n = map.nodes[id];
+            return (
+              <NodeFrame key={id} id={id} x={b.x} y={b.y} observer={observer}>
+                <MindNodeView
+                  id={id}
+                  mapId={mapId}
+                  text={n.text}
+                  depth={b.depth}
+                  side={b.side}
+                  color={b.color}
+                  childCount={n.children.length}
+                  collapsed={!!n.collapsed}
+                />
+              </NodeFrame>
+            );
+          })}
+        </PanZoomPane>
+        <Controls onFit={() => fitView(300)} labels={{ zoomIn: t("zoomIn"), zoomOut: t("zoomOut"), fit: t("centerTitle") }} />
+        <MiniMap nodes={miniNodes} />
 
         <Panel position="top-left">
           <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white/95 p-1 shadow-sm backdrop-blur">
@@ -416,7 +407,7 @@ function Canvas({ mapId }: { mapId: string }) {
             <button className={btn} title={t("reorganizeTitle")} onClick={() => useMaps.getState().resetLayout(mapId)}>
               {t("reorganize")}
             </button>
-            <button className={btn} title={t("centerTitle")} onClick={() => rf.fitView({ padding: 0.3, maxZoom: 1, duration: 300 })}>
+            <button className={btn} title={t("centerTitle")} onClick={() => fitView(300)}>
               {t("center")}
             </button>
           </div>
@@ -464,7 +455,11 @@ function Canvas({ mapId }: { mapId: string }) {
             </div>
           </Panel>
         )}
-      </ReactFlow>
-    </div>
+      </div>
+    </ViewportContext>
   );
 }
+
+const selectNode = (id: string) => useEditor.getState().select(id);
+const startEdit = (id: string) => useEditor.getState().startEdit(id);
+const clearSelection = () => useEditor.getState().select(null);
