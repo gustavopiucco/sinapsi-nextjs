@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sinapsi
 
-## Getting Started
+Criador de mapas mentais com canvas infinito (MVP).
 
-First, run the development server:
+## Rodando
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js 16 (App Router) + TypeScript + Tailwind CSS 4
+- [React Flow](https://reactflow.dev) (`@xyflow/react` 13) para o canvas infinito
+- Zustand (com `persist`) para estado e armazenamento no `localStorage`
+- `html-to-image` para exportar PNG
 
-## Learn More
+## Estrutura
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+  app/
+    page.tsx              # lista de mapas
+    map/[id]/page.tsx     # editor
+  components/
+    MapList.tsx           # criar, abrir, renomear, excluir, importar
+    editor/Editor.tsx     # canvas, toolbar, atalhos, exportação
+    editor/MindNodeView.tsx  # nó customizado + edição inline
+  lib/
+    types.ts              # MindMap / MindNode (árvore)
+    store.ts              # store persistida (mapas) + store do editor (seleção/edição)
+    layout.ts             # layout automático em árvore (esquerda/direita)
+    colors.ts             # paleta dos ramos
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+O mapa é guardado como uma árvore (`nodes` por id, com `parentId` e `children`).
+Os nós e arestas do React Flow são derivados dela a cada render. A posição vem do
+layout automático mais um `offset` manual opcional (quando o usuário arrasta um
+nó, a subárvore inteira acompanha). "Reorganizar" limpa os offsets.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Atalhos
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Tecla | Ação |
+| --- | --- |
+| Tab | Novo filho |
+| Enter | Novo irmão / confirmar edição |
+| Shift + Enter | Quebra de linha |
+| F2, duplo clique ou começar a digitar | Editar |
+| Delete / Backspace | Excluir tópico e filhos |
+| Espaço | Recolher / expandir |
+| Setas | Navegar |
+| Esc | Cancelar edição / desmarcar |
+| ? | Mostrar atalhos |
