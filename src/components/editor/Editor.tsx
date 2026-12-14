@@ -196,7 +196,7 @@ function Canvas({ mapId }: { mapId: string }) {
       if (!current) return;
       const sel = ed.selectedId && current.nodes[ed.selectedId] ? ed.selectedId : null;
 
-      if (e.key === "?" ) {
+      if (e.key === "?") {
         setShowHelp((v) => !v);
         return;
       }
@@ -333,7 +333,7 @@ function Canvas({ mapId }: { mapId: string }) {
               ← Mapas
             </Link>
             <div className="mx-1 h-5 w-px bg-slate-200" />
-            <span className="max-w-[240px] truncate px-2 text-sm font-semibold text-slate-900" title={title}>
+            <span className="max-w-60 truncate px-2 text-sm font-semibold text-slate-900" title={title}>
               {title}
             </span>
           </div>
