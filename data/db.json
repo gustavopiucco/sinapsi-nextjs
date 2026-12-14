@@ -1,0 +1,66 @@
+{
+  "maps": {
+    "e0e77d4a-6924-42d9-87e9-4dc00c7c967d": {
+      "id": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d",
+      "rootId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+      "createdAt": 1797263044213,
+      "updatedAt": 1797263488708
+    }
+  },
+  "nodes": {
+    "31a3a80a-8f0a-4e32-bfc9-0023251e519c": {
+      "id": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+      "text": "Central idea",
+      "parentId": null,
+      "children": [
+        "788a27f4-2d2b-4aac-9291-46975ce20ca7",
+        "047cdea7-f1a9-40ba-9d8a-2d570bcd54af",
+        "75aa9b0b-d19e-4f5c-a122-a489933bcc2f",
+        "1d0d282c-fc7d-4f6c-85b1-e5810d477f99",
+        "ebf6ecb6-dcf7-42b2-8f00-f894480c37fb"
+      ],
+      "collapsed": false,
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "788a27f4-2d2b-4aac-9291-46975ce20ca7": {
+      "id": "788a27f4-2d2b-4aac-9291-46975ce20ca7",
+      "text": "New topic",
+      "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+      "children": [],
+      "side": "right",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "047cdea7-f1a9-40ba-9d8a-2d570bcd54af": {
+      "id": "047cdea7-f1a9-40ba-9d8a-2d570bcd54af",
+      "text": "New topic",
+      "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+      "children": [],
+      "side": "right",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "75aa9b0b-d19e-4f5c-a122-a489933bcc2f": {
+      "id": "75aa9b0b-d19e-4f5c-a122-a489933bcc2f",
+      "text": "New topic",
+      "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+      "children": [],
+      "side": "right",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "1d0d282c-fc7d-4f6c-85b1-e5810d477f99": {
+      "id": "1d0d282c-fc7d-4f6c-85b1-e5810d477f99",
+      "text": "New topic",
+      "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+      "children": [],
+      "side": "right",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "ebf6ecb6-dcf7-42b2-8f00-f894480c37fb": {
+      "id": "ebf6ecb6-dcf7-42b2-8f00-f894480c37fb",
+      "text": "New topic",
+      "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+      "children": [],
+      "side": "right",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    }
+  }
+}
