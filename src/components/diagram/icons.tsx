@@ -301,6 +301,195 @@ const ICONS: Record<string, ReactNode> = {
       <path d="m6 9 3.5 3L6 15M12 15.5h6" />
     </>
   ),
+
+  // ---- Electronics ----
+  mcu: (
+    <>
+      <rect x="7" y="3" width="10" height="18" rx="1.5" />
+      <path d="M10.5 3a1.5 1.5 0 0 0 3 0M4 7h3M4 10.5h3M4 14h3M4 17.5h3M17 7h3M17 10.5h3M17 14h3M17 17.5h3" />
+    </>
+  ),
+  pcb: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <circle cx="6.5" cy="7.5" r="1.3" />
+      <circle cx="13.5" cy="14" r="1.3" />
+      <circle cx="6.5" cy="16.5" r="1.3" />
+      <circle cx="17.5" cy="7.7" r="1.3" />
+      <path d="M7.8 7.5H11l2.5 2.5v2.7M7.8 16.5h9.7V9" />
+    </>
+  ),
+  resistor: <path d="M2 12h4l1.5-3 3 6 3-6 3 6 1.5-3h4" />,
+  capacitor: <path d="M2 12h8M14 12h8M10 6v12M14 6v12" />,
+  inductor: <path d="M2 14h1.5a2.5 2.5 0 0 1 5 0 2.5 2.5 0 0 1 5 0 2.5 2.5 0 0 1 5 0H22" />,
+  diode: <path d="M2 12h6M16 12h6M8 6.5v11l8-5.5zM16 6.5v11" />,
+  led: <path d="M2 14h5M15 14h7M7 9v10l8-5zM15 9v10M14 6.5l3-3M15 3.5h2v2M17.5 7.5l3-3M18.5 4.5h2v2" />,
+  transistor: (
+    <>
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="M3 12h6M9 7.5v9M9 10.5 15 6V2.5M9 13.5l6 4.5v3.5M12.4 17.9l2.6.1-.9-2.5" />
+    </>
+  ),
+  battery: (
+    <>
+      <rect x="2" y="7" width="17" height="10" rx="2" />
+      <path d="M22 10.5v3M6 10v4M9.5 10v4M13 10v4" />
+    </>
+  ),
+  power: (
+    <>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M7.5 9h3M9 7.5v3M13.5 9h3M7 15.5c1.2-1.8 2.3-1.8 3.5 0s2.3 1.8 3.5 0 2.3-1.8 3 0" />
+    </>
+  ),
+  ground: <path d="M12 3v9M5 12h14M8 16h8M10.5 20h3" />,
+  antenna: <path d="M12 9v12.5M5 3h14l-7 6zM8 21.5h8" />,
+  motor: (
+    <>
+      <circle cx="12" cy="12" r="8" />
+      <path d="M8.5 15.5v-7l3.5 4 3.5-4v7M2 12h2M20 12h2" />
+    </>
+  ),
+  relay: (
+    <>
+      <rect x="3" y="6" width="6" height="12" rx="1" />
+      <path d="M3 18 9 6M12 18h3l5-6M20 18h2M10 12h1.5M13.5 12h1.5" />
+    </>
+  ),
+  scope: (
+    <>
+      <rect x="2" y="3.5" width="20" height="14" rx="2" />
+      <path d="M5 11c1.5-4 3-4 4.5 0s3 4 4.5 0 3-4 4.5 0M8 21h8M12 17.5V21" />
+    </>
+  ),
+
+  // ---- Marketing ----
+  megaphone: <path d="M3 10v4a1 1 0 0 0 1 1h3l8 5V4L7 9H4a1 1 0 0 0-1 1zM7.5 15.3 9 20.5h2.5l-1-4.2M19 9a4 4 0 0 1 0 6" />,
+  share: (
+    <>
+      <circle cx="18" cy="5" r="2.5" />
+      <circle cx="6" cy="12" r="2.5" />
+      <circle cx="18" cy="19" r="2.5" />
+      <path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5" />
+    </>
+  ),
+  ad: (
+    <>
+      <rect x="2" y="5" width="20" height="14" rx="2" />
+      <path d="M6 15.5 8.5 8.5 11 15.5M7 13h3M14 8.5v7h1.5a3.5 3.5 0 0 0 0-7z" />
+    </>
+  ),
+  newsletter: <path d="M6 10.5V3h12v7.5M9 6.5h6M9 9.5h3M3 9.5V20h18V9.5M3 9.5l9 6 9-6" />,
+  layout: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M3 8h18M7 12h10M7 16h4M14 16h3" />
+    </>
+  ),
+  funnel: <path d="M3 4h18l-7 8.5V19l-4 2v-8.5z" />,
+  userPlus: (
+    <>
+      <circle cx="9" cy="8" r="4" />
+      <path d="M2 21c0-4 3.1-6.5 7-6.5s7 2.5 7 6.5M19 8v6M16 11h6" />
+    </>
+  ),
+  award: (
+    <>
+      <circle cx="12" cy="9" r="6" />
+      <path d="M8.5 14 7 21.5l5-3 5 3-1.5-7.5" />
+    </>
+  ),
+  pen: <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4zM14.5 5.5l3 3" />,
+  calendar: (
+    <>
+      <rect x="3" y="4.5" width="18" height="16.5" rx="2" />
+      <path d="M3 9.5h18M8 2.5v4M16 2.5v4" />
+    </>
+  ),
+  gauge: (
+    <>
+      <circle cx="12" cy="16" r="1.5" />
+      <path d="M3 17.5a9 9 0 1 1 18 0M13 14.8l3.5-5" />
+    </>
+  ),
+  star: <path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.1-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" />,
+
+  // ---- Finance ----
+  wallet: (
+    <>
+      <rect x="2.5" y="6" width="19" height="14" rx="2" />
+      <path d="M5.5 6 15 3l1.2 3M21.5 11h-4a2 2 0 0 0 0 4h4" />
+    </>
+  ),
+  trendUp: <path d="M2.5 17.5 9 11l4 4 8.5-8.5M15 6.5h6.5V13" />,
+  trendDown: <path d="M2.5 6.5 9 13l4-4 8.5 8.5M15 17.5h6.5V11" />,
+  cashflow: <path d="M3 8h15M14.5 4.5 18 8l-3.5 3.5M21 16H6M9.5 12.5 6 16l3.5 3.5" />,
+  invoice: <path d="M6 2h9l5 5v15H6zM14.5 2v5.5H20M9 9h2.5M9 13h7M9 16.5h7M13 19.5h3" />,
+  bank: <path d="M3 9.5 12 3.5l9 6zM6 12v6M10 12v6M14 12v6M18 12v6M4 18.5h16M2.5 21.5h19" />,
+  sprout: <path d="M12 21v-9M12 12C12 7.5 9 5 4 5c0 4.5 3 7 8 7zM12 14c0-4 2.7-6.5 7.5-6.5 0 4-2.7 6.5-7.5 6.5zM7 21h10" />,
+  forecast: (
+    <>
+      <path d="M3 3v18h18M7 15l4-5 3 3" />
+      <path d="m14 13 6-7" strokeDasharray="2 2.5" />
+    </>
+  ),
+  percent: (
+    <>
+      <circle cx="7" cy="7" r="2.5" />
+      <circle cx="17" cy="17" r="2.5" />
+      <path d="M19 5 5 19" />
+    </>
+  ),
+  coins: (
+    <>
+      <ellipse cx="9" cy="6" rx="6" ry="2.5" />
+      <path d="M3 6v8c0 1.4 2.7 2.5 6 2.5M3 10c0 1.4 2.7 2.5 6 2.5" />
+      <ellipse cx="15" cy="13" rx="6" ry="2.5" />
+      <path d="M9 13v5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-5" />
+    </>
+  ),
+  tag: <path d="M2.5 12.5V4A1.5 1.5 0 0 1 4 2.5h8.5l9 9a1.5 1.5 0 0 1 0 2.1l-7.9 7.9a1.5 1.5 0 0 1-2.1 0zM7.5 7.5h.01" />,
+  risk: <path d="M12 3 2 20.5h20zM12 10v4.5M12 17.5h.01" />,
+  dollar: <path d="M12 2v20M16.5 6.5C16 5 14.4 4.5 12 4.5c-2.8 0-4.5 1.3-4.5 3.3 0 4.7 9 2.4 9 7.4 0 2-1.8 3.3-4.5 3.3-2.6 0-4.3-.7-4.8-2.4" />,
+
+  // ---- Accounting ----
+  book: <path d="M4 19.5v-14A2.5 2.5 0 0 1 6.5 3H20v14H6.5A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5M9 7.5h7M9 11h5" />,
+  docEdit: <path d="M12 22H6V2h9l5 5v5M14.5 2v5.5H20M9 10h6M9 14h3M14 21.5l.5-2.5 5-5 2 2-5 5z" />,
+  tAccount: <path d="M3 5h18M12 5v15M5.5 9.5h4M14.5 9.5h4M5.5 13h3M14.5 13h3" />,
+  scale: <path d="M12 3v18M7 21h10M4 7h16M4 7l-2.5 6a2.5 2.5 0 0 0 5 0zM20 7l-2.5 6a2.5 2.5 0 0 0 5 0z" />,
+  report: <path d="M6 2h9l5 5v15H6zM14.5 2v5.5H20M9.5 18v-3M12.5 18v-6M15.5 18v-4.5" />,
+  listTree: <path d="M4 4.5h16M7 4.5v15M7 12h3M7 19.5h3M13 12h7M13 19.5h7" />,
+  inbox: <path d="M3 13h5l1.5 3h5l1.5-3h5M3 13l3-8h3M15 5h3l3 8M3 13v6.5A1.5 1.5 0 0 0 4.5 21h15a1.5 1.5 0 0 0 1.5-1.5V13M12 2.5v7M9.5 7l2.5 2.5L14.5 7" />,
+  outbox: <path d="M3 13h5l1.5 3h5l1.5-3h5M3 13l3-8h3M15 5h3l3 8M3 13v6.5A1.5 1.5 0 0 0 4.5 21h15a1.5 1.5 0 0 0 1.5-1.5V13M12 10V2.5M9.5 5 12 2.5 14.5 5" />,
+  receipt: <path d="M5 2.5v19l2.3-1.5 2.4 1.5 2.3-1.5 2.3 1.5 2.4-1.5 2.3 1.5v-19L16.7 4l-2.4-1.5L12 4 9.7 2.5 7.3 4zM9 9h6M9 12.5h6M9 16h3.5" />,
+  taxDoc: (
+    <>
+      <path d="M6 2h9l5 5v15H6zM14.5 2v5.5H20M15 11l-5.5 7" />
+      <circle cx="9.8" cy="11.8" r="1.2" />
+      <circle cx="14.7" cy="17.2" r="1.2" />
+    </>
+  ),
+  payroll: (
+    <>
+      <circle cx="9" cy="7.5" r="3.5" />
+      <circle cx="17.5" cy="16.5" r="4.5" />
+      <path d="M2.5 20c0-3.5 2.9-5.5 6.5-5.5 1.3 0 2.5.3 3.5.8M17.5 14.3v4.4" />
+    </>
+  ),
+  audit: (
+    <>
+      <circle cx="16.5" cy="16.5" r="3.5" />
+      <path d="M12 21.5H6V2h9l5 5v4M14.5 2v5.5H20M9 9h3M9 12.5h2M19 19l2.5 2.5" />
+    </>
+  ),
+  checks: <path d="m2 12.5 4 4 8-9M12 15.5l1 1 8-9" />,
+  factory: <path d="M2.5 21V11l5.5 3.5V11l5.5 3.5V4H20v17zM2 21h20M6.5 18h2M12.5 18h2M17 9h1" />,
+  calendarCheck: (
+    <>
+      <rect x="3" y="4.5" width="18" height="16.5" rx="2" />
+      <path d="M3 9.5h18M8 2.5v4M16 2.5v4M9 15l2 2 4-4" />
+    </>
+  ),
 };
 
 export const ICON_NAMES = Object.keys(ICONS);

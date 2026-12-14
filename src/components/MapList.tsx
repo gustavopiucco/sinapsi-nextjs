@@ -73,7 +73,14 @@ export default function MapList() {
             onClick={() => setChoosing(true)}
             className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700"
           >
-            {t("newMap")}
+            {t.rich("newMap", {
+              brand: (chunks) => (
+                <span className="font-semibold">
+                  {chunks}
+                  <span className="text-sky-400">.</span>
+                </span>
+              ),
+            })}
           </button>
           <input
             ref={fileRef}
