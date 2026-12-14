@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "title": "Sinapsi",
+    "description": "Unendliche Mindmaps"
+  },
+  "common": {
+    "loading": "Wird geladen…",
+    "language": "Sprache",
+    "loadError": "Deine Maps konnten nicht aus der lokalen Datenbank geladen werden."
+  },
+  "defaults": {
+    "rootTopic": "Zentrale Idee",
+    "newTopic": "Neues Thema",
+    "untitled": "Ohne Titel"
+  },
+  "home": {
+    "tagline": "Unendliche Mindmaps, um deine Ideen zu ordnen.",
+    "importJson": "JSON importieren",
+    "newMap": "+ Neue Map",
+    "importError": "Import fehlgeschlagen: Die Datei ist keine gültige Sinapsi-Map.",
+    "emptyTitle": "Noch keine Maps",
+    "emptyText": "Erstelle deine erste Mindmap, um loszulegen.",
+    "createMap": "+ Map erstellen",
+    "summary": "{count, plural, one {# Thema} other {# Themen}} · bearbeitet {date}",
+    "open": "Öffnen",
+    "rename": "Umbenennen",
+    "deleteConfirm": "Löschen?",
+    "yes": "Ja",
+    "no": "Nein",
+    "delete": "Löschen"
+  },
+  "editor": {
+    "notFound": "Map nicht gefunden.",
+    "backToMaps": "Zurück zu meinen Maps",
+    "myMaps": "Meine Maps",
+    "maps": "← Maps",
+    "addChild": "+ Unterthema",
+    "addChildTitle": "Unterthema hinzufügen (Tab)",
+    "addSibling": "+ Nebenthema",
+    "addSiblingTitle": "Nebenthema hinzufügen (Enter)",
+    "delete": "Löschen",
+    "deleteTitle": "Löschen (Entf)",
+    "branchColor": "Zweigfarbe",
+    "autoColorTitle": "Automatische Farbe",
+    "autoColor": "auto",
+    "reorganize": "Neu anordnen",
+    "reorganizeTitle": "Entfernt manuelle Positionsanpassungen",
+    "center": "Zentrieren",
+    "centerTitle": "Map zentrieren",
+    "shortcuts": "Tastenkürzel",
+    "shortcutsTitle": "Tastenkürzel (?)",
+    "export": "Exportieren ▾",
+    "exportPng": "Bild (PNG)",
+    "exportJson": "Datei (JSON)",
+    "expand": "Ausklappen",
+    "collapse": "Einklappen"
+  },
+  "shortcuts": {
+    "heading": "Tastenkürzel",
+    "close": "Schließen",
+    "items": {
+      "tab": { "key": "Tab", "action": "Neues Unterthema" },
+      "enter": { "key": "Enter", "action": "Neues Nebenthema / Bearbeitung bestätigen" },
+      "shiftEnter": { "key": "Umschalt + Enter", "action": "Zeilenumbruch beim Bearbeiten" },
+      "f2": { "key": "F2 oder tippen", "action": "Text bearbeiten" },
+      "doubleClick": { "key": "Doppelklick", "action": "Text bearbeiten" },
+      "delete": { "key": "Entf", "action": "Thema samt Unterthemen löschen" },
+      "space": { "key": "Leertaste", "action": "Ein- / ausklappen" },
+      "arrows": { "key": "Pfeiltasten", "action": "Zwischen Themen wechseln" },
+      "esc": { "key": "Esc", "action": "Abbrechen / Auswahl aufheben" },
+      "drag": { "key": "Hintergrund ziehen", "action": "Canvas verschieben" },
+      "zoom": { "key": "Strg/⌘ + Scrollen", "action": "Zoom" }
+    }
+  }
+}

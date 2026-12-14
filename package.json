@@ -12,6 +12,7 @@
     "@xyflow/react": "^13.1.0",
     "html-to-image": "^1.11.13",
     "next": "16.5.1",
+    "next-intl": "^4.17.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "zustand": "^5.1.0"

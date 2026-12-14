@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "title": "Sinapsi",
+    "description": "Mappe mentali infinite"
+  },
+  "common": {
+    "loading": "Caricamento…",
+    "language": "Lingua",
+    "loadError": "Impossibile caricare le mappe dal database locale."
+  },
+  "defaults": {
+    "rootTopic": "Idea centrale",
+    "newTopic": "Nuovo argomento",
+    "untitled": "Senza titolo"
+  },
+  "home": {
+    "tagline": "Mappe mentali infinite per organizzare le tue idee.",
+    "importJson": "Importa JSON",
+    "newMap": "+ Nuova mappa",
+    "importError": "Impossibile importare: il file non è una mappa Sinapsi valida.",
+    "emptyTitle": "Ancora nessuna mappa",
+    "emptyText": "Crea la tua prima mappa mentale per iniziare.",
+    "createMap": "+ Crea mappa",
+    "summary": "{count, plural, one {# argomento} other {# argomenti}} · modificata {date}",
+    "open": "Apri",
+    "rename": "Rinomina",
+    "deleteConfirm": "Eliminare?",
+    "yes": "Sì",
+    "no": "No",
+    "delete": "Elimina"
+  },
+  "editor": {
+    "notFound": "Mappa non trovata.",
+    "backToMaps": "Torna alle mie mappe",
+    "myMaps": "Le mie mappe",
+    "maps": "← Mappe",
+    "addChild": "+ Figlio",
+    "addChildTitle": "Aggiungi figlio (Tab)",
+    "addSibling": "+ Fratello",
+    "addSiblingTitle": "Aggiungi fratello (Invio)",
+    "delete": "Elimina",
+    "deleteTitle": "Elimina (Canc)",
+    "branchColor": "Colore del ramo",
+    "autoColorTitle": "Colore automatico",
+    "autoColor": "auto",
+    "reorganize": "Riordina",
+    "reorganizeTitle": "Rimuove le regolazioni manuali di posizione",
+    "center": "Centra",
+    "centerTitle": "Centra la mappa",
+    "shortcuts": "Scorciatoie",
+    "shortcutsTitle": "Scorciatoie (?)",
+    "export": "Esporta ▾",
+    "exportPng": "Immagine (PNG)",
+    "exportJson": "File (JSON)",
+    "expand": "Espandi",
+    "collapse": "Comprimi"
+  },
+  "shortcuts": {
+    "heading": "Scorciatoie da tastiera",
+    "close": "Chiudi",
+    "items": {
+      "tab": { "key": "Tab", "action": "Nuovo figlio" },
+      "enter": { "key": "Invio", "action": "Nuovo fratello / conferma modifica" },
+      "shiftEnter": { "key": "Maiusc + Invio", "action": "A capo durante la modifica" },
+      "f2": { "key": "F2 o digita", "action": "Modifica testo" },
+      "doubleClick": { "key": "Doppio clic", "action": "Modifica testo" },
+      "delete": { "key": "Canc", "action": "Elimina argomento e figli" },
+      "space": { "key": "Spazio", "action": "Comprimi / espandi" },
+      "arrows": { "key": "Frecce", "action": "Spostati tra gli argomenti" },
+      "esc": { "key": "Esc", "action": "Annulla / deseleziona" },
+      "drag": { "key": "Trascina lo sfondo", "action": "Sposta il canvas" },
+      "zoom": { "key": "Ctrl/⌘ + scroll", "action": "Zoom" }
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 import "@xyflow/react/dist/style.css";
 
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Background,
@@ -17,28 +17,34 @@ import {
   type Edge,
 } from "@xyflow/react";
 import { toPng } from "html-to-image";
-import { getTitle, useEditor, useMaps } from "@/lib/store";
+import { getTitle, useEditor, useMaps, useMapsStatus } from "@/lib/store";
 import { computeLayout, type LayoutBox, type Size } from "@/lib/layout";
 import { BRANCH_COLORS } from "@/lib/colors";
 import type { MindMap } from "@/lib/types";
-import { useHydrated } from "@/lib/useHydrated";
+import { Link } from "@/i18n/navigation";
+import Loading from "@/components/Loading";
+import LocaleSwitcher from "@/components/LocaleSwitcher";
 import { MindNodeView, type MindFlowNode } from "./MindNodeView";
 
 const nodeTypes = { mind: MindNodeView };
 
-export default function Editor({ mapId }: { mapId: string }) {
-  const hydrated = useHydrated();
-  const exists = useMaps((s) => !!s.maps[mapId]);
+const SHORTCUTS = ["tab", "enter", "shiftEnter", "f2", "doubleClick", "delete", "space", "arrows", "esc", "drag", "zoom"] as const;
 
-  if (!hydrated) {
-    return <div className="flex h-screen items-center justify-center text-slate-400">Carregando…</div>;
+export default function Editor({ mapId }: { mapId: string }) {
+  const status = useMapsStatus();
+  const exists = useMaps((s) => !!s.maps[mapId]);
+  const t = useTranslations("editor");
+  const tCommon = useTranslations("common");
+
+  if (status === "idle" || status === "loading") {
+    return <Loading />;
   }
-  if (!exists) {
+  if (status === "error" || !exists) {
     return (
       <div className="flex h-screen flex-col items-center justify-center gap-4 text-slate-600">
-        <p>Mapa não encontrado.</p>
+        <p>{status === "error" ? tCommon("loadError") : t("notFound")}</p>
         <Link href="/" className="rounded-lg bg-slate-900 px-4 py-2 text-sm text-white">
-          Voltar para meus mapas
+          {t("backToMaps")}
         </Link>
       </div>
     );
@@ -64,7 +70,7 @@ function slugify(s: string) {
       .replace(/[̀-ͯ]/g, "")
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "") || "mapa"
+      .replace(/^-|-$/g, "") || "sinapsi"
   );
 }
 
@@ -97,6 +103,10 @@ function Canvas({ mapId }: { mapId: string }) {
   const [showHelp, setShowHelp] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const rf = useReactFlow<MindFlowNode, Edge>();
+  const t = useTranslations("editor");
+  const tShortcuts = useTranslations("shortcuts");
+  const tDefaults = useTranslations("defaults");
+  const newTopic = tDefaults("newTopic");
 
   const layout = useMemo(() => computeLayout(map, sizes), [map, sizes]);
   const layoutRef = useRef(layout);
@@ -210,12 +220,12 @@ function Canvas({ mapId }: { mapId: string }) {
 
       if (e.key === "Tab") {
         e.preventDefault();
-        const id = store.addChild(mapId, sel);
+        const id = store.addChild(mapId, sel, newTopic);
         if (id) ed.startEdit(id);
       } else if (e.key === "Enter") {
         if (e.isComposing) return;
         e.preventDefault();
-        const id = store.addSibling(mapId, sel);
+        const id = store.addSibling(mapId, sel, newTopic);
         if (id) ed.startEdit(id);
       } else if (e.key === "Delete" || e.key === "Backspace") {
         if (sel === current.rootId) return;
@@ -245,9 +255,9 @@ function Canvas({ mapId }: { mapId: string }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [mapId]);
+  }, [mapId, newTopic]);
 
-  const title = getTitle(map);
+  const title = getTitle(map, tDefaults("untitled"));
   const selectedNode = selectedId ? map.nodes[selectedId] : undefined;
 
   const exportJson = () => {
@@ -329,8 +339,8 @@ function Canvas({ mapId }: { mapId: string }) {
 
         <Panel position="top-left">
           <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white/95 p-1 shadow-sm backdrop-blur">
-            <Link href="/" className={btn} title="Meus mapas">
-              ← Mapas
+            <Link href="/" className={btn} title={t("myMaps")}>
+              {t("maps")}
             </Link>
             <div className="mx-1 h-5 w-px bg-slate-200" />
             <span className="max-w-60 truncate px-2 text-sm font-semibold text-slate-900" title={title}>
@@ -344,36 +354,36 @@ function Canvas({ mapId }: { mapId: string }) {
             <button
               className={btn}
               disabled={!selectedId}
-              title="Adicionar filho (Tab)"
+              title={t("addChildTitle")}
               onClick={() => {
-                const id = useMaps.getState().addChild(mapId, selectedId!);
+                const id = useMaps.getState().addChild(mapId, selectedId!, newTopic);
                 if (id) useEditor.getState().startEdit(id);
               }}
             >
-              + Filho
+              {t("addChild")}
             </button>
             <button
               className={btn}
               disabled={!selectedId || selectedId === map.rootId}
-              title="Adicionar irmão (Enter)"
+              title={t("addSiblingTitle")}
               onClick={() => {
-                const id = useMaps.getState().addSibling(mapId, selectedId!);
+                const id = useMaps.getState().addSibling(mapId, selectedId!, newTopic);
                 if (id) useEditor.getState().startEdit(id);
               }}
             >
-              + Irmão
+              {t("addSibling")}
             </button>
             <button
               className={btn}
               disabled={!selectedId || selectedId === map.rootId}
-              title="Excluir (Delete)"
+              title={t("deleteTitle")}
               onClick={() => {
                 const parentId = map.nodes[selectedId!].parentId;
                 useMaps.getState().deleteNode(mapId, selectedId!);
                 useEditor.getState().select(parentId);
               }}
             >
-              Excluir
+              {t("delete")}
             </button>
 
             {selectedNode && selectedId !== map.rootId && (
@@ -383,7 +393,7 @@ function Canvas({ mapId }: { mapId: string }) {
                   {BRANCH_COLORS.map((c) => (
                     <button
                       key={c}
-                      title="Cor do ramo"
+                      title={t("branchColor")}
                       onClick={() => useMaps.getState().setColor(mapId, selectedId!, c)}
                       className={`h-4 w-4 rounded-full ${layout[selectedId!]?.color === c ? "ring-2 ring-slate-400 ring-offset-1" : ""}`}
                       style={{ background: c }}
@@ -391,11 +401,11 @@ function Canvas({ mapId }: { mapId: string }) {
                   ))}
                   {selectedNode.color && (
                     <button
-                      title="Cor automática"
+                      title={t("autoColorTitle")}
                       onClick={() => useMaps.getState().setColor(mapId, selectedId!, undefined)}
                       className="ml-1 text-xs text-slate-500 hover:text-slate-800"
                     >
-                      auto
+                      {t("autoColor")}
                     </button>
                   )}
                 </div>
@@ -403,30 +413,31 @@ function Canvas({ mapId }: { mapId: string }) {
             )}
 
             <div className="mx-1 h-5 w-px bg-slate-200" />
-            <button className={btn} title="Remove os ajustes manuais de posição" onClick={() => useMaps.getState().resetLayout(mapId)}>
-              Reorganizar
+            <button className={btn} title={t("reorganizeTitle")} onClick={() => useMaps.getState().resetLayout(mapId)}>
+              {t("reorganize")}
             </button>
-            <button className={btn} title="Centralizar mapa" onClick={() => rf.fitView({ padding: 0.3, maxZoom: 1, duration: 300 })}>
-              Centralizar
+            <button className={btn} title={t("centerTitle")} onClick={() => rf.fitView({ padding: 0.3, maxZoom: 1, duration: 300 })}>
+              {t("center")}
             </button>
           </div>
         </Panel>
 
         <Panel position="top-right">
           <div className="relative flex items-center gap-1 rounded-xl border border-slate-200 bg-white/95 p-1 shadow-sm backdrop-blur">
-            <button className={btn} onClick={() => setShowHelp((v) => !v)} title="Atalhos (?)">
-              Atalhos
+            <LocaleSwitcher className="border-0 py-1.5" />
+            <button className={btn} onClick={() => setShowHelp((v) => !v)} title={t("shortcutsTitle")}>
+              {t("shortcuts")}
             </button>
             <button className={btn} onClick={() => setExportOpen((v) => !v)}>
-              Exportar ▾
+              {t("export")}
             </button>
             {exportOpen && (
               <div className="absolute right-0 top-full mt-1 w-40 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-lg">
                 <button className="block w-full px-3 py-2 text-left text-sm hover:bg-slate-100" onClick={exportPng}>
-                  Imagem (PNG)
+                  {t("exportPng")}
                 </button>
                 <button className="block w-full px-3 py-2 text-left text-sm hover:bg-slate-100" onClick={exportJson}>
-                  Arquivo (JSON)
+                  {t("exportJson")}
                 </button>
               </div>
             )}
@@ -437,28 +448,16 @@ function Canvas({ mapId }: { mapId: string }) {
           <Panel position="top-right" style={{ top: 56 }}>
             <div className="w-72 rounded-xl border border-slate-200 bg-white p-4 text-sm shadow-lg">
               <div className="mb-2 flex items-center justify-between">
-                <h2 className="font-semibold text-slate-900">Atalhos de teclado</h2>
-                <button className="text-slate-400 hover:text-slate-700" onClick={() => setShowHelp(false)}>
+                <h2 className="font-semibold text-slate-900">{tShortcuts("heading")}</h2>
+                <button className="text-slate-400 hover:text-slate-700" aria-label={tShortcuts("close")} onClick={() => setShowHelp(false)}>
                   ✕
                 </button>
               </div>
               <ul className="space-y-1.5 text-slate-600">
-                {[
-                  ["Tab", "Novo filho"],
-                  ["Enter", "Novo irmão / confirmar edição"],
-                  ["Shift + Enter", "Quebra de linha ao editar"],
-                  ["F2 ou digitar", "Editar texto"],
-                  ["Duplo clique", "Editar texto"],
-                  ["Delete", "Excluir tópico e filhos"],
-                  ["Espaço", "Recolher / expandir"],
-                  ["Setas", "Navegar entre tópicos"],
-                  ["Esc", "Cancelar / desmarcar"],
-                  ["Arrastar fundo", "Mover o canvas"],
-                  ["Ctrl/⌘ + scroll", "Zoom"],
-                ].map(([k, v]) => (
+                {SHORTCUTS.map((k) => (
                   <li key={k} className="flex justify-between gap-3">
-                    <kbd className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-700">{k}</kbd>
-                    <span className="text-right">{v}</span>
+                    <kbd className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-700">{tShortcuts(`items.${k}.key`)}</kbd>
+                    <span className="text-right">{tShortcuts(`items.${k}.action`)}</span>
                   </li>
                 ))}
               </ul>

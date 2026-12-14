@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "title": "Sinapsi",
+    "description": "Cartes mentales infinies"
+  },
+  "common": {
+    "loading": "Chargement…",
+    "language": "Langue",
+    "loadError": "Impossible de charger vos cartes depuis la base de données locale."
+  },
+  "defaults": {
+    "rootTopic": "Idée centrale",
+    "newTopic": "Nouveau sujet",
+    "untitled": "Sans titre"
+  },
+  "home": {
+    "tagline": "Des cartes mentales infinies pour organiser vos idées.",
+    "importJson": "Importer JSON",
+    "newMap": "+ Nouvelle carte",
+    "importError": "Importation impossible : le fichier n'est pas une carte Sinapsi valide.",
+    "emptyTitle": "Aucune carte pour l'instant",
+    "emptyText": "Créez votre première carte mentale pour commencer.",
+    "createMap": "+ Créer une carte",
+    "summary": "{count, plural, one {# sujet} other {# sujets}} · modifiée {date}",
+    "open": "Ouvrir",
+    "rename": "Renommer",
+    "deleteConfirm": "Supprimer ?",
+    "yes": "Oui",
+    "no": "Non",
+    "delete": "Supprimer"
+  },
+  "editor": {
+    "notFound": "Carte introuvable.",
+    "backToMaps": "Retour à mes cartes",
+    "myMaps": "Mes cartes",
+    "maps": "← Cartes",
+    "addChild": "+ Enfant",
+    "addChildTitle": "Ajouter un enfant (Tab)",
+    "addSibling": "+ Frère",
+    "addSiblingTitle": "Ajouter un frère (Entrée)",
+    "delete": "Supprimer",
+    "deleteTitle": "Supprimer (Suppr)",
+    "branchColor": "Couleur de la branche",
+    "autoColorTitle": "Couleur automatique",
+    "autoColor": "auto",
+    "reorganize": "Réorganiser",
+    "reorganizeTitle": "Supprime les ajustements manuels de position",
+    "center": "Centrer",
+    "centerTitle": "Centrer la carte",
+    "shortcuts": "Raccourcis",
+    "shortcutsTitle": "Raccourcis (?)",
+    "export": "Exporter ▾",
+    "exportPng": "Image (PNG)",
+    "exportJson": "Fichier (JSON)",
+    "expand": "Déplier",
+    "collapse": "Replier"
+  },
+  "shortcuts": {
+    "heading": "Raccourcis clavier",
+    "close": "Fermer",
+    "items": {
+      "tab": { "key": "Tab", "action": "Nouvel enfant" },
+      "enter": { "key": "Entrée", "action": "Nouveau frère / valider la modification" },
+      "shiftEnter": { "key": "Maj + Entrée", "action": "Saut de ligne pendant l'édition" },
+      "f2": { "key": "F2 ou taper", "action": "Modifier le texte" },
+      "doubleClick": { "key": "Double-clic", "action": "Modifier le texte" },
+      "delete": { "key": "Suppr", "action": "Supprimer le sujet et ses enfants" },
+      "space": { "key": "Espace", "action": "Replier / déplier" },
+      "arrows": { "key": "Flèches", "action": "Naviguer entre les sujets" },
+      "esc": { "key": "Échap", "action": "Annuler / désélectionner" },
+      "drag": { "key": "Glisser le fond", "action": "Déplacer le canevas" },
+      "zoom": { "key": "Ctrl/⌘ + défilement", "action": "Zoom" }
+    }
+  }
+}

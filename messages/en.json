@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "title": "Sinapsi",
+    "description": "Infinite mind maps"
+  },
+  "common": {
+    "loading": "Loading…",
+    "language": "Language",
+    "loadError": "Could not load your maps from the local database."
+  },
+  "defaults": {
+    "rootTopic": "Central idea",
+    "newTopic": "New topic",
+    "untitled": "Untitled"
+  },
+  "home": {
+    "tagline": "Infinite mind maps to organize your ideas.",
+    "importJson": "Import JSON",
+    "newMap": "+ New map",
+    "importError": "Couldn't import: the file is not a valid Sinapsi map.",
+    "emptyTitle": "No maps yet",
+    "emptyText": "Create your first mind map to get started.",
+    "createMap": "+ Create map",
+    "summary": "{count, plural, one {# topic} other {# topics}} · edited {date}",
+    "open": "Open",
+    "rename": "Rename",
+    "deleteConfirm": "Delete?",
+    "yes": "Yes",
+    "no": "No",
+    "delete": "Delete"
+  },
+  "editor": {
+    "notFound": "Map not found.",
+    "backToMaps": "Back to my maps",
+    "myMaps": "My maps",
+    "maps": "← Maps",
+    "addChild": "+ Child",
+    "addChildTitle": "Add child (Tab)",
+    "addSibling": "+ Sibling",
+    "addSiblingTitle": "Add sibling (Enter)",
+    "delete": "Delete",
+    "deleteTitle": "Delete (Delete)",
+    "branchColor": "Branch color",
+    "autoColorTitle": "Automatic color",
+    "autoColor": "auto",
+    "reorganize": "Rearrange",
+    "reorganizeTitle": "Removes manual position adjustments",
+    "center": "Center",
+    "centerTitle": "Center map",
+    "shortcuts": "Shortcuts",
+    "shortcutsTitle": "Shortcuts (?)",
+    "export": "Export ▾",
+    "exportPng": "Image (PNG)",
+    "exportJson": "File (JSON)",
+    "expand": "Expand",
+    "collapse": "Collapse"
+  },
+  "shortcuts": {
+    "heading": "Keyboard shortcuts",
+    "close": "Close",
+    "items": {
+      "tab": { "key": "Tab", "action": "New child" },
+      "enter": { "key": "Enter", "action": "New sibling / confirm edit" },
+      "shiftEnter": { "key": "Shift + Enter", "action": "Line break while editing" },
+      "f2": { "key": "F2 or type", "action": "Edit text" },
+      "doubleClick": { "key": "Double click", "action": "Edit text" },
+      "delete": { "key": "Delete", "action": "Delete topic and children" },
+      "space": { "key": "Space", "action": "Collapse / expand" },
+      "arrows": { "key": "Arrows", "action": "Move between topics" },
+      "esc": { "key": "Esc", "action": "Cancel / deselect" },
+      "drag": { "key": "Drag background", "action": "Pan the canvas" },
+      "zoom": { "key": "Ctrl/⌘ + scroll", "action": "Zoom" }
+    }
+  }
+}

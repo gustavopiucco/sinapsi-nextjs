@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "title": "Sinapsi",
+    "description": "Mapas mentais infinitos"
+  },
+  "common": {
+    "loading": "Carregando…",
+    "language": "Idioma",
+    "loadError": "Não foi possível carregar seus mapas do banco de dados local."
+  },
+  "defaults": {
+    "rootTopic": "Ideia central",
+    "newTopic": "Novo tópico",
+    "untitled": "Sem título"
+  },
+  "home": {
+    "tagline": "Mapas mentais infinitos para organizar suas ideias.",
+    "importJson": "Importar JSON",
+    "newMap": "+ Novo mapa",
+    "importError": "Não foi possível importar: o arquivo não é um mapa do Sinapsi válido.",
+    "emptyTitle": "Nenhum mapa ainda",
+    "emptyText": "Crie seu primeiro mapa mental para começar.",
+    "createMap": "+ Criar mapa",
+    "summary": "{count, plural, one {# tópico} other {# tópicos}} · editado {date}",
+    "open": "Abrir",
+    "rename": "Renomear",
+    "deleteConfirm": "Excluir?",
+    "yes": "Sim",
+    "no": "Não",
+    "delete": "Excluir"
+  },
+  "editor": {
+    "notFound": "Mapa não encontrado.",
+    "backToMaps": "Voltar para meus mapas",
+    "myMaps": "Meus mapas",
+    "maps": "← Mapas",
+    "addChild": "+ Filho",
+    "addChildTitle": "Adicionar filho (Tab)",
+    "addSibling": "+ Irmão",
+    "addSiblingTitle": "Adicionar irmão (Enter)",
+    "delete": "Excluir",
+    "deleteTitle": "Excluir (Delete)",
+    "branchColor": "Cor do ramo",
+    "autoColorTitle": "Cor automática",
+    "autoColor": "auto",
+    "reorganize": "Reorganizar",
+    "reorganizeTitle": "Remove os ajustes manuais de posição",
+    "center": "Centralizar",
+    "centerTitle": "Centralizar mapa",
+    "shortcuts": "Atalhos",
+    "shortcutsTitle": "Atalhos (?)",
+    "export": "Exportar ▾",
+    "exportPng": "Imagem (PNG)",
+    "exportJson": "Arquivo (JSON)",
+    "expand": "Expandir",
+    "collapse": "Recolher"
+  },
+  "shortcuts": {
+    "heading": "Atalhos de teclado",
+    "close": "Fechar",
+    "items": {
+      "tab": { "key": "Tab", "action": "Novo filho" },
+      "enter": { "key": "Enter", "action": "Novo irmão / confirmar edição" },
+      "shiftEnter": { "key": "Shift + Enter", "action": "Quebra de linha ao editar" },
+      "f2": { "key": "F2 ou digitar", "action": "Editar texto" },
+      "doubleClick": { "key": "Duplo clique", "action": "Editar texto" },
+      "delete": { "key": "Delete", "action": "Excluir tópico e filhos" },
+      "space": { "key": "Espaço", "action": "Recolher / expandir" },
+      "arrows": { "key": "Setas", "action": "Navegar entre tópicos" },
+      "esc": { "key": "Esc", "action": "Cancelar / desmarcar" },
+      "drag": { "key": "Arrastar fundo", "action": "Mover o canvas" },
+      "zoom": { "key": "Ctrl/⌘ + scroll", "action": "Zoom" }
+    }
+  }
+}

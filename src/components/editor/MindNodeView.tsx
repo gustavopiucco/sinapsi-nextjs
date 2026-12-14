@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { memo, useEffect, useRef, useState } from "react";
 import { Handle, Position, type Node, type NodeProps } from "@xyflow/react";
 import { useEditor, useMaps } from "@/lib/store";
@@ -21,6 +22,7 @@ const hiddenHandle = { opacity: 0, pointerEvents: "none" as const, width: 1, hei
 
 function NodeEditor({ mapId, id, initial, seed, className }: { mapId: string; id: string; initial: string; seed?: string; className: string }) {
   const [value, setValue] = useState(seed ?? initial);
+  const newTopic = useTranslations("defaults")("newTopic");
   const ref = useRef<HTMLTextAreaElement>(null);
   const done = useRef(false);
 
@@ -78,7 +80,7 @@ function NodeEditor({ mapId, id, initial, seed, className }: { mapId: string; id
           } else if (e.key === "Tab") {
             e.preventDefault();
             commit(value);
-            const newId = useMaps.getState().addChild(mapId, id);
+            const newId = useMaps.getState().addChild(mapId, id, newTopic);
             if (newId) useEditor.getState().startEdit(newId);
           }
         }}
@@ -93,6 +95,7 @@ function MindNodeViewInner({ id, data }: NodeProps<MindFlowNode>) {
   const selected = useEditor((s) => s.selectedId === id);
   const editing = useEditor((s) => (s.editing?.id === id ? s.editing : null));
   const isRoot = depth === 0;
+  const t = useTranslations("editor");
 
   const textClass = isRoot ? "text-lg font-semibold leading-snug" : depth === 1 ? "text-[15px] font-medium leading-snug" : "text-sm leading-snug";
 
@@ -126,7 +129,7 @@ function MindNodeViewInner({ id, data }: NodeProps<MindFlowNode>) {
       {!isRoot && childCount > 0 && (
         <button
           type="button"
-          title={collapsed ? "Expandir" : "Recolher"}
+          title={collapsed ? t("expand") : t("collapse")}
           onClick={(e) => {
             e.stopPropagation();
             useMaps.getState().toggleCollapse(mapId, id);
