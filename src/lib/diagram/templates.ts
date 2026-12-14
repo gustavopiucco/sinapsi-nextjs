@@ -20,8 +20,13 @@ export interface TemplateShape {
 type EdgeOpts = Partial<Pick<DiagramEdge, "routing" | "style" | "arrow" | "animated" | "color">>;
 export type TemplateEdge = [source: string, target: string, label?: string, opts?: EdgeOpts];
 
+export const TEMPLATE_CATEGORIES = ["software", "networks", "electronics", "marketing", "finance", "accounting"] as const;
+export type TemplateCategory = (typeof TEMPLATE_CATEGORIES)[number];
+
 export interface DiagramTemplate {
   icon: string;
+  /** Group shown in the "new" chooser; the blank template has none. */
+  category?: TemplateCategory;
   shapes: TemplateShape[];
   edges: TemplateEdge[];
 }
@@ -33,6 +38,7 @@ export const TEMPLATES = {
   blank: { icon: "frame", shapes: [], edges: [] },
 
   webApp: {
+    category: "software",
     icon: "browser",
     shapes: [
       { id: "cloud", type: "cloud", x: 400, y: -110, w: 920, h: 550, label: "@cloudProvider" },
@@ -64,6 +70,7 @@ export const TEMPLATES = {
   },
 
   microservices: {
+    category: "software",
     icon: "grid",
     shapes: [
       { id: "cluster", type: "cluster", x: 450, y: -40, w: 440, h: 580 },
@@ -95,6 +102,7 @@ export const TEMPLATES = {
   },
 
   cicd: {
+    category: "software",
     icon: "workflow",
     shapes: [
       { id: "ci", type: "zone", x: 410, y: 40, w: 700, h: 200, label: "@ciPipeline", color: "#2563eb" },
@@ -124,6 +132,7 @@ export const TEMPLATES = {
   },
 
   kubernetes: {
+    category: "software",
     icon: "helm",
     shapes: [
       { id: "cluster", type: "cluster", x: 400, y: -60, w: 900, h: 540 },
@@ -155,6 +164,7 @@ export const TEMPLATES = {
   },
 
   network: {
+    category: "networks",
     icon: "router",
     shapes: [
       { id: "office", type: "datacenter", x: 620, y: -40, w: 500, h: 600, label: "@office", detail: "192.168.0.0/16" },
@@ -181,6 +191,7 @@ export const TEMPLATES = {
   },
 
   iotBoard: {
+    category: "electronics",
     icon: "mcu",
     shapes: [
       { id: "board", type: "zone", x: 190, y: -50, w: 880, h: 600, label: "@mainBoard", color: "#15803d" },
@@ -213,6 +224,7 @@ export const TEMPLATES = {
   },
 
   marketingFunnel: {
+    category: "marketing",
     icon: "funnel",
     shapes: [
       { id: "channels", type: "zone", x: 210, y: -50, w: 200, h: 830, label: "@channels", color: "#db2777" },
@@ -249,6 +261,7 @@ export const TEMPLATES = {
   },
 
   financialPlan: {
+    category: "finance",
     icon: "wallet",
     shapes: [
       { id: "treasury", type: "zone", x: 210, y: 50, w: 470, h: 430, label: "@treasury", color: "#059669" },
@@ -282,6 +295,7 @@ export const TEMPLATES = {
   },
 
   monthClose: {
+    category: "accounting",
     icon: "book",
     shapes: [
       { id: "cycle", type: "zone", x: 470, y: 50, w: 700, h: 630, label: "@closingCycle", color: "#1e40af" },
@@ -323,6 +337,10 @@ export const TEMPLATES = {
 
 export type TemplateId = keyof typeof TEMPLATES;
 export const TEMPLATE_IDS = Object.keys(TEMPLATES) as TemplateId[];
+
+/** Template ids of a category, in declaration order. */
+export const templatesIn = (category: TemplateCategory): TemplateId[] =>
+  TEMPLATE_IDS.filter((id) => (TEMPLATES[id] as DiagramTemplate).category === category);
 
 /** Turns a template into fresh shapes and edges, translating labels with `tr`. */
 export function instantiateTemplate(

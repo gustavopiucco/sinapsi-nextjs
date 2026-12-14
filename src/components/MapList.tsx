@@ -5,7 +5,14 @@ import { useMemo, useRef, useState } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
 import { getTitle, isMindMap, useMaps, useMapsStatus } from "@/lib/store";
-import { instantiateTemplate, TEMPLATE_IDS, TEMPLATES, type TemplateId } from "@/lib/diagram/templates";
+import {
+  instantiateTemplate,
+  TEMPLATE_CATEGORIES,
+  TEMPLATES,
+  templatesIn,
+  type TemplateCategory,
+  type TemplateId,
+} from "@/lib/diagram/templates";
 import { TechIcon } from "@/components/diagram/icons";
 
 export default function MapList() {
@@ -23,6 +30,7 @@ export default function MapList() {
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [choosing, setChoosing] = useState(false);
+  const [category, setCategory] = useState<TemplateCategory | "all">("all");
   const tDiagram = useTranslations("diagram");
   const tWords = useTranslations("diagram.words") as unknown as (key: string) => string;
 
@@ -39,6 +47,20 @@ export default function MapList() {
     const id = useMaps.getState().createDiagram(title, content);
     router.push(`/map/${id}`);
   };
+
+  const templateCard = (id: TemplateId) => (
+    <button
+      key={id}
+      onClick={() => createDiagram(id)}
+      className="flex flex-col items-start rounded-xl border border-slate-200 p-4 text-left transition hover:border-violet-400 hover:bg-violet-50/50"
+    >
+      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-violet-100 text-violet-600">
+        <TechIcon name={TEMPLATES[id].icon} className="h-5 w-5" />
+      </span>
+      <span className="mt-3 font-semibold text-slate-900">{t(`templates.${id}.name`)}</span>
+      <span className="mt-0.5 text-sm leading-snug text-slate-500">{t(`templates.${id}.desc`)}</span>
+    </button>
+  );
 
   const importFile = async (file: File) => {
     setError(null);
@@ -225,21 +247,33 @@ export default function MapList() {
 
             <h3 className="mt-6 font-semibold text-slate-900">{t("diagram")}</h3>
             <p className="mb-3 text-sm text-slate-500">{t("diagramDesc")}</p>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {TEMPLATE_IDS.map((id) => (
+            <div className="mb-4 flex flex-wrap gap-1.5" role="tablist">
+              {(["all", ...TEMPLATE_CATEGORIES] as const).map((c) => (
                 <button
-                  key={id}
-                  onClick={() => createDiagram(id)}
-                  className="flex flex-col items-start rounded-xl border border-slate-200 p-4 text-left transition hover:border-violet-400 hover:bg-violet-50/50"
+                  key={c}
+                  role="tab"
+                  aria-selected={category === c}
+                  onClick={() => setCategory(c)}
+                  className={`rounded-full px-3 py-1 text-sm font-medium transition ${
+                    category === c ? "bg-violet-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  }`}
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-violet-100 text-violet-600">
-                    <TechIcon name={TEMPLATES[id].icon} className="h-5 w-5" />
-                  </span>
-                  <span className="mt-3 font-semibold text-slate-900">{t(`templates.${id}.name`)}</span>
-                  <span className="mt-0.5 text-sm leading-snug text-slate-500">{t(`templates.${id}.desc`)}</span>
+                  {t(`categories.${c}`)}
                 </button>
               ))}
             </div>
+
+            {category === "all" && (
+              <div className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{templateCard("blank")}</div>
+            )}
+            {(category === "all" ? TEMPLATE_CATEGORIES : [category]).map((c) => (
+              <section key={c} className="mb-5 last:mb-0">
+                {category === "all" && (
+                  <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">{t(`categories.${c}`)}</h4>
+                )}
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{templatesIn(c).map(templateCard)}</div>
+              </section>
+            ))}
           </div>
         </div>
       )}

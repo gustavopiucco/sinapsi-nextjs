@@ -34,6 +34,15 @@
     "diagram": "Diagramme",
     "diagramDesc": "Architecture, cloud, réseaux, électronique, marketing, finance et comptabilité — avec composants, zones et liaisons libres.",
     "cancel": "Fermer",
+    "categories": {
+      "all": "Tous",
+      "software": "Logiciel",
+      "networks": "Réseaux",
+      "electronics": "Électronique",
+      "marketing": "Marketing",
+      "finance": "Finance",
+      "accounting": "Comptabilité"
+    },
     "templates": {
       "blank": {
         "name": "Vierge",

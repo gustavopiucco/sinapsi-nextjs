@@ -34,6 +34,15 @@
     "diagram": "Diagramm",
     "diagramDesc": "Architektur, Cloud, Netzwerke, Elektronik, Marketing, Finanzen und Buchhaltung – mit Komponenten, Zonen und freien Verbindungen.",
     "cancel": "Schließen",
+    "categories": {
+      "all": "Alle",
+      "software": "Software",
+      "networks": "Netzwerke",
+      "electronics": "Elektronik",
+      "marketing": "Marketing",
+      "finance": "Finanzen",
+      "accounting": "Buchhaltung"
+    },
     "templates": {
       "blank": {
         "name": "Leer",

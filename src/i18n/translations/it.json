@@ -34,6 +34,15 @@
     "diagram": "Diagramma",
     "diagramDesc": "Architettura, cloud, reti, elettronica, marketing, finanza e contabilità — con componenti, zone e collegamenti liberi.",
     "cancel": "Chiudi",
+    "categories": {
+      "all": "Tutti",
+      "software": "Software",
+      "networks": "Reti",
+      "electronics": "Elettronica",
+      "marketing": "Marketing",
+      "finance": "Finanza",
+      "accounting": "Contabilità"
+    },
     "templates": {
       "blank": {
         "name": "Vuoto",
