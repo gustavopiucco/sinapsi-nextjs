@@ -20,9 +20,8 @@
     "newMap": "+ Nuova mappa",
     "importError": "Impossibile importare: il file non è una mappa Sinapsi valida.",
     "emptyTitle": "Ancora nessuna mappa",
-    "emptyText": "Crea la tua prima mappa mentale per iniziare.",
+    "emptyText": "Crea la tua prima lavagna per iniziare.",
     "createMap": "+ Crea mappa",
-    "summary": "{count, plural, one {# argomento} other {# argomenti}} · modificata {date}",
     "open": "Apri",
     "rename": "Rinomina",
     "deleteConfirm": "Eliminare?",
@@ -35,9 +34,6 @@
     "diagram": "Diagramma tecnico",
     "diagramDesc": "Architettura, infrastruttura cloud, reti, pipeline e codice — con componenti, zone e collegamenti liberi.",
     "cancel": "Chiudi",
-    "badgeDiagram": "Diagramma",
-    "badgeMind": "Mappa mentale",
-    "diagramSummary": "{count, plural, one {# componente} other {# componenti}} · {edges, plural, one {# collegamento} other {# collegamenti}} · modificato {date}",
     "templates": {
       "blank": {
         "name": "Vuoto",
@@ -63,7 +59,12 @@
         "name": "Rete aziendale",
         "desc": "Internet, firewall, router, VLAN e accesso remoto via VPN."
       }
-    }
+    },
+    "chooserHint": "Tutto sta sulla stessa lavagna: potrai mescolare mappe mentali, componenti e collegamenti quando vuoi.",
+    "topicsCount": "{count, plural, one {# argomento} other {# argomenti}}",
+    "componentsCount": "{count, plural, one {# componente} other {# componenti}}",
+    "connectionsCount": "{count, plural, one {# collegamento} other {# collegamenti}}",
+    "edited": "modificato {date}"
   },
   "editor": {
     "notFound": "Mappa non trovata.",
@@ -108,13 +109,14 @@
       "delete": { "key": "Canc", "action": "Elimina argomento e figli" },
       "space": { "key": "Spazio", "action": "Comprimi / espandi" },
       "arrows": { "key": "Frecce", "action": "Spostati tra gli argomenti" },
+      "connect": { "key": "Punti blu", "action": "Collegare argomenti e componenti" },
+      "duplicate": { "key": "⌘/Ctrl + D", "action": "Duplica componente" },
       "esc": { "key": "Esc", "action": "Annulla / deseleziona" },
       "drag": { "key": "Trascina lo sfondo", "action": "Sposta il canvas" },
       "zoom": { "key": "Ctrl/⌘ + scroll", "action": "Zoom" }
     }
   },
   "diagram": {
-    "badge": "Diagramma",
     "components": "Componenti",
     "componentsTitle": "Mostra/nascondi la palette dei componenti",
     "search": "Cerca componente…",
@@ -122,11 +124,11 @@
     "quickAdd": "Aggiungi componente…",
     "snap": "Griglia",
     "snapTitle": "Allinea alla griglia durante il trascinamento",
-    "hint": "Trascina dalla palette · Tira i punti blu per collegare · Doppio clic per modificare o aggiungere",
+    "hint": "Trascina dalla palette · Tira i punti blu per collegare argomenti e componenti · Doppio clic per modificare o aggiungere",
     "connectTitle": "Trascina per collegare",
     "renameTitle": "Clicca per rinominare",
-    "emptyTitle": "Diagramma vuoto",
-    "emptyText": "Trascina i componenti dalla palette o fai doppio clic sul canvas per aggiungerne uno.",
+    "emptyTitle": "Lavagna vuota",
+    "emptyText": "Aggiungi una mappa mentale o dei componenti dalla palette, oppure fai doppio clic sul canvas.",
     "defaults": {
       "note": "Scrivi una nota…",
       "code": "// il tuo codice qui",
@@ -158,9 +160,13 @@
       "animatedHint": "Mostra la direzione dei dati",
       "reverse": "Inverti",
       "fileName": "Nome file",
-      "code": "Codice"
+      "code": "Codice",
+      "topic": "Argomento",
+      "rootTopic": "Argomento centrale",
+      "deleteTree": "Elimina mappa mentale"
     },
     "categories": {
+      "mind": "Idee",
       "clients": "Client",
       "network": "Rete",
       "compute": "Calcolo",
@@ -233,7 +239,8 @@
       "datacenter": "Data center",
       "note": "Nota",
       "code": "Blocco di codice",
-      "text": "Testo"
+      "text": "Testo",
+      "mindmap": "Mappa mentale"
     },
     "words": {
       "cloudProvider": "Cloud provider",
@@ -258,6 +265,7 @@
       "workstations": "Postazioni",
       "remoteUsers": "Utenti remoti",
       "tunnel": "tunnel"
-    }
+    },
+    "confirmDeleteTree": "Eliminare l'intera mappa mentale con tutti gli argomenti?"
   }
 }

@@ -96,12 +96,32 @@ function highlight(code: string): ReactNode[] {
 
 // ---- Connection handles ----
 
-const HANDLE_POS = ["left-1/2 -top-1.5 -translate-x-1/2", "-right-1.5 top-1/2 -translate-y-1/2", "left-1/2 -bottom-1.5 -translate-x-1/2", "-left-1.5 top-1/2 -translate-y-1/2"];
+const HANDLE_POS = {
+  top: "left-1/2 -top-1.5 -translate-x-1/2",
+  right: "-right-1.5 top-1/2 -translate-y-1/2",
+  bottom: "left-1/2 -bottom-1.5 -translate-x-1/2",
+  left: "-left-1.5 top-1/2 -translate-y-1/2",
+};
+type HandleSide = keyof typeof HANDLE_POS;
+const ALL_SIDES: HandleSide[] = ["top", "right", "bottom", "left"];
 
-function Handles({ id, visible, onConnectStart, title }: { id: string; visible: boolean; onConnectStart: ConnectStart; title: string }) {
+/** Dots on the sides of an element (inside a `group`): drag one to draw a connection. */
+export function Handles({
+  id,
+  visible,
+  onConnectStart,
+  title,
+  sides = ALL_SIDES,
+}: {
+  id: string;
+  visible: boolean;
+  onConnectStart: ConnectStart;
+  title: string;
+  sides?: HandleSide[];
+}) {
   return (
     <>
-      {HANDLE_POS.map((pos) => (
+      {sides.map((side) => HANDLE_POS[side]).map((pos) => (
         <span
           key={pos}
           title={title}

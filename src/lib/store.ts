@@ -18,6 +18,8 @@ interface MapsState {
   renameMap: (mapId: string, title: string) => void;
   importMap: (map: MindMap) => string;
   createDiagram: (title: string, content?: Pick<MindMap, "shapes" | "edges">) => string;
+  /** Adds a new mind map tree to the board, its root centered on `at`. */
+  addTree: (mapId: string, text: string, at: { x: number; y: number }) => string | null;
 
   addChild: (mapId: string, parentId: string, text: string) => string | null;
   addSibling: (mapId: string, nodeId: string, text: string) => string | null;
@@ -33,6 +35,12 @@ interface MapsState {
   addShape: (mapId: string, shape: Omit<DiagramShape, "id">) => string | null;
   updateShape: (mapId: string, shapeId: string, patch: Partial<Omit<DiagramShape, "id">>) => void;
   moveShapes: (mapId: string, positions: Record<string, { x: number; y: number }>) => void;
+  /** Moves shapes and tree roots (by their offset) in one change. */
+  moveBoard: (
+    mapId: string,
+    shapes: Record<string, { x: number; y: number }>,
+    rootOffsets: Record<string, { x: number; y: number }>,
+  ) => void;
   /** Removes shapes (with every connection touching them) and connections. */
   deleteElements: (mapId: string, shapeIds: string[], edgeIds?: string[]) => void;
   addEdge: (mapId: string, source: string, target: string, init?: Partial<Omit<DiagramEdge, "id" | "source" | "target">>) => string | null;
@@ -59,7 +67,7 @@ function mutateDiagram(
   fn: (shapes: Record<string, DiagramShape>, edges: Record<string, DiagramEdge>) => void,
 ): Partial<MapsState> {
   const map = state.maps[mapId];
-  if (!map || map.kind !== "diagram") return {};
+  if (!map) return {};
   const shapes = { ...map.shapes };
   const edges = { ...map.edges };
   fn(shapes, edges);
@@ -77,7 +85,7 @@ function pickRootSide(nodes: Record<string, MindNode>, root: MindNode): Side {
 }
 
 export function getTitle(map: MindMap, fallback: string) {
-  return (map.kind === "diagram" ? map.title : map.nodes[map.rootId]?.text) || fallback;
+  return map.title || map.nodes[map.rootId]?.text || fallback;
 }
 
 export const useMaps = create<MapsState>()(
@@ -124,12 +132,7 @@ export const useMaps = create<MapsState>()(
     renameMap: (mapId, title) =>
       set((s) => {
         const map = s.maps[mapId];
-        if (map?.kind === "diagram") {
-          return { maps: { ...s.maps, [mapId]: { ...map, title, updatedAt: Date.now() } } };
-        }
-        return mutate(s, mapId, (nodes, map) => {
-          nodes[map.rootId] = { ...nodes[map.rootId], text: title };
-        });
+        return map ? { maps: { ...s.maps, [mapId]: { ...map, title, updatedAt: Date.now() } } } : {};
       }),
 
     importMap: (incoming) => {
@@ -148,7 +151,11 @@ export const useMaps = create<MapsState>()(
           children: (n.children ?? []).filter((c) => ids.has(c)).map(re),
         };
       }
-      const map: MindMap = { ...incoming, id, rootId: re(incoming.rootId), nodes, createdAt: now, updatedAt: now };
+      // Connections may point at tree nodes, whose ids just changed.
+      const edges = Object.fromEntries(
+        Object.entries(incoming.edges ?? {}).map(([k, e]) => [k, { ...e, source: re(e.source), target: re(e.target) }]),
+      );
+      const map: MindMap = { ...incoming, id, rootId: re(incoming.rootId), nodes, edges, createdAt: now, updatedAt: now };
       set((s) => ({ maps: { ...s.maps, [id]: map } }));
       return id;
     },
@@ -171,6 +178,18 @@ export const useMaps = create<MapsState>()(
       return id;
     },
 
+    addTree: (mapId, text, at) => {
+      const map = get().maps[mapId];
+      if (!map) return null;
+      const id = uid();
+      set((s) => {
+        const m = s.maps[mapId];
+        const nodes = { ...m.nodes, [id]: { id, text, parentId: null, children: [], offset: { x: at.x, y: at.y } } };
+        return { maps: { ...s.maps, [mapId]: { ...m, nodes, rootId: m.nodes[m.rootId] ? m.rootId : id, updatedAt: Date.now() } } };
+      });
+      return id;
+    },
+
     addChild: (mapId, parentId, text) => {
       const map = get().maps[mapId];
       const parent = map?.nodes[parentId];
@@ -178,13 +197,12 @@ export const useMaps = create<MapsState>()(
       const id = uid();
       set((s) =>
         mutate(s, mapId, (nodes) => {
-          const isRoot = parentId === map.rootId;
           nodes[id] = {
             id,
             text,
             parentId,
             children: [],
-            side: isRoot ? pickRootSide(nodes, parent) : undefined,
+            side: !parent.parentId ? pickRootSide(nodes, parent) : undefined,
           };
           nodes[parentId] = { ...parent, collapsed: false, children: [...parent.children, id] };
         }),
@@ -218,20 +236,28 @@ export const useMaps = create<MapsState>()(
       ),
 
     deleteNode: (mapId, nodeId) =>
-      set((s) =>
-        mutate(s, mapId, (nodes, map) => {
-          const node = nodes[nodeId];
-          if (!node || nodeId === map.rootId || !node.parentId) return;
-          const stack = [nodeId];
-          while (stack.length) {
-            const cur = stack.pop()!;
-            stack.push(...(nodes[cur]?.children ?? []));
-            delete nodes[cur];
-          }
+      set((s) => {
+        const map = s.maps[mapId];
+        const node = map?.nodes[nodeId];
+        if (!map || !node) return {};
+        const nodes = { ...map.nodes };
+        const gone = new Set<string>();
+        const stack = [nodeId];
+        while (stack.length) {
+          const cur = stack.pop()!;
+          stack.push(...(nodes[cur]?.children ?? []));
+          gone.add(cur);
+          delete nodes[cur];
+        }
+        if (node.parentId && nodes[node.parentId]) {
           const parent = nodes[node.parentId];
           nodes[parent.id] = { ...parent, children: parent.children.filter((c) => c !== nodeId) };
-        }),
-      ),
+        }
+        const edges = Object.fromEntries(Object.entries(map.edges ?? {}).filter(([, e]) => !gone.has(e.source) && !gone.has(e.target)));
+        // Deleting a whole tree: another tree (if any) becomes the primary one.
+        const rootId = gone.has(map.rootId) ? (Object.values(nodes).find((n) => !n.parentId)?.id ?? "") : map.rootId;
+        return { maps: { ...s.maps, [mapId]: { ...map, nodes, edges, rootId, updatedAt: Date.now() } } };
+      }),
 
     toggleCollapse: (mapId, nodeId, value) =>
       set((s) =>
@@ -263,7 +289,7 @@ export const useMaps = create<MapsState>()(
       ),
 
     addShape: (mapId, shape) => {
-      if (get().maps[mapId]?.kind !== "diagram") return null;
+      if (!get().maps[mapId]) return null;
       const id = uid();
       set((s) =>
         mutateDiagram(s, mapId, (shapes) => {
@@ -289,6 +315,21 @@ export const useMaps = create<MapsState>()(
         }),
       ),
 
+    moveBoard: (mapId, shapePositions, rootOffsets) =>
+      set((s) => {
+        const map = s.maps[mapId];
+        if (!map) return {};
+        const shapes = { ...map.shapes };
+        for (const [id, p] of Object.entries(shapePositions)) {
+          if (shapes[id]) shapes[id] = { ...shapes[id], x: p.x, y: p.y };
+        }
+        const nodes = { ...map.nodes };
+        for (const [id, p] of Object.entries(rootOffsets)) {
+          if (nodes[id]) nodes[id] = { ...nodes[id], offset: p };
+        }
+        return { maps: { ...s.maps, [mapId]: { ...map, shapes, nodes, updatedAt: Date.now() } } };
+      }),
+
     deleteElements: (mapId, shapeIds, edgeIds = []) =>
       set((s) =>
         mutateDiagram(s, mapId, (shapes, edges) => {
@@ -303,7 +344,8 @@ export const useMaps = create<MapsState>()(
 
     addEdge: (mapId, source, target, init) => {
       const map = get().maps[mapId];
-      if (map?.kind !== "diagram" || source === target || !map.shapes?.[source] || !map.shapes?.[target]) return null;
+      const exists = (id: string) => !!map?.shapes?.[id] || !!map?.nodes[id];
+      if (!map || source === target || !exists(source) || !exists(target)) return null;
       const existing = Object.values(map.edges ?? {}).find((e) => e.source === source && e.target === target);
       if (existing) return existing.id;
       const id = uid();
@@ -325,8 +367,9 @@ export const useMaps = create<MapsState>()(
     resetLayout: (mapId) =>
       set((s) =>
         mutate(s, mapId, (nodes) => {
+          // Roots keep their offset: it is their position on the board.
           for (const id of Object.keys(nodes)) {
-            if (nodes[id].offset) nodes[id] = { ...nodes[id], offset: undefined };
+            if (nodes[id].offset && nodes[id].parentId) nodes[id] = { ...nodes[id], offset: undefined };
           }
         }),
       ),

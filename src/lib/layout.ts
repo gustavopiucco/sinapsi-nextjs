@@ -27,13 +27,38 @@ function estimateSize(node: MindNode, isRoot: boolean): Size {
   return { w, h: isRoot ? 52 : 38 };
 }
 
-/** Horizontal tree layout with root in the center and branches to the left and right. */
+/** Roots of every mind map tree on the board (nodes without a parent). */
+export function treeRoots(map: MindMap): string[] {
+  return Object.values(map.nodes)
+    .filter((n) => !n.parentId)
+    .map((n) => n.id);
+}
+
+/**
+ * Layout of every tree on the board. Each tree is laid out around its root, which sits
+ * centered on the origin shifted by the root's `offset` (its position on the board).
+ */
 export function computeLayout(map: MindMap, sizes: Record<string, Size>) {
   const out: Record<string, LayoutBox> = {};
-  const root = map.nodes[map.rootId];
-  if (!root) return out;
+  for (const rootId of treeRoots(map)) {
+    const tree: Record<string, LayoutBox> = {};
+    layoutTree(map, rootId, sizes, tree);
+    const off = map.nodes[rootId].offset ?? { x: 0, y: 0 };
+    for (const [id, b] of Object.entries(tree)) {
+      // The root's base stays at the origin: dragging it sets its offset (= position).
+      const base = id === rootId ? { x: 0, y: 0 } : off;
+      out[id] = { ...b, x: b.x + off.x, y: b.y + off.y, baseX: b.baseX + base.x, baseY: b.baseY + base.y };
+    }
+  }
+  return out;
+}
 
-  const size = (id: string): Size => sizes[id] ?? estimateSize(map.nodes[id], id === map.rootId);
+/** Horizontal tree layout with root centered on the origin and branches to the left and right. */
+function layoutTree(map: MindMap, rootId: string, sizes: Record<string, Size>, out: Record<string, LayoutBox>) {
+  const root = map.nodes[rootId];
+  if (!root) return;
+
+  const size = (id: string): Size => sizes[id] ?? estimateSize(map.nodes[id], id === rootId);
   const visibleChildren = (n: MindNode) =>
     n.collapsed ? [] : n.children.filter((c) => map.nodes[c]);
 
@@ -116,6 +141,26 @@ export function computeLayout(map: MindMap, sizes: Record<string, Size>) {
       y += sh + V_GAP * 2;
     }
   }
+}
 
-  return out;
+/** Finds the tree node reached by an arrow key from `id`. */
+export function navigateTree(map: MindMap, layout: Record<string, LayoutBox>, id: string, key: string): string | null {
+  const node = map.nodes[id];
+  const box = layout[id];
+  if (!node || !box) return null;
+  const visibleKids = (side?: string) =>
+    node.collapsed ? [] : node.children.filter((c) => layout[c] && (!side || layout[c].side === side));
+
+  if (key === "ArrowRight" || key === "ArrowLeft") {
+    const dir = key === "ArrowRight" ? "right" : "left";
+    if (box.side === "center") return visibleKids(dir)[0] ?? null;
+    if (box.side === dir) return visibleKids()[0] ?? null;
+    return node.parentId;
+  }
+  if (!node.parentId) return null;
+  const parent = map.nodes[node.parentId];
+  const siblings = parent.children.filter((c) => layout[c] && layout[c].side === box.side);
+  const i = siblings.indexOf(id);
+  const next = key === "ArrowUp" ? siblings[i - 1] : siblings[i + 1];
+  return next ?? null;
 }

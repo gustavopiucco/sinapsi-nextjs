@@ -2,8 +2,9 @@
 
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-import { CATEGORY_IDS, DIAGRAM_COLORS, isShapeType, shapeDef, shapeIdsOf } from "@/lib/diagram/catalog";
-import type { DiagramEdge, DiagramShape, EdgeArrow, EdgeRouting, EdgeStyle } from "@/lib/types";
+import { CATEGORY_IDS, DIAGRAM_COLORS, isShapeType, MIND_ICONS, shapeDef, shapeIdsOf } from "@/lib/diagram/catalog";
+import { BRANCH_COLORS } from "@/lib/colors";
+import type { DiagramEdge, DiagramShape, EdgeArrow, EdgeRouting, EdgeStyle, MindNode } from "@/lib/types";
 import { TechIcon } from "./icons";
 import { DEFAULT_EDGE_COLOR } from "./DiagramEdges";
 
@@ -39,11 +40,23 @@ function Segmented<T extends string>({ value, options, onChange }: { value: T; o
   );
 }
 
-function Colors({ value, auto, onChange, autoLabel }: { value?: string; auto: string; onChange: (c: string | undefined) => void; autoLabel: string }) {
+function Colors({
+  value,
+  auto,
+  onChange,
+  autoLabel,
+  palette = DIAGRAM_COLORS,
+}: {
+  value?: string;
+  auto: string;
+  onChange: (c: string | undefined) => void;
+  autoLabel: string;
+  palette?: string[];
+}) {
   const current = value ?? auto;
   return (
     <div className="flex flex-wrap items-center gap-1.5">
-      {DIAGRAM_COLORS.map((c) => (
+      {palette.map((c) => (
         <button
           key={c}
           type="button"
@@ -237,6 +250,93 @@ export function EdgeInspector({
         </button>
         <button type="button" onClick={onDelete} className="flex-1 rounded-lg px-3 py-1.5 text-sm text-red-600 hover:bg-red-50">
           {ti("delete")}
+        </button>
+      </div>
+    </Card>
+  );
+}
+
+/** Panel for a mind map topic on the board. */
+export function NodeInspector({
+  node,
+  color,
+  onText,
+  onIcon,
+  onColor,
+  onAddChild,
+  onAddSibling,
+  onToggleCollapse,
+  onDelete,
+}: {
+  node: MindNode;
+  /** Color the topic currently shows (inherited from its branch unless overridden). */
+  color: string;
+  onText: (text: string) => void;
+  onIcon: (icon: string | undefined) => void;
+  onColor: (color: string | undefined) => void;
+  onAddChild: () => void;
+  onAddSibling: () => void;
+  onToggleCollapse: () => void;
+  onDelete: () => void;
+}) {
+  const ti = useTranslations("diagram.inspector");
+  const te = useTranslations("editor");
+  const isRoot = !node.parentId;
+  const btn = "flex-1 rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100";
+  return (
+    <Card>
+      <div className="flex items-center gap-2">
+        <span className="flex h-8 w-8 items-center justify-center rounded-lg text-white" style={{ background: color }}>
+          <TechIcon name={node.icon ?? "lightbulb"} className="h-[18px] w-[18px]" />
+        </span>
+        <span className="text-sm font-semibold text-slate-900">{isRoot ? ti("rootTopic") : ti("topic")}</span>
+      </div>
+      <Field label={ti("text")}>
+        <textarea className={`${input} min-h-16 resize-y`} value={node.text} onChange={(e) => onText(e.target.value)} />
+      </Field>
+      <div className="flex gap-2">
+        <button type="button" className={`${btn} bg-slate-50`} title={te("addChildTitle")} onClick={onAddChild}>
+          {te("addChild")}
+        </button>
+        {!isRoot && (
+          <button type="button" className={`${btn} bg-slate-50`} title={te("addSiblingTitle")} onClick={onAddSibling}>
+            {te("addSibling")}
+          </button>
+        )}
+      </div>
+      <Field label={te("icon")}>
+        <div className="grid grid-cols-9 gap-0.5">
+          {MIND_ICONS.map((name) => (
+            <button
+              key={name}
+              type="button"
+              title={name}
+              onClick={() => onIcon(node.icon === name ? undefined : name)}
+              className={`flex h-7 w-7 items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 ${
+                node.icon === name ? "bg-sky-100 text-sky-700" : ""
+              }`}
+            >
+              <TechIcon name={name} className="h-4 w-4" />
+            </button>
+          ))}
+        </div>
+        {node.icon && (
+          <button type="button" className="mt-1 text-xs text-slate-500 hover:text-slate-800" onClick={() => onIcon(undefined)}>
+            {te("noIcon")}
+          </button>
+        )}
+      </Field>
+      <Field label={ti("color")}>
+        <Colors value={node.color} auto={color} onChange={onColor} autoLabel={ti("auto")} palette={isRoot ? ["#1e293b", ...BRANCH_COLORS] : BRANCH_COLORS} />
+      </Field>
+      <div className="flex gap-2 border-t border-slate-100 pt-3">
+        {node.children.length > 0 && (
+          <button type="button" className={btn} onClick={onToggleCollapse}>
+            {node.collapsed ? te("expand") : te("collapse")}
+          </button>
+        )}
+        <button type="button" onClick={onDelete} className="flex-1 rounded-lg px-3 py-1.5 text-sm text-red-600 hover:bg-red-50">
+          {isRoot ? ti("deleteTree") : ti("delete")}
         </button>
       </div>
     </Card>

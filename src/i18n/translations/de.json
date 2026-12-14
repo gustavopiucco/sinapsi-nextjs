@@ -20,9 +20,8 @@
     "newMap": "+ Neue Map",
     "importError": "Import fehlgeschlagen: Die Datei ist keine gültige Sinapsi-Map.",
     "emptyTitle": "Noch keine Maps",
-    "emptyText": "Erstelle deine erste Mindmap, um loszulegen.",
+    "emptyText": "Erstelle dein erstes Board, um loszulegen.",
     "createMap": "+ Map erstellen",
-    "summary": "{count, plural, one {# Thema} other {# Themen}} · bearbeitet {date}",
     "open": "Öffnen",
     "rename": "Umbenennen",
     "deleteConfirm": "Löschen?",
@@ -35,9 +34,6 @@
     "diagram": "Technisches Diagramm",
     "diagramDesc": "Architektur, Cloud-Infrastruktur, Netzwerke, Pipelines und Code – mit Komponenten, Zonen und freien Verbindungen.",
     "cancel": "Schließen",
-    "badgeDiagram": "Diagramm",
-    "badgeMind": "Mindmap",
-    "diagramSummary": "{count, plural, one {# Komponente} other {# Komponenten}} · {edges, plural, one {# Verbindung} other {# Verbindungen}} · bearbeitet {date}",
     "templates": {
       "blank": {
         "name": "Leer",
@@ -63,7 +59,12 @@
         "name": "Firmennetzwerk",
         "desc": "Internet, Firewall, Router, VLANs und Fernzugriff per VPN."
       }
-    }
+    },
+    "chooserHint": "Alles liegt auf einem Board: Mindmaps, Komponenten und Verbindungen lassen sich später frei kombinieren.",
+    "topicsCount": "{count, plural, one {# Thema} other {# Themen}}",
+    "componentsCount": "{count, plural, one {# Komponente} other {# Komponenten}}",
+    "connectionsCount": "{count, plural, one {# Verbindung} other {# Verbindungen}}",
+    "edited": "bearbeitet {date}"
   },
   "editor": {
     "notFound": "Map nicht gefunden.",
@@ -108,13 +109,14 @@
       "delete": { "key": "Entf", "action": "Thema samt Unterthemen löschen" },
       "space": { "key": "Leertaste", "action": "Ein- / ausklappen" },
       "arrows": { "key": "Pfeiltasten", "action": "Zwischen Themen wechseln" },
+      "connect": { "key": "Blaue Punkte", "action": "Themen und Komponenten verbinden" },
+      "duplicate": { "key": "⌘/Ctrl + D", "action": "Komponente duplizieren" },
       "esc": { "key": "Esc", "action": "Abbrechen / Auswahl aufheben" },
       "drag": { "key": "Hintergrund ziehen", "action": "Canvas verschieben" },
       "zoom": { "key": "Strg/⌘ + Scrollen", "action": "Zoom" }
     }
   },
   "diagram": {
-    "badge": "Diagramm",
     "components": "Komponenten",
     "componentsTitle": "Komponentenpalette ein-/ausblenden",
     "search": "Komponente suchen…",
@@ -122,11 +124,11 @@
     "quickAdd": "Komponente hinzufügen…",
     "snap": "Raster",
     "snapTitle": "Beim Ziehen am Raster ausrichten",
-    "hint": "Aus der Palette ziehen · Blaue Punkte ziehen zum Verbinden · Doppelklick zum Bearbeiten oder Hinzufügen",
+    "hint": "Aus der Palette ziehen · Blaue Punkte ziehen, um Themen und Komponenten zu verbinden · Doppelklick zum Bearbeiten oder Hinzufügen",
     "connectTitle": "Ziehen zum Verbinden",
     "renameTitle": "Klicken zum Umbenennen",
-    "emptyTitle": "Leeres Diagramm",
-    "emptyText": "Ziehe Komponenten aus der Palette oder doppelklicke auf die Fläche, um eine hinzuzufügen.",
+    "emptyTitle": "Leeres Board",
+    "emptyText": "Füge über die Palette eine Mindmap oder Komponenten hinzu oder doppelklicke auf die Fläche.",
     "defaults": {
       "note": "Notiz schreiben…",
       "code": "// dein Code hier",
@@ -158,9 +160,13 @@
       "animatedHint": "Zeigt die Datenrichtung",
       "reverse": "Umkehren",
       "fileName": "Dateiname",
-      "code": "Code"
+      "code": "Code",
+      "topic": "Thema",
+      "rootTopic": "Zentrales Thema",
+      "deleteTree": "Mindmap löschen"
     },
     "categories": {
+      "mind": "Ideen",
       "clients": "Clients",
       "network": "Netzwerk",
       "compute": "Compute",
@@ -233,7 +239,8 @@
       "datacenter": "Rechenzentrum",
       "note": "Notiz",
       "code": "Codeblock",
-      "text": "Text"
+      "text": "Text",
+      "mindmap": "Mindmap"
     },
     "words": {
       "cloudProvider": "Cloud-Anbieter",
@@ -258,6 +265,7 @@
       "workstations": "Arbeitsplätze",
       "remoteUsers": "Remote-Benutzer",
       "tunnel": "Tunnel"
-    }
+    },
+    "confirmDeleteTree": "Diese ganze Mindmap mit allen Themen löschen?"
   }
 }

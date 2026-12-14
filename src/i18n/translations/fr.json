@@ -20,9 +20,8 @@
     "newMap": "+ Nouvelle carte",
     "importError": "Importation impossible : le fichier n'est pas une carte Sinapsi valide.",
     "emptyTitle": "Aucune carte pour l'instant",
-    "emptyText": "Créez votre première carte mentale pour commencer.",
+    "emptyText": "Créez votre premier tableau pour commencer.",
     "createMap": "+ Créer une carte",
-    "summary": "{count, plural, one {# sujet} other {# sujets}} · modifiée {date}",
     "open": "Ouvrir",
     "rename": "Renommer",
     "deleteConfirm": "Supprimer ?",
@@ -35,9 +34,6 @@
     "diagram": "Diagramme technique",
     "diagramDesc": "Architecture, infrastructure cloud, réseaux, pipelines et code — avec composants, zones et liaisons libres.",
     "cancel": "Fermer",
-    "badgeDiagram": "Diagramme",
-    "badgeMind": "Carte mentale",
-    "diagramSummary": "{count, plural, one {# composant} other {# composants}} · {edges, plural, one {# liaison} other {# liaisons}} · modifié {date}",
     "templates": {
       "blank": {
         "name": "Vierge",
@@ -63,7 +59,12 @@
         "name": "Réseau d'entreprise",
         "desc": "Internet, pare-feu, routeur, VLAN et accès distant par VPN."
       }
-    }
+    },
+    "chooserHint": "Tout est sur le même tableau : vous pourrez ensuite mélanger cartes mentales, composants et liaisons librement.",
+    "topicsCount": "{count, plural, one {# sujet} other {# sujets}}",
+    "componentsCount": "{count, plural, one {# composant} other {# composants}}",
+    "connectionsCount": "{count, plural, one {# liaison} other {# liaisons}}",
+    "edited": "modifié {date}"
   },
   "editor": {
     "notFound": "Carte introuvable.",
@@ -108,13 +109,14 @@
       "delete": { "key": "Suppr", "action": "Supprimer le sujet et ses enfants" },
       "space": { "key": "Espace", "action": "Replier / déplier" },
       "arrows": { "key": "Flèches", "action": "Naviguer entre les sujets" },
+      "connect": { "key": "Points bleus", "action": "Relier sujets et composants" },
+      "duplicate": { "key": "⌘/Ctrl + D", "action": "Dupliquer le composant" },
       "esc": { "key": "Échap", "action": "Annuler / désélectionner" },
       "drag": { "key": "Glisser le fond", "action": "Déplacer le canevas" },
       "zoom": { "key": "Ctrl/⌘ + défilement", "action": "Zoom" }
     }
   },
   "diagram": {
-    "badge": "Diagramme",
     "components": "Composants",
     "componentsTitle": "Afficher/masquer la palette de composants",
     "search": "Rechercher un composant…",
@@ -122,11 +124,11 @@
     "quickAdd": "Ajouter un composant…",
     "snap": "Grille",
     "snapTitle": "Aligner sur la grille en déplaçant",
-    "hint": "Glissez depuis la palette · Tirez les points bleus pour relier · Double-clic pour éditer ou ajouter",
+    "hint": "Glissez depuis la palette · Tirez les points bleus pour relier sujets et composants · Double-clic pour éditer ou ajouter",
     "connectTitle": "Glisser pour relier",
     "renameTitle": "Cliquer pour renommer",
-    "emptyTitle": "Diagramme vide",
-    "emptyText": "Glissez des composants depuis la palette ou double-cliquez sur le canevas pour en ajouter.",
+    "emptyTitle": "Tableau vide",
+    "emptyText": "Ajoutez une carte mentale ou des composants depuis la palette, ou double-cliquez sur le canevas.",
     "defaults": {
       "note": "Écrivez une note…",
       "code": "// votre code ici",
@@ -158,9 +160,13 @@
       "animatedHint": "Montre le sens des données",
       "reverse": "Inverser",
       "fileName": "Nom du fichier",
-      "code": "Code"
+      "code": "Code",
+      "topic": "Sujet",
+      "rootTopic": "Sujet central",
+      "deleteTree": "Supprimer la carte"
     },
     "categories": {
+      "mind": "Idées",
       "clients": "Clients",
       "network": "Réseau",
       "compute": "Calcul",
@@ -233,7 +239,8 @@
       "datacenter": "Datacenter",
       "note": "Note",
       "code": "Bloc de code",
-      "text": "Texte"
+      "text": "Texte",
+      "mindmap": "Carte mentale"
     },
     "words": {
       "cloudProvider": "Fournisseur cloud",
@@ -258,6 +265,7 @@
       "workstations": "Postes de travail",
       "remoteUsers": "Utilisateurs distants",
       "tunnel": "tunnel"
-    }
+    },
+    "confirmDeleteTree": "Supprimer toute cette carte mentale et ses sujets ?"
   }
 }

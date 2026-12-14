@@ -2,10 +2,10 @@
 
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useStore } from "zustand";
-import { create } from "zustand";
-import { getTitle, useMaps } from "@/lib/store";
+import { create, useStore } from "zustand";
+import { getTitle, useEditor, useMaps } from "@/lib/store";
 import { exportJson, exportPng } from "@/lib/export";
+import { computeLayout, navigateTree, treeRoots } from "@/lib/layout";
 import { isShapeType, shapeDef, ZONE_SIZE, type ShapeType } from "@/lib/diagram/catalog";
 import { contains, type Box, type Pt } from "@/lib/diagram/geometry";
 import type { DiagramEdge, DiagramShape } from "@/lib/types";
@@ -16,36 +16,43 @@ import { MiniMap } from "@/components/canvas/MiniMap";
 import { Background, Controls, Panel } from "@/components/canvas/widgets";
 import { NodeFrame, useMeasuredSizes } from "@/components/canvas/NodeFrame";
 import { boundsOf, createViewport, ViewportContext } from "@/components/canvas/viewport";
-import { ShapeView, type ShapeViewProps } from "./ShapeView";
+import { MindNodeView } from "@/components/editor/MindNodeView";
+import { MindEdges } from "@/components/editor/MindEdges";
+import { Handles, ShapeView, type ShapeViewProps } from "./ShapeView";
 import { DiagramEdges } from "./DiagramEdges";
 import { DRAG_MIME, Palette, QuickAdd } from "./Palette";
-import { EdgeInspector, ShapeInspector } from "./Inspector";
+import { EdgeInspector, NodeInspector, ShapeInspector } from "./Inspector";
 import { TechIcon } from "./icons";
 
 const FIT = { padding: 0.25, maxZoom: 1 };
 const GRID = 12;
 const snap = (v: number) => Math.round(v / GRID) * GRID;
 
-/** Size used before a shape has been measured. */
-function estimate(shape: DiagramShape): { w: number; h: number } {
-  switch (shapeDef(shape.type).kind) {
+const SHORTCUTS = ["tab", "enter", "shiftEnter", "f2", "doubleClick", "delete", "space", "arrows", "connect", "duplicate", "esc", "drag", "zoom"] as const;
+
+/** Size used before an element has been measured. */
+function estimate(type: string, shape?: Pick<DiagramShape, "w" | "h">): { w: number; h: number } {
+  switch (shapeDef(type).kind) {
     case "zone":
-      return { w: shape.w ?? ZONE_SIZE.w, h: shape.h ?? ZONE_SIZE.h };
+      return { w: shape?.w ?? ZONE_SIZE.w, h: shape?.h ?? ZONE_SIZE.h };
     case "note":
       return { w: 208, h: 100 };
     case "code":
       return { w: 340, h: 140 };
     case "text":
       return { w: 160, h: 40 };
+    case "tree":
+      return { w: 320, h: 160 };
     default:
       return { w: 128, h: 104 };
   }
 }
 
+/** Selected diagram element. Mind map topics use the `useEditor` store (shared with their node view). */
 type Selection = { kind: "shape" | "edge"; id: string } | null;
 
-/** Ephemeral diagram UI state (not persisted). */
-const useDiagramUI = create<{
+/** Ephemeral board UI state (not persisted). */
+const useBoardUI = create<{
   selection: Selection;
   editing: Selection;
   select: (s: Selection) => void;
@@ -57,10 +64,30 @@ const useDiagramUI = create<{
   edit: (editing) => set(editing ? { editing, selection: editing } : { editing: null }),
 }));
 
-export default function DiagramEditor({ mapId }: { mapId: string }) {
+// Topics and diagram elements are never selected at the same time.
+const selectTopic = (id: string | null) => {
+  useBoardUI.setState({ selection: null, editing: null });
+  useEditor.getState().select(id);
+};
+const selectElement = (sel: Selection) => {
+  useEditor.setState({ selectedId: null, editing: null });
+  useBoardUI.getState().select(sel);
+};
+const editElement = (sel: Selection) => {
+  useEditor.setState({ selectedId: null, editing: null });
+  useBoardUI.getState().edit(sel);
+};
+const clearSelection = () => selectElement(null);
+
+/**
+ * The board: mind map trees and diagram elements (components, zones, notes, code) on one canvas,
+ * with free connections between any of them.
+ */
+export default function BoardEditor({ mapId }: { mapId: string }) {
   const map = useMaps((s) => s.maps[mapId]);
-  const selection = useDiagramUI((s) => s.selection);
-  const editing = useDiagramUI((s) => s.editing);
+  const selection = useBoardUI((s) => s.selection);
+  const editing = useBoardUI((s) => s.editing);
+  const topicId = useEditor((s) => s.selectedId);
   const { sizes, observer } = useMeasuredSizes();
   const [vp] = useState(() => createViewport({ minZoom: 0.1, maxZoom: 2.5 }));
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -68,6 +95,7 @@ export default function DiagramEditor({ mapId }: { mapId: string }) {
   const [paletteOpen, setPaletteOpen] = useState(true);
   const [snapOn, setSnapOn] = useState(true);
   const [exportOpen, setExportOpen] = useState(false);
+  const [showHelp, setShowHelp] = useState(false);
   const [renaming, setRenaming] = useState(false);
   const [connect, setConnect] = useState<{ source: string; to: Pt; target: string | null } | null>(null);
   const [quickAdd, setQuickAdd] = useState<{ screen: Pt; world: Pt; source: string | null } | null>(null);
@@ -75,25 +103,31 @@ export default function DiagramEditor({ mapId }: { mapId: string }) {
   const [edgeDefaults, setEdgeDefaults] = useState<Partial<DiagramEdge>>({});
   const t = useTranslations("diagram");
   const tEditor = useTranslations("editor");
+  const tShortcuts = useTranslations("shortcuts");
   const tDefaults = useTranslations("defaults");
+  const newTopic = tDefaults("newTopic");
 
   const shapes = useMemo(() => map?.shapes ?? {}, [map?.shapes]);
   const edges = useMemo(() => Object.values(map?.edges ?? {}), [map?.edges]);
   const typeName = useCallback((type: string) => (isShapeType(type) ? t(`shapes.${type}`) : type), [t]);
 
+  // ---- Geometry: tree layout + shape boxes, in one id space ----
+  const layout = useMemo(() => (map ? computeLayout(map, sizes) : {}), [map, sizes]);
   const boxes = useMemo(() => {
     const out: Record<string, Box> = {};
     for (const s of Object.values(shapes)) {
-      const kind = shapeDef(s.type).kind;
-      const size = kind === "zone" ? estimate(s) : (sizes[s.id] ?? estimate(s));
+      const size = shapeDef(s.type).kind === "zone" ? estimate(s.type, s) : (sizes[s.id] ?? estimate(s.type));
       out[s.id] = { x: s.x, y: s.y, w: size.w, h: size.h };
     }
+    for (const [id, b] of Object.entries(layout)) out[id] = { x: b.x, y: b.y, w: b.w, h: b.h };
     return out;
-  }, [shapes, sizes]);
+  }, [shapes, sizes, layout]);
   const boxesRef = useRef(boxes);
+  const layoutRef = useRef(layout);
   useEffect(() => {
     boxesRef.current = boxes;
-  }, [boxes]);
+    layoutRef.current = layout;
+  }, [boxes, layout]);
 
   // Zones behind (largest first), then everything else.
   const ordered = useMemo(() => {
@@ -104,7 +138,8 @@ export default function DiagramEditor({ mapId }: { mapId: string }) {
   }, [shapes]);
 
   useEffect(() => {
-    useDiagramUI.setState({ selection: null, editing: null });
+    useBoardUI.setState({ selection: null, editing: null });
+    useEditor.getState().reset();
   }, [mapId]);
 
   // ---- Fitting ----
@@ -113,16 +148,14 @@ export default function DiagramEditor({ mapId }: { mapId: string }) {
   const fitView = useCallback(
     (duration?: number) => {
       const b = boundsOf(Object.values(boxesRef.current));
+      const { width, height } = vp.get();
       if (b) {
         // Fit into the area right of the palette: widen the bounds to the left by the inset, in world units.
-        const { width, height } = vp.get();
         const avail = Math.max(200, width - leftInset);
         const z = Math.min(FIT.maxZoom, avail / (b.w * (1 + FIT.padding)), height / (b.h * (1 + FIT.padding)));
         const extra = leftInset / Math.max(z, vp.minZoom);
         vp.fitBounds({ ...b, x: b.x - extra, w: b.w + extra }, { ...FIT, duration });
-      }
-      else {
-        const { width, height } = vp.get();
+      } else {
         vp.store.setState({ fitted: true });
         vp.set({ x: width / 2, y: height / 2, zoom: 1 });
       }
@@ -133,9 +166,9 @@ export default function DiagramEditor({ mapId }: { mapId: string }) {
   const fitted = useStore(vp.store, (s) => s.fitted);
   useEffect(() => {
     if (vp.get().fitted || !paneWidth) return;
-    const measured = ordered.others.every((s) => sizes[s.id]);
+    const measured = ordered.others.every((s) => sizes[s.id]) && Object.keys(layout).every((id) => sizes[id]);
     if (measured) fitView();
-  }, [vp, paneWidth, ordered, sizes, fitView]);
+  }, [vp, paneWidth, ordered, layout, sizes, fitView]);
 
   // ---- Coordinates ----
   const toLocal = useCallback((clientX: number, clientY: number): Pt => {
@@ -153,6 +186,14 @@ export default function DiagramEditor({ mapId }: { mapId: string }) {
     (type: ShapeType, center: Pt, connectFrom?: string | null) => {
       const def = shapeDef(type);
       const store = useMaps.getState();
+      if (def.kind === "tree") {
+        const id = store.addTree(mapId, tDefaults("rootTopic"), { x: snap(center.x), y: snap(center.y) });
+        if (!id) return;
+        if (connectFrom) store.addEdge(mapId, connectFrom, id, edgeDefaults);
+        useBoardUI.setState({ selection: null, editing: null });
+        useEditor.getState().startEdit(id);
+        return;
+      }
       const base: Omit<DiagramShape, "id" | "x" | "y"> = { type, label: typeName(type) };
       if (def.kind === "note") base.label = "";
       if (def.kind === "code") {
@@ -160,23 +201,24 @@ export default function DiagramEditor({ mapId }: { mapId: string }) {
         base.detail = t("defaults.code");
       }
       if (def.kind === "zone") Object.assign(base, ZONE_SIZE);
-      const size = estimate({ ...base, id: "", x: 0, y: 0 });
+      const size = estimate(type, base);
       const id = store.addShape(mapId, { ...base, x: snap(center.x - size.w / 2), y: snap(center.y - size.h / 2) });
       if (!id) return;
       if (connectFrom) store.addEdge(mapId, connectFrom, id, edgeDefaults);
-      if (def.kind === "note" || def.kind === "text") useDiagramUI.getState().edit({ kind: "shape", id });
-      else useDiagramUI.getState().select({ kind: "shape", id });
+      if (def.kind === "note" || def.kind === "text") editElement({ kind: "shape", id });
+      else selectElement({ kind: "shape", id });
     },
-    [mapId, t, typeName, edgeDefaults],
+    [mapId, t, tDefaults, typeName, edgeDefaults],
   );
 
-  /** Nearest point to `c` (spiralling out) where a shape of `type` doesn't overlap other non-zone shapes. */
+  /** Nearest point to `c` (spiralling out) where an element of `type` doesn't overlap anything but zones. */
   const freeSpot = (type: ShapeType, c: Pt): Pt => {
     if (shapeDef(type).kind === "zone") return c;
-    const size = estimate({ id: "", type, x: 0, y: 0, label: "" });
-    const others = Object.values(shapes)
-      .filter((s) => shapeDef(s.type).kind !== "zone")
-      .map((s) => boxes[s.id]);
+    const size = estimate(type);
+    const zoneIds = new Set(ordered.zones.map((z) => z.id));
+    const others = Object.entries(boxes)
+      .filter(([id]) => !zoneIds.has(id))
+      .map(([, b]) => b);
     const gap = 24;
     const free = (p: Pt) => {
       const r = { x: p.x - size.w / 2 - gap, y: p.y - size.h / 2 - gap, w: size.w + 2 * gap, h: size.h + 2 * gap };
@@ -202,50 +244,88 @@ export default function DiagramEditor({ mapId }: { mapId: string }) {
       const copy: Partial<DiagramShape> = { ...s, x: s.x + 24, y: s.y + 24 };
       delete copy.id;
       const nid = useMaps.getState().addShape(mapId, copy as Omit<DiagramShape, "id">);
-      if (nid) useDiagramUI.getState().select({ kind: "shape", id: nid });
+      if (nid) selectElement({ kind: "shape", id: nid });
     },
     [mapId],
   );
 
+  /** Deletes a topic (a root takes its whole tree, after confirmation if it has topics). */
+  const deleteTopic = useCallback(
+    (id: string, confirmTree: boolean) => {
+      const current = useMaps.getState().maps[mapId];
+      const node = current?.nodes[id];
+      if (!node) return;
+      if (!node.parentId && node.children.length && confirmTree && !window.confirm(t("confirmDeleteTree"))) return;
+      const parent = node.parentId ? current.nodes[node.parentId] : undefined;
+      const idx = parent ? parent.children.indexOf(id) : -1;
+      const next = parent ? (parent.children[idx + 1] ?? parent.children[idx - 1] ?? parent.id) : null;
+      useMaps.getState().deleteNode(mapId, id);
+      selectTopic(next);
+    },
+    [mapId, t],
+  );
+
   const deleteSelection = useCallback(() => {
-    const sel = useDiagramUI.getState().selection;
+    const topic = useEditor.getState().selectedId;
+    if (topic) return deleteTopic(topic, true);
+    const sel = useBoardUI.getState().selection;
     if (!sel) return;
     if (sel.kind === "shape") useMaps.getState().deleteElements(mapId, [sel.id]);
     else useMaps.getState().deleteElements(mapId, [], [sel.id]);
-    useDiagramUI.getState().select(null);
-  }, [mapId]);
+    selectElement(null);
+  }, [mapId, deleteTopic]);
 
-  // ---- Dragging shapes (zones carry what's inside them) ----
-  const dragGroup = useRef<{ id: string; origin: Pt; members: Record<string, Pt> } | null>(null);
-  const getNodePosition = useCallback((id: string) => useMaps.getState().maps[mapId]?.shapes?.[id], [mapId]);
+  // ---- Dragging (zones carry the shapes and trees inside them; a root carries its tree) ----
+  const dragGroup = useRef<{ id: string; origin: Pt; shapes: Record<string, Pt>; roots: Record<string, Pt> } | null>(null);
+  const getNodePosition = useCallback(
+    (id: string) => useMaps.getState().maps[mapId]?.shapes?.[id] ?? layoutRef.current[id],
+    [mapId],
+  );
   const onNodeDragStart = useCallback(
     (id: string) => {
-      useDiagramUI.getState().select({ kind: "shape", id });
-      const all = useMaps.getState().maps[mapId]?.shapes ?? {};
-      const self = all[id];
+      dragGroup.current = null;
+      const current = useMaps.getState().maps[mapId];
+      if (!current) return;
+      if (current.nodes[id]) {
+        selectTopic(id);
+        return;
+      }
+      selectElement({ kind: "shape", id });
+      const self = current.shapes?.[id];
       if (!self) return;
-      const members: Record<string, Pt> = {};
+      const group = { id, origin: { x: self.x, y: self.y }, shapes: {} as Record<string, Pt>, roots: {} as Record<string, Pt> };
       if (shapeDef(self.type).kind === "zone") {
         const zb = boxesRef.current[id];
-        for (const s of Object.values(all)) {
-          if (s.id !== id && boxesRef.current[s.id] && contains(zb, boxesRef.current[s.id])) members[s.id] = { x: s.x, y: s.y };
+        for (const s of Object.values(current.shapes ?? {})) {
+          if (s.id !== id && boxesRef.current[s.id] && contains(zb, boxesRef.current[s.id])) group.shapes[s.id] = { x: s.x, y: s.y };
+        }
+        for (const r of treeRoots(current)) {
+          if (boxesRef.current[r] && contains(zb, boxesRef.current[r])) group.roots[r] = current.nodes[r].offset ?? { x: 0, y: 0 };
         }
       }
-      dragGroup.current = { id, origin: { x: self.x, y: self.y }, members };
+      dragGroup.current = group;
     },
     [mapId],
   );
   const onNodeDrag = useCallback(
     (id: string, pos: Pt) => {
+      const store = useMaps.getState();
+      if (store.maps[mapId]?.nodes[id]) {
+        const box = layoutRef.current[id];
+        if (box) store.setOffset(mapId, id, { x: pos.x - box.baseX, y: pos.y - box.baseY });
+        return;
+      }
       const g = dragGroup.current;
       const p = snapOn ? { x: snap(pos.x), y: snap(pos.y) } : pos;
       const positions: Record<string, Pt> = { [id]: p };
+      const roots: Record<string, Pt> = {};
       if (g && g.id === id) {
         const dx = p.x - g.origin.x;
         const dy = p.y - g.origin.y;
-        for (const [mid, o] of Object.entries(g.members)) positions[mid] = { x: o.x + dx, y: o.y + dy };
+        for (const [sid, o] of Object.entries(g.shapes)) positions[sid] = { x: o.x + dx, y: o.y + dy };
+        for (const [rid, o] of Object.entries(g.roots)) roots[rid] = { x: o.x + dx, y: o.y + dy };
       }
-      useMaps.getState().moveShapes(mapId, positions);
+      store.moveBoard(mapId, positions, roots);
     },
     [mapId, snapOn],
   );
@@ -256,7 +336,7 @@ export default function DiagramEditor({ mapId }: { mapId: string }) {
       e.preventDefault();
       const s = useMaps.getState().maps[mapId]?.shapes?.[id];
       if (!s) return;
-      useDiagramUI.getState().select({ kind: "shape", id });
+      selectElement({ kind: "shape", id });
       const start = { x: e.clientX, y: e.clientY };
       const size = { w: s.w ?? ZONE_SIZE.w, h: s.h ?? ZONE_SIZE.h };
       const move = (ev: PointerEvent) => {
@@ -277,12 +357,13 @@ export default function DiagramEditor({ mapId }: { mapId: string }) {
     [mapId, vp, snapOn],
   );
 
-  // ---- Drawing connections ----
+  // ---- Drawing connections (from shapes or topics, to shapes or topics) ----
   const onConnectStart = useCallback(
     (source: string, e: React.PointerEvent) => {
       e.preventDefault();
       e.stopPropagation();
-      useDiagramUI.getState().select({ kind: "shape", id: source });
+      if (useMaps.getState().maps[mapId]?.nodes[source]) selectTopic(source);
+      else selectElement({ kind: "shape", id: source });
       const targetAt = (ev: PointerEvent) => {
         const id = (document.elementFromPoint(ev.clientX, ev.clientY) as HTMLElement | null)?.closest<HTMLElement>("[data-node-id]")?.dataset.nodeId;
         return id && id !== source ? id : null;
@@ -299,10 +380,10 @@ export default function DiagramEditor({ mapId }: { mapId: string }) {
         const target = targetAt(ev);
         if (target) {
           const id = useMaps.getState().addEdge(mapId, source, target, edgeDefaults);
-          if (id) useDiagramUI.getState().select({ kind: "edge", id });
+          if (id) selectElement({ kind: "edge", id });
           return;
         }
-        // Dropped on empty canvas: pick a component to create there, already connected.
+        // Dropped on empty canvas: pick an element to create there, already connected.
         if (Math.hypot(ev.clientX - start.x, ev.clientY - start.y) < 12) return;
         setQuickAdd({ screen: toLocal(ev.clientX, ev.clientY), world: toWorld(ev.clientX, ev.clientY), source });
       };
@@ -317,19 +398,29 @@ export default function DiagramEditor({ mapId }: { mapId: string }) {
   const onShapeEditDone = useCallback(
     (id: string, patch: Partial<DiagramShape> | null) => {
       if (patch) useMaps.getState().updateShape(mapId, id, patch);
-      useDiagramUI.getState().edit(null);
+      useBoardUI.getState().edit(null);
     },
     [mapId],
   );
   const onEdgeEditDone = useCallback(
     (id: string, label: string | null) => {
       if (label !== null) useMaps.getState().updateEdge(mapId, id, { label: label.trim() || undefined });
-      useDiagramUI.getState().edit(null);
+      useBoardUI.getState().edit(null);
     },
     [mapId],
   );
-  const selectEdge = useCallback((id: string) => useDiagramUI.getState().select({ kind: "edge", id }), []);
-  const editEdge = useCallback((id: string) => useDiagramUI.getState().edit({ kind: "edge", id }), []);
+  const selectEdge = useCallback((id: string) => selectElement({ kind: "edge", id }), []);
+  const editEdge = useCallback((id: string) => editElement({ kind: "edge", id }), []);
+  const onNodeClick = useCallback((id: string) => {
+    if (useMaps.getState().maps[mapId]?.nodes[id]) selectTopic(id);
+    else selectElement({ kind: "shape", id });
+  }, [mapId]);
+  const onNodeDoubleClick = useCallback((id: string) => {
+    if (useMaps.getState().maps[mapId]?.nodes[id]) {
+      useBoardUI.setState({ selection: null, editing: null });
+      useEditor.getState().startEdit(id);
+    } else editElement({ kind: "shape", id });
+  }, [mapId]);
 
   const sharedProps = useMemo<Pick<ShapeViewProps, "placeholders" | "connectTitle" | "onConnectStart" | "onEditDone">>(
     () => ({
@@ -346,16 +437,68 @@ export default function DiagramEditor({ mapId }: { mapId: string }) {
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable)) return;
-      const ui = useDiagramUI.getState();
-      if (ui.editing) return;
-      const sel = ui.selection;
+      const ed = useEditor.getState();
+      const ui = useBoardUI.getState();
+      if (ui.editing || ed.editing) return;
+      const store = useMaps.getState();
+      const current = store.maps[mapId];
+      if (!current) return;
       const mod = e.metaKey || e.ctrlKey;
+
+      if (e.key === "?") {
+        setShowHelp((v) => !v);
+        return;
+      }
       if (e.key === "Escape") {
-        ui.select(null);
+        clearSelection();
         setQuickAdd(null);
         return;
       }
-      if (!sel) return;
+
+      // Mind map topic selected: tree editing keys.
+      const topic = ed.selectedId && current.nodes[ed.selectedId] ? ed.selectedId : null;
+      if (topic) {
+        const node = current.nodes[topic];
+        if (e.key === "Tab") {
+          e.preventDefault();
+          const id = store.addChild(mapId, topic, newTopic);
+          if (id) ed.startEdit(id);
+        } else if (e.key === "Enter") {
+          if (e.isComposing) return;
+          e.preventDefault();
+          const id = store.addSibling(mapId, topic, newTopic);
+          if (id) ed.startEdit(id);
+        } else if (e.key === "Delete" || e.key === "Backspace") {
+          e.preventDefault();
+          // A whole tree is only deleted from the button/inspector, never by a stray key press.
+          if (!node.parentId && node.children.length) return;
+          deleteTopic(topic, false);
+        } else if (e.key === "F2") {
+          e.preventDefault();
+          ed.startEdit(topic);
+        } else if (e.key === " ") {
+          e.preventDefault();
+          store.toggleCollapse(mapId, topic);
+        } else if (e.key.startsWith("Arrow")) {
+          e.preventDefault();
+          const next = navigateTree(current, layoutRef.current, topic, e.key);
+          if (next) ed.select(next);
+        } else if (e.key.length === 1 && !mod && !e.altKey) {
+          e.preventDefault();
+          ed.startEdit(topic, e.key);
+        }
+        return;
+      }
+
+      const sel = ui.selection;
+      if (!sel) {
+        // Nothing selected: Tab/Enter/arrows start on the primary tree, if there is one.
+        if ((e.key === "Tab" || e.key === "Enter" || e.key.startsWith("Arrow")) && current.nodes[current.rootId]) {
+          e.preventDefault();
+          selectTopic(current.rootId);
+        }
+        return;
+      }
       if (e.key === "Delete" || e.key === "Backspace") {
         e.preventDefault();
         deleteSelection();
@@ -367,40 +510,44 @@ export default function DiagramEditor({ mapId }: { mapId: string }) {
         duplicate(sel.id);
       } else if (e.key.startsWith("Arrow") && sel.kind === "shape") {
         e.preventDefault();
-        const s = useMaps.getState().maps[mapId]?.shapes?.[sel.id];
+        const s = current.shapes?.[sel.id];
         if (!s) return;
         const step = e.shiftKey ? GRID * 2 : 1;
         const dx = e.key === "ArrowLeft" ? -step : e.key === "ArrowRight" ? step : 0;
         const dy = e.key === "ArrowUp" ? -step : e.key === "ArrowDown" ? step : 0;
-        useMaps.getState().moveShapes(mapId, { [sel.id]: { x: s.x + dx, y: s.y + dy } });
+        store.moveShapes(mapId, { [sel.id]: { x: s.x + dx, y: s.y + dy } });
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [mapId, deleteSelection, duplicate]);
+  }, [mapId, newTopic, deleteSelection, deleteTopic, duplicate]);
 
   if (!map) return null;
   const title = getTitle(map, tDefaults("untitled"));
 
   const selectedShape = selection?.kind === "shape" ? shapes[selection.id] : undefined;
   const selectedEdge = selection?.kind === "edge" ? map.edges?.[selection.id] : undefined;
+  const selectedTopic = topicId ? map.nodes[topicId] : undefined;
+  const labelOf = (id: string) => shapes[id]?.label || map.nodes[id]?.text || typeName(shapes[id]?.type ?? "");
 
-  const miniNodes = Object.values(shapes).map((s) => ({
-    id: s.id,
-    ...boxes[s.id],
-    color: shapeDef(s.type).kind === "zone" ? "rgba(148,163,184,0.25)" : (s.color ?? shapeDef(s.type).color),
-  }));
+  const miniNodes = [
+    ...Object.values(shapes).map((s) => ({
+      id: s.id,
+      ...boxes[s.id],
+      color: shapeDef(s.type).kind === "zone" ? "rgba(148,163,184,0.25)" : (s.color ?? shapeDef(s.type).color),
+    })),
+    ...Object.entries(layout).map(([id, b]) => ({ id, x: b.x, y: b.y, w: b.w, h: b.h, color: b.color })),
+  ];
 
   const doExportPng = async () => {
     setExportOpen(false);
     const bounds = boundsOf(Object.values(boxesRef.current));
     if (!viewportRef.current || !bounds) return;
-    useDiagramUI.getState().select(null);
+    clearSelection();
     // Zone headers stick out above their box.
     await exportPng(viewportRef.current, { ...bounds, y: bounds.y - 16, h: bounds.h + 16 }, title);
   };
 
-  const shared = sharedProps;
   const renderShape = (s: DiagramShape) => {
     const zone = shapeDef(s.type).kind === "zone";
     return (
@@ -412,7 +559,7 @@ export default function DiagramEditor({ mapId }: { mapId: string }) {
           editing={editing?.kind === "shape" && editing.id === s.id}
           typeName={typeName(s.type)}
           onResizeStart={zone ? onResizeStart : undefined}
-          {...shared}
+          {...sharedProps}
         />
       </NodeFrame>
     );
@@ -420,7 +567,8 @@ export default function DiagramEditor({ mapId }: { mapId: string }) {
 
   const btn = "rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:hover:bg-transparent";
   const toggle = (on: boolean) => `${btn} ${on ? "bg-slate-100 font-medium text-slate-900" : ""}`;
-  const empty = Object.keys(shapes).length === 0;
+  const empty = Object.keys(shapes).length === 0 && Object.keys(map.nodes).length === 0;
+  const anySelected = !!(selection || selectedTopic);
 
   return (
     <ViewportContext value={vp}>
@@ -451,13 +599,14 @@ export default function DiagramEditor({ mapId }: { mapId: string }) {
             viewportRef={viewportRef}
             hidden={!fitted}
             getNodePosition={getNodePosition}
-            onNodeClick={selectShape}
+            onNodeClick={onNodeClick}
             onNodeDragStart={onNodeDragStart}
-            onNodeDoubleClick={editShape}
+            onNodeDoubleClick={onNodeDoubleClick}
             onNodeDrag={onNodeDrag}
             onPaneClick={clearSelection}
           >
             {ordered.zones.map(renderShape)}
+            <MindEdges map={map} layout={layout} />
             <DiagramEdges
               edges={edges}
               boxes={boxes}
@@ -469,6 +618,27 @@ export default function DiagramEditor({ mapId }: { mapId: string }) {
               onEditDone={onEdgeEditDone}
             />
             {ordered.others.map(renderShape)}
+            {Object.entries(layout).map(([id, b]) => {
+              const n = map.nodes[id];
+              return (
+                <NodeFrame key={id} id={id} x={b.x} y={b.y} observer={observer}>
+                  <div className={`group relative rounded-2xl ${connect?.target === id ? "ring-2 ring-sky-300 ring-offset-4" : ""}`}>
+                    <MindNodeView
+                      id={id}
+                      mapId={mapId}
+                      text={n.text}
+                      icon={n.icon}
+                      depth={b.depth}
+                      side={b.side}
+                      color={b.color}
+                      childCount={n.children.length}
+                      collapsed={!!n.collapsed}
+                    />
+                    <Handles id={id} visible={topicId === id} onConnectStart={onConnectStart} title={t("connectTitle")} sides={["top", "bottom"]} />
+                  </div>
+                </NodeFrame>
+              );
+            })}
           </PanZoomPane>
 
           {quickAdd && (
@@ -523,7 +693,6 @@ export default function DiagramEditor({ mapId }: { mapId: string }) {
                 {title}
               </button>
             )}
-            <span className="mr-1 rounded-full bg-violet-100 px-2 py-0.5 text-[11px] font-semibold text-violet-700">{t("badge")}</span>
           </div>
         </Panel>
 
@@ -542,8 +711,11 @@ export default function DiagramEditor({ mapId }: { mapId: string }) {
               {t("snap")}
             </button>
             <div className="mx-1 h-5 w-px bg-slate-200" />
-            <button className={btn} disabled={!selection} title={tEditor("deleteTitle")} onClick={deleteSelection}>
+            <button className={btn} disabled={!anySelected} title={tEditor("deleteTitle")} onClick={deleteSelection}>
               {tEditor("delete")}
+            </button>
+            <button className={btn} title={tEditor("reorganizeTitle")} onClick={() => useMaps.getState().resetLayout(mapId)}>
+              {tEditor("reorganize")}
             </button>
             <button className={btn} title={tEditor("centerTitle")} onClick={() => fitView(300)}>
               {tEditor("center")}
@@ -554,11 +726,14 @@ export default function DiagramEditor({ mapId }: { mapId: string }) {
         <Panel position="top-right">
           <div className="relative flex items-center gap-1 rounded-xl border border-slate-200 bg-white/95 p-1 shadow-sm backdrop-blur">
             <LocaleSwitcher className="border-0 py-1.5" />
+            <button className={btn} onClick={() => setShowHelp((v) => !v)} title={tEditor("shortcutsTitle")}>
+              {tEditor("shortcuts")}
+            </button>
             <button className={btn} onClick={() => setExportOpen((v) => !v)}>
               {tEditor("export")}
             </button>
             {exportOpen && (
-              <div className="absolute right-0 top-full mt-1 w-40 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-lg">
+              <div className="absolute right-0 top-full z-20 mt-1 w-40 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-lg">
                 <button className="block w-full px-3 py-2 text-left text-sm hover:bg-slate-100" onClick={doExportPng}>
                   {tEditor("exportPng")}
                 </button>
@@ -576,47 +751,83 @@ export default function DiagramEditor({ mapId }: { mapId: string }) {
           </div>
         </Panel>
 
-        {(selectedShape || selectedEdge) && (
+        {showHelp ? (
           <Panel position="top-right" style={{ top: 68 }}>
-            {selectedShape ? (
-              <ShapeInspector
-                key={selectedShape.id}
-                shape={selectedShape}
-                onChange={(patch) => useMaps.getState().updateShape(mapId, selectedShape.id, patch)}
-                onDuplicate={() => duplicate(selectedShape.id)}
-                onDelete={deleteSelection}
-              />
-            ) : (
-              selectedEdge && (
-                <EdgeInspector
-                  key={selectedEdge.id}
-                  edge={selectedEdge}
-                  sourceLabel={shapes[selectedEdge.source]?.label || typeName(shapes[selectedEdge.source]?.type ?? "")}
-                  targetLabel={shapes[selectedEdge.target]?.label || typeName(shapes[selectedEdge.target]?.type ?? "")}
-                  onChange={(patch) => {
-                    useMaps.getState().updateEdge(mapId, selectedEdge.id, patch);
-                    const remembered: Partial<DiagramEdge> = {};
-                    if (patch.routing) remembered.routing = patch.routing;
-                    if (patch.style) remembered.style = patch.style;
-                    if (patch.arrow) remembered.arrow = patch.arrow;
-                    if ("animated" in patch) remembered.animated = patch.animated || undefined;
-                    if (Object.keys(remembered).length) setEdgeDefaults((d) => ({ ...d, ...remembered }));
+            <div className="w-80 rounded-xl border border-slate-200 bg-white p-4 text-sm shadow-lg">
+              <div className="mb-2 flex items-center justify-between">
+                <h2 className="font-semibold text-slate-900">{tShortcuts("heading")}</h2>
+                <button className="text-slate-400 hover:text-slate-700" aria-label={tShortcuts("close")} onClick={() => setShowHelp(false)}>
+                  ✕
+                </button>
+              </div>
+              <ul className="space-y-1.5 text-slate-600">
+                {SHORTCUTS.map((k) => (
+                  <li key={k} className="flex justify-between gap-3">
+                    <kbd className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-700">{tShortcuts(`items.${k}.key`)}</kbd>
+                    <span className="text-right">{tShortcuts(`items.${k}.action`)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Panel>
+        ) : (
+          (selectedShape || selectedEdge || selectedTopic) && (
+            <Panel position="top-right" style={{ top: 68 }}>
+              {selectedTopic ? (
+                <NodeInspector
+                  key={selectedTopic.id}
+                  node={selectedTopic}
+                  color={layout[selectedTopic.id]?.color ?? "#1e293b"}
+                  onText={(text) => useMaps.getState().updateText(mapId, selectedTopic.id, text)}
+                  onIcon={(icon) => useMaps.getState().setIcon(mapId, selectedTopic.id, icon)}
+                  onColor={(color) => useMaps.getState().setColor(mapId, selectedTopic.id, color)}
+                  onAddChild={() => {
+                    const id = useMaps.getState().addChild(mapId, selectedTopic.id, newTopic);
+                    if (id) useEditor.getState().startEdit(id);
                   }}
+                  onAddSibling={() => {
+                    const id = useMaps.getState().addSibling(mapId, selectedTopic.id, newTopic);
+                    if (id) useEditor.getState().startEdit(id);
+                  }}
+                  onToggleCollapse={() => useMaps.getState().toggleCollapse(mapId, selectedTopic.id)}
+                  onDelete={() => deleteTopic(selectedTopic.id, true)}
+                />
+              ) : selectedShape ? (
+                <ShapeInspector
+                  key={selectedShape.id}
+                  shape={selectedShape}
+                  onChange={(patch) => useMaps.getState().updateShape(mapId, selectedShape.id, patch)}
+                  onDuplicate={() => duplicate(selectedShape.id)}
                   onDelete={deleteSelection}
                 />
-              )
-            )}
-          </Panel>
+              ) : (
+                selectedEdge && (
+                  <EdgeInspector
+                    key={selectedEdge.id}
+                    edge={selectedEdge}
+                    sourceLabel={labelOf(selectedEdge.source)}
+                    targetLabel={labelOf(selectedEdge.target)}
+                    onChange={(patch) => {
+                      useMaps.getState().updateEdge(mapId, selectedEdge.id, patch);
+                      const remembered: Partial<DiagramEdge> = {};
+                      if (patch.routing) remembered.routing = patch.routing;
+                      if (patch.style) remembered.style = patch.style;
+                      if (patch.arrow) remembered.arrow = patch.arrow;
+                      if ("animated" in patch) remembered.animated = patch.animated || undefined;
+                      if (Object.keys(remembered).length) setEdgeDefaults((d) => ({ ...d, ...remembered }));
+                    }}
+                    onDelete={deleteSelection}
+                  />
+                )
+              )}
+            </Panel>
+          )
         )}
 
-        <div className="pointer-events-none absolute bottom-5 left-1/2 hidden -translate-x-1/2 rounded-full bg-white/90 px-4 py-1.5 text-xs text-slate-500 shadow-sm ring-1 ring-slate-200 lg:block">
+        <div className="pointer-events-none absolute bottom-5 left-1/2 hidden -translate-x-1/2 rounded-full bg-white/90 px-4 py-1.5 text-xs text-slate-500 shadow-sm ring-1 ring-slate-200 xl:block">
           {t("hint")}
         </div>
       </div>
     </ViewportContext>
   );
 }
-
-const selectShape = (id: string) => useDiagramUI.getState().select({ kind: "shape", id });
-const editShape = (id: string) => useDiagramUI.getState().edit({ kind: "shape", id });
-const clearSelection = () => useDiagramUI.getState().select(null);

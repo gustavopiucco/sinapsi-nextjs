@@ -110,8 +110,15 @@ export default function MapList() {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((m) => {
             const title = getTitle(m, tDefaults("untitled"));
-            const diagram = m.kind === "diagram";
-            const count = Object.keys(diagram ? (m.shapes ?? {}) : m.nodes).length;
+            const topics = Object.keys(m.nodes).length;
+            const components = Object.keys(m.shapes ?? {}).length;
+            const connections = Object.keys(m.edges ?? {}).length;
+            const summary = [
+              topics && t("topicsCount", { count: topics }),
+              components && t("componentsCount", { count: components }),
+              connections && t("connectionsCount", { count: connections }),
+              t("edited", { date: dateFmt.format(m.updatedAt) }),
+            ].filter(Boolean);
             return (
               <li
                 key={m.id}
@@ -140,20 +147,7 @@ export default function MapList() {
                     {title}
                   </Link>
                 )}
-                <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-500">
-                  <span
-                    className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                      diagram ? "bg-violet-100 text-violet-700" : "bg-sky-100 text-sky-700"
-                    }`}
-                  >
-                    {diagram ? t("badgeDiagram") : t("badgeMind")}
-                  </span>
-                  <span>
-                    {diagram
-                      ? t("diagramSummary", { count, edges: Object.keys(m.edges ?? {}).length, date: dateFmt.format(m.updatedAt) })
-                      : t("summary", { count, date: dateFmt.format(m.updatedAt) })}
-                  </span>
-                </p>
+                <p className="mt-1 text-sm text-slate-500">{summary.join(" · ")}</p>
                 <div className="mt-5 flex items-center gap-2 text-sm">
                   <Link href={`/map/${m.id}`} className="rounded-md bg-slate-100 px-3 py-1.5 font-medium text-slate-800 hover:bg-slate-200">
                     {t("open")}
@@ -200,7 +194,10 @@ export default function MapList() {
         >
           <div role="dialog" aria-modal className="max-h-full w-full max-w-3xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
             <div className="mb-5 flex items-start justify-between gap-4">
-              <h2 className="text-xl font-bold text-slate-900">{t("chooserTitle")}</h2>
+              <div>
+                <h2 className="text-xl font-bold text-slate-900">{t("chooserTitle")}</h2>
+                <p className="mt-1 text-sm text-slate-500">{t("chooserHint")}</p>
+              </div>
               <button autoFocus className="text-slate-400 hover:text-slate-700" aria-label={t("cancel")} onClick={() => setChoosing(false)}>
                 ✕
               </button>

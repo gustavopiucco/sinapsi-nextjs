@@ -12,11 +12,17 @@ export interface MindNode {
   /** Optional icon from the tech catalog (see lib/diagram/catalog). */
   icon?: string;
   collapsed?: boolean;
-  /** Manual offset from the auto-layout position, applied to the whole subtree. */
+  /**
+   * Manual offset from the auto-layout position, applied to the whole subtree.
+   * For a root (no parent) it is the tree's position on the board.
+   */
   offset?: { x: number; y: number };
 }
 
-/** "mind" = classic mind map (tree), "diagram" = free-form tech diagram (architecture, network, pipelines…). */
+/**
+ * Legacy marker of what a map was created as. Every map is now a board that can hold
+ * mind map trees (`nodes`) and diagram elements (`shapes` + `edges`) together.
+ */
 export type MapKind = "mind" | "diagram";
 
 export type EdgeRouting = "curved" | "straight" | "orthogonal";
@@ -40,6 +46,7 @@ export interface DiagramShape {
   color?: string;
 }
 
+/** A connection between any two elements of the board: shapes and/or mind map topics. */
 export interface DiagramEdge {
   id: string;
   source: string;
@@ -55,14 +62,14 @@ export interface DiagramEdge {
 
 export interface MindMap {
   id: string;
-  /** Missing on maps created before diagrams existed: those are mind maps. */
   kind?: MapKind;
-  /** Title of a diagram (a mind map's title is its root node's text). */
+  /** Board title; when missing, the primary tree's root text is used. */
   title?: string;
-  /** Mind maps only: root of the tree. Empty for diagrams. */
+  /** Primary tree (used as the title fallback). Empty when the board has no tree. Other trees are nodes without a parent. */
   rootId: string;
+  /** Topics of every mind map tree on the board. */
   nodes: Record<string, MindNode>;
-  /** Diagrams only. */
+  /** Diagram elements and connections. */
   shapes?: Record<string, DiagramShape>;
   edges?: Record<string, DiagramEdge>;
   createdAt: number;

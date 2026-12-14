@@ -20,9 +20,8 @@
     "newMap": "+ New map",
     "importError": "Couldn't import: the file is not a valid Sinapsi map.",
     "emptyTitle": "No maps yet",
-    "emptyText": "Create your first mind map to get started.",
+    "emptyText": "Create your first board to get started.",
     "createMap": "+ Create map",
-    "summary": "{count, plural, one {# topic} other {# topics}} · edited {date}",
     "open": "Open",
     "rename": "Rename",
     "deleteConfirm": "Delete?",
@@ -35,9 +34,6 @@
     "diagram": "Technical diagram",
     "diagramDesc": "Architecture, cloud infrastructure, networks, pipelines and code — with components, zones and free connections.",
     "cancel": "Close",
-    "badgeDiagram": "Diagram",
-    "badgeMind": "Mind map",
-    "diagramSummary": "{count, plural, one {# component} other {# components}} · {edges, plural, one {# connection} other {# connections}} · edited {date}",
     "templates": {
       "blank": {
         "name": "Blank",
@@ -63,7 +59,12 @@
         "name": "Corporate network",
         "desc": "Internet, firewall, router, VLANs and remote access over VPN."
       }
-    }
+    },
+    "chooserHint": "Everything lives on one board: you can mix mind maps, components and connections freely later.",
+    "topicsCount": "{count, plural, one {# topic} other {# topics}}",
+    "componentsCount": "{count, plural, one {# component} other {# components}}",
+    "connectionsCount": "{count, plural, one {# connection} other {# connections}}",
+    "edited": "edited {date}"
   },
   "editor": {
     "notFound": "Map not found.",
@@ -108,13 +109,14 @@
       "delete": { "key": "Delete", "action": "Delete topic and children" },
       "space": { "key": "Space", "action": "Collapse / expand" },
       "arrows": { "key": "Arrows", "action": "Move between topics" },
+      "connect": { "key": "Blue dots", "action": "Connect topics and components" },
+      "duplicate": { "key": "⌘/Ctrl + D", "action": "Duplicate component" },
       "esc": { "key": "Esc", "action": "Cancel / deselect" },
       "drag": { "key": "Drag background", "action": "Pan the canvas" },
       "zoom": { "key": "Ctrl/⌘ + scroll", "action": "Zoom" }
     }
   },
   "diagram": {
-    "badge": "Diagram",
     "components": "Components",
     "componentsTitle": "Show/hide the component palette",
     "search": "Search components…",
@@ -122,11 +124,11 @@
     "quickAdd": "Add component…",
     "snap": "Grid",
     "snapTitle": "Snap to grid while dragging",
-    "hint": "Drag from the palette · Pull the blue dots to connect · Double-click to edit or add",
+    "hint": "Drag from the palette · Pull the blue dots to connect topics and components · Double-click to edit or add",
     "connectTitle": "Drag to connect",
     "renameTitle": "Click to rename",
-    "emptyTitle": "Blank diagram",
-    "emptyText": "Drag components from the palette or double-click the canvas to add one.",
+    "emptyTitle": "Empty board",
+    "emptyText": "Add a mind map or components from the palette, or double-click the canvas.",
     "defaults": {
       "note": "Write a note…",
       "code": "// your code here",
@@ -158,9 +160,13 @@
       "animatedHint": "Shows the direction of the data",
       "reverse": "Reverse",
       "fileName": "File name",
-      "code": "Code"
+      "code": "Code",
+      "topic": "Topic",
+      "rootTopic": "Central topic",
+      "deleteTree": "Delete mind map"
     },
     "categories": {
+      "mind": "Ideas",
       "clients": "Clients",
       "network": "Network",
       "compute": "Compute",
@@ -233,7 +239,8 @@
       "datacenter": "Data center",
       "note": "Note",
       "code": "Code block",
-      "text": "Text"
+      "text": "Text",
+      "mindmap": "Mind map"
     },
     "words": {
       "cloudProvider": "Cloud provider",
@@ -258,6 +265,7 @@
       "workstations": "Workstations",
       "remoteUsers": "Remote users",
       "tunnel": "tunnel"
-    }
+    },
+    "confirmDeleteTree": "Delete this whole mind map, with all its topics?"
   }
 }

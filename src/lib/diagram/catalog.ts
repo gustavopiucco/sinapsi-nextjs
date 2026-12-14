@@ -3,8 +3,11 @@
  * Names are translated under `diagram.shapes.<id>` and categories under `diagram.categories.<id>`.
  */
 
-/** How an element is drawn: a component card, a zone that frames others, a sticky note, a code block or free text. */
-export type ShapeKind = "component" | "zone" | "note" | "code" | "text";
+/**
+ * How an element is drawn: a component card, a zone that frames others, a sticky note, a code block or free text.
+ * "tree" is the palette entry that starts a new mind map tree (stored as topics, not as a shape).
+ */
+export type ShapeKind = "component" | "zone" | "note" | "code" | "text" | "tree";
 
 export interface ShapeDef {
   icon: string;
@@ -13,6 +16,9 @@ export interface ShapeDef {
 }
 
 export const CATEGORIES = {
+  mind: {
+    mindmap: { icon: "lightbulb", color: "#1e293b" },
+  },
   clients: {
     user: { icon: "user", color: "#475569" },
     users: { icon: "users", color: "#475569" },
@@ -98,7 +104,7 @@ export type CategoryId = keyof typeof CATEGORIES;
 export type ShapeType = { [C in CategoryId]: keyof (typeof CATEGORIES)[C] }[CategoryId];
 
 const KIND_BY_CATEGORY: Partial<Record<CategoryId, ShapeKind>> = { zones: "zone" };
-const KIND_BY_TYPE: Partial<Record<ShapeType, ShapeKind>> = { note: "note", code: "code", text: "text" };
+const KIND_BY_TYPE: Partial<Record<ShapeType, ShapeKind>> = { note: "note", code: "code", text: "text", mindmap: "tree" };
 
 export const SHAPES = Object.fromEntries(
   (Object.entries(CATEGORIES) as [CategoryId, Record<string, { icon: string; color: string }>][]).flatMap(([cat, items]) =>

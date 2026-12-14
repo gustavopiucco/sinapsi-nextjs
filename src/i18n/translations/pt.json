@@ -20,9 +20,8 @@
     "newMap": "+ Novo mapa",
     "importError": "Não foi possível importar: o arquivo não é um mapa do Sinapsi válido.",
     "emptyTitle": "Nenhum mapa ainda",
-    "emptyText": "Crie seu primeiro mapa mental para começar.",
+    "emptyText": "Crie seu primeiro quadro para começar.",
     "createMap": "+ Criar mapa",
-    "summary": "{count, plural, one {# tópico} other {# tópicos}} · editado {date}",
     "open": "Abrir",
     "rename": "Renomear",
     "deleteConfirm": "Excluir?",
@@ -35,9 +34,6 @@
     "diagram": "Diagrama técnico",
     "diagramDesc": "Arquitetura, infraestrutura cloud, redes, pipelines e código — com componentes, zonas e conexões livres.",
     "cancel": "Fechar",
-    "badgeDiagram": "Diagrama",
-    "badgeMind": "Mapa mental",
-    "diagramSummary": "{count, plural, one {# componente} other {# componentes}} · {edges, plural, one {# conexão} other {# conexões}} · editado {date}",
     "templates": {
       "blank": {
         "name": "Em branco",
@@ -63,7 +59,12 @@
         "name": "Rede corporativa",
         "desc": "Internet, firewall, roteador, VLANs e acesso remoto por VPN."
       }
-    }
+    },
+    "chooserHint": "Tudo fica no mesmo quadro: depois você pode misturar mapas mentais, componentes e conexões à vontade.",
+    "topicsCount": "{count, plural, one {# tópico} other {# tópicos}}",
+    "componentsCount": "{count, plural, one {# componente} other {# componentes}}",
+    "connectionsCount": "{count, plural, one {# conexão} other {# conexões}}",
+    "edited": "editado {date}"
   },
   "editor": {
     "notFound": "Mapa não encontrado.",
@@ -108,13 +109,14 @@
       "delete": { "key": "Delete", "action": "Excluir tópico e filhos" },
       "space": { "key": "Espaço", "action": "Recolher / expandir" },
       "arrows": { "key": "Setas", "action": "Navegar entre tópicos" },
+      "connect": { "key": "Pontos azuis", "action": "Conectar tópicos e componentes" },
+      "duplicate": { "key": "⌘/Ctrl + D", "action": "Duplicar componente" },
       "esc": { "key": "Esc", "action": "Cancelar / desmarcar" },
       "drag": { "key": "Arrastar fundo", "action": "Mover o canvas" },
       "zoom": { "key": "Ctrl/⌘ + scroll", "action": "Zoom" }
     }
   },
   "diagram": {
-    "badge": "Diagrama",
     "components": "Componentes",
     "componentsTitle": "Mostrar/ocultar a paleta de componentes",
     "search": "Buscar componente…",
@@ -122,11 +124,11 @@
     "quickAdd": "Adicionar componente…",
     "snap": "Grade",
     "snapTitle": "Alinhar à grade ao arrastar",
-    "hint": "Arraste da paleta · Puxe os pontos azuis para conectar · Duplo clique para editar ou adicionar",
+    "hint": "Arraste da paleta · Puxe os pontos azuis para conectar tópicos e componentes · Duplo clique para editar ou adicionar",
     "connectTitle": "Arraste para conectar",
     "renameTitle": "Clique para renomear",
-    "emptyTitle": "Diagrama em branco",
-    "emptyText": "Arraste componentes da paleta ou dê um duplo clique no canvas para adicionar.",
+    "emptyTitle": "Quadro vazio",
+    "emptyText": "Adicione um mapa mental ou componentes pela paleta, ou dê um duplo clique no canvas.",
     "defaults": {
       "note": "Escreva uma nota…",
       "code": "// seu código aqui",
@@ -158,9 +160,13 @@
       "animatedHint": "Mostra a direção dos dados",
       "reverse": "Inverter",
       "fileName": "Arquivo",
-      "code": "Código"
+      "code": "Código",
+      "topic": "Tópico",
+      "rootTopic": "Tópico central",
+      "deleteTree": "Excluir mapa mental"
     },
     "categories": {
+      "mind": "Ideias",
       "clients": "Clientes",
       "network": "Rede",
       "compute": "Computação",
@@ -233,7 +239,8 @@
       "datacenter": "Data center",
       "note": "Nota",
       "code": "Bloco de código",
-      "text": "Texto"
+      "text": "Texto",
+      "mindmap": "Mapa mental"
     },
     "words": {
       "cloudProvider": "Provedor de nuvem",
@@ -258,6 +265,7 @@
       "workstations": "Estações de trabalho",
       "remoteUsers": "Usuários remotos",
       "tunnel": "túnel"
-    }
+    },
+    "confirmDeleteTree": "Excluir este mapa mental inteiro, com todos os tópicos?"
   }
 }
