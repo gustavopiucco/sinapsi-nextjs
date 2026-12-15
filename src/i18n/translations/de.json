@@ -390,5 +390,72 @@
       "posting": "Buchung"
     },
     "confirmDeleteTree": "Diese ganze Mindmap mit allen Themen löschen?"
+  },
+  "ai": {
+    "title": "KI",
+    "button": "KI",
+    "buttonTitle": "Die KI das Board erstellen oder ändern lassen (⌘K)",
+    "placeholder": "Was möchtest du erstellen oder ändern? Du kannst auch einen langen Text oder ein Bild einfügen…",
+    "hint": "Enter sendet · Shift+Enter neue Zeile · Esc schließt",
+    "send": "Senden",
+    "attach": "Bild anhängen",
+    "removeImage": "Bild entfernen",
+    "askMore": "Etwas anderes fragen",
+    "imagePrompt": "Baue das angehängte Bild auf diesem Board als bearbeitbares Diagramm (oder Mindmap, falls es eine ist) mit den Komponenten aus dem Katalog nach.",
+    "working": "Die KI bearbeitet das Board…",
+    "reviewTitle": "Änderungen prüfen",
+    "doneTitle": "Fertig",
+    "stop": "Stoppen",
+    "discard": "Verwerfen",
+    "accept": "Übernehmen",
+    "ok": "OK",
+    "actions": {
+      "expand": {
+        "label": "Ideen erweitern",
+        "prompt": "Erweitere das ausgewählte Thema um 4 bis 6 relevante Unterthemen und, wo sinnvoll, eine weitere Detailebene."
+      },
+      "condense": {
+        "label": "Zweig straffen",
+        "prompt": "Strafe und ordne den ausgewählten Zweig: doppelte Themen zusammenführen, Texte kürzen und verwandte Ideen gruppieren."
+      },
+      "treeToDiagram": {
+        "label": "Zu Diagramm",
+        "prompt": "Wandle den Baum des ausgewählten Themas in ein Diagramm mit Komponenten, Zonen und Verbindungen daneben um und entferne den Baum."
+      },
+      "explain": {
+        "label": "Erklären",
+        "prompt": "Erkläre das ausgewählte Element in einer Notiz daneben: was es ist, wozu es hier dient und worauf man achten muss."
+      },
+      "complete": {
+        "label": "Ergänzen",
+        "prompt": "Ergänze rund um das ausgewählte Element die Komponenten und Verbindungen, die in einer solchen Architektur meist fehlen."
+      },
+      "review": {
+        "label": "Architektur prüfen",
+        "prompt": "Prüfe das Diagramm wie ein erfahrener Architekt: Single Points of Failure, Engpässe, Sicherheitsrisiken und Fehlendes, mit Notizen neben den betroffenen Elementen."
+      },
+      "tidy": {
+        "label": "Layout ordnen",
+        "prompt": "Ordne das Layout des Boards: Elemente ausrichten, Abstände angleichen, Überlappungen und sich kreuzende Verbindungen vermeiden, ohne den Inhalt zu ändern."
+      },
+      "toDiagram": {
+        "label": "Mindmap → Diagramm",
+        "prompt": "Wandle die Mindmaps des Boards in ein technisches Diagramm mit Komponenten, Zonen und Verbindungen um und entferne die Mindmaps."
+      },
+      "toMindMap": {
+        "label": "Diagramm → Mindmap",
+        "prompt": "Erstelle neben dem Diagramm eine Mindmap, die die Architektur zusammenfasst: Schichten, Komponenten und Zuständigkeiten."
+      }
+    },
+    "errors": {
+      "auth": "Der Anthropic-API-Schlüssel fehlt oder ist ungültig (ANTHROPIC_API_KEY).",
+      "rate_limit": "API-Limit erreicht. Versuche es gleich noch einmal.",
+      "overloaded": "Die API ist gerade überlastet. Versuche es gleich noch einmal.",
+      "api": "Fehler bei der Kommunikation mit der Anthropic-API.",
+      "network": "Der Server ist nicht erreichbar.",
+      "refusal": "Die KI hat diese Anfrage abgelehnt.",
+      "max_tokens": "Die Antwort war zu lang und wurde abgeschnitten; die Änderungen sind evtl. unvollständig.",
+      "unexpected": "Etwas ist schiefgelaufen. Versuche es noch einmal."
+    }
   }
 }

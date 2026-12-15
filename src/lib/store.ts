@@ -16,6 +16,8 @@ interface MapsState {
   createMap: (title: string) => string;
   deleteMap: (mapId: string) => void;
   renameMap: (mapId: string, title: string) => void;
+  /** Replaces a whole board (e.g. with the accepted AI preview). */
+  replaceMap: (map: MindMap) => void;
   importMap: (map: MindMap) => string;
   createDiagram: (title: string, content?: Pick<MindMap, "shapes" | "edges">) => string;
   /** Adds a new mind map tree to the board, its root centered on `at`. */
@@ -134,6 +136,9 @@ export const useMaps = create<MapsState>()(
         const map = s.maps[mapId];
         return map ? { maps: { ...s.maps, [mapId]: { ...map, title, updatedAt: Date.now() } } } : {};
       }),
+
+    replaceMap: (map) =>
+      set((s) => (s.maps[map.id] ? { maps: { ...s.maps, [map.id]: { ...map, updatedAt: Date.now() } } } : {})),
 
     importMap: (incoming) => {
       const id = uid();

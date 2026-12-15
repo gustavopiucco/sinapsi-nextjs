@@ -390,5 +390,72 @@
       "posting": "posting"
     },
     "confirmDeleteTree": "Delete this whole mind map, with all its topics?"
+  },
+  "ai": {
+    "title": "AI",
+    "button": "AI",
+    "buttonTitle": "Ask the AI to create or change the board (⌘K)",
+    "placeholder": "What do you want to create or change? You can also paste a long text or an image…",
+    "hint": "Enter sends · Shift+Enter new line · Esc closes",
+    "send": "Send",
+    "attach": "Attach image",
+    "removeImage": "Remove image",
+    "askMore": "Ask something else",
+    "imagePrompt": "Recreate the attached image on this board as an editable diagram (or mind map, if it is one), using the catalog components.",
+    "working": "The AI is editing the board…",
+    "reviewTitle": "Review the changes",
+    "doneTitle": "Done",
+    "stop": "Stop",
+    "discard": "Discard",
+    "accept": "Accept",
+    "ok": "OK",
+    "actions": {
+      "expand": {
+        "label": "Expand ideas",
+        "prompt": "Expand the selected topic with 4 to 6 relevant subtopics and, where it makes sense, one more level of detail."
+      },
+      "condense": {
+        "label": "Condense branch",
+        "prompt": "Condense and reorganize the selected branch: merge repeated topics, shorten the texts and group related ideas."
+      },
+      "treeToDiagram": {
+        "label": "Turn into diagram",
+        "prompt": "Turn the selected topic's tree into a diagram with components, zones and connections, next to it, and remove the tree."
+      },
+      "explain": {
+        "label": "Explain",
+        "prompt": "Explain the selected element in a note next to it: what it is, what it does here and what to watch out for."
+      },
+      "complete": {
+        "label": "Fill in around it",
+        "prompt": "Add around the selected element the components and connections usually missing from an architecture like this one."
+      },
+      "review": {
+        "label": "Review architecture",
+        "prompt": "Review the diagram as a seasoned architect: point out single points of failure, bottlenecks, security risks and what is missing, with notes next to the elements concerned."
+      },
+      "tidy": {
+        "label": "Tidy layout",
+        "prompt": "Tidy the board's layout: align the elements, even out the spacing, avoid overlaps and crossing connections, without changing the content."
+      },
+      "toDiagram": {
+        "label": "Map → diagram",
+        "prompt": "Convert the board's mind maps into a technical diagram with components, zones and connections, and remove the mind maps."
+      },
+      "toMindMap": {
+        "label": "Diagram → map",
+        "prompt": "Next to the diagram, create a mind map summarizing the architecture: layers, components and responsibilities."
+      }
+    },
+    "errors": {
+      "auth": "The Anthropic API key is missing or invalid (ANTHROPIC_API_KEY).",
+      "rate_limit": "API rate limit reached. Try again in a moment.",
+      "overloaded": "The API is overloaded right now. Try again in a moment.",
+      "api": "Error talking to the Anthropic API.",
+      "network": "Couldn't reach the server.",
+      "refusal": "The AI declined this request.",
+      "max_tokens": "The response got too long and was cut off; the changes may be incomplete.",
+      "unexpected": "Something went wrong. Try again."
+    }
   }
 }

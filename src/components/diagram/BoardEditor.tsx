@@ -23,6 +23,8 @@ import { DiagramEdges } from "./DiagramEdges";
 import { DRAG_MIME, Palette, QuickAdd } from "./Palette";
 import { EdgeInspector, NodeInspector, ShapeInspector } from "./Inspector";
 import { TechIcon } from "./icons";
+import { useAI } from "@/lib/ai/client";
+import { CommandBar, QuickActions, ReviewBar, type AIContext, type AISubject } from "@/components/ai/CommandBar";
 
 const FIT = { padding: 0.25, maxZoom: 1 };
 const GRID = 12;
@@ -86,7 +88,12 @@ const clearSelection = () => selectElement(null);
  * with free connections between any of them.
  */
 export default function BoardEditor({ mapId }: { mapId: string }) {
-  const map = useMaps((s) => s.maps[mapId]);
+  const savedMap = useMaps((s) => s.maps[mapId]);
+  /** While the AI works on this board (and until its changes are accepted or discarded), its preview is shown read-only. */
+  const aiPreview = useAI((s) => (s.mapId === mapId ? s.preview : null));
+  const aiDiff = useAI((s) => s.diff);
+  const previewing = !!aiPreview;
+  const map = aiPreview ?? savedMap;
   const selection = useBoardUI((s) => s.selection);
   const editing = useBoardUI((s) => s.editing);
   const topicId = useEditor((s) => s.selectedId);
@@ -112,6 +119,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const t = useTranslations("diagram");
   const tEditor = useTranslations("editor");
   const tShortcuts = useTranslations("shortcuts");
+  const tAI = useTranslations("ai");
   const tDefaults = useTranslations("defaults");
   const newTopic = tDefaults("newTopic");
 
@@ -148,6 +156,10 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   useEffect(() => {
     useBoardUI.setState({ selection: null, editing: null });
     useEditor.getState().reset();
+    return () => {
+      if (useAI.getState().mapId === mapId) useAI.getState().discard();
+      useAI.getState().closeBar();
+    };
   }, [mapId]);
 
   // ---- Fitting ----
@@ -512,6 +524,21 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         else if (e.key.toLowerCase() === "f" && !mod && !e.altKey) toggleFullscreen();
         return;
       }
+      const ai = useAI.getState();
+      if (ai.mapId === mapId) {
+        if (e.key === "Escape") {
+          if (ai.status === "running") ai.stop();
+          else ai.discard();
+        }
+        else if (e.key === "Enter" && ai.status === "review") ai.accept();
+        return;
+      }
+      if (mod && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (ai.open) ai.closeBar();
+        else ai.openBar();
+        return;
+      }
       if (e.key === "?") {
         setShowHelp((v) => !v);
         return;
@@ -591,6 +618,16 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
 
   if (!map) return null;
   const title = getTitle(map, tDefaults("untitled"));
+  const locked = presenting || previewing;
+
+  const aiSubject: AISubject = topicId && map.nodes[topicId] ? "topic" : selection?.kind === "shape" && shapes[selection.id] ? "shape" : selection?.kind === "edge" ? "edge" : "board";
+  const aiContext: AIContext = () => {
+    const { width, height } = vp.get();
+    const a = vp.screenToWorld({ x: leftInset, y: 0 });
+    const b = vp.screenToWorld({ x: width, y: height });
+    const sel = useEditor.getState().selectedId ?? useBoardUI.getState().selection?.id;
+    return { boxes: boxesRef.current, selection: sel ? [sel] : [], view: { x: a.x, y: a.y, w: b.x - a.x, h: b.y - a.y } };
+  };
 
   const selectedShape = selection?.kind === "shape" ? shapes[selection.id] : undefined;
   const selectedEdge = selection?.kind === "edge" ? map.edges?.[selection.id] : undefined;
@@ -615,10 +652,12 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     await exportPng(viewportRef.current, { ...bounds, y: bounds.y - 16, h: bounds.h + 16 }, title);
   };
 
+  const ghost = (id: string) => (!previewing ? "" : aiDiff.added.has(id) ? "ai-added" : aiDiff.changed.has(id) ? "ai-changed" : "");
+
   const renderShape = (s: DiagramShape) => {
     const zone = shapeDef(s.type).kind === "zone";
     return (
-      <NodeFrame key={s.id} id={s.id} x={s.x} y={s.y} observer={zone ? null : observer} className={zone ? "pointer-events-none" : ""}>
+      <NodeFrame key={s.id} id={s.id} x={s.x} y={s.y} observer={zone ? null : observer} className={`${zone ? "pointer-events-none" : ""} ${ghost(s.id)}`}>
         <ShapeView
           shape={s}
           selected={selection?.kind === "shape" && selection.id === s.id}
@@ -632,14 +671,14 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     );
   };
 
-  const btn = "rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:hover:bg-transparent";
+  const btn = "whitespace-nowrap rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:hover:bg-transparent";
   const toggle = (on: boolean) => `${btn} ${on ? "bg-slate-100 font-medium text-slate-900" : ""}`;
   const empty = Object.keys(shapes).length === 0 && Object.keys(map.nodes).length === 0;
   const anySelected = !!(selection || selectedTopic);
 
   return (
     <ViewportContext value={vp}>
-      <div className={`relative h-screen w-screen overflow-hidden bg-slate-50 ${presenting ? "presenting" : ""} ${presenting && !controlsAwake ? "cursor-none" : ""}`}>
+      <div className={`relative h-screen w-screen overflow-hidden bg-slate-50 ${presenting ? "presenting" : ""} ${presenting && !controlsAwake ? "cursor-none" : ""} ${previewing ? "ai-preview" : ""}`}>
         <Background gap={24} size={1.2} color="#cbd5e1" />
         <div
           ref={surfaceRef}
@@ -651,14 +690,14 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
             }
           }}
           onDrop={(e) => {
-            if (presenting) return;
+            if (locked) return;
             const type = e.dataTransfer.getData(DRAG_MIME);
             if (!isShapeType(type)) return;
             e.preventDefault();
             addShapeAt(type, toWorld(e.clientX, e.clientY));
           }}
           onDoubleClick={(e) => {
-            if (presenting) return;
+            if (locked) return;
             const target = e.target as Element;
             if (target.closest("[data-node-id], .nodrag")) return;
             setQuickAdd({ screen: toLocal(e.clientX, e.clientY), world: toWorld(e.clientX, e.clientY), source: null });
@@ -668,12 +707,12 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
             viewportRef={viewportRef}
             hidden={!fitted}
             getNodePosition={getNodePosition}
-            isNodeDraggable={presenting ? () => false : undefined}
-            onNodeClick={presenting ? undefined : onNodeClick}
-            onNodeDragStart={presenting ? undefined : onNodeDragStart}
-            onNodeDoubleClick={presenting ? undefined : onNodeDoubleClick}
-            onNodeDrag={presenting ? undefined : onNodeDrag}
-            onPaneClick={presenting ? undefined : clearSelection}
+            isNodeDraggable={locked ? () => false : undefined}
+            onNodeClick={locked ? undefined : onNodeClick}
+            onNodeDragStart={locked ? undefined : onNodeDragStart}
+            onNodeDoubleClick={locked ? undefined : onNodeDoubleClick}
+            onNodeDrag={locked ? undefined : onNodeDrag}
+            onPaneClick={locked ? undefined : clearSelection}
           >
             {ordered.zones.map(renderShape)}
             <MindEdges map={map} layout={layout} />
@@ -691,7 +730,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
             {Object.entries(layout).map(([id, b]) => {
               const n = map.nodes[id];
               return (
-                <NodeFrame key={id} id={id} x={b.x} y={b.y} observer={observer}>
+                <NodeFrame key={id} id={id} x={b.x} y={b.y} observer={observer} className={ghost(id)}>
                   <div className={`group relative rounded-2xl ${connect?.target === id ? "ring-2 ring-sky-300 ring-offset-4" : ""}`}>
                     <MindNodeView
                       id={id}
@@ -711,7 +750,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
             })}
           </PanZoomPane>
 
-          {quickAdd && !presenting && (
+          {quickAdd && !locked && (
             <QuickAdd
               x={quickAdd.screen.x}
               y={quickAdd.screen.y}
@@ -781,7 +820,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
           </div>
         </Panel>
 
-        {paletteOpen && (
+        {paletteOpen && !previewing && (
           <Panel position="top-left" style={{ top: 68, bottom: 120 }}>
             <Palette onPick={addFromPalette} />
           </Panel>
@@ -818,8 +857,17 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
               {t("minimap")}
             </button>
             <div className="mx-1 h-5 w-px bg-slate-200" />
-            <button className={btn} title={tEditor("presentTitle")} onClick={startPresenting}>
+            <button className={btn} disabled={previewing} title={tEditor("presentTitle")} onClick={startPresenting}>
               {tEditor("present")}
+            </button>
+            <div className="mx-1 h-5 w-px bg-slate-200" />
+            <button
+              className={`${btn} font-medium text-violet-700 hover:bg-violet-50`}
+              disabled={previewing}
+              title={tAI("buttonTitle")}
+              onClick={() => (useAI.getState().open ? useAI.getState().closeBar() : useAI.getState().openBar())}
+            >
+              ✦ {tAI("button")}
             </button>
           </div>
         </Panel>
@@ -872,7 +920,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
             </div>
           </Panel>
         ) : (
-          (selectedShape || selectedEdge || selectedTopic) && (
+          !previewing && (selectedShape || selectedEdge || selectedTopic) && (
             <Panel position="top-right" style={{ top: 68 }}>
               {selectedTopic ? (
                 <NodeInspector
@@ -921,10 +969,13 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
                   />
                 )
               )}
+              <QuickActions mapId={mapId} subject={aiSubject} getContext={aiContext} />
             </Panel>
           )
         )}
 
+        <CommandBar mapId={mapId} subject={aiSubject} getContext={aiContext} />
+        <ReviewBar />
           </>
         )}
       </div>

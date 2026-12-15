@@ -390,5 +390,72 @@
       "posting": "imputation"
     },
     "confirmDeleteTree": "Supprimer toute cette carte mentale et ses sujets ?"
+  },
+  "ai": {
+    "title": "IA",
+    "button": "IA",
+    "buttonTitle": "Demander à l'IA de créer ou modifier le tableau (⌘K)",
+    "placeholder": "Que voulez-vous créer ou modifier ? Vous pouvez aussi coller un long texte ou une image…",
+    "hint": "Entrée envoie · Maj+Entrée nouvelle ligne · Échap ferme",
+    "send": "Envoyer",
+    "attach": "Joindre une image",
+    "removeImage": "Retirer l'image",
+    "askMore": "Demander autre chose",
+    "imagePrompt": "Recrée l'image jointe sur ce tableau sous forme de diagramme modifiable (ou de carte mentale, si c'en est une), avec les composants du catalogue.",
+    "working": "L'IA modifie le tableau…",
+    "reviewTitle": "Vérifiez les modifications",
+    "doneTitle": "Terminé",
+    "stop": "Arrêter",
+    "discard": "Annuler",
+    "accept": "Accepter",
+    "ok": "OK",
+    "actions": {
+      "expand": {
+        "label": "Développer les idées",
+        "prompt": "Développe le sujet sélectionné avec 4 à 6 sous-sujets pertinents et, si utile, un niveau de détail de plus."
+      },
+      "condense": {
+        "label": "Condenser la branche",
+        "prompt": "Condense et réorganise la branche sélectionnée : fusionne les sujets répétés, raccourcis les textes et regroupe les idées liées."
+      },
+      "treeToDiagram": {
+        "label": "En diagramme",
+        "prompt": "Transforme l'arbre du sujet sélectionné en diagramme avec composants, zones et connexions, à côté, puis supprime l'arbre."
+      },
+      "explain": {
+        "label": "Expliquer",
+        "prompt": "Explique l'élément sélectionné dans une note à côté : ce que c'est, son rôle ici et les points d'attention."
+      },
+      "complete": {
+        "label": "Compléter autour",
+        "prompt": "Ajoute autour de l'élément sélectionné les composants et connexions qui manquent souvent dans une architecture comme celle-ci."
+      },
+      "review": {
+        "label": "Revoir l'architecture",
+        "prompt": "Revois le diagramme comme un architecte expérimenté : points de défaillance uniques, goulets d'étranglement, risques de sécurité et manques, avec des notes à côté des éléments concernés."
+      },
+      "tidy": {
+        "label": "Ranger la mise en page",
+        "prompt": "Range la mise en page du tableau : aligne les éléments, équilibre les espacements, évite les chevauchements et les connexions qui se croisent, sans changer le contenu."
+      },
+      "toDiagram": {
+        "label": "Carte → diagramme",
+        "prompt": "Convertis les cartes mentales du tableau en diagramme technique avec composants, zones et connexions, puis supprime les cartes mentales."
+      },
+      "toMindMap": {
+        "label": "Diagramme → carte",
+        "prompt": "À côté du diagramme, crée une carte mentale qui résume l'architecture : couches, composants et responsabilités."
+      }
+    },
+    "errors": {
+      "auth": "La clé de l'API Anthropic est absente ou invalide (ANTHROPIC_API_KEY).",
+      "rate_limit": "Limite de l'API atteinte. Réessayez dans un instant.",
+      "overloaded": "L'API est surchargée. Réessayez dans un instant.",
+      "api": "Erreur de communication avec l'API Anthropic.",
+      "network": "Impossible de joindre le serveur.",
+      "refusal": "L'IA a refusé cette demande.",
+      "max_tokens": "La réponse était trop longue et a été coupée ; les modifications peuvent être incomplètes.",
+      "unexpected": "Une erreur s'est produite. Réessayez."
+    }
   }
 }

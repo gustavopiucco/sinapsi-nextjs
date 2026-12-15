@@ -390,5 +390,72 @@
       "posting": "lançamento"
     },
     "confirmDeleteTree": "Excluir este mapa mental inteiro, com todos os tópicos?"
+  },
+  "ai": {
+    "title": "IA",
+    "button": "IA",
+    "buttonTitle": "Peça à IA para criar ou alterar o board (⌘K)",
+    "placeholder": "O que você quer criar ou mudar? Você também pode colar um texto longo ou uma imagem…",
+    "hint": "Enter envia · Shift+Enter quebra linha · Esc fecha",
+    "send": "Enviar",
+    "attach": "Anexar imagem",
+    "removeImage": "Remover imagem",
+    "askMore": "Pedir outra coisa",
+    "imagePrompt": "Recrie a imagem anexada neste board como um diagrama editável (ou mapa mental, se for um), usando os componentes do catálogo.",
+    "working": "A IA está editando o board…",
+    "reviewTitle": "Revise as mudanças",
+    "doneTitle": "Pronto",
+    "stop": "Parar",
+    "discard": "Descartar",
+    "accept": "Aceitar",
+    "ok": "OK",
+    "actions": {
+      "expand": {
+        "label": "Expandir ideias",
+        "prompt": "Expanda o tópico selecionado com 4 a 6 subtópicos relevantes e, quando fizer sentido, um nível a mais de detalhe."
+      },
+      "condense": {
+        "label": "Resumir ramo",
+        "prompt": "Resuma e reorganize o ramo selecionado: junte tópicos repetidos, encurte os textos e agrupe ideias relacionadas."
+      },
+      "treeToDiagram": {
+        "label": "Virar diagrama",
+        "prompt": "Transforme a árvore do tópico selecionado em um diagrama com componentes, zonas e conexões, ao lado dela, e remova a árvore."
+      },
+      "explain": {
+        "label": "Explicar",
+        "prompt": "Explique o elemento selecionado em uma nota ao lado dele: o que é, para que serve aqui e cuidados importantes."
+      },
+      "complete": {
+        "label": "Completar ao redor",
+        "prompt": "Adicione ao redor do elemento selecionado os componentes e conexões que normalmente faltam numa arquitetura como esta."
+      },
+      "review": {
+        "label": "Revisar arquitetura",
+        "prompt": "Revise o diagrama como um arquiteto experiente: aponte pontos únicos de falha, gargalos, riscos de segurança e o que falta, com notas ao lado dos elementos envolvidos."
+      },
+      "tidy": {
+        "label": "Organizar layout",
+        "prompt": "Reorganize o layout do board: alinhe os elementos, distribua os espaços, evite sobreposições e cruzamentos de conexões, sem mudar o conteúdo."
+      },
+      "toDiagram": {
+        "label": "Mapa → diagrama",
+        "prompt": "Converta os mapas mentais do board em um diagrama técnico com componentes, zonas e conexões, e remova os mapas mentais."
+      },
+      "toMindMap": {
+        "label": "Diagrama → mapa",
+        "prompt": "Crie, ao lado do diagrama, um mapa mental que resuma a arquitetura: camadas, componentes e responsabilidades."
+      }
+    },
+    "errors": {
+      "auth": "A chave da API da Anthropic não está configurada ou é inválida (ANTHROPIC_API_KEY).",
+      "rate_limit": "Limite de uso da API atingido. Tente de novo em instantes.",
+      "overloaded": "A API está sobrecarregada no momento. Tente de novo em instantes.",
+      "api": "Erro ao falar com a API da Anthropic.",
+      "network": "Falha de conexão com o servidor.",
+      "refusal": "A IA recusou este pedido.",
+      "max_tokens": "A resposta ficou longa demais e foi interrompida; as mudanças podem estar incompletas.",
+      "unexpected": "Algo deu errado. Tente de novo."
+    }
   }
 }

@@ -43,3 +43,39 @@ body {
 .presenting [data-node-id] {
   pointer-events: none;
 }
+
+/* AI preview: the board can't be edited, and what the AI added or changed is highlighted. */
+.ai-preview .edit-only {
+  display: none !important;
+}
+.ai-preview .nodrag,
+.ai-preview [data-node-id] {
+  pointer-events: none;
+}
+.ai-added > *,
+.ai-changed > * {
+  outline-offset: 5px;
+  border-radius: 14px;
+  animation: ai-glow 1.6s ease-in-out infinite;
+}
+.ai-added > * {
+  outline: 2px dashed #10b981;
+  --ai-glow: rgba(16, 185, 129, 0.35);
+}
+.ai-changed > * {
+  outline: 2px dashed #f59e0b;
+  --ai-glow: rgba(245, 158, 11, 0.35);
+}
+
+@keyframes ai-glow {
+  50% {
+    box-shadow: 0 0 0 6px var(--ai-glow);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-added > *,
+  .ai-changed > * {
+    animation: none;
+  }
+}

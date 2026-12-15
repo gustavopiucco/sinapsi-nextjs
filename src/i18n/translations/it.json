@@ -390,5 +390,72 @@
       "posting": "registrazione"
     },
     "confirmDeleteTree": "Eliminare l'intera mappa mentale con tutti gli argomenti?"
+  },
+  "ai": {
+    "title": "IA",
+    "button": "IA",
+    "buttonTitle": "Chiedi all'IA di creare o modificare la lavagna (⌘K)",
+    "placeholder": "Cosa vuoi creare o modificare? Puoi anche incollare un testo lungo o un'immagine…",
+    "hint": "Invio invia · Maiusc+Invio a capo · Esc chiude",
+    "send": "Invia",
+    "attach": "Allega immagine",
+    "removeImage": "Rimuovi immagine",
+    "askMore": "Chiedi altro",
+    "imagePrompt": "Ricrea l'immagine allegata su questa lavagna come diagramma modificabile (o mappa mentale, se lo è), usando i componenti del catalogo.",
+    "working": "L'IA sta modificando la lavagna…",
+    "reviewTitle": "Controlla le modifiche",
+    "doneTitle": "Fatto",
+    "stop": "Ferma",
+    "discard": "Scarta",
+    "accept": "Accetta",
+    "ok": "OK",
+    "actions": {
+      "expand": {
+        "label": "Espandi idee",
+        "prompt": "Espandi l'argomento selezionato con 4-6 sottoargomenti pertinenti e, dove utile, un ulteriore livello di dettaglio."
+      },
+      "condense": {
+        "label": "Sintetizza ramo",
+        "prompt": "Sintetizza e riorganizza il ramo selezionato: unisci gli argomenti ripetuti, accorcia i testi e raggruppa le idee correlate."
+      },
+      "treeToDiagram": {
+        "label": "In diagramma",
+        "prompt": "Trasforma l'albero dell'argomento selezionato in un diagramma con componenti, zone e connessioni, accanto, e rimuovi l'albero."
+      },
+      "explain": {
+        "label": "Spiega",
+        "prompt": "Spiega l'elemento selezionato in una nota accanto: cos'è, a cosa serve qui e a cosa fare attenzione."
+      },
+      "complete": {
+        "label": "Completa intorno",
+        "prompt": "Aggiungi intorno all'elemento selezionato i componenti e le connessioni che di solito mancano in un'architettura come questa."
+      },
+      "review": {
+        "label": "Rivedi architettura",
+        "prompt": "Rivedi il diagramma come un architetto esperto: single point of failure, colli di bottiglia, rischi di sicurezza e mancanze, con note accanto agli elementi coinvolti."
+      },
+      "tidy": {
+        "label": "Riordina layout",
+        "prompt": "Riordina il layout della lavagna: allinea gli elementi, uniforma le spaziature, evita sovrapposizioni e connessioni che si incrociano, senza cambiare il contenuto."
+      },
+      "toDiagram": {
+        "label": "Mappa → diagramma",
+        "prompt": "Converti le mappe mentali della lavagna in un diagramma tecnico con componenti, zone e connessioni, e rimuovi le mappe mentali."
+      },
+      "toMindMap": {
+        "label": "Diagramma → mappa",
+        "prompt": "Accanto al diagramma, crea una mappa mentale che riassuma l'architettura: livelli, componenti e responsabilità."
+      }
+    },
+    "errors": {
+      "auth": "La chiave API di Anthropic manca o non è valida (ANTHROPIC_API_KEY).",
+      "rate_limit": "Limite dell'API raggiunto. Riprova tra poco.",
+      "overloaded": "L'API è sovraccarica in questo momento. Riprova tra poco.",
+      "api": "Errore di comunicazione con l'API di Anthropic.",
+      "network": "Impossibile raggiungere il server.",
+      "refusal": "L'IA ha rifiutato questa richiesta.",
+      "max_tokens": "La risposta era troppo lunga ed è stata interrotta; le modifiche potrebbero essere incomplete.",
+      "unexpected": "Qualcosa è andato storto. Riprova."
+    }
   }
 }
