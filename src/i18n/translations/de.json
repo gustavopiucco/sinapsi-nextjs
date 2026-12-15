@@ -6,6 +6,7 @@
   "common": {
     "loading": "Wird geladen…",
     "language": "Sprache",
+    "theme": "Helles / dunkles Design",
     "loadError": "Deine Maps konnten nicht aus der lokalen Datenbank geladen werden."
   },
   "defaults": {

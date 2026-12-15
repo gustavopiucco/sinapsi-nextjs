@@ -1,8 +1,31 @@
 @import "tailwindcss";
 
+/* `dark:` follows the data-theme attribute on <html> (set before paint, see the root layout). */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
 :root {
   --background: #f8fafc;
   --foreground: #0f172a;
+  /* Canvas colors used from JS/SVG, where `dark:` classes can't reach. */
+  --canvas-dot: #cbd5e1;
+  --canvas-mask: rgba(241, 245, 249, 0.7);
+  --canvas-mask-stroke: #94a3b8;
+  --canvas-zone: rgba(148, 163, 184, 0.25);
+  --surface: #ffffff;
+  --ink: #1e293b;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --background: #020617;
+  --foreground: #e2e8f0;
+  --canvas-dot: #334155;
+  --canvas-mask: rgba(2, 6, 23, 0.65);
+  --canvas-mask-stroke: #64748b;
+  --canvas-zone: rgba(100, 116, 139, 0.3);
+  --surface: #0f172a;
+  --ink: #e2e8f0;
+  color-scheme: dark;
 }
 
 @theme inline {

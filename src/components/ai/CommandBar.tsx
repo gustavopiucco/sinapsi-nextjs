@@ -88,7 +88,7 @@ export function CommandBar({ mapId, subject, getContext }: { mapId: string; subj
   return (
     <div className="pointer-events-none absolute inset-x-0 top-[76px] z-30 flex justify-center px-4">
       <div
-        className="pointer-events-auto w-full max-w-2xl overflow-hidden rounded-2xl border border-violet-200 bg-white/95 shadow-2xl shadow-violet-500/10 backdrop-blur"
+        className="pointer-events-auto w-full max-w-2xl overflow-hidden rounded-2xl border border-violet-200 dark:border-violet-800 bg-white/95 dark:bg-slate-900/95 shadow-2xl shadow-violet-500/10 backdrop-blur"
         onDragOver={(e) => {
           if (e.dataTransfer.types.includes("Files")) e.preventDefault();
         }}
@@ -99,13 +99,13 @@ export function CommandBar({ mapId, subject, getContext }: { mapId: string; subj
         }}
       >
         <div className="flex items-start gap-2 p-3">
-          <span className="mt-1.5 text-lg leading-none text-violet-500">✦</span>
+          <span className="mt-1.5 text-lg leading-none text-violet-500 dark:text-violet-400">✦</span>
           <textarea
             ref={ref}
             rows={1}
             value={text}
             placeholder={t("placeholder")}
-            className="max-h-60 min-h-9 flex-1 resize-none bg-transparent py-1.5 text-[15px] text-slate-900 outline-none placeholder:text-slate-400"
+            className="max-h-60 min-h-9 flex-1 resize-none bg-transparent py-1.5 text-[15px] text-slate-900 dark:text-slate-100 outline-none placeholder:text-slate-400 dark:placeholder:text-slate-500"
             onChange={(e) => setText(e.target.value)}
             onPaste={(e) => {
               const files = [...e.clipboardData.files];
@@ -127,7 +127,7 @@ export function CommandBar({ mapId, subject, getContext }: { mapId: string; subj
           <button
             type="button"
             title={t("attach")}
-            className="mt-0.5 rounded-lg px-2 py-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            className="mt-0.5 rounded-lg px-2 py-1.5 text-slate-400 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-300"
             onClick={() => fileRef.current?.click()}
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
@@ -162,7 +162,7 @@ export function CommandBar({ mapId, subject, getContext }: { mapId: string; subj
             {images.map((img, i) => (
               <div key={i} className="group relative">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={img.url} alt="" className="h-16 w-16 rounded-lg border border-slate-200 object-cover" />
+                <img src={img.url} alt="" className="h-16 w-16 rounded-lg border border-slate-200 dark:border-slate-700 object-cover" />
                 <button
                   type="button"
                   aria-label={t("removeImage")}
@@ -176,18 +176,18 @@ export function CommandBar({ mapId, subject, getContext }: { mapId: string; subj
           </div>
         )}
 
-        <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 bg-slate-50/80 px-3 py-2">
+        <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/80 px-3 py-2">
           {QUICK_ACTIONS[subject].map((key) => (
             <button
               key={key}
               type="button"
-              className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-600 hover:border-violet-300 hover:text-violet-700"
+              className="rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1 text-xs text-slate-600 dark:text-slate-400 hover:border-violet-300 dark:hover:border-violet-700 hover:text-violet-700 dark:hover:text-violet-300"
               onClick={() => submit(t(`actions.${key}.prompt`))}
             >
               {t(`actions.${key}.label`)}
             </button>
           ))}
-          <span className="ml-auto text-[11px] text-slate-400">{t("hint")}</span>
+          <span className="ml-auto text-[11px] text-slate-400 dark:text-slate-500">{t("hint")}</span>
         </div>
       </div>
     </div>
@@ -199,10 +199,10 @@ export function QuickActions({ mapId, subject, getContext }: { mapId: string; su
   const t = useTranslations("ai");
   const run = useRunAI(mapId, getContext);
   return (
-    <div className="mt-2 w-72 rounded-xl border border-violet-100 bg-white/95 p-3 shadow-lg backdrop-blur">
+    <div className="mt-2 w-72 rounded-xl border border-violet-100 dark:border-violet-900 bg-white/95 dark:bg-slate-900/95 p-3 shadow-lg backdrop-blur">
       <div className="mb-2 flex items-center justify-between">
-        <span className="text-[11px] font-semibold uppercase tracking-wide text-violet-500">✦ {t("title")}</span>
-        <button type="button" className="text-[11px] text-slate-400 hover:text-violet-600" onClick={() => useAI.getState().openBar()}>
+        <span className="text-[11px] font-semibold uppercase tracking-wide text-violet-500 dark:text-violet-400">✦ {t("title")}</span>
+        <button type="button" className="text-[11px] text-slate-400 dark:text-slate-500 hover:text-violet-600 dark:hover:text-violet-400" onClick={() => useAI.getState().openBar()}>
           {t("askMore")} ⌘K
         </button>
       </div>
@@ -211,7 +211,7 @@ export function QuickActions({ mapId, subject, getContext }: { mapId: string; su
           <button
             key={key}
             type="button"
-            className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-600 hover:border-violet-300 hover:text-violet-700"
+            className="rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1 text-xs text-slate-600 dark:text-slate-400 hover:border-violet-300 dark:hover:border-violet-700 hover:text-violet-700 dark:hover:text-violet-300"
             onClick={() => void run(t(`actions.${key}.prompt`))}
           >
             {t(`actions.${key}.label`)}
@@ -237,27 +237,27 @@ export function ReviewBar() {
 
   return (
     <div className="pointer-events-none absolute inset-x-0 bottom-6 z-30 flex justify-center px-4">
-      <div className="pointer-events-auto flex w-full max-w-2xl flex-col gap-2 rounded-2xl border border-violet-200 bg-white/95 p-3 shadow-2xl shadow-violet-500/10 backdrop-blur">
+      <div className="pointer-events-auto flex w-full max-w-2xl flex-col gap-2 rounded-2xl border border-violet-200 dark:border-violet-800 bg-white/95 dark:bg-slate-900/95 p-3 shadow-2xl shadow-violet-500/10 backdrop-blur">
         <div className="flex items-center gap-3">
           {running ? (
-            <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-violet-200 border-t-violet-600" />
+            <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-violet-200 dark:border-violet-800 border-t-violet-600" />
           ) : (
-            <span className="text-lg leading-none text-violet-500">✦</span>
+            <span className="text-lg leading-none text-violet-500 dark:text-violet-400">✦</span>
           )}
-          <span className="text-sm font-medium text-slate-800">{running ? t("working") : changes ? t("reviewTitle") : t("doneTitle")}</span>
+          <span className="text-sm font-medium text-slate-800 dark:text-slate-200">{running ? t("working") : changes ? t("reviewTitle") : t("doneTitle")}</span>
           <span className="flex gap-2 font-mono text-xs">
-            {d.added.size > 0 && <span className="text-emerald-600">+{d.added.size}</span>}
-            {d.changed.size > 0 && <span className="text-amber-600">~{d.changed.size}</span>}
-            {d.removed.size > 0 && <span className="text-red-600">−{d.removed.size}</span>}
+            {d.added.size > 0 && <span className="text-emerald-600 dark:text-emerald-400">+{d.added.size}</span>}
+            {d.changed.size > 0 && <span className="text-amber-600 dark:text-amber-400">~{d.changed.size}</span>}
+            {d.removed.size > 0 && <span className="text-red-600 dark:text-red-400">−{d.removed.size}</span>}
           </span>
           <div className="ml-auto flex gap-1.5">
             {running ? (
-              <button type="button" className="rounded-lg px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-100" onClick={stop}>
+              <button type="button" className="rounded-lg px-3 py-1.5 text-sm text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" onClick={stop}>
                 {t("stop")}
               </button>
             ) : changes ? (
               <>
-                <button type="button" className="rounded-lg px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-100" title="Esc" onClick={discard}>
+                <button type="button" className="rounded-lg px-3 py-1.5 text-sm text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" title="Esc" onClick={discard}>
                   {t("discard")}
                 </button>
                 <button type="button" className="rounded-lg bg-violet-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-violet-700" title="Enter" onClick={accept}>
@@ -272,7 +272,7 @@ export function ReviewBar() {
           </div>
         </div>
         {message && <Markdown text={message} className="max-h-[50vh] overflow-y-auto pr-1" />}
-        {error && <p className="text-sm text-red-600">{t(`errors.${isErrorCode(error) ? error : "unexpected"}`)}</p>}
+        {error && <p className="text-sm text-red-600 dark:text-red-400">{t(`errors.${isErrorCode(error) ? error : "unexpected"}`)}</p>}
       </div>
     </div>
   );

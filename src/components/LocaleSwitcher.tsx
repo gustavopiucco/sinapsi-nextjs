@@ -78,10 +78,10 @@ export default function LocaleSwitcher({ className = "" }: { className?: string 
         aria-controls={listId}
         disabled={pending}
         onClick={() => (open ? setOpen(false) : openMenu())}
-        className={`flex cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-700 hover:bg-slate-50 disabled:opacity-60 ${className}`}
+        className={`flex cursor-pointer items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-2.5 py-2 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-60 ${className}`}
       >
         <Flag locale={locale} />
-        <svg viewBox="0 0 12 12" aria-hidden className={`h-3 w-3 text-slate-400 transition-transform ${open ? "rotate-180" : ""}`}>
+        <svg viewBox="0 0 12 12" aria-hidden className={`h-3 w-3 text-slate-400 dark:text-slate-500 transition-transform ${open ? "rotate-180" : ""}`}>
           <path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
@@ -92,7 +92,7 @@ export default function LocaleSwitcher({ className = "" }: { className?: string 
           role="listbox"
           aria-label={t("language")}
           aria-activedescendant={`${listId}-${routing.locales[active]}`}
-          className="absolute right-0 top-full z-20 mt-1 min-w-full overflow-hidden rounded-lg border border-slate-200 bg-white py-1 shadow-lg"
+          className="absolute right-0 top-full z-20 mt-1 min-w-full overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 py-1 shadow-lg"
         >
           {routing.locales.map((l, i) => (
             <li
@@ -103,8 +103,8 @@ export default function LocaleSwitcher({ className = "" }: { className?: string 
               onPointerEnter={() => setActive(i)}
               onClick={() => choose(l)}
               className={`flex cursor-pointer items-center gap-2 whitespace-nowrap px-3 py-1.5 text-sm ${
-                i === active ? "bg-slate-100" : ""
-              } ${l === locale ? "font-medium text-slate-900" : "text-slate-700"}`}
+                i === active ? "bg-slate-100 dark:bg-slate-800" : ""
+              } ${l === locale ? "font-medium text-slate-900 dark:text-slate-100" : "text-slate-700 dark:text-slate-300"}`}
             >
               <Flag locale={l} />
               <span className="flex-1">{LOCALE_NAMES[l]}</span>

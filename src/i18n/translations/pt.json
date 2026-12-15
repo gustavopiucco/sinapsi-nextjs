@@ -6,6 +6,7 @@
   "common": {
     "loading": "Carregando…",
     "language": "Idioma",
+    "theme": "Tema claro / escuro",
     "loadError": "Não foi possível carregar seus mapas do banco de dados local."
   },
   "defaults": {

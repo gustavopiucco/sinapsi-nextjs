@@ -6,6 +6,7 @@
   "common": {
     "loading": "Caricamento…",
     "language": "Lingua",
+    "theme": "Tema chiaro / scuro",
     "loadError": "Impossibile caricare le mappe dal database locale."
   },
   "defaults": {

@@ -99,16 +99,16 @@ export function ContextMenu({ x, y, entries, onClose }: { x: number; y: number; 
       tabIndex={-1}
       onKeyDown={onKeyDown}
       onContextMenu={(e) => e.preventDefault()}
-      className="nodrag nowheel menu-pop absolute z-40 w-60 select-none rounded-xl border border-slate-200 bg-white/95 p-1 text-sm shadow-xl outline-none backdrop-blur"
+      className="nodrag nowheel menu-pop absolute z-40 w-60 select-none rounded-xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 p-1 text-sm shadow-xl outline-none backdrop-blur"
       style={pos ? { left: pos.left, top: pos.top } : { left: x, top: y, visibility: "hidden" }}
     >
       {entries.map((entry, i) => {
         switch (entry.type) {
           case "sep":
-            return <div key={i} className="mx-2 my-1 h-px bg-slate-100" />;
+            return <div key={i} className="mx-2 my-1 h-px bg-slate-100 dark:bg-slate-800" />;
           case "header":
             return (
-              <div key={i} className="flex items-center gap-2 px-2 pb-1 pt-1.5 text-xs font-medium text-slate-500">
+              <div key={i} className="flex items-center gap-2 px-2 pb-1 pt-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
                 {entry.icon}
                 <span className="truncate">{entry.label}</span>
               </div>
@@ -124,8 +124,8 @@ export function ContextMenu({ x, y, entries, onClose }: { x: number; y: number; 
                     title={tile.title}
                     aria-label={tile.title}
                     onClick={() => run(tile.onSelect)}
-                    className={`flex h-8 w-8 items-center justify-center rounded-lg outline-none hover:bg-slate-100 focus-visible:bg-slate-100 focus-visible:ring-2 focus-visible:ring-sky-300 ${
-                      tile.active ? "bg-slate-100 ring-1 ring-slate-300" : ""
+                    className={`flex h-8 w-8 items-center justify-center rounded-lg outline-none hover:bg-slate-100 dark:hover:bg-slate-800 focus-visible:bg-slate-100 dark:focus-visible:bg-slate-800 focus-visible:ring-2 focus-visible:ring-sky-300 ${
+                      tile.active ? "bg-slate-100 dark:bg-slate-800 ring-1 ring-slate-300 dark:ring-slate-600" : ""
                     }`}
                   >
                     {tile.node}
@@ -136,7 +136,7 @@ export function ContextMenu({ x, y, entries, onClose }: { x: number; y: number; 
           case "chips":
             return (
               <div key={i} className="px-2 pb-1.5 pt-1">
-                <div className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-violet-500">✦ {entry.title}</div>
+                <div className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-violet-500 dark:text-violet-400">✦ {entry.title}</div>
                 <div className="flex flex-wrap gap-1">
                   {entry.items.map((chip) => (
                     <button
@@ -144,7 +144,7 @@ export function ContextMenu({ x, y, entries, onClose }: { x: number; y: number; 
                       type="button"
                       role="menuitem"
                       onClick={() => run(chip.onSelect)}
-                      className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-xs text-slate-600 outline-none hover:border-violet-300 hover:text-violet-700 focus-visible:border-violet-400 focus-visible:text-violet-700"
+                      className="rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-0.5 text-xs text-slate-600 dark:text-slate-400 outline-none hover:border-violet-300 dark:hover:border-violet-700 hover:text-violet-700 dark:hover:text-violet-300 focus-visible:border-violet-400 focus-visible:text-violet-700 dark:focus-visible:text-violet-300"
                     >
                       {chip.label}
                     </button>
@@ -162,12 +162,12 @@ export function ContextMenu({ x, y, entries, onClose }: { x: number; y: number; 
                 disabled={entry.disabled}
                 onClick={() => run(entry.onSelect)}
                 className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left outline-none disabled:opacity-40 ${
-                  entry.danger ? "text-red-600 hover:bg-red-50 focus-visible:bg-red-50" : "text-slate-700 hover:bg-slate-100 focus-visible:bg-slate-100"
+                  entry.danger ? "text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 focus-visible:bg-red-50 dark:focus-visible:bg-red-950/40" : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus-visible:bg-slate-100 dark:focus-visible:bg-slate-800"
                 }`}
               >
-                <span className="flex w-4 shrink-0 justify-center text-slate-400">{entry.checked ? "✓" : entry.icon}</span>
+                <span className="flex w-4 shrink-0 justify-center text-slate-400 dark:text-slate-500">{entry.checked ? "✓" : entry.icon}</span>
                 <span className="flex-1 truncate">{entry.label}</span>
-                {entry.hint && <kbd className="shrink-0 font-sans text-[11px] text-slate-400">{entry.hint}</kbd>}
+                {entry.hint && <kbd className="shrink-0 font-sans text-[11px] text-slate-400 dark:text-slate-500">{entry.hint}</kbd>}
               </button>
             );
         }

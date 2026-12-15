@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useRef, useState } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
+import ThemeToggle from "@/components/ThemeToggle";
 import { getTitle, isMindMap, useMaps, useMapsStatus } from "@/lib/store";
 import {
   instantiateTemplate,
@@ -58,13 +59,13 @@ export default function MapList() {
     <button
       key={id}
       onClick={() => createDiagram(id)}
-      className="flex flex-col items-start rounded-xl border border-slate-200 p-4 text-left transition hover:border-violet-400 hover:bg-violet-50/50"
+      className="flex flex-col items-start rounded-xl border border-slate-200 dark:border-slate-700 p-4 text-left transition hover:border-violet-400 hover:bg-violet-50/50 dark:hover:bg-violet-950/30"
     >
-      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-violet-100 text-violet-600">
+      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-violet-100 dark:bg-violet-950 text-violet-600 dark:text-violet-400">
         <TechIcon name={TEMPLATES[id].icon} className="h-5 w-5" />
       </span>
-      <span className="mt-3 font-semibold text-slate-900">{t(`templates.${id}.name`)}</span>
-      <span className="mt-0.5 text-sm leading-snug text-slate-500">{t(`templates.${id}.desc`)}</span>
+      <span className="mt-3 font-semibold text-slate-900 dark:text-slate-100">{t(`templates.${id}.name`)}</span>
+      <span className="mt-0.5 text-sm leading-snug text-slate-500 dark:text-slate-400">{t(`templates.${id}.desc`)}</span>
     </button>
   );
 
@@ -83,28 +84,29 @@ export default function MapList() {
     <main className="mx-auto w-full max-w-5xl px-6 py-12">
       <header className="mb-10 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
             Sinapsi<span className="text-sky-500">.</span>
           </h1>
-          <p className="mt-1 text-slate-500">{t("tagline")}</p>
+          <p className="mt-1 text-slate-500 dark:text-slate-400">{t("tagline")}</p>
         </div>
         <div className="flex gap-2">
           <LocaleSwitcher />
+          <ThemeToggle />
           <button
             onClick={() => fileRef.current?.click()}
-            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            className="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
           >
             {t("importJson")}
           </button>
           <button
             onClick={() => setChoosing(true)}
-            className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700"
+            className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-300"
           >
             {t.rich("newMap", {
               brand: (chunks) => (
                 <span className="font-semibold">
                   {chunks}
-                  <span className="text-sky-400">.</span>
+                  <span className="text-sky-400 dark:text-sky-600">.</span>
                 </span>
               ),
             })}
@@ -123,19 +125,19 @@ export default function MapList() {
         </div>
       </header>
 
-      {error && <p className="mb-6 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+      {error && <p className="mb-6 rounded-lg bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm text-red-700 dark:text-red-300">{error}</p>}
 
       {status === "error" ? (
-        <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{tCommon("loadError")}</p>
+        <p className="rounded-lg bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm text-red-700 dark:text-red-300">{tCommon("loadError")}</p>
       ) : status !== "ready" ? (
-        <p className="text-slate-400">{tCommon("loading")}</p>
+        <p className="text-slate-400 dark:text-slate-500">{tCommon("loading")}</p>
       ) : list.length === 0 ? (
-        <div className="flex flex-col items-center rounded-2xl border-2 border-dashed border-slate-200 px-6 py-20 text-center">
-          <p className="text-lg font-medium text-slate-700">{t("emptyTitle")}</p>
-          <p className="mt-1 text-slate-500">{t("emptyText")}</p>
+        <div className="flex flex-col items-center rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-700 px-6 py-20 text-center">
+          <p className="text-lg font-medium text-slate-700 dark:text-slate-300">{t("emptyTitle")}</p>
+          <p className="mt-1 text-slate-500 dark:text-slate-400">{t("emptyText")}</p>
           <button
             onClick={() => setChoosing(true)}
-            className="mt-6 rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-slate-700"
+            className="mt-6 rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-300"
           >
             {t("createMap")}
           </button>
@@ -156,7 +158,7 @@ export default function MapList() {
             return (
               <li
                 key={m.id}
-                className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md"
+                className="group flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 shadow-sm transition hover:shadow-md"
               >
                 {renaming === m.id ? (
                   <form
@@ -177,21 +179,21 @@ export default function MapList() {
                     />
                   </form>
                 ) : (
-                  <Link href={`/map/${m.id}`} className="truncate text-lg font-semibold text-slate-900 hover:text-sky-600">
+                  <Link href={`/map/${m.id}`} className="truncate text-lg font-semibold text-slate-900 dark:text-slate-100 hover:text-sky-600 dark:hover:text-sky-400">
                     {title}
                   </Link>
                 )}
-                <p className="mt-1 text-sm text-slate-500">{summary.join(" · ")}</p>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{summary.join(" · ")}</p>
                 <div className="mt-5 flex items-center gap-2 text-sm">
-                  <Link href={`/map/${m.id}`} className="rounded-md bg-slate-100 px-3 py-1.5 font-medium text-slate-800 hover:bg-slate-200">
+                  <Link href={`/map/${m.id}`} className="rounded-md bg-slate-100 dark:bg-slate-800 px-3 py-1.5 font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700">
                     {t("open")}
                   </Link>
-                  <button onClick={() => setRenaming(m.id)} className="rounded-md px-3 py-1.5 text-slate-600 hover:bg-slate-100">
+                  <button onClick={() => setRenaming(m.id)} className="rounded-md px-3 py-1.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
                     {t("rename")}
                   </button>
                   {confirmDelete === m.id ? (
                     <span className="ml-auto flex items-center gap-1">
-                      <span className="text-slate-500">{t("deleteConfirm")}</span>
+                      <span className="text-slate-500 dark:text-slate-400">{t("deleteConfirm")}</span>
                       <button
                         onClick={() => {
                           useMaps.getState().deleteMap(m.id);
@@ -201,14 +203,14 @@ export default function MapList() {
                       >
                         {t("yes")}
                       </button>
-                      <button onClick={() => setConfirmDelete(null)} className="rounded-md px-2 py-1.5 text-slate-500 hover:bg-slate-100">
+                      <button onClick={() => setConfirmDelete(null)} className="rounded-md px-2 py-1.5 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
                         {t("no")}
                       </button>
                     </span>
                   ) : (
                     <button
                       onClick={() => setConfirmDelete(m.id)}
-                      className="ml-auto rounded-md px-3 py-1.5 text-red-600 hover:bg-red-50"
+                      className="ml-auto rounded-md px-3 py-1.5 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40"
                     >
                       {t("delete")}
                     </button>
@@ -222,36 +224,36 @@ export default function MapList() {
 
       {choosing && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 dark:bg-black/60 backdrop-blur-sm"
           onClick={(e) => e.target === e.currentTarget && setChoosing(false)}
           onKeyDown={(e) => e.key === "Escape" && setChoosing(false)}
         >
-          <div role="dialog" aria-modal className="max-h-full w-full max-w-3xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
+          <div role="dialog" aria-modal className="max-h-full w-full max-w-3xl overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-2xl">
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
-                <h2 className="text-xl font-bold text-slate-900">{t("chooserTitle")}</h2>
-                <p className="mt-1 text-sm text-slate-500">{t("chooserHint")}</p>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">{t("chooserTitle")}</h2>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{t("chooserHint")}</p>
               </div>
-              <button autoFocus className="text-slate-400 hover:text-slate-700" aria-label={t("cancel")} onClick={() => setChoosing(false)}>
+              <button autoFocus className="text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300" aria-label={t("cancel")} onClick={() => setChoosing(false)}>
                 ✕
               </button>
             </div>
 
             <button
               onClick={createMap}
-              className="flex w-full items-center gap-4 rounded-xl border border-slate-200 p-4 text-left transition hover:border-sky-400 hover:bg-sky-50/50"
+              className="flex w-full items-center gap-4 rounded-xl border border-slate-200 dark:border-slate-700 p-4 text-left transition hover:border-sky-400 hover:bg-sky-50/50 dark:hover:bg-sky-950/30"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-600">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-400">
                 <TechIcon name="lightbulb" className="h-6 w-6" />
               </span>
               <span>
-                <span className="block font-semibold text-slate-900">{t("mindMap")}</span>
-                <span className="block text-sm text-slate-500">{t("mindMapDesc")}</span>
+                <span className="block font-semibold text-slate-900 dark:text-slate-100">{t("mindMap")}</span>
+                <span className="block text-sm text-slate-500 dark:text-slate-400">{t("mindMapDesc")}</span>
               </span>
             </button>
 
-            <h3 className="mt-6 font-semibold text-slate-900">{t("diagram")}</h3>
-            <p className="mb-3 text-sm text-slate-500">{t("diagramDesc")}</p>
+            <h3 className="mt-6 font-semibold text-slate-900 dark:text-slate-100">{t("diagram")}</h3>
+            <p className="mb-3 text-sm text-slate-500 dark:text-slate-400">{t("diagramDesc")}</p>
             <div className="mb-4 flex flex-wrap gap-1.5" role="tablist">
               {(["all", ...TEMPLATE_CATEGORIES] as const).map((c) => (
                 <button
@@ -260,7 +262,7 @@ export default function MapList() {
                   aria-selected={category === c}
                   onClick={() => setCategory(c)}
                   className={`rounded-full px-3 py-1 text-sm font-medium transition ${
-                    category === c ? "bg-violet-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                    category === c ? "bg-violet-600 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700"
                   }`}
                 >
                   {t(`categories.${c}`)}
@@ -274,7 +276,7 @@ export default function MapList() {
             {(category === "all" ? TEMPLATE_CATEGORIES : [category]).map((c) => (
               <section key={c} className="mb-5 last:mb-0">
                 {category === "all" && (
-                  <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">{t(`categories.${c}`)}</h4>
+                  <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">{t(`categories.${c}`)}</h4>
                 )}
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{templatesIn(c).map(templateCard)}</div>
               </section>

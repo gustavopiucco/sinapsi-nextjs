@@ -6,6 +6,7 @@
   "common": {
     "loading": "Chargement…",
     "language": "Langue",
+    "theme": "Thème clair / sombre",
     "loadError": "Impossible de charger vos cartes depuis la base de données locale."
   },
   "defaults": {

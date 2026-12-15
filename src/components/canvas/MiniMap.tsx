@@ -72,17 +72,16 @@ export function MiniMap({ nodes }: { nodes: MiniMapNode[] }) {
         width={W + 2 * PAD}
         height={H + 2 * PAD}
         viewBox={`${vx} ${vy} ${vw + 2 * pad} ${vh + 2 * pad}`}
-        className="touch-none cursor-grab rounded-lg border border-slate-200 bg-white shadow-sm active:cursor-grabbing"
+        className="touch-none cursor-grab rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm active:cursor-grabbing"
         onPointerDown={onPointerDown}
       >
         {nodes.map((n) => (
-          <rect key={n.id} x={n.x} y={n.y} width={n.w} height={n.h} rx={6} fill={n.color} />
+          <rect key={n.id} x={n.x} y={n.y} width={n.w} height={n.h} rx={6} style={{ fill: n.color }} />
         ))}
         <path
           d={`M${vx - pad},${vy - pad}h${vw + 4 * pad}v${vh + 4 * pad}h${-vw - 4 * pad}z M${view.x},${view.y}h${view.w}v${view.h}h${-view.w}z`}
-          fill="rgba(241, 245, 249, 0.7)"
+          style={{ fill: "var(--canvas-mask)", stroke: "var(--canvas-mask-stroke)" }}
           fillRule="evenodd"
-          stroke="#94a3b8"
           strokeWidth={scale}
         />
       </svg>

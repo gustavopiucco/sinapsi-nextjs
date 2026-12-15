@@ -1,14 +1,15 @@
 "use client";
 
 import { memo, useEffect, useRef, useState, type ReactNode } from "react";
+import { adaptInk } from "@/lib/colors";
 import { shapeDef } from "@/lib/diagram/catalog";
 import type { DiagramShape } from "@/lib/types";
 import { TechIcon } from "./icons";
 
 export type ConnectStart = (sourceId: string, e: React.PointerEvent) => void;
 
-/** `color` at `pct`% over white (or transparent), for tinted backgrounds. */
-export const tint = (color: string, pct: number, base = "white") => `color-mix(in srgb, ${color} ${pct}%, ${base})`;
+/** `color` at `pct`% over the surface (white, or slate in dark mode) or transparent, for tinted backgrounds. */
+export const tint = (color: string, pct: number, base = "var(--surface)") => `color-mix(in srgb, ${color} ${pct}%, ${base})`;
 
 /** Auto-sized text editor used inside shapes and edge labels. */
 export function InlineText({
@@ -82,7 +83,7 @@ function highlight(code: string): ReactNode[] {
   for (const m of code.matchAll(TOKEN)) {
     const i = m.index!;
     if (i > last) out.push(code.slice(last, i));
-    const cls = m[1] ? "text-slate-500 italic" : m[2] ? "text-emerald-300" : m[3] ? "text-amber-300" : "text-sky-300";
+    const cls = m[1] ? "text-slate-500 dark:text-slate-400 italic" : m[2] ? "text-emerald-300" : m[3] ? "text-amber-300" : "text-sky-300";
     out.push(
       <span key={i} className={cls}>
         {m[0]}
@@ -154,7 +155,7 @@ export type ShapeViewProps = {
 function ShapeViewInner(p: ShapeViewProps) {
   const { shape, selected, targeted, editing } = p;
   const def = shapeDef(shape.type);
-  const color = shape.color ?? def.color;
+  const color = adaptInk(shape.color ?? def.color);
   const ring = selected ? "ring-2 ring-sky-500 ring-offset-2" : targeted ? "ring-2 ring-sky-300 ring-offset-2" : "";
   const done = (patch: Partial<DiagramShape> | null) => p.onEditDone(shape.id, patch);
 
@@ -171,7 +172,7 @@ function ShapeViewInner(p: ShapeViewProps) {
         <div className="pointer-events-auto absolute inset-y-0 -left-1 w-3" />
         <div className="pointer-events-auto absolute inset-y-0 -right-1 w-3" />
         <div
-          className="pointer-events-auto absolute -top-3.5 left-4 flex max-w-[calc(100%-2rem)] items-center overflow-hidden gap-1.5 rounded-full border bg-white px-2.5 py-1 shadow-sm"
+          className="pointer-events-auto absolute -top-3.5 left-4 flex max-w-[calc(100%-2rem)] items-center overflow-hidden gap-1.5 rounded-full border bg-white dark:bg-slate-900 px-2.5 py-1 shadow-sm"
           style={{ borderColor: tint(color, 45), color }}
         >
           <TechIcon name={def.icon} className="h-3.5 w-3.5 shrink-0" />
@@ -182,7 +183,7 @@ function ShapeViewInner(p: ShapeViewProps) {
           ) : (
             <span className="shrink-0 text-xs font-semibold">{shape.label}</span>
           )}
-          {shape.detail && !editing && <span className="min-w-0 truncate font-mono text-[10.5px] text-slate-500">{shape.detail}</span>}
+          {shape.detail && !editing && <span className="min-w-0 truncate font-mono text-[10.5px] text-slate-500 dark:text-slate-400">{shape.detail}</span>}
         </div>
         {p.onResizeStart && (
           <span
@@ -201,13 +202,13 @@ function ShapeViewInner(p: ShapeViewProps) {
     return (
       <div className="group relative">
         <div
-          className={`w-52 min-h-24 rounded-md p-3 text-sm leading-snug text-slate-800 shadow-md ${ring}`}
+          className={`w-52 min-h-24 rounded-md p-3 text-sm leading-snug text-slate-800 dark:text-slate-200 shadow-md ${ring}`}
           style={{ background: tint(color, 28), borderTop: `4px solid ${tint(color, 80)}` }}
         >
           {editing ? (
             <InlineText initial={shape.label} multiline placeholder={p.placeholders.note} className="text-sm leading-snug" onDone={(t) => done(t === null ? null : { label: t })} />
           ) : (
-            <div className="whitespace-pre-wrap break-words">{shape.label || <span className="text-slate-400">{p.placeholders.note}</span>}</div>
+            <div className="whitespace-pre-wrap break-words">{shape.label || <span className="text-slate-400 dark:text-slate-500">{p.placeholders.note}</span>}</div>
           )}
         </div>
         <Handles id={shape.id} visible={selected} onConnectStart={p.onConnectStart} title={p.connectTitle} />
@@ -256,18 +257,18 @@ function ShapeViewInner(p: ShapeViewProps) {
 
   return (
     <div className="group relative">
-      <div className={`flex w-32 flex-col items-center rounded-2xl border border-slate-200 bg-white px-2 pb-2.5 pt-3 shadow-sm transition-shadow hover:shadow-md ${ring}`}>
+      <div className={`flex w-32 flex-col items-center rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 pb-2.5 pt-3 shadow-sm transition-shadow hover:shadow-md ${ring}`}>
         <div className="flex h-11 w-11 items-center justify-center rounded-xl" style={{ background: tint(color, 13), color }}>
           <TechIcon name={def.icon} className="h-6 w-6" />
         </div>
-        <div className="mt-2 w-full text-center text-[13px] font-semibold leading-tight text-slate-800">
+        <div className="mt-2 w-full text-center text-[13px] font-semibold leading-tight text-slate-800 dark:text-slate-200">
           {editing ? (
             <InlineText initial={shape.label} className="text-center text-[13px] font-semibold leading-tight" onDone={(t) => done(t === null ? null : { label: t.trim() || p.typeName })} />
           ) : (
             <div className="break-words">{shape.label}</div>
           )}
         </div>
-        {shape.detail && <div className="mt-0.5 w-full break-words text-center font-mono text-[10.5px] leading-tight text-slate-500">{shape.detail}</div>}
+        {shape.detail && <div className="mt-0.5 w-full break-words text-center font-mono text-[10.5px] leading-tight text-slate-500 dark:text-slate-400">{shape.detail}</div>}
       </div>
       <Handles id={shape.id} visible={selected} onConnectStart={p.onConnectStart} title={p.connectTitle} />
     </div>

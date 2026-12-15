@@ -37,7 +37,8 @@ export async function exportPng(viewport: HTMLElement, bounds: Rect, title: stri
   const width = Math.ceil(bounds.w + pad * 2);
   const height = Math.ceil(bounds.h + pad * 2);
   const opts = {
-    backgroundColor: "#f8fafc",
+    // Same backdrop as the canvas in the current theme.
+    backgroundColor: getComputedStyle(document.documentElement).getPropertyValue("--background").trim() || "#f8fafc",
     width,
     height,
     pixelRatio: 2,

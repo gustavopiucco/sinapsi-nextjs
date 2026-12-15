@@ -6,6 +6,7 @@
   "common": {
     "loading": "Loading…",
     "language": "Language",
+    "theme": "Light / dark theme",
     "loadError": "Could not load your maps from the local database."
   },
   "defaults": {

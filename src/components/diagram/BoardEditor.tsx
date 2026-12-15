@@ -12,6 +12,7 @@ import { contains, type Box, type Pt } from "@/lib/diagram/geometry";
 import type { DiagramEdge, DiagramShape } from "@/lib/types";
 import { Link } from "@/i18n/navigation";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
+import ThemeToggle from "@/components/ThemeToggle";
 import { PanZoomPane } from "@/components/canvas/PanZoomPane";
 import { MiniMap } from "@/components/canvas/MiniMap";
 import { ContextMenu, type MenuEntry } from "@/components/canvas/ContextMenu";
@@ -723,7 +724,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     ...Object.values(shapes).map((s) => ({
       id: s.id,
       ...boxes[s.id],
-      color: shapeDef(s.type).kind === "zone" ? "rgba(148,163,184,0.25)" : (s.color ?? shapeDef(s.type).color),
+      color: shapeDef(s.type).kind === "zone" ? "var(--canvas-zone)" : (s.color ?? shapeDef(s.type).color),
     })),
     ...Object.entries(layout).map(([id, b]) => ({ id, x: b.x, y: b.y, w: b.w, h: b.h, color: b.color })),
   ];
@@ -789,10 +790,10 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     onConnectStart(id, { clientX: at.x + r.left, clientY: at.y + r.top, preventDefault() {}, stopPropagation() {} });
   };
   const swatch = (c: string, active: boolean) => (
-    <span className={`h-4 w-4 rounded-full ${active ? "ring-2 ring-slate-400 ring-offset-1" : ""}`} style={{ background: c }} />
+    <span className={`h-4 w-4 rounded-full ${active ? "ring-2 ring-slate-400 dark:ring-slate-500 ring-offset-1" : ""}`} style={{ background: c }} />
   );
   const autoSwatch = (active: boolean) => (
-    <span className={`h-4 w-4 rounded-full border border-dashed border-slate-400 ${active ? "ring-2 ring-slate-400 ring-offset-1" : ""}`} />
+    <span className={`h-4 w-4 rounded-full border border-dashed border-slate-400 dark:border-slate-500 ${active ? "ring-2 ring-slate-400 dark:ring-slate-500 ring-offset-1" : ""}`} />
   );
   const colorTiles = (palette: string[], value: string | undefined, onPick: (c: string | undefined) => void): MenuEntry => ({
     type: "tiles",
@@ -825,7 +826,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         { type: "item", label: tEditor("centerTitle"), onSelect: () => fitView(300) },
         { type: "item", label: tEditor("reorganize"), onSelect: () => useMaps.getState().resetLayout(mapId) },
         { type: "sep" },
-        { type: "item", label: tm("askAI"), icon: <span className="text-violet-500">✦</span>, hint: `${mod}K`, onSelect: () => useAI.getState().openBar() },
+        { type: "item", label: tm("askAI"), icon: <span className="text-violet-500 dark:text-violet-400">✦</span>, hint: `${mod}K`, onSelect: () => useAI.getState().openBar() },
         aiChips("board"),
       ];
     }
@@ -911,7 +912,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
           title: ti(r),
           active: routing === r,
           node: (
-            <svg viewBox="0 0 24 16" className="h-3.5 w-6 text-slate-600" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" aria-hidden>
+            <svg viewBox="0 0 24 16" className="h-3.5 w-6 text-slate-600 dark:text-slate-400" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" aria-hidden>
               <path d={ROUTING_ICONS[r]} />
             </svg>
           ),
@@ -954,15 +955,15 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     );
   };
 
-  const btn = "whitespace-nowrap rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:hover:bg-transparent";
-  const toggle = (on: boolean) => `${btn} ${on ? "bg-slate-100 font-medium text-slate-900" : ""}`;
+  const btn = "whitespace-nowrap rounded-lg px-3 py-1.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:hover:bg-transparent";
+  const toggle = (on: boolean) => `${btn} ${on ? "bg-slate-100 dark:bg-slate-800 font-medium text-slate-900 dark:text-slate-100" : ""}`;
   const empty = Object.keys(shapes).length === 0 && Object.keys(map.nodes).length === 0;
   const anySelected = !!(selection || selectedTopic);
 
   return (
     <ViewportContext value={vp}>
-      <div className={`relative h-screen w-screen overflow-hidden bg-slate-50 ${presenting ? "presenting" : ""} ${presenting && !controlsAwake ? "cursor-none" : ""} ${previewing ? "ai-preview" : ""}`}>
-        <Background gap={24} size={1.2} color="#cbd5e1" />
+      <div className={`relative h-screen w-screen overflow-hidden bg-slate-50 dark:bg-slate-950 ${presenting ? "presenting" : ""} ${presenting && !controlsAwake ? "cursor-none" : ""} ${previewing ? "ai-preview" : ""}`}>
+        <Background gap={24} size={1.2} />
         <div
           ref={surfaceRef}
           className="absolute inset-0"
@@ -1068,7 +1069,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
 
         {presenting ? (
           <div
-            className={`absolute bottom-4 right-4 z-10 flex items-center gap-1 rounded-xl border border-slate-200 bg-white/95 p-1 shadow-sm backdrop-blur transition-opacity duration-300 ${
+            className={`absolute bottom-4 right-4 z-10 flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 p-1 shadow-sm backdrop-blur transition-opacity duration-300 ${
               controlsAwake ? "opacity-100" : "pointer-events-none opacity-0"
             }`}
           >
@@ -1084,9 +1085,9 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         {empty && fitted && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
             <div className="max-w-sm text-center">
-              <TechIcon name="workflow" className="mx-auto h-10 w-10 text-slate-300" />
-              <p className="mt-3 font-medium text-slate-500">{t("emptyTitle")}</p>
-              <p className="mt-1 text-sm text-slate-400">{t("emptyText")}</p>
+              <TechIcon name="workflow" className="mx-auto h-10 w-10 text-slate-300 dark:text-slate-600" />
+              <p className="mt-3 font-medium text-slate-500 dark:text-slate-400">{t("emptyTitle")}</p>
+              <p className="mt-1 text-sm text-slate-400 dark:text-slate-500">{t("emptyText")}</p>
             </div>
           </div>
         )}
@@ -1095,11 +1096,11 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         {showMiniMap && <MiniMap nodes={miniNodes} />}
 
         <Panel position="top-left">
-          <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white/95 p-1 shadow-sm backdrop-blur">
+          <div className="flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 p-1 shadow-sm backdrop-blur">
             <Link href="/" className={btn} title={tEditor("myMaps")}>
               {tEditor("maps")}
             </Link>
-            <div className="mx-1 h-5 w-px bg-slate-200" />
+            <div className="mx-1 h-5 w-px bg-slate-200 dark:bg-slate-700" />
             {renaming ? (
               <input
                 autoFocus
@@ -1116,7 +1117,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
                 }}
               />
             ) : (
-              <button className="max-w-60 truncate rounded-md px-2 py-1 text-sm font-semibold text-slate-900 hover:bg-slate-100" title={t("renameTitle")} onClick={() => setRenaming(true)}>
+              <button className="max-w-60 truncate rounded-md px-2 py-1 text-sm font-semibold text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800" title={t("renameTitle")} onClick={() => setRenaming(true)}>
                 {title}
               </button>
             )}
@@ -1130,14 +1131,14 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         )}
 
         <Panel position="top-center">
-          <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white/95 p-1 shadow-sm backdrop-blur">
+          <div className="flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 p-1 shadow-sm backdrop-blur">
             <button className={toggle(paletteOpen)} title={t("componentsTitle")} onClick={() => setPaletteOpen((v) => !v)}>
               {t("components")}
             </button>
             <button className={toggle(snapOn)} title={t("snapTitle")} onClick={() => setSnapOn((v) => !v)}>
               {t("snap")}
             </button>
-            <div className="mx-1 h-5 w-px bg-slate-200" />
+            <div className="mx-1 h-5 w-px bg-slate-200 dark:bg-slate-700" />
             <button className={btn} disabled={!canUndo || previewing} title={tEditor("undoTitle")} aria-label={tEditor("undo")} onClick={() => stepHistory("undo")}>
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d="M9 14 4 9l5-5" />
@@ -1150,7 +1151,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
                 <path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" />
               </svg>
             </button>
-            <div className="mx-1 h-5 w-px bg-slate-200" />
+            <div className="mx-1 h-5 w-px bg-slate-200 dark:bg-slate-700" />
             <button className={btn} disabled={!anySelected} title={tEditor("deleteTitle")} onClick={deleteSelection}>
               {tEditor("delete")}
             </button>
@@ -1172,13 +1173,13 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
             >
               {t("minimap")}
             </button>
-            <div className="mx-1 h-5 w-px bg-slate-200" />
+            <div className="mx-1 h-5 w-px bg-slate-200 dark:bg-slate-700" />
             <button className={btn} disabled={previewing} title={tEditor("presentTitle")} onClick={startPresenting}>
               {tEditor("present")}
             </button>
-            <div className="mx-1 h-5 w-px bg-slate-200" />
+            <div className="mx-1 h-5 w-px bg-slate-200 dark:bg-slate-700" />
             <button
-              className={`${btn} font-medium text-violet-700 hover:bg-violet-50`}
+              className={`${btn} font-medium text-violet-700 dark:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-950/40`}
               disabled={previewing}
               title={tAI("buttonTitle")}
               onClick={() => (useAI.getState().open ? useAI.getState().closeBar() : useAI.getState().openBar())}
@@ -1189,8 +1190,9 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         </Panel>
 
         <Panel position="top-right">
-          <div className="relative flex items-center gap-1 rounded-xl border border-slate-200 bg-white/95 p-1 shadow-sm backdrop-blur">
+          <div className="relative flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 p-1 shadow-sm backdrop-blur">
             <LocaleSwitcher className="border-0 py-1.5" />
+            <ThemeToggle className={`${btn} h-8`} />
             <button className={btn} onClick={() => setShowHelp((v) => !v)} title={tEditor("shortcutsTitle")}>
               {tEditor("shortcuts")}
             </button>
@@ -1198,12 +1200,12 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
               {tEditor("export")}
             </button>
             {exportOpen && (
-              <div className="absolute right-0 top-full z-20 mt-1 w-40 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-lg">
-                <button className="block w-full px-3 py-2 text-left text-sm hover:bg-slate-100" onClick={doExportPng}>
+              <div className="absolute right-0 top-full z-20 mt-1 w-40 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg">
+                <button className="block w-full px-3 py-2 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-800" onClick={doExportPng}>
                   {tEditor("exportPng")}
                 </button>
                 <button
-                  className="block w-full px-3 py-2 text-left text-sm hover:bg-slate-100"
+                  className="block w-full px-3 py-2 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-800"
                   onClick={() => {
                     exportJson(map, title);
                     setExportOpen(false);
@@ -1218,17 +1220,17 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
 
         {showHelp ? (
           <Panel position="top-right" style={{ top: 68 }}>
-            <div className="w-80 rounded-xl border border-slate-200 bg-white p-4 text-sm shadow-lg">
+            <div className="w-80 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 text-sm shadow-lg">
               <div className="mb-2 flex items-center justify-between">
-                <h2 className="font-semibold text-slate-900">{tShortcuts("heading")}</h2>
-                <button className="text-slate-400 hover:text-slate-700" aria-label={tShortcuts("close")} onClick={() => setShowHelp(false)}>
+                <h2 className="font-semibold text-slate-900 dark:text-slate-100">{tShortcuts("heading")}</h2>
+                <button className="text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300" aria-label={tShortcuts("close")} onClick={() => setShowHelp(false)}>
                   ✕
                 </button>
               </div>
-              <ul className="space-y-1.5 text-slate-600">
+              <ul className="space-y-1.5 text-slate-600 dark:text-slate-400">
                 {SHORTCUTS.map((k) => (
                   <li key={k} className="flex justify-between gap-3">
-                    <kbd className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-700">{tShortcuts(`items.${k}.key`)}</kbd>
+                    <kbd className="shrink-0 rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-xs text-slate-700 dark:text-slate-300">{tShortcuts(`items.${k}.key`)}</kbd>
                     <span className="text-right">{tShortcuts(`items.${k}.action`)}</span>
                   </li>
                 ))}

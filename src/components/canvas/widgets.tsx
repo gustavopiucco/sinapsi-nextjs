@@ -4,7 +4,7 @@ import { useId, type CSSProperties, type ReactNode } from "react";
 import { useViewport, useViewportState } from "./viewport";
 
 /** Dotted grid that follows the pan and zoom. */
-export function Background({ gap = 24, size = 1.2, color = "#cbd5e1" }: { gap?: number; size?: number; color?: string }) {
+export function Background({ gap = 24, size = 1.2, color = "var(--canvas-dot)" }: { gap?: number; size?: number; color?: string }) {
   const id = useId();
   const x = useViewportState((s) => s.x);
   const y = useViewportState((s) => s.y);
@@ -14,7 +14,7 @@ export function Background({ gap = 24, size = 1.2, color = "#cbd5e1" }: { gap?: 
   return (
     <svg className="pointer-events-none absolute inset-0 h-full w-full">
       <pattern id={id} x={x % g} y={y % g} width={g} height={g} patternUnits="userSpaceOnUse">
-        <circle cx={r} cy={r} r={r} fill={color} />
+        <circle cx={r} cy={r} r={r} style={{ fill: color }} />
       </pattern>
       <rect width="100%" height="100%" fill={`url(#${id})`} />
     </svg>
@@ -38,13 +38,13 @@ export function Panel({ position, style, children }: { position: keyof typeof PO
   );
 }
 
-const ctrlBtn = "flex h-8 w-8 items-center justify-center text-slate-700 hover:bg-slate-100";
+const ctrlBtn = "flex h-8 w-8 items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800";
 
 export function Controls({ onFit, labels }: { onFit: () => void; labels: { zoomIn: string; zoomOut: string; fit: string } }) {
   const vp = useViewport();
   return (
     <Panel position="bottom-left">
-      <div className="flex flex-col divide-y divide-slate-200 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+      <div className="flex flex-col divide-y divide-slate-200 dark:divide-slate-700 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm">
         <button className={ctrlBtn} title={labels.zoomIn} aria-label={labels.zoomIn} onClick={() => vp.zoomBy(1.2, undefined, 200)}>
           <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor">
             <path d="M7 2h2v5h5v2H9v5H7V9H2V7h5z" />

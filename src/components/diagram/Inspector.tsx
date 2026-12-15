@@ -9,12 +9,12 @@ import { TechIcon } from "./icons";
 import { DEFAULT_EDGE_COLOR } from "./DiagramEdges";
 
 const input =
-  "w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-sm text-slate-800 outline-none focus:border-sky-400 focus:bg-white";
+  "w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 text-sm text-slate-800 dark:text-slate-200 outline-none focus:border-sky-400 focus:bg-white dark:focus:bg-slate-900";
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-slate-400">{label}</span>
+      <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">{label}</span>
       {children}
     </label>
   );
@@ -22,7 +22,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 
 function Segmented<T extends string>({ value, options, onChange }: { value: T; options: { value: T; label: ReactNode; title: string }[]; onChange: (v: T) => void }) {
   return (
-    <div className="flex rounded-lg bg-slate-100 p-0.5">
+    <div className="flex rounded-lg bg-slate-100 dark:bg-slate-800 p-0.5">
       {options.map((o) => (
         <button
           key={o.value}
@@ -30,7 +30,7 @@ function Segmented<T extends string>({ value, options, onChange }: { value: T; o
           title={o.title}
           onClick={() => onChange(o.value)}
           className={`flex flex-1 items-center justify-center rounded-md px-2 py-1 text-xs ${
-            value === o.value ? "bg-white font-medium text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-800"
+            value === o.value ? "bg-white dark:bg-slate-900 font-medium text-slate-900 dark:text-slate-100 shadow-sm" : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
           }`}
         >
           {o.label}
@@ -61,11 +61,11 @@ function Colors({
           key={c}
           type="button"
           onClick={() => onChange(c)}
-          className={`h-5 w-5 rounded-full ${current === c ? "ring-2 ring-slate-400 ring-offset-1" : ""}`}
+          className={`h-5 w-5 rounded-full ${current === c ? "ring-2 ring-slate-400 dark:ring-slate-500 ring-offset-1" : ""}`}
           style={{ background: c }}
         />
       ))}
-      <button type="button" onClick={() => onChange(undefined)} className={`ml-1 text-xs ${value ? "text-slate-500 hover:text-slate-800" : "font-semibold text-slate-800"}`}>
+      <button type="button" onClick={() => onChange(undefined)} className={`ml-1 text-xs ${value ? "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200" : "font-semibold text-slate-800 dark:text-slate-200"}`}>
         {autoLabel}
       </button>
     </div>
@@ -79,7 +79,7 @@ const svgIcon = (d: string) => (
 );
 
 const Card = ({ children }: { children: ReactNode }) => (
-  <div className="flex max-h-[calc(100vh-7rem)] w-72 flex-col gap-3.5 overflow-y-auto rounded-xl border border-slate-200 bg-white/95 p-4 shadow-lg backdrop-blur">{children}</div>
+  <div className="flex max-h-[calc(100vh-7rem)] w-72 flex-col gap-3.5 overflow-y-auto rounded-xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 p-4 shadow-lg backdrop-blur">{children}</div>
 );
 
 export function ShapeInspector({
@@ -105,7 +105,7 @@ export function ShapeInspector({
         <span className="flex h-8 w-8 items-center justify-center rounded-lg" style={{ color: shape.color ?? def.color, background: `color-mix(in srgb, ${shape.color ?? def.color} 13%, white)` }}>
           <TechIcon name={def.icon} className="h-[18px] w-[18px]" />
         </span>
-        <span className="text-sm font-semibold text-slate-900">{typeName}</span>
+        <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">{typeName}</span>
       </div>
 
       {def.kind === "code" ? (
@@ -164,11 +164,11 @@ export function ShapeInspector({
         <Colors value={shape.color} auto={def.color} onChange={(color) => onChange({ color })} autoLabel={ti("auto")} />
       </Field>
 
-      <div className="flex gap-2 border-t border-slate-100 pt-3">
-        <button type="button" onClick={onDuplicate} className="flex-1 rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100" title="⌘/Ctrl + D">
+      <div className="flex gap-2 border-t border-slate-100 dark:border-slate-800 pt-3">
+        <button type="button" onClick={onDuplicate} className="flex-1 rounded-lg px-3 py-1.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" title="⌘/Ctrl + D">
           {ti("duplicate")}
         </button>
-        <button type="button" onClick={onDelete} className="flex-1 rounded-lg px-3 py-1.5 text-sm text-red-600 hover:bg-red-50" title="Delete">
+        <button type="button" onClick={onDelete} className="flex-1 rounded-lg px-3 py-1.5 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40" title="Delete">
           {ti("delete")}
         </button>
       </div>
@@ -193,8 +193,8 @@ export function EdgeInspector({
   return (
     <Card>
       <div>
-        <div className="text-sm font-semibold text-slate-900">{ti("connection")}</div>
-        <div className="mt-0.5 truncate text-xs text-slate-500">
+        <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">{ti("connection")}</div>
+        <div className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">
           {sourceLabel} → {targetLabel}
         </div>
       </div>
@@ -234,21 +234,21 @@ export function EdgeInspector({
           ]}
         />
       </Field>
-      <label className="flex cursor-pointer items-center justify-between gap-3 text-sm text-slate-700">
+      <label className="flex cursor-pointer items-center justify-between gap-3 text-sm text-slate-700 dark:text-slate-300">
         <span>
           {ti("animated")}
-          <span className="block text-xs text-slate-400">{ti("animatedHint")}</span>
+          <span className="block text-xs text-slate-400 dark:text-slate-500">{ti("animatedHint")}</span>
         </span>
         <input type="checkbox" className="h-4 w-4 accent-sky-500" checked={!!edge.animated} onChange={(e) => onChange({ animated: e.target.checked || undefined })} />
       </label>
       <Field label={ti("color")}>
         <Colors value={edge.color} auto={DEFAULT_EDGE_COLOR} onChange={(color) => onChange({ color })} autoLabel={ti("auto")} />
       </Field>
-      <div className="flex gap-2 border-t border-slate-100 pt-3">
-        <button type="button" onClick={() => onChange({ source: edge.target, target: edge.source })} className="flex-1 rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100">
+      <div className="flex gap-2 border-t border-slate-100 dark:border-slate-800 pt-3">
+        <button type="button" onClick={() => onChange({ source: edge.target, target: edge.source })} className="flex-1 rounded-lg px-3 py-1.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
           {ti("reverse")}
         </button>
-        <button type="button" onClick={onDelete} className="flex-1 rounded-lg px-3 py-1.5 text-sm text-red-600 hover:bg-red-50">
+        <button type="button" onClick={onDelete} className="flex-1 rounded-lg px-3 py-1.5 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40">
           {ti("delete")}
         </button>
       </div>
@@ -282,24 +282,24 @@ export function NodeInspector({
   const ti = useTranslations("diagram.inspector");
   const te = useTranslations("editor");
   const isRoot = !node.parentId;
-  const btn = "flex-1 rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100";
+  const btn = "flex-1 rounded-lg px-3 py-1.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800";
   return (
     <Card>
       <div className="flex items-center gap-2">
         <span className="flex h-8 w-8 items-center justify-center rounded-lg text-white" style={{ background: color }}>
           <TechIcon name={node.icon ?? "lightbulb"} className="h-[18px] w-[18px]" />
         </span>
-        <span className="text-sm font-semibold text-slate-900">{isRoot ? ti("rootTopic") : ti("topic")}</span>
+        <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">{isRoot ? ti("rootTopic") : ti("topic")}</span>
       </div>
       <Field label={ti("text")}>
         <textarea className={`${input} min-h-16 resize-y`} value={node.text} onChange={(e) => onText(e.target.value)} />
       </Field>
       <div className="flex gap-2">
-        <button type="button" className={`${btn} bg-slate-50`} title={te("addChildTitle")} onClick={onAddChild}>
+        <button type="button" className={`${btn} bg-slate-50 dark:bg-slate-800`} title={te("addChildTitle")} onClick={onAddChild}>
           {te("addChild")}
         </button>
         {!isRoot && (
-          <button type="button" className={`${btn} bg-slate-50`} title={te("addSiblingTitle")} onClick={onAddSibling}>
+          <button type="button" className={`${btn} bg-slate-50 dark:bg-slate-800`} title={te("addSiblingTitle")} onClick={onAddSibling}>
             {te("addSibling")}
           </button>
         )}
@@ -312,8 +312,8 @@ export function NodeInspector({
               type="button"
               title={name}
               onClick={() => onIcon(node.icon === name ? undefined : name)}
-              className={`flex h-7 w-7 items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 ${
-                node.icon === name ? "bg-sky-100 text-sky-700" : ""
+              className={`flex h-7 w-7 items-center justify-center rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 ${
+                node.icon === name ? "bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300" : ""
               }`}
             >
               <TechIcon name={name} className="h-4 w-4" />
@@ -321,7 +321,7 @@ export function NodeInspector({
           ))}
         </div>
         {node.icon && (
-          <button type="button" className="mt-1 text-xs text-slate-500 hover:text-slate-800" onClick={() => onIcon(undefined)}>
+          <button type="button" className="mt-1 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200" onClick={() => onIcon(undefined)}>
             {te("noIcon")}
           </button>
         )}
@@ -329,13 +329,13 @@ export function NodeInspector({
       <Field label={ti("color")}>
         <Colors value={node.color} auto={color} onChange={onColor} autoLabel={ti("auto")} palette={isRoot ? ["#1e293b", ...BRANCH_COLORS] : BRANCH_COLORS} />
       </Field>
-      <div className="flex gap-2 border-t border-slate-100 pt-3">
+      <div className="flex gap-2 border-t border-slate-100 dark:border-slate-800 pt-3">
         {node.children.length > 0 && (
           <button type="button" className={btn} onClick={onToggleCollapse}>
             {node.collapsed ? te("expand") : te("collapse")}
           </button>
         )}
-        <button type="button" onClick={onDelete} className="flex-1 rounded-lg px-3 py-1.5 text-sm text-red-600 hover:bg-red-50">
+        <button type="button" onClick={onDelete} className="flex-1 rounded-lg px-3 py-1.5 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40">
           {isRoot ? ti("deleteTree") : ti("delete")}
         </button>
       </div>

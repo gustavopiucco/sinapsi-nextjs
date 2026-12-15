@@ -18,9 +18,9 @@ export default function Editor({ mapId }: { mapId: string }) {
   }
   if (status === "error" || !exists) {
     return (
-      <div className="flex h-screen flex-col items-center justify-center gap-4 text-slate-600">
+      <div className="flex h-screen flex-col items-center justify-center gap-4 text-slate-600 dark:text-slate-400">
         <p>{status === "error" ? tCommon("loadError") : t("notFound")}</p>
-        <Link href="/" className="rounded-lg bg-slate-900 px-4 py-2 text-sm text-white">
+        <Link href="/" className="rounded-lg bg-slate-900 px-4 py-2 text-sm text-white dark:bg-slate-100 dark:text-slate-900">
           {t("backToMaps")}
         </Link>
       </div>

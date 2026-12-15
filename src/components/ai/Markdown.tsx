@@ -11,9 +11,9 @@ function inline(text: string): ReactNode[] {
   return text.split(INLINE).map((part, i) => {
     if (!part) return null;
     if ((part.startsWith("**") && part.endsWith("**")) || (part.startsWith("__") && part.endsWith("__")))
-      return <strong key={i} className="font-semibold text-slate-800">{part.slice(2, -2)}</strong>;
+      return <strong key={i} className="font-semibold text-slate-800 dark:text-slate-200">{part.slice(2, -2)}</strong>;
     if (part.startsWith("`") && part.endsWith("`"))
-      return <code key={i} className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[0.85em] text-slate-700">{part.slice(1, -1)}</code>;
+      return <code key={i} className="rounded bg-slate-100 dark:bg-slate-800 px-1 py-0.5 font-mono text-[0.85em] text-slate-700 dark:text-slate-300">{part.slice(1, -1)}</code>;
     if (part.length > 2 && ((part.startsWith("*") && part.endsWith("*")) || (part.startsWith("_") && part.endsWith("_"))))
       return <em key={i}>{part.slice(1, -1)}</em>;
     return <Fragment key={i}>{part}</Fragment>;
@@ -71,12 +71,12 @@ function parse(src: string): Block[] {
 
 export function Markdown({ text, className = "" }: { text: string; className?: string }) {
   return (
-    <div className={`flex flex-col gap-2 text-sm leading-relaxed text-slate-600 ${className}`}>
+    <div className={`flex flex-col gap-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400 ${className}`}>
       {parse(text).map((b, i) => {
         switch (b.kind) {
           case "h":
             return (
-              <p key={i} className={`font-semibold text-slate-800 ${b.level <= 2 ? "text-[0.95rem]" : ""}`}>
+              <p key={i} className={`font-semibold text-slate-800 dark:text-slate-200 ${b.level <= 2 ? "text-[0.95rem]" : ""}`}>
                 {inline(b.text)}
               </p>
             );

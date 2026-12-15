@@ -113,8 +113,8 @@ export const DiagramEdges = memo(function DiagramEdges({
         return (
           <div
             key={edge.id}
-            className={`nodrag absolute z-[1] -translate-x-1/2 -translate-y-1/2 cursor-pointer whitespace-nowrap rounded-md border bg-white px-1.5 py-0.5 text-[11px] font-medium text-slate-600 shadow-sm ${
-              edge.id === selectedId ? "border-sky-400" : "border-slate-200"
+            className={`nodrag absolute z-[1] -translate-x-1/2 -translate-y-1/2 cursor-pointer whitespace-nowrap rounded-md border bg-white dark:bg-slate-900 px-1.5 py-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-400 shadow-sm ${
+              edge.id === selectedId ? "border-sky-400" : "border-slate-200 dark:border-slate-700"
             }`}
             style={{ left: mid.x, top: mid.y }}
             data-edge-id={edge.id}
