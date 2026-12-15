@@ -197,6 +197,194 @@
       },
       "createdAt": 1797337984153,
       "updatedAt": 1797339324608
+    },
+    "5f0f2cd0-33e2-452f-8d50-13da3634a5fd": {
+      "id": "5f0f2cd0-33e2-452f-8d50-13da3634a5fd",
+      "kind": "diagram",
+      "title": "Financial planning",
+      "rootId": "",
+      "shapes": {
+        "a5df3907-fca5-43db-ae41-f3407758d823": {
+          "id": "a5df3907-fca5-43db-ae41-f3407758d823",
+          "type": "zone",
+          "x": 210,
+          "y": 50,
+          "w": 470,
+          "h": 430,
+          "label": "Treasury",
+          "color": "#059669"
+        },
+        "5e422af3-c950-47c3-a8a9-7c9cfe805944": {
+          "id": "5e422af3-c950-47c3-a8a9-7c9cfe805944",
+          "type": "revenue",
+          "x": 0,
+          "y": 0,
+          "detail": "MRR",
+          "label": "Revenue"
+        },
+        "da9bdce0-2348-4e07-862a-9e1e579856b8": {
+          "id": "da9bdce0-2348-4e07-862a-9e1e579856b8",
+          "type": "invoice",
+          "x": 0,
+          "y": 200,
+          "detail": "net 30",
+          "label": "Invoice"
+        },
+        "97157473-1c12-46d3-8a40-6314b243559f": {
+          "id": "97157473-1c12-46d3-8a40-6314b243559f",
+          "type": "expense",
+          "x": 0,
+          "y": 400,
+          "detail": "OPEX",
+          "label": "Expense"
+        },
+        "5e777f58-2458-4014-b31f-0824444eb520": {
+          "id": "5e777f58-2458-4014-b31f-0824444eb520",
+          "type": "bank",
+          "x": 240,
+          "y": 100,
+          "detail": "operating account",
+          "label": "Bank"
+        },
+        "ffe4ccda-241f-420e-b6a9-72da12d11482": {
+          "id": "ffe4ccda-241f-420e-b6a9-72da12d11482",
+          "type": "cashFlow",
+          "x": 480,
+          "y": 100,
+          "label": "Cash flow"
+        },
+        "4e14a9af-1020-4df6-9d90-a4358ae0550a": {
+          "id": "4e14a9af-1020-4df6-9d90-a4358ae0550a",
+          "type": "currency",
+          "x": 480,
+          "y": 300,
+          "detail": "BRL · USD",
+          "label": "Currency"
+        },
+        "adeef7c0-154f-4223-a682-0566e0f3c7ea": {
+          "id": "adeef7c0-154f-4223-a682-0566e0f3c7ea",
+          "type": "budget",
+          "x": 480,
+          "y": -160,
+          "detail": "2027",
+          "label": "Budget"
+        },
+        "5d85f0d1-9c1f-4536-88c9-8b8dbaf1dce0": {
+          "id": "5d85f0d1-9c1f-4536-88c9-8b8dbaf1dce0",
+          "type": "forecast",
+          "x": 740,
+          "y": -160,
+          "detail": "12m",
+          "label": "Forecast"
+        },
+        "213008f9-45ca-4ade-9ef6-18c9037372e7": {
+          "id": "213008f9-45ca-4ade-9ef6-18c9037372e7",
+          "type": "profit",
+          "x": 740,
+          "y": 100,
+          "detail": "EBITDA",
+          "label": "Profit"
+        },
+        "f4062bea-8d83-44e1-8b32-9579e2620a9f": {
+          "id": "f4062bea-8d83-44e1-8b32-9579e2620a9f",
+          "type": "risk",
+          "x": 740,
+          "y": 300,
+          "detail": "scenarios",
+          "label": "Risk"
+        },
+        "634e77ac-51d1-45e0-95bc-cfcfb9f29a16": {
+          "id": "634e77ac-51d1-45e0-95bc-cfcfb9f29a16",
+          "type": "investment",
+          "x": 980,
+          "y": 0,
+          "detail": "CAPEX",
+          "label": "Investment"
+        },
+        "fde5b1fc-a6f4-4a62-934b-b24d0713d3dc": {
+          "id": "fde5b1fc-a6f4-4a62-934b-b24d0713d3dc",
+          "type": "loan",
+          "x": 980,
+          "y": 220,
+          "detail": "12% p.a.",
+          "label": "Loan / interest"
+        }
+      },
+      "edges": {
+        "6477bd59-efe3-406f-9177-fa86a5419542": {
+          "id": "6477bd59-efe3-406f-9177-fa86a5419542",
+          "source": "5e422af3-c950-47c3-a8a9-7c9cfe805944",
+          "target": "5e777f58-2458-4014-b31f-0824444eb520",
+          "animated": true,
+          "label": "inflow"
+        },
+        "fed716a7-d0cf-4a72-8849-7b4d23bad554": {
+          "id": "fed716a7-d0cf-4a72-8849-7b4d23bad554",
+          "source": "da9bdce0-2348-4e07-862a-9e1e579856b8",
+          "target": "5e777f58-2458-4014-b31f-0824444eb520"
+        },
+        "f9933c69-089e-4010-b69e-4a9e6fea8428": {
+          "id": "f9933c69-089e-4010-b69e-4a9e6fea8428",
+          "source": "5e777f58-2458-4014-b31f-0824444eb520",
+          "target": "97157473-1c12-46d3-8a40-6314b243559f",
+          "animated": true,
+          "label": "outflow"
+        },
+        "66b95be5-05b2-4776-b30e-38bc7b59eeb6": {
+          "id": "66b95be5-05b2-4776-b30e-38bc7b59eeb6",
+          "source": "5e777f58-2458-4014-b31f-0824444eb520",
+          "target": "ffe4ccda-241f-420e-b6a9-72da12d11482"
+        },
+        "4443e8de-6331-4561-afd9-bbb6ee1b194f": {
+          "id": "4443e8de-6331-4561-afd9-bbb6ee1b194f",
+          "source": "adeef7c0-154f-4223-a682-0566e0f3c7ea",
+          "target": "ffe4ccda-241f-420e-b6a9-72da12d11482",
+          "style": "dashed",
+          "label": "target"
+        },
+        "9ab9bb18-9f75-4f83-a6c3-0044324dd66d": {
+          "id": "9ab9bb18-9f75-4f83-a6c3-0044324dd66d",
+          "source": "adeef7c0-154f-4223-a682-0566e0f3c7ea",
+          "target": "5d85f0d1-9c1f-4536-88c9-8b8dbaf1dce0",
+          "style": "dashed",
+          "label": "actual vs. planned"
+        },
+        "c52303e4-3325-4be0-ba5e-3a71dcd25bf7": {
+          "id": "c52303e4-3325-4be0-ba5e-3a71dcd25bf7",
+          "source": "ffe4ccda-241f-420e-b6a9-72da12d11482",
+          "target": "5d85f0d1-9c1f-4536-88c9-8b8dbaf1dce0"
+        },
+        "446fb4e1-a2e4-463f-9d78-b17aaaeae681": {
+          "id": "446fb4e1-a2e4-463f-9d78-b17aaaeae681",
+          "source": "ffe4ccda-241f-420e-b6a9-72da12d11482",
+          "target": "213008f9-45ca-4ade-9ef6-18c9037372e7"
+        },
+        "def21604-2b2d-4c43-af36-03111521e756": {
+          "id": "def21604-2b2d-4c43-af36-03111521e756",
+          "source": "4e14a9af-1020-4df6-9d90-a4358ae0550a",
+          "target": "f4062bea-8d83-44e1-8b32-9579e2620a9f"
+        },
+        "d742e490-61d9-455e-a803-7a2805ba1fcc": {
+          "id": "d742e490-61d9-455e-a803-7a2805ba1fcc",
+          "source": "f4062bea-8d83-44e1-8b32-9579e2620a9f",
+          "target": "213008f9-45ca-4ade-9ef6-18c9037372e7",
+          "style": "dashed"
+        },
+        "9fa03f6a-508d-456b-aeec-db68fb638a47": {
+          "id": "9fa03f6a-508d-456b-aeec-db68fb638a47",
+          "source": "213008f9-45ca-4ade-9ef6-18c9037372e7",
+          "target": "634e77ac-51d1-45e0-95bc-cfcfb9f29a16"
+        },
+        "83131ea4-183e-4830-bfce-622310dad69f": {
+          "id": "83131ea4-183e-4830-bfce-622310dad69f",
+          "source": "fde5b1fc-a6f4-4a62-934b-b24d0713d3dc",
+          "target": "634e77ac-51d1-45e0-95bc-cfcfb9f29a16",
+          "style": "dashed",
+          "label": "funding"
+        }
+      },
+      "createdAt": 1797339567735,
+      "updatedAt": 1797339567735
     }
   },
   "nodes": {
