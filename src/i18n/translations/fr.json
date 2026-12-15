@@ -147,6 +147,8 @@
       "arrows": { "key": "Flèches", "action": "Naviguer entre les sujets" },
       "connect": { "key": "Points bleus", "action": "Relier sujets et composants" },
       "duplicate": { "key": "⌘/Ctrl + D", "action": "Dupliquer le composant" },
+      "copyPaste": { "key": "⌘/Ctrl + C / V", "action": "Copier / coller un composant" },
+      "rightClick": { "key": "Clic droit", "action": "Menu rapide (Maj : menu du navigateur)" },
       "esc": { "key": "Échap", "action": "Annuler / désélectionner" },
       "drag": { "key": "Glisser le fond", "action": "Déplacer le canevas" },
       "zoom": { "key": "Molette de la souris", "action": "Zoom" }
@@ -170,6 +172,20 @@
       "note": "Écrivez une note…",
       "code": "// votre code ici",
       "codeFile": "exemple.ts"
+    },
+    "menu": {
+      "addComponent": "Ajouter un composant…",
+      "doubleClick": "Double-clic",
+      "paste": "Coller ici",
+      "copy": "Copier",
+      "edit": "Modifier le texte",
+      "editLabel": "Modifier le libellé",
+      "connect": "Relier à…",
+      "changeType": "Changer de type…",
+      "addChild": "Ajouter un enfant",
+      "addSibling": "Ajouter un frère",
+      "space": "Espace",
+      "askAI": "Demander à l'IA…"
     },
     "inspector": {
       "label": "Libellé",

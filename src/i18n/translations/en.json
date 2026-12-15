@@ -147,6 +147,8 @@
       "arrows": { "key": "Arrows", "action": "Move between topics" },
       "connect": { "key": "Blue dots", "action": "Connect topics and components" },
       "duplicate": { "key": "⌘/Ctrl + D", "action": "Duplicate component" },
+      "copyPaste": { "key": "⌘/Ctrl + C / V", "action": "Copy / paste component" },
+      "rightClick": { "key": "Right-click", "action": "Quick menu (Shift: browser menu)" },
       "esc": { "key": "Esc", "action": "Cancel / deselect" },
       "drag": { "key": "Drag background", "action": "Pan the canvas" },
       "zoom": { "key": "Scroll", "action": "Zoom" }
@@ -170,6 +172,20 @@
       "note": "Write a note…",
       "code": "// your code here",
       "codeFile": "example.ts"
+    },
+    "menu": {
+      "addComponent": "Add component…",
+      "doubleClick": "Double-click",
+      "paste": "Paste here",
+      "copy": "Copy",
+      "edit": "Edit text",
+      "editLabel": "Edit label",
+      "connect": "Connect to…",
+      "changeType": "Change type…",
+      "addChild": "Add child",
+      "addSibling": "Add sibling",
+      "space": "Space",
+      "askAI": "Ask AI…"
     },
     "inspector": {
       "label": "Label",

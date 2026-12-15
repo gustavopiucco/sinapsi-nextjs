@@ -1,18 +1,20 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { create, useStore } from "zustand";
 import { getTitle, useEditor, useMaps } from "@/lib/store";
 import { exportJson, exportPng } from "@/lib/export";
 import { computeLayout, navigateTree, treeRoots } from "@/lib/layout";
-import { isShapeType, shapeDef, ZONE_SIZE, type ShapeType } from "@/lib/diagram/catalog";
+import { DIAGRAM_COLORS, isShapeType, shapeDef, ZONE_SIZE, type ShapeType } from "@/lib/diagram/catalog";
+import { BRANCH_COLORS } from "@/lib/colors";
 import { contains, type Box, type Pt } from "@/lib/diagram/geometry";
 import type { DiagramEdge, DiagramShape } from "@/lib/types";
 import { Link } from "@/i18n/navigation";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
 import { PanZoomPane } from "@/components/canvas/PanZoomPane";
 import { MiniMap } from "@/components/canvas/MiniMap";
+import { ContextMenu, type MenuEntry } from "@/components/canvas/ContextMenu";
 import { Background, Controls, Panel } from "@/components/canvas/widgets";
 import { NodeFrame, useMeasuredSizes } from "@/components/canvas/NodeFrame";
 import { boundsOf, createViewport, ViewportContext } from "@/components/canvas/viewport";
@@ -25,7 +27,8 @@ import { EdgeInspector, NodeInspector, ShapeInspector } from "./Inspector";
 import { TechIcon } from "./icons";
 import { useAI } from "@/lib/ai/client";
 import { beginStep, endStep, loadHistory, redo, undo, useCanRedo, useCanUndo } from "@/lib/history";
-import { CommandBar, QuickActions, ReviewBar, type AIContext, type AISubject } from "@/components/ai/CommandBar";
+import { CommandBar, QUICK_ACTIONS, QuickActions, ReviewBar, type AIContext, type AISubject } from "@/components/ai/CommandBar";
+import { DEFAULT_EDGE_COLOR } from "./DiagramEdges";
 
 const FIT = { padding: 0.25, maxZoom: 1 };
 const GRID = 12;
@@ -33,7 +36,7 @@ const snap = (v: number) => Math.round(v / GRID) * GRID;
 
 const MINIMAP_KEY = "sinapsi:minimap";
 
-const SHORTCUTS = ["undo", "redo", "tab", "enter", "shiftEnter", "f2", "doubleClick", "delete", "space", "arrows", "connect", "duplicate", "esc", "drag", "zoom"] as const;
+const SHORTCUTS = ["undo", "redo", "tab", "enter", "shiftEnter", "f2", "doubleClick", "delete", "space", "arrows", "connect", "duplicate", "copyPaste", "rightClick", "esc", "drag", "zoom"] as const;
 
 /** Size used before an element has been measured. */
 function estimate(type: string, shape?: Pick<DiagramShape, "w" | "h">): { w: number; h: number } {
@@ -84,6 +87,17 @@ const editElement = (sel: Selection) => {
 };
 const clearSelection = () => selectElement(null);
 
+/** Element copied with ⌘C / the context menu (shared by every board, kept for the session). */
+let clipboard: Omit<DiagramShape, "id"> | null = null;
+
+/** What a right click landed on. */
+type MenuTarget = { kind: "canvas" } | { kind: "shape" | "topic" | "edge"; id: string };
+
+/** Quick-create buttons at the top of the canvas menu. */
+const QUICK_CREATE: ShapeType[] = ["mindmap", "note", "text", "zone", "code"];
+
+const ROUTING_ICONS = { curved: "M2 13C10 13 14 3 22 3", straight: "M2 13 22 3", orthogonal: "M2 13h10V3h10" } as const;
+
 /**
  * The board: mind map trees and diagram elements (components, zones, notes, code) on one canvas,
  * with free connections between any of them.
@@ -114,13 +128,22 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const [controlsAwake, setControlsAwake] = useState(true);
   const [renaming, setRenaming] = useState(false);
   const [connect, setConnect] = useState<{ source: string; to: Pt; target: string | null } | null>(null);
-  const [quickAdd, setQuickAdd] = useState<{ screen: Pt; world: Pt; source: string | null } | null>(null);
+  /** Element picker at a point: creates an element (connected to `source`), or changes the type of `retype`. */
+  const [quickAdd, setQuickAdd] = useState<{ screen: Pt; world: Pt; source: string | null; retype?: string } | null>(null);
+  /** Open context menu: where, and its entries (built when it opens). */
+  const [menu, setMenu] = useState<{ screen: Pt; entries: MenuEntry[] } | null>(null);
+  const closeMenu = useCallback(() => setMenu(null), []);
+  /** Last pointer position over the board (client px), where ⌘V pastes. */
+  const lastPointer = useRef<Pt | null>(null);
+  const locale = useLocale();
   /** Routing/style of the last edited connection, reused for new ones. */
   const [edgeDefaults, setEdgeDefaults] = useState<Partial<DiagramEdge>>({});
   const t = useTranslations("diagram");
   const tEditor = useTranslations("editor");
   const tShortcuts = useTranslations("shortcuts");
   const tAI = useTranslations("ai");
+  const tm = useTranslations("diagram.menu");
+  const ti = useTranslations("diagram.inspector");
   const tDefaults = useTranslations("defaults");
   const newTopic = tDefaults("newTopic");
 
@@ -325,6 +348,28 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     [mapId],
   );
 
+  const copyShape = useCallback(
+    (id: string) => {
+      const s = useMaps.getState().maps[mapId]?.shapes?.[id];
+      if (!s) return;
+      const copy: Partial<DiagramShape> = { ...s };
+      delete copy.id;
+      clipboard = copy as Omit<DiagramShape, "id">;
+    },
+    [mapId],
+  );
+  /** Pastes the copied element centered on `at` (world), or next to where it was copied from. */
+  const pasteShape = useCallback(
+    (at?: Pt) => {
+      if (!clipboard) return;
+      const size = estimate(clipboard.type, clipboard);
+      const pos = at ? { x: snap(at.x - size.w / 2), y: snap(at.y - size.h / 2) } : { x: clipboard.x + 24, y: clipboard.y + 24 };
+      const nid = useMaps.getState().addShape(mapId, { ...clipboard, ...pos });
+      if (nid) selectElement({ kind: "shape", id: nid });
+    },
+    [mapId],
+  );
+
   /** Deletes a topic (a root takes its whole tree, after confirmation if it has topics). */
   const deleteTopic = useCallback(
     (id: string, confirmTree: boolean) => {
@@ -456,7 +501,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
 
   // ---- Drawing connections (from shapes or topics, to shapes or topics) ----
   const onConnectStart = useCallback(
-    (source: string, e: React.PointerEvent) => {
+    (source: string, e: Pick<React.PointerEvent, "clientX" | "clientY" | "preventDefault" | "stopPropagation">) => {
       e.preventDefault();
       e.stopPropagation();
       if (useMaps.getState().maps[mapId]?.nodes[source]) selectTopic(source);
@@ -568,6 +613,17 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         else ai.openBar();
         return;
       }
+      if (mod && e.key.toLowerCase() === "v" && clipboard) {
+        e.preventDefault();
+        const p = lastPointer.current;
+        pasteShape(p ? toWorld(p.x, p.y) : undefined);
+        return;
+      }
+      if (mod && e.key.toLowerCase() === "c" && ui.selection?.kind === "shape" && !window.getSelection()?.toString()) {
+        e.preventDefault();
+        copyShape(ui.selection.id);
+        return;
+      }
       if (e.key === "?") {
         setShowHelp((v) => !v);
         return;
@@ -643,7 +699,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [mapId, newTopic, deleteSelection, deleteTopic, duplicate, stopPresenting, toggleFullscreen, stepHistory]);
+  }, [mapId, newTopic, deleteSelection, deleteTopic, duplicate, copyShape, pasteShape, toWorld, stopPresenting, toggleFullscreen, stepHistory]);
 
   if (!map) return null;
   const title = getTitle(map, tDefaults("untitled"));
@@ -679,6 +735,204 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     clearSelection();
     // Zone headers stick out above their box.
     await exportPng(viewportRef.current, { ...bounds, y: bounds.y - 16, h: bounds.h + 16 }, title);
+  };
+
+  /** Updates a connection and remembers its look for the next ones. */
+  const changeEdge = (id: string, patch: Partial<DiagramEdge>) => {
+    useMaps.getState().updateEdge(mapId, id, patch);
+    const remembered: Partial<DiagramEdge> = {};
+    if (patch.routing) remembered.routing = patch.routing;
+    if (patch.style) remembered.style = patch.style;
+    if (patch.arrow) remembered.arrow = patch.arrow;
+    if ("animated" in patch) remembered.animated = patch.animated || undefined;
+    if (Object.keys(remembered).length) setEdgeDefaults((d) => ({ ...d, ...remembered }));
+  };
+
+  // ---- Context menu ----
+  const openMenu = (e: React.MouseEvent) => {
+    const target = e.target as HTMLElement;
+    // Shift + right click, text fields and menus keep the browser's own menu.
+    if (e.shiftKey || target.closest("input, textarea, [contenteditable='true'], [role='menu']")) return;
+    e.preventDefault();
+    if (locked) return;
+    setQuickAdd(null);
+    const edgeId = target.closest<HTMLElement>("[data-edge-id]")?.dataset.edgeId;
+    const nodeId = target.closest<HTMLElement>("[data-node-id]")?.dataset.nodeId;
+    let menuTarget: MenuTarget = { kind: "canvas" };
+    if (edgeId && map.edges?.[edgeId]) {
+      menuTarget = { kind: "edge", id: edgeId };
+      selectElement({ kind: "edge", id: edgeId });
+    } else if (nodeId && map.nodes[nodeId]) {
+      menuTarget = { kind: "topic", id: nodeId };
+      selectTopic(nodeId);
+    } else if (nodeId && shapes[nodeId]) {
+      menuTarget = { kind: "shape", id: nodeId };
+      selectElement({ kind: "shape", id: nodeId });
+    } else clearSelection();
+    useEditor.getState().stopEdit();
+    useBoardUI.getState().edit(null);
+    const screen = toLocal(e.clientX, e.clientY);
+    setMenu({ screen, entries: menuEntries(menuTarget, screen, toWorld(e.clientX, e.clientY)) });
+  };
+
+  const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
+  const mod = isMac ? "⌘" : "Ctrl+";
+  const runAI = (prompt: string) => void useAI.getState().run(mapId, { ...aiContext(), prompt, images: [], locale });
+  const aiChips = (subject: AISubject): MenuEntry => ({
+    type: "chips",
+    title: tAI("title"),
+    items: QUICK_ACTIONS[subject].map((key) => ({ key, label: tAI(`actions.${key}.label`), onSelect: () => runAI(tAI(`actions.${key}.prompt`)) })),
+  });
+  /** Starts drawing a connection from `id` that follows the mouse until the next click. */
+  const connectFrom = (id: string, at: Pt) => {
+    const r = surfaceRef.current!.getBoundingClientRect();
+    onConnectStart(id, { clientX: at.x + r.left, clientY: at.y + r.top, preventDefault() {}, stopPropagation() {} });
+  };
+  const swatch = (c: string, active: boolean) => (
+    <span className={`h-4 w-4 rounded-full ${active ? "ring-2 ring-slate-400 ring-offset-1" : ""}`} style={{ background: c }} />
+  );
+  const autoSwatch = (active: boolean) => (
+    <span className={`h-4 w-4 rounded-full border border-dashed border-slate-400 ${active ? "ring-2 ring-slate-400 ring-offset-1" : ""}`} />
+  );
+  const colorTiles = (palette: string[], value: string | undefined, onPick: (c: string | undefined) => void): MenuEntry => ({
+    type: "tiles",
+    items: [
+      ...palette.map((c) => ({ key: c, title: c, node: swatch(c, value === c), onSelect: () => onPick(c) })),
+      { key: "auto", title: tEditor("autoColorTitle"), node: autoSwatch(!value), onSelect: () => onPick(undefined) },
+    ],
+  });
+
+  const menuEntries = (target: MenuTarget, screen: Pt, world: Pt): MenuEntry[] => {
+    if (target.kind === "canvas") {
+      return [
+        {
+          type: "tiles",
+          items: QUICK_CREATE.map((type) => {
+            const def = shapeDef(type);
+            return {
+              key: type,
+              title: typeName(type),
+              node: <TechIcon name={def.icon} className="h-[18px] w-[18px]" style={{ color: def.color }} />,
+              onSelect: () => addShapeAt(type, world),
+            };
+          }),
+        },
+        { type: "item", label: tm("addComponent"), icon: "+", hint: tm("doubleClick"), onSelect: () => setQuickAdd({ screen, world, source: null }) },
+        { type: "item", label: tm("paste"), disabled: !clipboard, hint: `${mod}V`, onSelect: () => pasteShape(world) },
+        { type: "sep" },
+        { type: "item", label: tEditor("undo"), disabled: !canUndo, hint: `${mod}Z`, onSelect: () => stepHistory("undo") },
+        { type: "item", label: tEditor("redo"), disabled: !canRedo, hint: `⇧${mod}Z`, onSelect: () => stepHistory("redo") },
+        { type: "item", label: tEditor("centerTitle"), onSelect: () => fitView(300) },
+        { type: "item", label: tEditor("reorganize"), onSelect: () => useMaps.getState().resetLayout(mapId) },
+        { type: "sep" },
+        { type: "item", label: tm("askAI"), icon: <span className="text-violet-500">✦</span>, hint: `${mod}K`, onSelect: () => useAI.getState().openBar() },
+        aiChips("board"),
+      ];
+    }
+    if (target.kind === "topic") {
+      const node = map.nodes[target.id];
+      if (!node) return [];
+      const wholeTree = !node.parentId && node.children.length > 0;
+      return [
+        { type: "header", label: node.text || newTopic },
+        colorTiles(BRANCH_COLORS, node.color, (c) => useMaps.getState().setColor(mapId, node.id, c)),
+        {
+          type: "item",
+          label: tm("addChild"),
+          icon: "↳",
+          hint: "Tab",
+          onSelect: () => {
+            const id = useMaps.getState().addChild(mapId, node.id, newTopic);
+            if (id) useEditor.getState().startEdit(id);
+          },
+        },
+        ...(node.parentId
+          ? [
+              {
+                type: "item" as const,
+                label: tm("addSibling"),
+                icon: "↓",
+                hint: "Enter",
+                onSelect: () => {
+                  const id = useMaps.getState().addSibling(mapId, node.id, newTopic);
+                  if (id) useEditor.getState().startEdit(id);
+                },
+              },
+            ]
+          : []),
+        { type: "item", label: tm("edit"), icon: "✎", hint: "F2", onSelect: () => useEditor.getState().startEdit(node.id) },
+        ...(node.children.length
+          ? [
+              {
+                type: "item" as const,
+                label: node.collapsed ? tEditor("expand") : tEditor("collapse"),
+                icon: node.collapsed ? "▸" : "▾",
+                hint: tm("space"),
+                onSelect: () => useMaps.getState().toggleCollapse(mapId, node.id),
+              },
+            ]
+          : []),
+        { type: "item", label: tm("connect"), icon: "→", onSelect: () => connectFrom(node.id, screen) },
+        { type: "sep" },
+        aiChips("topic"),
+        { type: "sep" },
+        { type: "item", label: wholeTree ? ti("deleteTree") : tEditor("delete"), danger: true, hint: wholeTree ? undefined : "Del", onSelect: () => deleteTopic(node.id, true) },
+      ];
+    }
+    if (target.kind === "shape") {
+      const s = shapes[target.id];
+      if (!s) return [];
+      const def = shapeDef(s.type);
+      return [
+        { type: "header", label: s.label || typeName(s.type), icon: <TechIcon name={def.icon} className="h-3.5 w-3.5" style={{ color: s.color ?? def.color }} /> },
+        colorTiles(DIAGRAM_COLORS, s.color, (color) => useMaps.getState().updateShape(mapId, s.id, { color })),
+        { type: "item", label: tm("edit"), icon: "✎", hint: "Enter", onSelect: () => editElement({ kind: "shape", id: s.id }) },
+        { type: "item", label: tm("connect"), icon: "→", onSelect: () => connectFrom(s.id, screen) },
+        ...(def.kind === "component" || def.kind === "zone"
+          ? [{ type: "item" as const, label: tm("changeType"), icon: "⇄", onSelect: () => setQuickAdd({ screen, world, source: null, retype: s.id }) }]
+          : []),
+        { type: "item", label: ti("duplicate"), icon: "⧉", hint: `${mod}D`, onSelect: () => duplicate(s.id) },
+        { type: "item", label: tm("copy"), hint: `${mod}C`, onSelect: () => copyShape(s.id) },
+        { type: "sep" },
+        aiChips("shape"),
+        { type: "sep" },
+        { type: "item", label: tEditor("delete"), danger: true, hint: "Del", onSelect: deleteSelection },
+      ];
+    }
+    const edge = map.edges?.[target.id];
+    if (!edge) return [];
+    const routing = edge.routing ?? "curved";
+    return [
+      { type: "header", label: `${labelOf(edge.source)} → ${labelOf(edge.target)}` },
+      {
+        type: "tiles",
+        items: (Object.keys(ROUTING_ICONS) as (keyof typeof ROUTING_ICONS)[]).map((r) => ({
+          key: r,
+          title: ti(r),
+          active: routing === r,
+          node: (
+            <svg viewBox="0 0 24 16" className="h-3.5 w-6 text-slate-600" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" aria-hidden>
+              <path d={ROUTING_ICONS[r]} />
+            </svg>
+          ),
+          onSelect: () => changeEdge(edge.id, { routing: r }),
+        })),
+      },
+      colorTiles(DIAGRAM_COLORS, edge.color === DEFAULT_EDGE_COLOR ? undefined : edge.color, (color) => changeEdge(edge.id, { color })),
+      { type: "item", label: tm("editLabel"), icon: "✎", hint: "Enter", onSelect: () => editElement({ kind: "edge", id: edge.id }) },
+      { type: "item", label: ti("reverse"), icon: "⇆", onSelect: () => changeEdge(edge.id, { source: edge.target, target: edge.source }) },
+      { type: "item", label: ti("animated"), checked: !!edge.animated, onSelect: () => changeEdge(edge.id, { animated: !edge.animated }) },
+      {
+        type: "item",
+        label: ti("dashed"),
+        checked: edge.style === "dashed",
+        onSelect: () => changeEdge(edge.id, { style: edge.style === "dashed" ? "solid" : "dashed" }),
+      },
+      { type: "sep" },
+      aiChips("edge"),
+      { type: "sep" },
+      { type: "item", label: tEditor("delete"), danger: true, hint: "Del", onSelect: deleteSelection },
+    ];
   };
 
   const ghost = (id: string) => (!previewing ? "" : aiDiff.added.has(id) ? "ai-added" : aiDiff.changed.has(id) ? "ai-changed" : "");
@@ -724,6 +978,13 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
             if (!isShapeType(type)) return;
             e.preventDefault();
             addShapeAt(type, toWorld(e.clientX, e.clientY));
+          }}
+          onContextMenu={openMenu}
+          onPointerMove={(e) => {
+            lastPointer.current = { x: e.clientX, y: e.clientY };
+          }}
+          onPointerLeave={() => {
+            lastPointer.current = null;
           }}
           onDoubleClick={(e) => {
             if (locked) return;
@@ -785,12 +1046,24 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
               x={quickAdd.screen.x}
               y={quickAdd.screen.y}
               onClose={() => setQuickAdd(null)}
+              accept={(() => {
+                const kind = quickAdd.retype && shapes[quickAdd.retype] ? shapeDef(shapes[quickAdd.retype].type).kind : null;
+                return kind ? (type: ShapeType) => shapeDef(type).kind === kind : undefined;
+              })()}
               onPick={(type) => {
-                addShapeAt(type, quickAdd.world, quickAdd.source);
+                const old = quickAdd.retype ? shapes[quickAdd.retype] : undefined;
+                if (old) {
+                  // A label still equal to the old type's name follows the new type.
+                  const patch: Partial<DiagramShape> = { type, color: undefined };
+                  if (!old.label || old.label === typeName(old.type)) patch.label = typeName(type);
+                  useMaps.getState().updateShape(mapId, old.id, patch);
+                } else addShapeAt(type, quickAdd.world, quickAdd.source);
                 setQuickAdd(null);
               }}
             />
           )}
+
+          {menu && !locked && <ContextMenu x={menu.screen.x} y={menu.screen.y} entries={menu.entries} onClose={closeMenu} />}
         </div>
 
         {presenting ? (
@@ -999,15 +1272,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
                     edge={selectedEdge}
                     sourceLabel={labelOf(selectedEdge.source)}
                     targetLabel={labelOf(selectedEdge.target)}
-                    onChange={(patch) => {
-                      useMaps.getState().updateEdge(mapId, selectedEdge.id, patch);
-                      const remembered: Partial<DiagramEdge> = {};
-                      if (patch.routing) remembered.routing = patch.routing;
-                      if (patch.style) remembered.style = patch.style;
-                      if (patch.arrow) remembered.arrow = patch.arrow;
-                      if ("animated" in patch) remembered.animated = patch.animated || undefined;
-                      if (Object.keys(remembered).length) setEdgeDefaults((d) => ({ ...d, ...remembered }));
-                    }}
+                    onChange={(patch) => changeEdge(selectedEdge.id, patch)}
                     onDelete={deleteSelection}
                   />
                 )

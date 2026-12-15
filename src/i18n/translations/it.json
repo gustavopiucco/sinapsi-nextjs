@@ -147,6 +147,8 @@
       "arrows": { "key": "Frecce", "action": "Spostati tra gli argomenti" },
       "connect": { "key": "Punti blu", "action": "Collegare argomenti e componenti" },
       "duplicate": { "key": "⌘/Ctrl + D", "action": "Duplica componente" },
+      "copyPaste": { "key": "⌘/Ctrl + C / V", "action": "Copia / incolla componente" },
+      "rightClick": { "key": "Clic destro", "action": "Menu rapido (Shift: menu del browser)" },
       "esc": { "key": "Esc", "action": "Annulla / deseleziona" },
       "drag": { "key": "Trascina lo sfondo", "action": "Sposta il canvas" },
       "zoom": { "key": "Rotella del mouse", "action": "Zoom" }
@@ -170,6 +172,20 @@
       "note": "Scrivi una nota…",
       "code": "// il tuo codice qui",
       "codeFile": "esempio.ts"
+    },
+    "menu": {
+      "addComponent": "Aggiungi componente…",
+      "doubleClick": "Doppio clic",
+      "paste": "Incolla qui",
+      "copy": "Copia",
+      "edit": "Modifica testo",
+      "editLabel": "Modifica etichetta",
+      "connect": "Collega a…",
+      "changeType": "Cambia tipo…",
+      "addChild": "Aggiungi figlio",
+      "addSibling": "Aggiungi fratello",
+      "space": "Spazio",
+      "askAI": "Chiedi all'IA…"
     },
     "inspector": {
       "label": "Etichetta",

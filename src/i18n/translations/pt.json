@@ -147,6 +147,8 @@
       "arrows": { "key": "Setas", "action": "Navegar entre tópicos" },
       "connect": { "key": "Pontos azuis", "action": "Conectar tópicos e componentes" },
       "duplicate": { "key": "⌘/Ctrl + D", "action": "Duplicar componente" },
+      "copyPaste": { "key": "⌘/Ctrl + C / V", "action": "Copiar / colar componente" },
+      "rightClick": { "key": "Clique direito", "action": "Menu rápido (Shift: menu do navegador)" },
       "esc": { "key": "Esc", "action": "Cancelar / desmarcar" },
       "drag": { "key": "Arrastar fundo", "action": "Mover o canvas" },
       "zoom": { "key": "Roda do mouse", "action": "Zoom" }
@@ -170,6 +172,20 @@
       "note": "Escreva uma nota…",
       "code": "// seu código aqui",
       "codeFile": "exemplo.ts"
+    },
+    "menu": {
+      "addComponent": "Adicionar componente…",
+      "doubleClick": "2× clique",
+      "paste": "Colar aqui",
+      "copy": "Copiar",
+      "edit": "Editar texto",
+      "editLabel": "Editar rótulo",
+      "connect": "Conectar a…",
+      "changeType": "Trocar tipo…",
+      "addChild": "Adicionar filho",
+      "addSibling": "Adicionar irmão",
+      "space": "Espaço",
+      "askAI": "Pedir à IA…"
     },
     "inspector": {
       "label": "Nome",

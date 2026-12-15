@@ -15,13 +15,13 @@ const normalize = (s: string) =>
     .toLowerCase();
 
 /** Categories and their shapes whose (translated or raw) name matches `query`. */
-function useFiltered(query: string, exclude: CategoryId[] = []) {
+function useFiltered(query: string, exclude: CategoryId[] = [], accept?: (type: ShapeType) => boolean) {
   const t = useTranslations("diagram");
   const q = normalize(query.trim());
   return CATEGORY_IDS.filter((c) => !exclude.includes(c))
     .map((cat) => ({
       cat,
-      items: shapeIdsOf(cat).filter((id) => !q || normalize(`${t(`shapes.${id}`)} ${id}`).includes(q)),
+      items: shapeIdsOf(cat).filter((id) => (!accept || accept(id)) && (!q || normalize(`${t(`shapes.${id}`)} ${id}`).includes(q))),
     }))
     .filter((g) => g.items.length);
 }
@@ -83,11 +83,26 @@ export function Palette({ onPick }: { onPick: (type: ShapeType) => void }) {
   );
 }
 
-/** Small searchable picker shown where a new connection was dropped on empty canvas (or on double click). */
-export function QuickAdd({ x, y, onPick, onClose }: { x: number; y: number; onPick: (type: ShapeType) => void; onClose: () => void }) {
+/**
+ * Small searchable picker shown where a new connection was dropped on empty canvas (or on double click).
+ * `accept` limits the types offered (e.g. when changing an element's type).
+ */
+export function QuickAdd({
+  x,
+  y,
+  onPick,
+  onClose,
+  accept,
+}: {
+  x: number;
+  y: number;
+  onPick: (type: ShapeType) => void;
+  onClose: () => void;
+  accept?: (type: ShapeType) => boolean;
+}) {
   const t = useTranslations("diagram");
   const [query, setQuery] = useState("");
-  const groups = useFiltered(query);
+  const groups = useFiltered(query, [], accept);
   const ref = useRef<HTMLDivElement>(null);
   const first = groups[0]?.items[0];
 

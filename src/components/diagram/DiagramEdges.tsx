@@ -96,6 +96,7 @@ export const DiagramEdges = memo(function DiagramEdges({
                 strokeWidth={14}
                 className="nodrag cursor-pointer"
                 style={{ pointerEvents: "stroke" }}
+                data-edge-id={edge.id}
                 onPointerDown={() => onSelect(edge.id)}
                 onDoubleClick={() => onEdit(edge.id)}
               />
@@ -116,6 +117,7 @@ export const DiagramEdges = memo(function DiagramEdges({
               edge.id === selectedId ? "border-sky-400" : "border-slate-200"
             }`}
             style={{ left: mid.x, top: mid.y }}
+            data-edge-id={edge.id}
             onPointerDown={() => onSelect(edge.id)}
             onDoubleClick={() => onEdit(edge.id)}
           >

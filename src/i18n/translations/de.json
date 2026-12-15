@@ -147,6 +147,8 @@
       "arrows": { "key": "Pfeiltasten", "action": "Zwischen Themen wechseln" },
       "connect": { "key": "Blaue Punkte", "action": "Themen und Komponenten verbinden" },
       "duplicate": { "key": "⌘/Ctrl + D", "action": "Komponente duplizieren" },
+      "copyPaste": { "key": "⌘/Strg + C / V", "action": "Komponente kopieren / einfügen" },
+      "rightClick": { "key": "Rechtsklick", "action": "Schnellmenü (Shift: Browsermenü)" },
       "esc": { "key": "Esc", "action": "Abbrechen / Auswahl aufheben" },
       "drag": { "key": "Hintergrund ziehen", "action": "Canvas verschieben" },
       "zoom": { "key": "Mausrad", "action": "Zoom" }
@@ -170,6 +172,20 @@
       "note": "Notiz schreiben…",
       "code": "// dein Code hier",
       "codeFile": "beispiel.ts"
+    },
+    "menu": {
+      "addComponent": "Komponente hinzufügen…",
+      "doubleClick": "Doppelklick",
+      "paste": "Hier einfügen",
+      "copy": "Kopieren",
+      "edit": "Text bearbeiten",
+      "editLabel": "Beschriftung bearbeiten",
+      "connect": "Verbinden mit…",
+      "changeType": "Typ ändern…",
+      "addChild": "Unterthema hinzufügen",
+      "addSibling": "Nebenthema hinzufügen",
+      "space": "Leertaste",
+      "askAI": "KI fragen…"
     },
     "inspector": {
       "label": "Bezeichnung",

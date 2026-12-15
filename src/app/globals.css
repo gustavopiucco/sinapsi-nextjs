@@ -79,3 +79,15 @@ body {
     animation: none;
   }
 }
+
+/* Context menu: quick pop-in. */
+@keyframes menu-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+.menu-pop {
+  animation: menu-pop 90ms ease-out;
+  transform-origin: top left;
+}
