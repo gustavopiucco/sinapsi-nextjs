@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useAI } from "@/lib/ai/client";
+import { Markdown } from "./Markdown";
 import type { AIImage, AIRequest } from "@/lib/ai/protocol";
 
 /** What the board tells the AI besides the prompt. */
@@ -270,7 +271,7 @@ export function ReviewBar() {
             )}
           </div>
         </div>
-        {message && <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-600">{message}</p>}
+        {message && <Markdown text={message} className="max-h-[50vh] overflow-y-auto pr-1" />}
         {error && <p className="text-sm text-red-600">{t(`errors.${isErrorCode(error) ? error : "unexpected"}`)}</p>}
       </div>
     </div>
