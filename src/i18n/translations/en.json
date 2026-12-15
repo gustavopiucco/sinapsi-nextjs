@@ -117,6 +117,7 @@
     "export": "Export ▾",
     "exportPng": "Image (PNG)",
     "exportJson": "File (JSON)",
+    "print": "Print",
     "expand": "Expand",
     "collapse": "Collapse",
     "icon": "Icon",

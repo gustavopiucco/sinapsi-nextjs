@@ -29,8 +29,8 @@ export function exportJson(map: MindMap, title: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-/** Renders the world-space content of `viewport` inside `bounds` to a PNG and downloads it. */
-export async function exportPng(viewport: HTMLElement, bounds: Rect, title: string) {
+/** Renders the world-space content of `viewport` inside `bounds` to a PNG data URL. */
+async function renderPng(viewport: HTMLElement, bounds: Rect) {
   // Let the caller's state changes (e.g. clearing the selection) reach the DOM first.
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   const pad = 80;
@@ -49,8 +49,58 @@ export async function exportPng(viewport: HTMLElement, bounds: Rect, title: stri
     },
   };
   try {
-    download(`${slugify(title)}.png`, await toPng(viewport, opts));
+    return { url: await toPng(viewport, opts), width, height };
   } catch {
-    download(`${slugify(title)}.png`, await toPng(viewport, { ...opts, skipFonts: true }));
+    return { url: await toPng(viewport, { ...opts, skipFonts: true }), width, height };
   }
+}
+
+/** Renders the world-space content of `viewport` inside `bounds` to a PNG and downloads it. */
+export async function exportPng(viewport: HTMLElement, bounds: Rect, title: string) {
+  download(`${slugify(title)}.png`, (await renderPng(viewport, bounds)).url);
+}
+
+/**
+ * Renders the content in the light theme (ink-friendly), fits it on one page and opens the
+ * browser's print dialog for it.
+ */
+export async function printDiagram(viewport: HTMLElement, bounds: Rect, title: string) {
+  const root = document.documentElement;
+  const theme = root.getAttribute("data-theme");
+  root.setAttribute("data-theme", "light");
+  let image: Awaited<ReturnType<typeof renderPng>>;
+  try {
+    image = await renderPng(viewport, bounds);
+  } finally {
+    if (theme) root.setAttribute("data-theme", theme);
+    else root.removeAttribute("data-theme");
+  }
+
+  const iframe = document.createElement("iframe");
+  iframe.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden";
+  document.body.appendChild(iframe);
+  const doc = iframe.contentDocument;
+  const win = iframe.contentWindow;
+  if (!doc || !win) return iframe.remove();
+  const escape = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+  const orientation = image.width > image.height ? "landscape" : "portrait";
+  doc.open();
+  doc.write(`<!DOCTYPE html><html><head><title>${escape(title)}</title><style>
+@page { size: ${orientation}; margin: 10mm; }
+html, body { margin: 0; height: 100%; background: #fff; }
+body { display: flex; align-items: center; justify-content: center; }
+img { max-width: 100%; max-height: 100%; object-fit: contain; }
+</style></head><body><img alt="" src="${image.url}"></body></html>`);
+  doc.close();
+  const img = doc.querySelector("img")!;
+  const cleanup = () => setTimeout(() => iframe.remove(), 0);
+  const print = () => {
+    win.addEventListener("afterprint", cleanup, { once: true });
+    win.focus();
+    win.print();
+    // Fallback for browsers that don't fire afterprint (print() blocks until the dialog closes).
+    setTimeout(cleanup, 60_000);
+  };
+  if (img.complete) print();
+  else img.onload = print;
 }

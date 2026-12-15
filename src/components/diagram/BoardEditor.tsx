@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { create, useStore } from "zustand";
 import { getTitle, useEditor, useMaps } from "@/lib/store";
-import { exportJson, exportPng } from "@/lib/export";
+import { exportJson, exportPng, printDiagram } from "@/lib/export";
 import { computeLayout, navigateTree, treeRoots } from "@/lib/layout";
 import { DIAGRAM_COLORS, isShapeType, shapeDef, ZONE_SIZE, type ShapeType } from "@/lib/diagram/catalog";
 import { BRANCH_COLORS } from "@/lib/colors";
@@ -738,6 +738,14 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     await exportPng(viewportRef.current, { ...bounds, y: bounds.y - 16, h: bounds.h + 16 }, title);
   };
 
+  const doPrint = async () => {
+    setExportOpen(false);
+    const bounds = boundsOf(Object.values(boxesRef.current));
+    if (!viewportRef.current || !bounds) return;
+    clearSelection();
+    await printDiagram(viewportRef.current, { ...bounds, y: bounds.y - 16, h: bounds.h + 16 }, title);
+  };
+
   /** Updates a connection and remembers its look for the next ones. */
   const changeEdge = (id: string, patch: Partial<DiagramEdge>) => {
     useMaps.getState().updateEdge(mapId, id, patch);
@@ -1196,6 +1204,13 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
             <ThemeToggle className={`${btn} h-8`} />
             <button className={btn} onClick={() => setShowHelp((v) => !v)} title={tEditor("shortcutsTitle")}>
               {tEditor("shortcuts")}
+            </button>
+            <button className={`${btn} flex h-8 items-center px-2.5`} onClick={doPrint} title={tEditor("print")} aria-label={tEditor("print")}>
+              <svg viewBox="0 0 24 24" aria-hidden className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                <path d="M6 9V2h12v7" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
+              </svg>
             </button>
             <button className={btn} onClick={() => setExportOpen((v) => !v)}>
               {tEditor("export")}
