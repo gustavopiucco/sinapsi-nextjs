@@ -9,6 +9,11 @@
     "theme": "Helles / dunkles Design",
     "loadError": "Deine Maps konnten nicht aus der lokalen Datenbank geladen werden."
   },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "description": "Die gesuchte Adresse existiert nicht oder wurde verschoben.",
+    "backHome": "Zurück zu meinen Karten"
+  },
   "defaults": {
     "rootTopic": "Zentrale Idee",
     "newTopic": "Neues Thema",

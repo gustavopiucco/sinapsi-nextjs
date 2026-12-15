@@ -9,6 +9,11 @@
     "theme": "Light / dark theme",
     "loadError": "Could not load your maps from the local database."
   },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The address you were looking for does not exist or has been moved.",
+    "backHome": "Back to my maps"
+  },
   "defaults": {
     "rootTopic": "Central idea",
     "newTopic": "New topic",

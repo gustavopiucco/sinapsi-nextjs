@@ -9,6 +9,11 @@
     "theme": "Thème clair / sombre",
     "loadError": "Impossible de charger vos cartes depuis la base de données locale."
   },
+  "notFound": {
+    "title": "Page introuvable",
+    "description": "L’adresse que vous cherchiez n’existe pas ou a été déplacée.",
+    "backHome": "Retour à mes cartes"
+  },
   "defaults": {
     "rootTopic": "Idée centrale",
     "newTopic": "Nouveau sujet",

@@ -9,6 +9,11 @@
     "theme": "Tema chiaro / scuro",
     "loadError": "Impossibile caricare le mappe dal database locale."
   },
+  "notFound": {
+    "title": "Pagina non trovata",
+    "description": "L’indirizzo che cercavi non esiste o è stato spostato.",
+    "backHome": "Torna alle mie mappe"
+  },
   "defaults": {
     "rootTopic": "Idea centrale",
     "newTopic": "Nuovo argomento",

@@ -9,6 +9,11 @@
     "theme": "Tema claro / escuro",
     "loadError": "Não foi possível carregar seus mapas do banco de dados local."
   },
+  "notFound": {
+    "title": "Página não encontrada",
+    "description": "O endereço que você procurou não existe ou foi movido.",
+    "backHome": "Voltar aos meus mapas"
+  },
   "defaults": {
     "rootTopic": "Ideia central",
     "newTopic": "Novo tópico",
