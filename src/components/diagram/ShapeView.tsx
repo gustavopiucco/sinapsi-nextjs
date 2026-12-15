@@ -126,7 +126,7 @@ export function Handles({
           key={pos}
           title={title}
           onPointerDown={(e) => onConnectStart(id, e)}
-          className={`nodrag absolute z-10 h-3 w-3 cursor-crosshair rounded-full border-2 border-white bg-sky-500 shadow transition-opacity hover:scale-125 ${pos} ${
+          className={`nodrag edit-only absolute z-10 h-3 w-3 cursor-crosshair rounded-full border-2 border-white bg-sky-500 shadow transition-opacity hover:scale-125 ${pos} ${
             visible ? "opacity-100" : "opacity-0 group-hover:opacity-100"
           }`}
         />
@@ -187,7 +187,7 @@ function ShapeViewInner(p: ShapeViewProps) {
         {p.onResizeStart && (
           <span
             onPointerDown={(e) => p.onResizeStart!(shape.id, e)}
-            className={`nodrag pointer-events-auto absolute -bottom-1.5 -right-1.5 h-4 w-4 cursor-nwse-resize rounded-sm border-2 border-white shadow ${
+            className={`nodrag edit-only pointer-events-auto absolute -bottom-1.5 -right-1.5 h-4 w-4 cursor-nwse-resize rounded-sm border-2 border-white shadow ${
               selected ? "opacity-100" : "opacity-0 hover:opacity-100"
             }`}
             style={{ background: color }}

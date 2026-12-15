@@ -138,7 +138,7 @@ function MindNodeViewInner({ id, mapId, text, icon, depth, side, color, childCou
           }}
           onDoubleClick={(e) => e.stopPropagation()}
           className={`nodrag absolute top-1/2 z-10 flex h-5 min-w-5 -translate-y-1/2 items-center justify-center rounded-full border-2 bg-white px-1 text-[10px] font-bold leading-none transition-opacity ${
-            collapsed ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+            collapsed ? "opacity-100" : "edit-only opacity-0 group-hover:opacity-100"
           } ${outer === "right" ? "-right-3 translate-x-1/2" : "-left-3 -translate-x-1/2"}`}
           style={{ borderColor: color, color }}
         >

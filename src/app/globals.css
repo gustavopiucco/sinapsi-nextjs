@@ -34,3 +34,12 @@ body {
     animation: none;
   }
 }
+
+/* Presentation mode: only the board is shown, and it can't be edited. */
+.presenting .edit-only {
+  display: none !important;
+}
+.presenting .nodrag,
+.presenting [data-node-id] {
+  pointer-events: none;
+}

@@ -120,7 +120,12 @@
     "collapse": "Recolher",
     "icon": "Ícone",
     "iconTitle": "Ícone do tópico",
-    "noIcon": "Remover ícone"
+    "noIcon": "Remover ícone",
+    "present": "Modo apresentação",
+    "presentTitle": "Esconde tudo menos o mapa, para apresentar",
+    "fullscreen": "Tela cheia",
+    "exitFullscreen": "Sair da tela cheia",
+    "exitPresentation": "Sair (Esc)"
   },
   "shortcuts": {
     "heading": "Atalhos de teclado",
@@ -149,7 +154,8 @@
     "quickAdd": "Adicionar componente…",
     "snap": "Grade",
     "snapTitle": "Alinhar à grade ao arrastar",
-    "hint": "Arraste da paleta · Puxe os pontos azuis para conectar tópicos e componentes · Duplo clique para editar ou adicionar",
+    "minimap": "Minimapa",
+    "minimapTitle": "Mostrar/esconder a visão geral no canto inferior direito",
     "connectTitle": "Arraste para conectar",
     "renameTitle": "Clique para renomear",
     "emptyTitle": "Quadro vazio",

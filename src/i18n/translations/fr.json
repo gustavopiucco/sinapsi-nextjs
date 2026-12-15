@@ -120,7 +120,12 @@
     "collapse": "Replier",
     "icon": "Icône",
     "iconTitle": "Icône du sujet",
-    "noIcon": "Retirer l'icône"
+    "noIcon": "Retirer l'icône",
+    "present": "Mode présentation",
+    "presentTitle": "Masque tout sauf la carte, pour présenter",
+    "fullscreen": "Plein écran",
+    "exitFullscreen": "Quitter le plein écran",
+    "exitPresentation": "Quitter (Échap)"
   },
   "shortcuts": {
     "heading": "Raccourcis clavier",
@@ -149,7 +154,8 @@
     "quickAdd": "Ajouter un composant…",
     "snap": "Grille",
     "snapTitle": "Aligner sur la grille en déplaçant",
-    "hint": "Glissez depuis la palette · Tirez les points bleus pour relier sujets et composants · Double-clic pour éditer ou ajouter",
+    "minimap": "Mini-carte",
+    "minimapTitle": "Afficher/masquer la vue d'ensemble en bas à droite",
     "connectTitle": "Glisser pour relier",
     "renameTitle": "Cliquer pour renommer",
     "emptyTitle": "Tableau vide",

@@ -120,7 +120,12 @@
     "collapse": "Einklappen",
     "icon": "Icon",
     "iconTitle": "Themen-Icon",
-    "noIcon": "Icon entfernen"
+    "noIcon": "Icon entfernen",
+    "present": "Präsentationsmodus",
+    "presentTitle": "Blendet alles außer der Karte aus, zum Präsentieren",
+    "fullscreen": "Vollbild",
+    "exitFullscreen": "Vollbild beenden",
+    "exitPresentation": "Beenden (Esc)"
   },
   "shortcuts": {
     "heading": "Tastenkürzel",
@@ -149,7 +154,8 @@
     "quickAdd": "Komponente hinzufügen…",
     "snap": "Raster",
     "snapTitle": "Beim Ziehen am Raster ausrichten",
-    "hint": "Aus der Palette ziehen · Blaue Punkte ziehen, um Themen und Komponenten zu verbinden · Doppelklick zum Bearbeiten oder Hinzufügen",
+    "minimap": "Minikarte",
+    "minimapTitle": "Übersicht unten rechts ein-/ausblenden",
     "connectTitle": "Ziehen zum Verbinden",
     "renameTitle": "Klicken zum Umbenennen",
     "emptyTitle": "Leeres Board",

@@ -120,7 +120,12 @@
     "collapse": "Collapse",
     "icon": "Icon",
     "iconTitle": "Topic icon",
-    "noIcon": "Remove icon"
+    "noIcon": "Remove icon",
+    "present": "Presentation mode",
+    "presentTitle": "Hides everything but the map, for presenting",
+    "fullscreen": "Full screen",
+    "exitFullscreen": "Exit full screen",
+    "exitPresentation": "Exit (Esc)"
   },
   "shortcuts": {
     "heading": "Keyboard shortcuts",
@@ -149,7 +154,8 @@
     "quickAdd": "Add component…",
     "snap": "Grid",
     "snapTitle": "Snap to grid while dragging",
-    "hint": "Drag from the palette · Pull the blue dots to connect topics and components · Double-click to edit or add",
+    "minimap": "Minimap",
+    "minimapTitle": "Show/hide the overview in the bottom-right corner",
     "connectTitle": "Drag to connect",
     "renameTitle": "Click to rename",
     "emptyTitle": "Empty board",

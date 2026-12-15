@@ -120,7 +120,12 @@
     "collapse": "Comprimi",
     "icon": "Icona",
     "iconTitle": "Icona dell'argomento",
-    "noIcon": "Rimuovi icona"
+    "noIcon": "Rimuovi icona",
+    "present": "Modalità presentazione",
+    "presentTitle": "Nasconde tutto tranne la mappa, per presentare",
+    "fullscreen": "Schermo intero",
+    "exitFullscreen": "Esci da schermo intero",
+    "exitPresentation": "Esci (Esc)"
   },
   "shortcuts": {
     "heading": "Scorciatoie da tastiera",
@@ -149,7 +154,8 @@
     "quickAdd": "Aggiungi componente…",
     "snap": "Griglia",
     "snapTitle": "Allinea alla griglia durante il trascinamento",
-    "hint": "Trascina dalla palette · Tira i punti blu per collegare argomenti e componenti · Doppio clic per modificare o aggiungere",
+    "minimap": "Minimappa",
+    "minimapTitle": "Mostra/nascondi la panoramica in basso a destra",
     "connectTitle": "Trascina per collegare",
     "renameTitle": "Clicca per rinominare",
     "emptyTitle": "Lavagna vuota",

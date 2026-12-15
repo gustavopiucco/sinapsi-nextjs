@@ -28,6 +28,8 @@ const FIT = { padding: 0.25, maxZoom: 1 };
 const GRID = 12;
 const snap = (v: number) => Math.round(v / GRID) * GRID;
 
+const MINIMAP_KEY = "sinapsi:minimap";
+
 const SHORTCUTS = ["tab", "enter", "shiftEnter", "f2", "doubleClick", "delete", "space", "arrows", "connect", "duplicate", "esc", "drag", "zoom"] as const;
 
 /** Size used before an element has been measured. */
@@ -96,6 +98,12 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const [snapOn, setSnapOn] = useState(true);
   const [exportOpen, setExportOpen] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
+  const [showMiniMap, setShowMiniMap] = useState(() => typeof window === "undefined" || localStorage.getItem(MINIMAP_KEY) !== "0");
+  /** Presentation mode: only the board is shown, read-only. */
+  const [presenting, setPresenting] = useState(false);
+  const [fullscreen, setFullscreen] = useState(false);
+  /** Presentation controls are shown while the mouse moves, then fade out. */
+  const [controlsAwake, setControlsAwake] = useState(true);
   const [renaming, setRenaming] = useState(false);
   const [connect, setConnect] = useState<{ source: string; to: Pt; target: string | null } | null>(null);
   const [quickAdd, setQuickAdd] = useState<{ screen: Pt; world: Pt; source: string | null } | null>(null);
@@ -144,7 +152,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
 
   // ---- Fitting ----
   /** Screen px on the left covered by the palette, kept clear when fitting. */
-  const leftInset = paletteOpen ? 270 : 0;
+  const leftInset = paletteOpen && !presenting ? 270 : 0;
   const fitView = useCallback(
     (duration?: number) => {
       const b = boundsOf(Object.values(boxesRef.current));
@@ -169,6 +177,60 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     const measured = ordered.others.every((s) => sizes[s.id]) && Object.keys(layout).every((id) => sizes[id]);
     if (measured) fitView();
   }, [vp, paneWidth, ordered, layout, sizes, fitView]);
+
+  // ---- Presentation mode ----
+  const paneHeight = useStore(vp.store, (s) => s.height);
+  const presentingRef = useRef(presenting);
+  useEffect(() => {
+    presentingRef.current = presenting;
+  }, [presenting]);
+  const toggleFullscreen = useCallback(() => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else void document.documentElement.requestFullscreen?.().catch(() => {});
+  }, []);
+  const startPresenting = () => {
+    clearSelection();
+    useEditor.setState({ selectedId: null, editing: null });
+    setQuickAdd(null);
+    setExportOpen(false);
+    setRenaming(false);
+    setPresenting(true);
+  };
+  const stopPresenting = useCallback(() => {
+    setPresenting(false);
+    if (document.fullscreenElement) void document.exitFullscreen();
+  }, []);
+  useEffect(() => {
+    const onChange = () => setFullscreen(!!document.fullscreenElement);
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, []);
+  // Entering/leaving presentation and resizing (e.g. full screen) refit the board.
+  useEffect(() => {
+    if (vp.get().fitted && paneWidth) fitView(300);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [presenting]);
+  useEffect(() => {
+    if (presentingRef.current && vp.get().fitted && paneWidth) fitView(300);
+  }, [vp, paneWidth, paneHeight, fitView]);
+  // Controls and cursor hide after a moment without mouse movement.
+  useEffect(() => {
+    if (!presenting) return;
+    let timer = window.setTimeout(() => setControlsAwake(false), 2500);
+    const wake = () => {
+      setControlsAwake(true);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setControlsAwake(false), 2500);
+    };
+    window.addEventListener("pointermove", wake);
+    window.addEventListener("pointerdown", wake);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("pointermove", wake);
+      window.removeEventListener("pointerdown", wake);
+      setControlsAwake(true);
+    };
+  }, [presenting]);
 
   // ---- Coordinates ----
   const toLocal = useCallback((clientX: number, clientY: number): Pt => {
@@ -445,6 +507,11 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
       if (!current) return;
       const mod = e.metaKey || e.ctrlKey;
 
+      if (presentingRef.current) {
+        if (e.key === "Escape") stopPresenting();
+        else if (e.key.toLowerCase() === "f" && !mod && !e.altKey) toggleFullscreen();
+        return;
+      }
       if (e.key === "?") {
         setShowHelp((v) => !v);
         return;
@@ -520,7 +587,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [mapId, newTopic, deleteSelection, deleteTopic, duplicate]);
+  }, [mapId, newTopic, deleteSelection, deleteTopic, duplicate, stopPresenting, toggleFullscreen]);
 
   if (!map) return null;
   const title = getTitle(map, tDefaults("untitled"));
@@ -572,7 +639,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
 
   return (
     <ViewportContext value={vp}>
-      <div className="relative h-screen w-screen overflow-hidden bg-slate-50">
+      <div className={`relative h-screen w-screen overflow-hidden bg-slate-50 ${presenting ? "presenting" : ""} ${presenting && !controlsAwake ? "cursor-none" : ""}`}>
         <Background gap={24} size={1.2} color="#cbd5e1" />
         <div
           ref={surfaceRef}
@@ -584,12 +651,14 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
             }
           }}
           onDrop={(e) => {
+            if (presenting) return;
             const type = e.dataTransfer.getData(DRAG_MIME);
             if (!isShapeType(type)) return;
             e.preventDefault();
             addShapeAt(type, toWorld(e.clientX, e.clientY));
           }}
           onDoubleClick={(e) => {
+            if (presenting) return;
             const target = e.target as Element;
             if (target.closest("[data-node-id], .nodrag")) return;
             setQuickAdd({ screen: toLocal(e.clientX, e.clientY), world: toWorld(e.clientX, e.clientY), source: null });
@@ -599,11 +668,12 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
             viewportRef={viewportRef}
             hidden={!fitted}
             getNodePosition={getNodePosition}
-            onNodeClick={onNodeClick}
-            onNodeDragStart={onNodeDragStart}
-            onNodeDoubleClick={onNodeDoubleClick}
-            onNodeDrag={onNodeDrag}
-            onPaneClick={clearSelection}
+            isNodeDraggable={presenting ? () => false : undefined}
+            onNodeClick={presenting ? undefined : onNodeClick}
+            onNodeDragStart={presenting ? undefined : onNodeDragStart}
+            onNodeDoubleClick={presenting ? undefined : onNodeDoubleClick}
+            onNodeDrag={presenting ? undefined : onNodeDrag}
+            onPaneClick={presenting ? undefined : clearSelection}
           >
             {ordered.zones.map(renderShape)}
             <MindEdges map={map} layout={layout} />
@@ -641,7 +711,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
             })}
           </PanZoomPane>
 
-          {quickAdd && (
+          {quickAdd && !presenting && (
             <QuickAdd
               x={quickAdd.screen.x}
               y={quickAdd.screen.y}
@@ -654,6 +724,21 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
           )}
         </div>
 
+        {presenting ? (
+          <div
+            className={`absolute bottom-4 right-4 z-10 flex items-center gap-1 rounded-xl border border-slate-200 bg-white/95 p-1 shadow-sm backdrop-blur transition-opacity duration-300 ${
+              controlsAwake ? "opacity-100" : "pointer-events-none opacity-0"
+            }`}
+          >
+            <button className={btn} title={`${fullscreen ? tEditor("exitFullscreen") : tEditor("fullscreen")} (F)`} onClick={toggleFullscreen}>
+              {fullscreen ? tEditor("exitFullscreen") : tEditor("fullscreen")}
+            </button>
+            <button className={btn} onClick={stopPresenting}>
+              {tEditor("exitPresentation")}
+            </button>
+          </div>
+        ) : (
+          <>
         {empty && fitted && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
             <div className="max-w-sm text-center">
@@ -665,7 +750,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         )}
 
         <Controls onFit={() => fitView(300)} labels={{ zoomIn: tEditor("zoomIn"), zoomOut: tEditor("zoomOut"), fit: tEditor("centerTitle") }} />
-        <MiniMap nodes={miniNodes} />
+        {showMiniMap && <MiniMap nodes={miniNodes} />}
 
         <Panel position="top-left">
           <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white/95 p-1 shadow-sm backdrop-blur">
@@ -719,6 +804,22 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
             </button>
             <button className={btn} title={tEditor("centerTitle")} onClick={() => fitView(300)}>
               {tEditor("center")}
+            </button>
+            <button
+              className={toggle(showMiniMap)}
+              title={t("minimapTitle")}
+              onClick={() =>
+                setShowMiniMap((v) => {
+                  localStorage.setItem(MINIMAP_KEY, v ? "0" : "1");
+                  return !v;
+                })
+              }
+            >
+              {t("minimap")}
+            </button>
+            <div className="mx-1 h-5 w-px bg-slate-200" />
+            <button className={btn} title={tEditor("presentTitle")} onClick={startPresenting}>
+              {tEditor("present")}
             </button>
           </div>
         </Panel>
@@ -824,9 +925,8 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
           )
         )}
 
-        <div className="pointer-events-none absolute bottom-5 left-1/2 hidden -translate-x-1/2 rounded-full bg-white/90 px-4 py-1.5 text-xs text-slate-500 shadow-sm ring-1 ring-slate-200 xl:block">
-          {t("hint")}
-        </div>
+          </>
+        )}
       </div>
     </ViewportContext>
   );
