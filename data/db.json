@@ -4,7 +4,7 @@
       "id": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d",
       "rootId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "createdAt": 1797263044213,
-      "updatedAt": 1797335758237,
+      "updatedAt": 1797335897452,
       "shapes": {},
       "edges": {}
     }
@@ -2094,6 +2094,42 @@
                 "side": "right",
                 "icon": "coins"
               }
+            }
+          }
+        },
+        {
+          "at": 1797335893836,
+          "nodes": {
+            "015fc801-24ea-46ea-b643-b22b375c9946": {
+              "before": null,
+              "after": {
+                "id": "015fc801-24ea-46ea-b643-b22b375c9946",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [],
+                "offset": {
+                  "x": -168,
+                  "y": -384
+                }
+              }
+            }
+          }
+        },
+        {
+          "at": 1797335897452,
+          "nodes": {
+            "015fc801-24ea-46ea-b643-b22b375c9946": {
+              "before": {
+                "id": "015fc801-24ea-46ea-b643-b22b375c9946",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [],
+                "offset": {
+                  "x": -168,
+                  "y": -384
+                }
+              },
+              "after": null
             }
           }
         }
