@@ -53,10 +53,23 @@ export function CommandBar({ mapId, subject, getContext }: { mapId: string; subj
   const [images, setImages] = useState<(AIImage & { url: string })[]>([]);
   const ref = useRef<HTMLTextAreaElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
   const run = useRunAI(mapId, getContext);
 
   useEffect(() => {
     if (open) ref.current?.focus();
+  }, [open]);
+
+  // Close on a click anywhere outside the bar (the toolbar's AI button toggles it on its own).
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      const target = e.target as Element;
+      if (boxRef.current?.contains(target) || target.closest?.("[data-ai-toggle]")) return;
+      useAI.getState().closeBar();
+    };
+    document.addEventListener("pointerdown", onDown, true);
+    return () => document.removeEventListener("pointerdown", onDown, true);
   }, [open]);
 
   // Grow with the text, up to a limit.
@@ -88,6 +101,7 @@ export function CommandBar({ mapId, subject, getContext }: { mapId: string; subj
   return (
     <div className="pointer-events-none absolute inset-x-0 top-[76px] z-30 flex justify-center px-4">
       <div
+        ref={boxRef}
         className="pointer-events-auto w-full max-w-2xl overflow-hidden rounded-2xl border border-violet-200 dark:border-violet-800 bg-white/95 dark:bg-slate-900/95 shadow-2xl shadow-violet-500/10 backdrop-blur"
         onDragOver={(e) => {
           if (e.dataTransfer.types.includes("Files")) e.preventDefault();

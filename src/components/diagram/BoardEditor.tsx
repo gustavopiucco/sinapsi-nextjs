@@ -1179,6 +1179,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
             </button>
             <div className="mx-1 h-5 w-px bg-slate-200 dark:bg-slate-700" />
             <button
+              data-ai-toggle
               className={`${btn} font-medium text-violet-700 dark:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-950/40`}
               disabled={previewing}
               title={tAI("buttonTitle")}
