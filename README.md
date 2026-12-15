@@ -1,56 +1,53 @@
 # Sinapsi
 
-Criador de mapas mentais com canvas infinito (MVP).
+Visual board editor on an infinite canvas: mind map trees and technical diagrams (components,
+zones, notes, code blocks, text) side by side, freely connected, with an AI assistant (Claude)
+that creates and changes the board from a plain-language request.
 
-## Rodando
+## Running
 
 ```bash
 npm install
+cp .env.example .env.local   # set ANTHROPIC_API_KEY to use the AI
 npm run dev
 ```
 
-Abra http://localhost:3000.
+Open http://localhost:3000.
+
+Boards are stored in a local JSON file, `data/db.json`.
 
 ## Stack
 
-- Next.js 16 (App Router) + TypeScript + Tailwind CSS 4
-- [React Flow](https://reactflow.dev) (`@xyflow/react` 13) para o canvas infinito
-- Zustand (com `persist`) para estado e armazenamento no `localStorage`
-- `html-to-image` para exportar PNG
+- Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS 4
+- Zustand for state, synced to the local JSON database through the app's API routes
+- A custom canvas (pan, zoom, minimap, context menu) — no graph library
+- next-intl for routes and translations (pt, en, it, fr, de)
+- Anthropic SDK for the board AI
+- `html-to-image` to export PNG and print
 
-## Estrutura
+## Architecture
 
-```
-src/
-  app/
-    page.tsx              # lista de mapas
-    map/[id]/page.tsx     # editor
-  components/
-    MapList.tsx           # criar, abrir, renomear, excluir, importar
-    editor/Editor.tsx     # canvas, toolbar, atalhos, exportação
-    editor/MindNodeView.tsx  # nó customizado + edição inline
-  lib/
-    types.ts              # MindMap / MindNode (árvore)
-    store.ts              # store persistida (mapas) + store do editor (seleção/edição)
-    layout.ts             # layout automático em árvore (esquerda/direita)
-    colors.ts             # paleta dos ramos
-```
+See [docs/architecture.md](docs/architecture.md) for how everything fits together: data model,
+database and sync, undo/redo, the editor and canvas, the AI flow, export/import, i18n and theming.
 
-O mapa é guardado como uma árvore (`nodes` por id, com `parentId` e `children`).
-Os nós e arestas do React Flow são derivados dela a cada render. A posição vem do
-layout automático mais um `offset` manual opcional (quando o usuário arrasta um
-nó, a subárvore inteira acompanha). "Reorganizar" limpa os offsets.
+## Shortcuts
 
-## Atalhos
-
-| Tecla | Ação |
+| Key | Action |
 | --- | --- |
-| Tab | Novo filho |
-| Enter | Novo irmão / confirmar edição |
-| Shift + Enter | Quebra de linha |
-| F2, duplo clique ou começar a digitar | Editar |
-| Delete / Backspace | Excluir tópico e filhos |
-| Espaço | Recolher / expandir |
-| Setas | Navegar |
-| Esc | Cancelar edição / desmarcar |
-| ? | Mostrar atalhos |
+| ⌘/Ctrl + Z | Undo |
+| ⇧⌘Z / Ctrl + Y | Redo |
+| Tab | New child |
+| Enter | New sibling / confirm edit |
+| Shift + Enter | Line break while editing |
+| F2, double click or start typing | Edit text |
+| Delete / Backspace | Delete topic and children |
+| Space | Collapse / expand |
+| Arrows | Move between topics |
+| Blue dots | Connect topics and components |
+| ⌘/Ctrl + D | Duplicate component |
+| ⌘/Ctrl + C / V | Copy / paste component |
+| Right-click | Quick menu (Shift: browser menu) |
+| Esc | Cancel / deselect |
+| Drag background | Pan the canvas |
+| Scroll | Zoom |
+| ? | Show shortcuts |

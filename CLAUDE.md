@@ -1,5 +1,10 @@
 @AGENTS.md
 
+## Documentação da arquitetura
+
+- `docs/architecture.md` explica toda a arquitetura do projeto. Leia-o antes de mudanças estruturais.
+- Sempre que uma mudança alterar algo descrito nele (modelo de dados, banco, rotas de API, stores, sincronização, histórico, editor/canvas, IA, exportação/importação, i18n, tema, estrutura de pastas ou stack), atualize o `docs/architecture.md` na mesma sessão e inclua-o no mesmo commit da mudança.
+
 ## Fluxo de commit
 
 - Ao concluir qualquer feature nova ou modificação feita em uma sessão, proponha um commit: mostre os arquivos alterados e uma mensagem de commit sugerida, e pergunte se pode commitar.
