@@ -7,6 +7,196 @@
       "updatedAt": 1797335897452,
       "shapes": {},
       "edges": {}
+    },
+    "ee810aab-5b28-422a-a03d-154cc2d68eb0": {
+      "id": "ee810aab-5b28-422a-a03d-154cc2d68eb0",
+      "kind": "diagram",
+      "title": "Kubernetes cluster",
+      "rootId": "",
+      "shapes": {
+        "51e08832-b813-4818-b70f-a61f34dd95df": {
+          "id": "51e08832-b813-4818-b70f-a61f34dd95df",
+          "type": "cluster",
+          "x": 400,
+          "y": -60,
+          "w": 900,
+          "h": 540,
+          "label": "Cluster"
+        },
+        "9daef83c-199c-49ae-b29d-8f2bd559c2bf": {
+          "id": "9daef83c-199c-49ae-b29d-8f2bd559c2bf",
+          "type": "zone",
+          "x": 640,
+          "y": -10,
+          "w": 440,
+          "h": 450,
+          "label": "namespace: app",
+          "color": "#0891b2"
+        },
+        "54f51001-e35e-4be4-a36b-8b6cd2fc5db4": {
+          "id": "54f51001-e35e-4be4-a36b-8b6cd2fc5db4",
+          "type": "users",
+          "x": 0,
+          "y": 160,
+          "label": "Users"
+        },
+        "b593c19a-bc0f-421e-af44-9d2d8cc18b49": {
+          "id": "b593c19a-bc0f-421e-af44-9d2d8cc18b49",
+          "type": "loadBalancer",
+          "x": 210,
+          "y": 160,
+          "label": "Load balancer"
+        },
+        "a59ccb46-4feb-4f58-b0a5-853368ccae46": {
+          "id": "a59ccb46-4feb-4f58-b0a5-853368ccae46",
+          "type": "apiGateway",
+          "x": 430,
+          "y": 160,
+          "label": "Ingress",
+          "detail": "nginx"
+        },
+        "415a1ab8-5f1f-47e1-83e1-a0a93dcc1f2c": {
+          "id": "415a1ab8-5f1f-47e1-83e1-a0a93dcc1f2c",
+          "type": "service",
+          "x": 670,
+          "y": 40,
+          "label": "frontend",
+          "detail": "Service"
+        },
+        "efe825b2-8836-463d-9890-a18c98bf456b": {
+          "id": "efe825b2-8836-463d-9890-a18c98bf456b",
+          "type": "service",
+          "x": 670,
+          "y": 290,
+          "label": "backend",
+          "detail": "Service"
+        },
+        "0120309f-be64-43c3-b158-19a96a965869": {
+          "id": "0120309f-be64-43c3-b158-19a96a965869",
+          "type": "container",
+          "x": 900,
+          "y": 40,
+          "label": "frontend ×3",
+          "detail": "Deployment"
+        },
+        "11b6a4f2-e2d9-44ad-988a-affe143cef13": {
+          "id": "11b6a4f2-e2d9-44ad-988a-affe143cef13",
+          "type": "container",
+          "x": 900,
+          "y": 290,
+          "label": "backend ×3",
+          "detail": "Deployment · HPA"
+        },
+        "7f1674dd-24fd-4ee7-b811-1887b03e36c4": {
+          "id": "7f1674dd-24fd-4ee7-b811-1887b03e36c4",
+          "type": "secrets",
+          "x": 1140,
+          "y": 165,
+          "detail": "Secret",
+          "label": "Secrets"
+        },
+        "2b6e6d7a-74e3-4728-981b-fc35261daf2b": {
+          "id": "2b6e6d7a-74e3-4728-981b-fc35261daf2b",
+          "type": "monitoring",
+          "x": 1140,
+          "y": 40,
+          "detail": "Prometheus",
+          "label": "Monitoring"
+        },
+        "90622d33-7ecc-4e6f-a69b-7219c50bd96b": {
+          "id": "90622d33-7ecc-4e6f-a69b-7219c50bd96b",
+          "type": "database",
+          "x": 1400,
+          "y": 290,
+          "detail": "managed",
+          "label": "Database"
+        },
+        "5215fc06-e3f4-4650-81ab-4b4aaf3a19f5": {
+          "id": "5215fc06-e3f4-4650-81ab-4b4aaf3a19f5",
+          "type": "registry",
+          "x": 900,
+          "y": -260,
+          "label": "Registry"
+        },
+        "ecb4ea6b-68e9-43a1-811c-67117e32eda3": {
+          "type": "loadBalancer",
+          "label": "Load balancer",
+          "x": 216,
+          "y": 24,
+          "id": "ecb4ea6b-68e9-43a1-811c-67117e32eda3"
+        }
+      },
+      "edges": {
+        "bc074d26-861a-4b46-9eb4-f38932c75437": {
+          "id": "bc074d26-861a-4b46-9eb4-f38932c75437",
+          "source": "54f51001-e35e-4be4-a36b-8b6cd2fc5db4",
+          "target": "b593c19a-bc0f-421e-af44-9d2d8cc18b49",
+          "animated": true,
+          "label": "HTTPS"
+        },
+        "4dc698e7-1de9-4ac4-b18a-98fa0fe3f6e1": {
+          "id": "4dc698e7-1de9-4ac4-b18a-98fa0fe3f6e1",
+          "source": "b593c19a-bc0f-421e-af44-9d2d8cc18b49",
+          "target": "a59ccb46-4feb-4f58-b0a5-853368ccae46",
+          "animated": true
+        },
+        "e3c932da-604c-491d-a0ad-d3b636d10e3e": {
+          "id": "e3c932da-604c-491d-a0ad-d3b636d10e3e",
+          "source": "a59ccb46-4feb-4f58-b0a5-853368ccae46",
+          "target": "415a1ab8-5f1f-47e1-83e1-a0a93dcc1f2c",
+          "label": "/"
+        },
+        "6074ab3d-4546-42a0-aec1-79c686b84883": {
+          "id": "6074ab3d-4546-42a0-aec1-79c686b84883",
+          "source": "a59ccb46-4feb-4f58-b0a5-853368ccae46",
+          "target": "efe825b2-8836-463d-9890-a18c98bf456b",
+          "label": "/api"
+        },
+        "9ad79db8-76ed-4b7b-b1ed-9026ed1057c3": {
+          "id": "9ad79db8-76ed-4b7b-b1ed-9026ed1057c3",
+          "source": "415a1ab8-5f1f-47e1-83e1-a0a93dcc1f2c",
+          "target": "0120309f-be64-43c3-b158-19a96a965869"
+        },
+        "6d0c1cb3-84af-4bda-b8bc-560cadcd2e18": {
+          "id": "6d0c1cb3-84af-4bda-b8bc-560cadcd2e18",
+          "source": "efe825b2-8836-463d-9890-a18c98bf456b",
+          "target": "11b6a4f2-e2d9-44ad-988a-affe143cef13"
+        },
+        "058bfdb1-37d5-42d8-a05d-af15b0f3087d": {
+          "id": "058bfdb1-37d5-42d8-a05d-af15b0f3087d",
+          "source": "11b6a4f2-e2d9-44ad-988a-affe143cef13",
+          "target": "7f1674dd-24fd-4ee7-b811-1887b03e36c4",
+          "style": "dashed"
+        },
+        "fd109ad3-61cb-4719-bcd3-480a812e354f": {
+          "id": "fd109ad3-61cb-4719-bcd3-480a812e354f",
+          "source": "11b6a4f2-e2d9-44ad-988a-affe143cef13",
+          "target": "90622d33-7ecc-4e6f-a69b-7219c50bd96b",
+          "label": "TCP 5432"
+        },
+        "0854db19-b0b0-45f3-afce-b4bcde478d04": {
+          "id": "0854db19-b0b0-45f3-afce-b4bcde478d04",
+          "source": "2b6e6d7a-74e3-4728-981b-fc35261daf2b",
+          "target": "0120309f-be64-43c3-b158-19a96a965869",
+          "style": "dashed",
+          "label": "scrape"
+        },
+        "1fc81569-7b18-47a6-9ffe-a48dfd7ba0d4": {
+          "id": "1fc81569-7b18-47a6-9ffe-a48dfd7ba0d4",
+          "source": "5215fc06-e3f4-4650-81ab-4b4aaf3a19f5",
+          "target": "0120309f-be64-43c3-b158-19a96a965869",
+          "style": "dashed",
+          "routing": "orthogonal",
+          "label": "pull"
+        },
+        "8fe2e40b-7bd1-4ee4-a312-81b5a21c5f06": {
+          "id": "8fe2e40b-7bd1-4ee4-a312-81b5a21c5f06",
+          "source": "b593c19a-bc0f-421e-af44-9d2d8cc18b49",
+          "target": "ecb4ea6b-68e9-43a1-811c-67117e32eda3"
+        }
+      },
+      "createdAt": 1797337984153,
+      "updatedAt": 1797338009775
     }
   },
   "nodes": {
@@ -2130,6 +2320,60 @@
                 }
               },
               "after": null
+            }
+          }
+        }
+      ],
+      "future": []
+    },
+    "ee810aab-5b28-422a-a03d-154cc2d68eb0": {
+      "past": [
+        {
+          "at": 1797338007116,
+          "shapes": {
+            "ecb4ea6b-68e9-43a1-811c-67117e32eda3": {
+              "before": null,
+              "after": {
+                "type": "loadBalancer",
+                "label": "Load balancer",
+                "x": 228,
+                "y": 0,
+                "id": "ecb4ea6b-68e9-43a1-811c-67117e32eda3"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797338007728,
+          "shapes": {
+            "ecb4ea6b-68e9-43a1-811c-67117e32eda3": {
+              "before": {
+                "type": "loadBalancer",
+                "label": "Load balancer",
+                "x": 228,
+                "y": 0,
+                "id": "ecb4ea6b-68e9-43a1-811c-67117e32eda3"
+              },
+              "after": {
+                "type": "loadBalancer",
+                "label": "Load balancer",
+                "x": 216,
+                "y": 24,
+                "id": "ecb4ea6b-68e9-43a1-811c-67117e32eda3"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797338009775,
+          "edges": {
+            "8fe2e40b-7bd1-4ee4-a312-81b5a21c5f06": {
+              "before": null,
+              "after": {
+                "id": "8fe2e40b-7bd1-4ee4-a312-81b5a21c5f06",
+                "source": "b593c19a-bc0f-421e-af44-9d2d8cc18b49",
+                "target": "ecb4ea6b-68e9-43a1-811c-67117e32eda3"
+              }
             }
           }
         }
