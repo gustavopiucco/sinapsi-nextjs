@@ -136,6 +136,8 @@
     "export": "Exporter ▾",
     "exportPng": "Image (PNG)",
     "exportJson": "Fichier (JSON)",
+    "exportHistory": "Inclure l'historique des modifications (JSON)",
+    "exportHistoryTitle": "Le fichier JSON contient aussi les étapes annuler/rétablir, restaurées à l'import",
     "print": "Imprimer",
     "expand": "Déplier",
     "collapse": "Replier",

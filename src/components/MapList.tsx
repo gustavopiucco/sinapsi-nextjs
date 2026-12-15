@@ -5,7 +5,9 @@ import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "@/i18n/navigation";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
 import ThemeToggle from "@/components/ThemeToggle";
-import { getTitle, isMindMap, useMaps, useMapsStatus } from "@/lib/store";
+import { getTitle, isMindMap, saveNow, useMaps, useMapsStatus } from "@/lib/store";
+import { importHistory } from "@/lib/history";
+import { isMapHistory } from "@/lib/validate";
 import {
   instantiateTemplate,
   TEMPLATE_CATEGORIES,
@@ -130,7 +132,15 @@ export default function MapList() {
     try {
       const data: unknown = JSON.parse(await file.text());
       if (!isMindMap(data)) throw new Error("invalid");
-      openNew(useMaps.getState().importMap(data));
+      // A file exported with its edit history carries it next to the board; an invalid one is skipped.
+      const saved = (data as { history?: unknown }).history;
+      const { id, history } = useMaps.getState().importMap(data, isMapHistory(saved) ? saved : undefined);
+      if (history) {
+        // The server keeps history only for boards it has: save the board first.
+        await saveNow();
+        importHistory(id, history);
+      }
+      openNew(id);
     } catch {
       setError(t("importError"));
     }

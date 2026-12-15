@@ -2,7 +2,7 @@
 
 import { toPng } from "html-to-image";
 import type { Rect } from "@/components/canvas/viewport";
-import type { MindMap } from "./types";
+import type { MapHistory, MindMap } from "./types";
 
 export function download(filename: string, href: string) {
   const a = document.createElement("a");
@@ -22,8 +22,10 @@ export function slugify(s: string) {
   );
 }
 
-export function exportJson(map: MindMap, title: string) {
-  const blob = new Blob([JSON.stringify(map, null, 2)], { type: "application/json" });
+/** Downloads the board as JSON; with `history`, its undo/redo steps go along (read back on import). */
+export function exportJson(map: MindMap, title: string, history?: MapHistory) {
+  const data = history && (history.past.length || history.future.length) ? { ...map, history } : map;
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   download(`${slugify(title)}.sinapsi.json`, url);
   setTimeout(() => URL.revokeObjectURL(url), 1000);

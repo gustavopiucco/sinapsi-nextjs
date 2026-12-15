@@ -15,6 +15,7 @@ import LocaleSwitcher from "@/components/LocaleSwitcher";
 import ThemeToggle from "@/components/ThemeToggle";
 import { PanZoomPane } from "@/components/canvas/PanZoomPane";
 import { MiniMap } from "@/components/canvas/MiniMap";
+import { BoardScene } from "@/components/BoardPreview";
 import { ContextMenu, type MenuEntry } from "@/components/canvas/ContextMenu";
 import { Background, Controls, Panel } from "@/components/canvas/widgets";
 import { NodeFrame, useMeasuredSizes } from "@/components/canvas/NodeFrame";
@@ -27,7 +28,7 @@ import { DRAG_MIME, Palette, QuickAdd } from "./Palette";
 import { EdgeInspector, NodeInspector, ShapeInspector } from "./Inspector";
 import { TechIcon } from "./icons";
 import { useAI } from "@/lib/ai/client";
-import { beginStep, endStep, loadHistory, redo, undo, useCanRedo, useCanUndo } from "@/lib/history";
+import { beginStep, endStep, loadHistory, redo, undo, useCanRedo, useCanUndo, useHistory } from "@/lib/history";
 import { CommandBar, QUICK_ACTIONS, QuickActions, ReviewBar, type AIContext, type AISubject } from "@/components/ai/CommandBar";
 import { DEFAULT_EDGE_COLOR } from "./DiagramEdges";
 
@@ -120,6 +121,10 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const [paletteOpen, setPaletteOpen] = useState(true);
   const [snapOn, setSnapOn] = useState(true);
   const [exportOpen, setExportOpen] = useState(false);
+  /** Whether the JSON export carries the board's edit (undo/redo) history. */
+  const [exportHistory, setExportHistory] = useState(false);
+  // The history belongs to the saved board, not to an AI preview.
+  const hasHistory = useHistory((s) => !!(s.boards[mapId]?.past.length || s.boards[mapId]?.future.length)) && !previewing;
   const [showHelp, setShowHelp] = useState(false);
   const [showMiniMap, setShowMiniMap] = useState(() => typeof window === "undefined" || localStorage.getItem(MINIMAP_KEY) !== "0");
   /** Presentation mode: only the board is shown, read-only. */
@@ -720,15 +725,6 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const selectedTopic = topicId ? map.nodes[topicId] : undefined;
   const labelOf = (id: string) => shapes[id]?.label || map.nodes[id]?.text || typeName(shapes[id]?.type ?? "");
 
-  const miniNodes = [
-    ...Object.values(shapes).map((s) => ({
-      id: s.id,
-      ...boxes[s.id],
-      color: shapeDef(s.type).kind === "zone" ? "var(--canvas-zone)" : (s.color ?? shapeDef(s.type).color),
-    })),
-    ...Object.entries(layout).map(([id, b]) => ({ id, x: b.x, y: b.y, w: b.w, h: b.h, color: b.color })),
-  ];
-
   const doExportPng = async () => {
     setExportOpen(false);
     const bounds = boundsOf(Object.values(boxesRef.current));
@@ -1102,7 +1098,9 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         )}
 
         <Controls onFit={() => fitView(300)} labels={{ zoomIn: tEditor("zoomIn"), zoomOut: tEditor("zoomOut"), fit: tEditor("centerTitle") }} />
-        {showMiniMap && <MiniMap nodes={miniNodes} />}
+        {showMiniMap && (
+          <MiniMap content={boundsOf(Object.values(boxes))}>{(px) => <BoardScene map={map} layout={layout} boxes={boxes} px={px} />}</MiniMap>
+        )}
 
         <Panel position="top-left">
           <div className="flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 p-1 shadow-sm backdrop-blur">
@@ -1248,19 +1246,32 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
               {tEditor("export")}
             </button>
             {exportOpen && (
-              <div className="absolute right-0 top-full z-20 mt-1 w-40 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg">
+              <div className="absolute right-0 top-full z-20 mt-1 w-56 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg">
                 <button className="block w-full px-3 py-2 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-800" onClick={doExportPng}>
                   {tEditor("exportPng")}
                 </button>
                 <button
                   className="block w-full px-3 py-2 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-800"
                   onClick={() => {
-                    exportJson(map, title);
+                    exportJson(map, title, exportHistory && hasHistory ? useHistory.getState().boards[mapId] : undefined);
                     setExportOpen(false);
                   }}
                 >
                   {tEditor("exportJson")}
                 </button>
+                <label
+                  className={`flex items-center gap-2 border-t border-slate-200 dark:border-slate-700 px-3 py-2 text-xs text-slate-600 dark:text-slate-400 ${hasHistory ? "cursor-pointer" : "opacity-50"}`}
+                  title={tEditor("exportHistoryTitle")}
+                >
+                  <input
+                    type="checkbox"
+                    className="accent-violet-600"
+                    checked={exportHistory && hasHistory}
+                    disabled={!hasHistory}
+                    onChange={(e) => setExportHistory(e.target.checked)}
+                  />
+                  {tEditor("exportHistory")}
+                </label>
               </div>
             )}
           </div>

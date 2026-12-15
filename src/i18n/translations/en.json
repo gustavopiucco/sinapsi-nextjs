@@ -136,6 +136,8 @@
     "export": "Export ▾",
     "exportPng": "Image (PNG)",
     "exportJson": "File (JSON)",
+    "exportHistory": "Include edit history (JSON)",
+    "exportHistoryTitle": "The JSON file also carries the undo/redo steps, restored on import",
     "print": "Print",
     "expand": "Expand",
     "collapse": "Collapse",

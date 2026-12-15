@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { create } from "zustand";
-import type { DiagramEdge, DiagramShape, MindMap, MindNode, Side } from "./types";
+import type { BoardMeta, DiagramEdge, DiagramShape, HistoryEntry, MapHistory, MindMap, MindNode, Side } from "./types";
 
 export { isMindMap } from "./validate";
 
@@ -18,7 +18,11 @@ interface MapsState {
   renameMap: (mapId: string, title: string) => void;
   /** Replaces a whole board (e.g. with the accepted AI preview). */
   replaceMap: (map: MindMap) => void;
-  importMap: (map: MindMap) => string;
+  /**
+   * Adds an imported board under a new id. Its edit history, when given, is rewritten to the
+   * board's new node ids and returned along with the id (see `importHistory` in history.ts).
+   */
+  importMap: (map: MindMap, history?: MapHistory) => { id: string; history?: MapHistory };
   createDiagram: (title: string, content?: Pick<MindMap, "shapes" | "edges">) => string;
   /** Adds a new mind map tree to the board, its root centered on `at`. */
   addTree: (mapId: string, text: string, at: { x: number; y: number }) => string | null;
@@ -140,29 +144,54 @@ export const useMaps = create<MapsState>()(
     replaceMap: (map) =>
       set((s) => (s.maps[map.id] ? { maps: { ...s.maps, [map.id]: { ...map, updatedAt: Date.now() } } } : {})),
 
-    importMap: (incoming) => {
+    importMap: (incoming, history) => {
       const id = uid();
       const now = Date.now();
       // Fresh node ids: the database keeps every node in one table, so ids must be unique across maps.
+      // Topics that exist only in the history (deleted ones an undo would bring back) get fresh ids too.
       const ids = new Map(Object.keys(incoming.nodes).map((k) => [k, uid()]));
+      for (const e of [...(history?.past ?? []), ...(history?.future ?? [])]) {
+        for (const k of Object.keys(e.nodes ?? {})) if (!ids.has(k)) ids.set(k, uid());
+      }
       const re = (k: string) => ids.get(k) ?? k;
+      const node = (n: MindNode, keep: (c: string) => boolean = () => true): MindNode => ({
+        ...n,
+        id: re(n.id),
+        parentId: n.parentId && re(n.parentId),
+        children: (n.children ?? []).filter(keep).map(re),
+      });
       const nodes: Record<string, MindNode> = {};
       for (const n of Object.values(incoming.nodes)) {
-        const nid = re(n.id);
-        nodes[nid] = {
-          ...n,
-          id: nid,
-          parentId: n.parentId && re(n.parentId),
-          children: (n.children ?? []).filter((c) => ids.has(c)).map(re),
-        };
+        const copy = node(n, (c) => c in incoming.nodes);
+        nodes[copy.id] = copy;
       }
       // Connections may point at tree nodes, whose ids just changed.
-      const edges = Object.fromEntries(
-        Object.entries(incoming.edges ?? {}).map(([k, e]) => [k, { ...e, source: re(e.source), target: re(e.target) }]),
-      );
-      const map: MindMap = { ...incoming, id, rootId: re(incoming.rootId), nodes, edges, createdAt: now, updatedAt: now };
+      const edge = (e: DiagramEdge): DiagramEdge => ({ ...e, source: re(e.source), target: re(e.target) });
+      const edges = Object.fromEntries(Object.entries(incoming.edges ?? {}).map(([k, e]) => [k, edge(e)]));
+      // An exported file may carry its history next to the board: it is not part of the board.
+      const board: MindMap & { history?: unknown } = { ...incoming };
+      delete board.history;
+      const map: MindMap = { ...board, id, rootId: re(incoming.rootId), nodes, edges, createdAt: now, updatedAt: now };
       set((s) => ({ maps: { ...s.maps, [id]: map } }));
-      return id;
+      if (!history) return { id };
+
+      const changes = <T,>(r: Record<string, { before: T | null; after: T | null }> | undefined, key: (k: string) => string, value: (v: T) => T) =>
+        r &&
+        Object.fromEntries(
+          Object.entries(r).map(([k, c]) => [key(k), { before: c.before && value(c.before), after: c.after && value(c.after) }]),
+        );
+      const entry = (e: HistoryEntry): HistoryEntry => {
+        const out: HistoryEntry = { at: e.at };
+        if (e.nodes) out.nodes = changes(e.nodes, re, (n) => node(n));
+        if (e.shapes) out.shapes = e.shapes;
+        if (e.edges) out.edges = changes(e.edges, (k) => k, edge);
+        if (e.meta) {
+          const meta = (m: BoardMeta | null) => m && { ...m, rootId: re(m.rootId) };
+          out.meta = { before: meta(e.meta.before), after: meta(e.meta.after) };
+        }
+        return out;
+      };
+      return { id, history: { past: history.past.map(entry), future: history.future.map(entry) } };
     },
 
     createDiagram: (title, content) => {
@@ -424,6 +453,12 @@ function flush(keepalive = false) {
       }),
     ),
   );
+}
+
+/** Sends the pending board changes now; resolves once the server has them. */
+export function saveNow(): Promise<unknown> {
+  flush();
+  return chain;
 }
 
 function schedule(delay = SAVE_DELAY) {

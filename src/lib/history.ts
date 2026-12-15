@@ -219,6 +219,19 @@ export const redo = (mapId: string) => step(mapId, "redo");
 export const useCanUndo = (mapId: string) => useHistory((s) => !!s.boards[mapId]?.past.length);
 export const useCanRedo = (mapId: string) => useHistory((s) => !!s.boards[mapId]?.future.length);
 
+// ---- Import ----
+
+/**
+ * Gives a board just imported from a file the edit history that came with it (already
+ * rewritten to the board's ids). Call it once the board itself is saved: the server keeps no
+ * history for a board it doesn't have.
+ */
+export function importHistory(mapId: string, history: MapHistory) {
+  // A new board has no saved history to read first: this one may be written right away.
+  loaded.add(mapId);
+  setHistory(mapId, { past: history.past.slice(-HISTORY_LIMIT), future: history.future.slice(-HISTORY_LIMIT) });
+}
+
 // ---- Database ----
 
 const url = (mapId: string) => `/api/maps/${encodeURIComponent(mapId)}/history`;
