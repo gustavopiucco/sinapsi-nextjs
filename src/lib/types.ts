@@ -74,6 +74,8 @@ export interface MindMap {
   edges?: Record<string, DiagramEdge>;
   createdAt: number;
   updatedAt: number;
+  /** Place in the home list's custom order (lower first); boards without one come first, newest first. */
+  position?: number;
 }
 
 /** One entity's value before and after a change (null = it didn't exist / was removed). */

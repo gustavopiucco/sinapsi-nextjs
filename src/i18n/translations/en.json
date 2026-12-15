@@ -98,6 +98,8 @@
     "sortUpdated": "Recently edited",
     "sortCreated": "Recently created",
     "sortName": "Name (A–Z)",
+    "sortManual": "Custom order",
+    "dragHint": "Drag to reorder",
     "viewGrid": "Grid",
     "viewList": "List",
     "boardsCount": "{count, plural, one {# board} other {# boards}}",

@@ -98,6 +98,8 @@
     "sortUpdated": "Zuletzt bearbeitet",
     "sortCreated": "Zuletzt erstellt",
     "sortName": "Name (A–Z)",
+    "sortManual": "Eigene Reihenfolge",
+    "dragHint": "Zum Umsortieren ziehen",
     "viewGrid": "Raster",
     "viewList": "Liste",
     "boardsCount": "{count, plural, one {# Board} other {# Boards}}",

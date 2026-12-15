@@ -98,6 +98,8 @@
     "sortUpdated": "Modificate di recente",
     "sortCreated": "Create di recente",
     "sortName": "Nome (A–Z)",
+    "sortManual": "Ordine personalizzato",
+    "dragHint": "Trascina per riordinare",
     "viewGrid": "Griglia",
     "viewList": "Elenco",
     "boardsCount": "{count, plural, one {# lavagna} other {# lavagne}}",

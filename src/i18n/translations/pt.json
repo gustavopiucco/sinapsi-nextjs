@@ -98,6 +98,8 @@
     "sortUpdated": "Editados recentemente",
     "sortCreated": "Criados recentemente",
     "sortName": "Nome (A–Z)",
+    "sortManual": "Ordem personalizada",
+    "dragHint": "Arraste para reordenar",
     "viewGrid": "Grade",
     "viewList": "Lista",
     "boardsCount": "{count, plural, one {# quadro} other {# quadros}}",

@@ -19,8 +19,10 @@ import {
 import { TechIcon } from "@/components/diagram/icons";
 import BoardCard, { type BoardView } from "@/components/BoardCard";
 
-type Sort = "updated" | "created" | "name";
+type Sort = "updated" | "created" | "name" | "manual";
+const SORTS: Sort[] = ["updated", "created", "name", "manual"];
 const VIEW_KEY = "sinapsi:boardView";
+const SORT_KEY = "sinapsi:boardSort";
 /** Steps from seconds up to years, each with the factor to the next unit. */
 const RELATIVE_UNITS: [number, Intl.RelativeTimeFormatUnit][] = [
   [60, "second"],
@@ -64,7 +66,17 @@ export default function MapList() {
   const tWords = useTranslations("diagram.words") as unknown as (key: string) => string;
 
   const [query, setQuery] = useState("");
-  const [sort, setSort] = useState<Sort>("updated");
+  const [sort, setSortState] = useState<Sort>(() => {
+    const saved = typeof window !== "undefined" ? localStorage.getItem(SORT_KEY) : null;
+    return SORTS.includes(saved as Sort) ? (saved as Sort) : "updated";
+  });
+  const setSort = (s: Sort) => {
+    setSortState(s);
+    localStorage.setItem(SORT_KEY, s);
+  };
+  // Drag and drop: the board being dragged and the order previewed while it moves.
+  const [dragId, setDragId] = useState<string | null>(null);
+  const [dragOrder, setDragOrder] = useState<string[] | null>(null);
   // Read on the client only: the list (and its toolbar) renders once the boards have loaded.
   const [view, setView] = useState<BoardView>(() => (typeof window !== "undefined" && localStorage.getItem(VIEW_KEY) === "list" ? "list" : "grid"));
   const changeView = (v: BoardView) => {
@@ -85,15 +97,42 @@ export default function MapList() {
 
   const list = Object.values(maps);
   const needle = query.trim().toLocaleLowerCase(locale);
-  const shown = list
+  const sorted = list
     .filter((m) => !needle || getTitle(m, tDefaults("untitled")).toLocaleLowerCase(locale).includes(needle))
     .sort((a, b) =>
       sort === "name"
         ? getTitle(a, "").localeCompare(getTitle(b, ""), locale, { sensitivity: "base", numeric: true })
         : sort === "created"
           ? b.createdAt - a.createdAt
-          : b.updatedAt - a.updatedAt,
+          : sort === "manual"
+            ? // Boards never placed (new ones) come first, newest first; then the custom order.
+              (a.position ?? -Infinity) - (b.position ?? -Infinity) || b.createdAt - a.createdAt
+            : b.updatedAt - a.updatedAt,
     );
+  const shown = dragOrder ? dragOrder.map((id) => maps[id]).filter(Boolean) : sorted;
+  // Reordering needs the whole list in view: not while searching.
+  const canDrag = !needle;
+
+  const dragOver = (overId: string) => {
+    if (!dragId || overId === dragId) return;
+    const order = (dragOrder ?? sorted.map((m) => m.id)).filter((id) => id !== dragId);
+    const at = order.indexOf(overId);
+    const from = (dragOrder ?? sorted.map((m) => m.id)).indexOf(dragId);
+    // Moving down drops after the hovered board, moving up before it.
+    order.splice(from <= at ? at + 1 : at, 0, dragId);
+    setDragOrder(order);
+  };
+  const endDrag = () => {
+    setDragId(null);
+    setDragOrder(null);
+  };
+  const drop = () => {
+    if (dragOrder) {
+      useMaps.getState().reorderMaps(dragOrder);
+      setSort("manual");
+    }
+    endDrag();
+  };
 
   // With cacheComponents this page is kept (hidden) in an <Activity> while the editor is open,
   // so its state survives navigation: reset the chooser before leaving for a new board.
@@ -234,6 +273,7 @@ export default function MapList() {
               <option value="updated">{t("sortUpdated")}</option>
               <option value="created">{t("sortCreated")}</option>
               <option value="name">{t("sortName")}</option>
+              <option value="manual">{t("sortManual")}</option>
             </select>
             <div className="flex rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-0.5" role="group">
               {(["grid", "list"] as const).map((v) => (
@@ -265,7 +305,14 @@ export default function MapList() {
               {t("noResults", { query: query.trim() })}
             </p>
           ) : (
-            <ul className={view === "grid" ? "grid gap-5 sm:grid-cols-2 lg:grid-cols-3" : "flex flex-col gap-1"}>
+            <ul
+              className={view === "grid" ? "grid gap-5 sm:grid-cols-2 lg:grid-cols-3" : "flex flex-col gap-1"}
+              onDragOver={(e) => dragId && e.preventDefault()}
+              onDrop={(e) => {
+                e.preventDefault();
+                drop();
+              }}
+            >
               {view === "grid" && !query.trim() && (
                 <li>
                   <button
@@ -295,6 +342,12 @@ export default function MapList() {
                     view={view}
                     stats={stats}
                     edited={t("edited", { date: relative(m.updatedAt) })}
+                    draggable={canDrag && renaming !== m.id}
+                    dragging={dragId === m.id}
+                    dragHint={t("dragHint")}
+                    onDragStart={() => setDragId(m.id)}
+                    onDragOver={() => dragOver(m.id)}
+                    onDragEnd={endDrag}
                     editedFull={dateFmt.format(m.updatedAt)}
                     renaming={renaming === m.id}
                     onRenameStart={() => setRenaming(m.id)}

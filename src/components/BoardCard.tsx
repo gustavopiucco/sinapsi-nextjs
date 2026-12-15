@@ -21,6 +21,13 @@ interface Props {
   onRename: (title: string | null) => void;
   onDuplicate: () => void;
   onDelete: () => void;
+  /** Drag and drop reordering (handled by the list). */
+  draggable: boolean;
+  dragging: boolean;
+  dragHint: string;
+  onDragStart: () => void;
+  onDragOver: () => void;
+  onDragEnd: () => void;
 }
 
 function DotsIcon() {
@@ -125,6 +132,29 @@ export default function BoardCard(p: Props) {
     </div>
   );
 
+  // The whole card is the drag handle (its link covers it, so the drag starts there and bubbles up).
+  const dnd = {
+    draggable: p.draggable,
+    title: p.draggable ? p.dragHint : undefined,
+    onDragStart: (e: React.DragEvent<HTMLLIElement>) => {
+      if (!p.draggable) return e.preventDefault();
+      setMenu(false);
+      e.dataTransfer.effectAllowed = "move";
+      e.dataTransfer.setData("text/plain", p.map.id);
+      const r = e.currentTarget.getBoundingClientRect();
+      e.dataTransfer.setDragImage(e.currentTarget, e.clientX - r.left, e.clientY - r.top);
+      p.onDragStart();
+    },
+    onDragEnter: p.onDragOver,
+    onDragOver: (e: React.DragEvent) => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "move";
+      p.onDragOver();
+    },
+    onDragEnd: p.onDragEnd,
+  };
+  const dragClass = p.dragging ? " opacity-40" : "";
+
   const meta = (
     <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">
       <span title={p.editedFull}>{p.edited}</span>
@@ -133,7 +163,7 @@ export default function BoardCard(p: Props) {
   );
 
   return grid ? (
-    <li className="group relative flex flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg dark:hover:border-slate-700 has-[[aria-expanded=true]]:z-20">
+    <li {...dnd} className={`group relative flex flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg dark:hover:border-slate-700 has-[[aria-expanded=true]]:z-20${dragClass}`}>
       {preview}
       <div className="flex items-start gap-2 px-4 py-3">
         <div className="min-w-0 flex-1">
@@ -144,7 +174,7 @@ export default function BoardCard(p: Props) {
       </div>
     </li>
   ) : (
-    <li className="group relative flex items-center gap-4 rounded-xl border border-transparent px-3 py-2.5 transition hover:border-slate-200 hover:bg-white hover:shadow-sm dark:hover:border-slate-800 dark:hover:bg-slate-900 has-[[aria-expanded=true]]:z-20">
+    <li {...dnd} className={`group relative flex items-center gap-4 rounded-xl border border-transparent px-3 py-2.5 transition hover:border-slate-200 hover:bg-white hover:shadow-sm dark:hover:border-slate-800 dark:hover:bg-slate-900 has-[[aria-expanded=true]]:z-20${dragClass}`}>
       {preview}
       <div className="min-w-0 flex-1">
         {titleEl}

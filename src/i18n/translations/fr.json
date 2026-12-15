@@ -98,6 +98,8 @@
     "sortUpdated": "Modifiés récemment",
     "sortCreated": "Créés récemment",
     "sortName": "Nom (A–Z)",
+    "sortManual": "Ordre personnalisé",
+    "dragHint": "Glisser pour réorganiser",
     "viewGrid": "Grille",
     "viewList": "Liste",
     "boardsCount": "{count, plural, one {# tableau} other {# tableaux}}",

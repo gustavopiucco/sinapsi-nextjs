@@ -18,6 +18,8 @@ interface MapsState {
   renameMap: (mapId: string, title: string) => void;
   /** Replaces a whole board (e.g. with the accepted AI preview). */
   replaceMap: (map: MindMap) => void;
+  /** Sets the home list's custom order (ids first to last); not an edit, so updatedAt is kept. */
+  reorderMaps: (ids: string[]) => void;
   /**
    * Adds an imported board under a new id. Its edit history, when given, is rewritten to the
    * board's new node ids and returned along with the id (see `importHistory` in history.ts).
@@ -144,6 +146,15 @@ export const useMaps = create<MapsState>()(
     replaceMap: (map) =>
       set((s) => (s.maps[map.id] ? { maps: { ...s.maps, [map.id]: { ...map, updatedAt: Date.now() } } } : {})),
 
+    reorderMaps: (ids) =>
+      set((s) => {
+        const maps = { ...s.maps };
+        ids.forEach((id, position) => {
+          if (maps[id] && maps[id].position !== position) maps[id] = { ...maps[id], position };
+        });
+        return { maps };
+      }),
+
     importMap: (incoming, history) => {
       const id = uid();
       const now = Date.now();
@@ -171,6 +182,8 @@ export const useMaps = create<MapsState>()(
       // An exported file may carry its history next to the board: it is not part of the board.
       const board: MindMap & { history?: unknown } = { ...incoming };
       delete board.history;
+      // A copy or import starts at the top of the custom order, not next to the original.
+      delete board.position;
       const map: MindMap = { ...board, id, rootId: re(incoming.rootId), nodes, edges, createdAt: now, updatedAt: now };
       set((s) => ({ maps: { ...s.maps, [id]: map } }));
       if (!history) return { id };
