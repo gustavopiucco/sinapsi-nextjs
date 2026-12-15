@@ -125,6 +125,19 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const [exportHistory, setExportHistory] = useState(false);
   /** The JSON export's options (shown only when there is a history to include). */
   const [jsonOptions, setJsonOptions] = useState(false);
+  const exportMenuRef = useRef<HTMLDivElement>(null);
+
+  // Close the export menu on a click anywhere outside it (its toolbar button toggles it on its own).
+  useEffect(() => {
+    if (!exportOpen) return;
+    const onDown = (e: PointerEvent) => {
+      const target = e.target as Element;
+      if (exportMenuRef.current?.contains(target) || target.closest?.("[data-export-toggle]")) return;
+      setExportOpen(false);
+    };
+    document.addEventListener("pointerdown", onDown, true);
+    return () => document.removeEventListener("pointerdown", onDown, true);
+  }, [exportOpen]);
   // The history belongs to the saved board, not to an AI preview.
   const hasHistory = useHistory((s) => !!(s.boards[mapId]?.past.length || s.boards[mapId]?.future.length)) && !previewing;
   const [showHelp, setShowHelp] = useState(false);
@@ -1245,6 +1258,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
               </svg>
             </button>
             <button
+              data-export-toggle
               className={btn}
               onClick={() => {
                 setExportOpen((v) => !v);
@@ -1254,7 +1268,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
               {tEditor("export")}
             </button>
             {exportOpen && (
-              <div className="absolute right-0 top-full z-20 mt-1 w-56 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg">
+              <div ref={exportMenuRef} className="absolute right-0 top-full z-20 mt-1 w-56 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg">
                 <button className="block w-full px-3 py-2 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-800" onClick={doExportPng}>
                   {tEditor("exportPng")}
                 </button>
