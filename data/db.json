@@ -4,9 +4,396 @@
       "id": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d",
       "rootId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "createdAt": 1797263044213,
-      "updatedAt": 1797268824763,
+      "updatedAt": 1797268961774,
       "shapes": {},
       "edges": {}
+    },
+    "2750a388-59c9-45a7-ab19-557a99235147": {
+      "id": "2750a388-59c9-45a7-ab19-557a99235147",
+      "kind": "diagram",
+      "title": "IoT sensor board",
+      "rootId": "",
+      "shapes": {
+        "e71e33db-6402-4bca-90df-101f86c0f8a4": {
+          "id": "e71e33db-6402-4bca-90df-101f86c0f8a4",
+          "type": "zone",
+          "x": 190,
+          "y": -50,
+          "w": 880,
+          "h": 600,
+          "label": "Main board",
+          "color": "#15803d"
+        },
+        "94b5012b-7aab-4129-a014-d36cc67d65f6": {
+          "id": "94b5012b-7aab-4129-a014-d36cc67d65f6",
+          "type": "battery",
+          "x": 0,
+          "y": 0,
+          "detail": "Li-ion 3.7 V",
+          "label": "Battery"
+        },
+        "09387337-ea99-41f3-945b-489c224ff852": {
+          "id": "09387337-ea99-41f3-945b-489c224ff852",
+          "type": "powerSupply",
+          "x": 220,
+          "y": 0,
+          "label": "Voltage regulator",
+          "detail": "LDO 3.3 V"
+        },
+        "17d7f485-e2ed-4c46-9da3-79e7b5e6017a": {
+          "id": "17d7f485-e2ed-4c46-9da3-79e7b5e6017a",
+          "type": "capacitor",
+          "x": 440,
+          "y": 0,
+          "detail": "10 µF",
+          "label": "Capacitor"
+        },
+        "19411bb4-7955-4756-8453-18c4b74413c5": {
+          "id": "19411bb4-7955-4756-8453-18c4b74413c5",
+          "type": "iot",
+          "x": 220,
+          "y": 200,
+          "label": "Temperature sensor",
+          "detail": "I²C"
+        },
+        "755b976f-010c-43d8-9dc3-b1b096ee6886": {
+          "id": "755b976f-010c-43d8-9dc3-b1b096ee6886",
+          "type": "microcontroller",
+          "x": 440,
+          "y": 200,
+          "detail": "ESP32",
+          "label": "Microcontroller"
+        },
+        "a9834bd8-e5db-4c21-8d8f-7e2114d98e87": {
+          "id": "a9834bd8-e5db-4c21-8d8f-7e2114d98e87",
+          "type": "resistor",
+          "x": 660,
+          "y": 200,
+          "detail": "220 Ω",
+          "label": "Resistor"
+        },
+        "19a4daf4-3236-4410-bff6-b795c6ee8a08": {
+          "id": "19a4daf4-3236-4410-bff6-b795c6ee8a08",
+          "type": "led",
+          "x": 880,
+          "y": 200,
+          "detail": "GPIO 2",
+          "label": "LED"
+        },
+        "1d94b67a-3fd3-45d4-a714-83ab57734989": {
+          "id": "1d94b67a-3fd3-45d4-a714-83ab57734989",
+          "type": "ground",
+          "x": 220,
+          "y": 400,
+          "label": "GND"
+        },
+        "54f30016-63fc-42c1-bb1e-ee9972f4f6a3": {
+          "id": "54f30016-63fc-42c1-bb1e-ee9972f4f6a3",
+          "type": "antenna",
+          "x": 440,
+          "y": 400,
+          "label": "Wi-Fi",
+          "detail": "2.4 GHz"
+        },
+        "9b329a25-7005-4894-8342-139cb87b9ea2": {
+          "id": "9b329a25-7005-4894-8342-139cb87b9ea2",
+          "type": "relay",
+          "x": 660,
+          "y": 400,
+          "detail": "5 V",
+          "label": "Relay"
+        },
+        "2a8cce2a-674a-4b09-8dec-975abd273abc": {
+          "id": "2a8cce2a-674a-4b09-8dec-975abd273abc",
+          "type": "motor",
+          "x": 880,
+          "y": 400,
+          "label": "Fan",
+          "detail": "DC 12 V"
+        },
+        "b27e8e5b-758b-4d95-b518-7a875ef8144c": {
+          "id": "b27e8e5b-758b-4d95-b518-7a875ef8144c",
+          "type": "oscilloscope",
+          "x": 1160,
+          "y": 200,
+          "label": "Debug"
+        }
+      },
+      "edges": {
+        "ab52b2e7-92d7-4e80-bbf5-c172df00d9e5": {
+          "id": "ab52b2e7-92d7-4e80-bbf5-c172df00d9e5",
+          "source": "94b5012b-7aab-4129-a014-d36cc67d65f6",
+          "target": "09387337-ea99-41f3-945b-489c224ff852",
+          "animated": true,
+          "label": "3.7 V"
+        },
+        "860e9764-643d-4374-89a3-3374a388ca36": {
+          "id": "860e9764-643d-4374-89a3-3374a388ca36",
+          "source": "09387337-ea99-41f3-945b-489c224ff852",
+          "target": "17d7f485-e2ed-4c46-9da3-79e7b5e6017a",
+          "style": "dashed",
+          "label": "decoupling"
+        },
+        "53bb0d66-f152-42d6-94c4-1177aef52398": {
+          "id": "53bb0d66-f152-42d6-94c4-1177aef52398",
+          "source": "09387337-ea99-41f3-945b-489c224ff852",
+          "target": "755b976f-010c-43d8-9dc3-b1b096ee6886",
+          "animated": true,
+          "label": "3.3 V"
+        },
+        "4d9c5208-fae7-45ae-b305-bfddccd20fb3": {
+          "id": "4d9c5208-fae7-45ae-b305-bfddccd20fb3",
+          "source": "19411bb4-7955-4756-8453-18c4b74413c5",
+          "target": "755b976f-010c-43d8-9dc3-b1b096ee6886",
+          "animated": true,
+          "label": "I²C"
+        },
+        "726e24a3-ce2f-4a32-a19d-fbf70c535295": {
+          "id": "726e24a3-ce2f-4a32-a19d-fbf70c535295",
+          "source": "755b976f-010c-43d8-9dc3-b1b096ee6886",
+          "target": "a9834bd8-e5db-4c21-8d8f-7e2114d98e87",
+          "label": "GPIO"
+        },
+        "172cf887-79fb-4101-a0dd-5b30ce7b07fa": {
+          "id": "172cf887-79fb-4101-a0dd-5b30ce7b07fa",
+          "source": "a9834bd8-e5db-4c21-8d8f-7e2114d98e87",
+          "target": "19a4daf4-3236-4410-bff6-b795c6ee8a08"
+        },
+        "bfe10c50-7374-4242-8bf1-76c470a402d8": {
+          "id": "bfe10c50-7374-4242-8bf1-76c470a402d8",
+          "source": "755b976f-010c-43d8-9dc3-b1b096ee6886",
+          "target": "1d94b67a-3fd3-45d4-a714-83ab57734989",
+          "style": "dashed"
+        },
+        "074e8bc7-dbf2-4e2e-b1fe-e4a9ff3705a0": {
+          "id": "074e8bc7-dbf2-4e2e-b1fe-e4a9ff3705a0",
+          "source": "755b976f-010c-43d8-9dc3-b1b096ee6886",
+          "target": "54f30016-63fc-42c1-bb1e-ee9972f4f6a3",
+          "style": "dashed",
+          "label": "RF"
+        },
+        "730edc95-1906-482a-ba7d-eb20a06057c0": {
+          "id": "730edc95-1906-482a-ba7d-eb20a06057c0",
+          "source": "755b976f-010c-43d8-9dc3-b1b096ee6886",
+          "target": "9b329a25-7005-4894-8342-139cb87b9ea2",
+          "label": "GPIO 5"
+        },
+        "16bd8af9-7133-4d76-8cfb-6911ee538333": {
+          "id": "16bd8af9-7133-4d76-8cfb-6911ee538333",
+          "source": "9b329a25-7005-4894-8342-139cb87b9ea2",
+          "target": "2a8cce2a-674a-4b09-8dec-975abd273abc"
+        },
+        "a19ef1b1-3345-4b9e-9192-d9727cc16d03": {
+          "id": "a19ef1b1-3345-4b9e-9192-d9727cc16d03",
+          "source": "b27e8e5b-758b-4d95-b518-7a875ef8144c",
+          "target": "19a4daf4-3236-4410-bff6-b795c6ee8a08",
+          "style": "dashed",
+          "label": "probe"
+        }
+      },
+      "createdAt": 1797319552536,
+      "updatedAt": 1797319552536
+    },
+    "d1db1fe9-f8c8-4502-9b09-b4fff3d818c5": {
+      "id": "d1db1fe9-f8c8-4502-9b09-b4fff3d818c5",
+      "kind": "diagram",
+      "title": "Marketing funnel",
+      "rootId": "",
+      "shapes": {
+        "b17870f7-e26b-4cd3-a6b1-fc0c5709f648": {
+          "id": "b17870f7-e26b-4cd3-a6b1-fc0c5709f648",
+          "type": "zone",
+          "x": 210,
+          "y": -50,
+          "w": 200,
+          "h": 830,
+          "label": "Channels",
+          "color": "#db2777"
+        },
+        "33259e0d-2931-4ed6-845b-7a4de19384f4": {
+          "id": "33259e0d-2931-4ed6-845b-7a4de19384f4",
+          "type": "audience",
+          "x": 0,
+          "y": 60,
+          "label": "Persona"
+        },
+        "bf35e566-e1f8-42fc-a73c-114209706ba8": {
+          "id": "bf35e566-e1f8-42fc-a73c-114209706ba8",
+          "type": "campaign",
+          "x": 0,
+          "y": 300,
+          "label": "Launch campaign",
+          "detail": "Q3"
+        },
+        "99f52ced-434b-4626-a3a9-335ddc82dbd7": {
+          "id": "99f52ced-434b-4626-a3a9-335ddc82dbd7",
+          "type": "brand",
+          "x": 0,
+          "y": 540,
+          "detail": "guidelines",
+          "label": "Brand"
+        },
+        "63586034-ff71-4e2a-89c1-4f5e323aae72": {
+          "id": "63586034-ff71-4e2a-89c1-4f5e323aae72",
+          "type": "socialMedia",
+          "x": 240,
+          "y": 0,
+          "detail": "Instagram · LinkedIn",
+          "label": "Social media"
+        },
+        "4844da3c-e2b0-4299-9495-b2a1508746c1": {
+          "id": "4844da3c-e2b0-4299-9495-b2a1508746c1",
+          "type": "ads",
+          "x": 240,
+          "y": 200,
+          "detail": "Search · Display",
+          "label": "Ads"
+        },
+        "acf86e06-0e02-4786-8d08-b588a51a4b75": {
+          "id": "acf86e06-0e02-4786-8d08-b588a51a4b75",
+          "type": "seo",
+          "x": 240,
+          "y": 400,
+          "detail": "Blog",
+          "label": "SEO"
+        },
+        "8e083228-7905-4205-a81b-6b777c2987d5": {
+          "id": "8e083228-7905-4205-a81b-6b777c2987d5",
+          "type": "influencer",
+          "x": 240,
+          "y": 600,
+          "label": "Influencer"
+        },
+        "fb35f7c1-db80-434c-886d-fe08f8705100": {
+          "id": "fb35f7c1-db80-434c-886d-fe08f8705100",
+          "type": "landingPage",
+          "x": 520,
+          "y": 300,
+          "detail": "/launch",
+          "label": "Landing page"
+        },
+        "1267b672-1b3a-4a8c-94c1-cbded561b081": {
+          "id": "1267b672-1b3a-4a8c-94c1-cbded561b081",
+          "type": "lead",
+          "x": 740,
+          "y": 300,
+          "detail": "CRM",
+          "label": "Lead"
+        },
+        "5a56ec2b-d923-4da7-b7b0-53e9169c38c3": {
+          "id": "5a56ec2b-d923-4da7-b7b0-53e9169c38c3",
+          "type": "funnel",
+          "x": 960,
+          "y": 300,
+          "label": "Sales funnel",
+          "detail": "TOFU → BOFU"
+        },
+        "ea17a119-c6f8-47a1-bd73-0dd49e3adca3": {
+          "id": "ea17a119-c6f8-47a1-bd73-0dd49e3adca3",
+          "type": "newsletter",
+          "x": 960,
+          "y": 520,
+          "detail": "nurturing",
+          "label": "Newsletter"
+        },
+        "772b44f6-a4c8-4e7b-abb2-2d66695ac7c2": {
+          "id": "772b44f6-a4c8-4e7b-abb2-2d66695ac7c2",
+          "type": "kpi",
+          "x": 1180,
+          "y": 300,
+          "detail": "CAC · CTR · ROI",
+          "label": "KPI"
+        }
+      },
+      "edges": {
+        "710f58b5-947a-41c8-9065-f93b81d808cd": {
+          "id": "710f58b5-947a-41c8-9065-f93b81d808cd",
+          "source": "33259e0d-2931-4ed6-845b-7a4de19384f4",
+          "target": "bf35e566-e1f8-42fc-a73c-114209706ba8",
+          "style": "dashed"
+        },
+        "fc0b671b-572e-4ffe-a0f8-4f43ed680d48": {
+          "id": "fc0b671b-572e-4ffe-a0f8-4f43ed680d48",
+          "source": "99f52ced-434b-4626-a3a9-335ddc82dbd7",
+          "target": "bf35e566-e1f8-42fc-a73c-114209706ba8",
+          "style": "dashed"
+        },
+        "a4c654cb-8730-437d-bf6b-20097894d9bf": {
+          "id": "a4c654cb-8730-437d-bf6b-20097894d9bf",
+          "source": "bf35e566-e1f8-42fc-a73c-114209706ba8",
+          "target": "63586034-ff71-4e2a-89c1-4f5e323aae72"
+        },
+        "748ca9ae-0309-4f62-a8e4-04210735f930": {
+          "id": "748ca9ae-0309-4f62-a8e4-04210735f930",
+          "source": "bf35e566-e1f8-42fc-a73c-114209706ba8",
+          "target": "4844da3c-e2b0-4299-9495-b2a1508746c1"
+        },
+        "9d13003f-cd95-4ab9-a619-1480789375ba": {
+          "id": "9d13003f-cd95-4ab9-a619-1480789375ba",
+          "source": "bf35e566-e1f8-42fc-a73c-114209706ba8",
+          "target": "acf86e06-0e02-4786-8d08-b588a51a4b75"
+        },
+        "85a54960-448e-4bbb-b2d9-fa2b8742af3b": {
+          "id": "85a54960-448e-4bbb-b2d9-fa2b8742af3b",
+          "source": "bf35e566-e1f8-42fc-a73c-114209706ba8",
+          "target": "8e083228-7905-4205-a81b-6b777c2987d5"
+        },
+        "af3d0643-ad47-4e1f-afdc-7ce17fd376ee": {
+          "id": "af3d0643-ad47-4e1f-afdc-7ce17fd376ee",
+          "source": "63586034-ff71-4e2a-89c1-4f5e323aae72",
+          "target": "fb35f7c1-db80-434c-886d-fe08f8705100",
+          "animated": true
+        },
+        "2c4e661e-78ed-4eec-a127-ed10a610d03f": {
+          "id": "2c4e661e-78ed-4eec-a127-ed10a610d03f",
+          "source": "4844da3c-e2b0-4299-9495-b2a1508746c1",
+          "target": "fb35f7c1-db80-434c-886d-fe08f8705100",
+          "animated": true
+        },
+        "4228c7ec-3ebc-4071-baf4-7f2aa92dbc8b": {
+          "id": "4228c7ec-3ebc-4071-baf4-7f2aa92dbc8b",
+          "source": "acf86e06-0e02-4786-8d08-b588a51a4b75",
+          "target": "fb35f7c1-db80-434c-886d-fe08f8705100",
+          "animated": true
+        },
+        "bea30685-a2c8-49cf-9e58-b1792117ca27": {
+          "id": "bea30685-a2c8-49cf-9e58-b1792117ca27",
+          "source": "8e083228-7905-4205-a81b-6b777c2987d5",
+          "target": "fb35f7c1-db80-434c-886d-fe08f8705100",
+          "animated": true
+        },
+        "d7adf026-f26a-4f23-8bce-dcf250889a99": {
+          "id": "d7adf026-f26a-4f23-8bce-dcf250889a99",
+          "source": "fb35f7c1-db80-434c-886d-fe08f8705100",
+          "target": "1267b672-1b3a-4a8c-94c1-cbded561b081",
+          "animated": true,
+          "label": "conversion"
+        },
+        "4da67ce2-8787-49c6-8697-9f1f3459147b": {
+          "id": "4da67ce2-8787-49c6-8697-9f1f3459147b",
+          "source": "1267b672-1b3a-4a8c-94c1-cbded561b081",
+          "target": "5a56ec2b-d923-4da7-b7b0-53e9169c38c3",
+          "animated": true
+        },
+        "6daaf9b3-cb7d-4a1d-af3f-f3db56a04fb6": {
+          "id": "6daaf9b3-cb7d-4a1d-af3f-f3db56a04fb6",
+          "source": "1267b672-1b3a-4a8c-94c1-cbded561b081",
+          "target": "ea17a119-c6f8-47a1-bd73-0dd49e3adca3"
+        },
+        "907ce22d-e348-4c0a-a7a8-a0a0e2ea230d": {
+          "id": "907ce22d-e348-4c0a-a7a8-a0a0e2ea230d",
+          "source": "ea17a119-c6f8-47a1-bd73-0dd49e3adca3",
+          "target": "5a56ec2b-d923-4da7-b7b0-53e9169c38c3",
+          "style": "dashed"
+        },
+        "00014e66-49ec-42a0-93eb-0bef5524200f": {
+          "id": "00014e66-49ec-42a0-93eb-0bef5524200f",
+          "source": "5a56ec2b-d923-4da7-b7b0-53e9169c38c3",
+          "target": "772b44f6-a4c8-4e7b-abb2-2d66695ac7c2"
+        }
+      },
+      "createdAt": 1797319624928,
+      "updatedAt": 1797319624928
     }
   },
   "nodes": {
@@ -46,7 +433,7 @@
         "10d7185a-29ff-43a6-b25d-d4a9586688fb",
         "d4efe30f-0220-476f-9b5d-03741e441094"
       ],
-      "collapsed": false,
+      "collapsed": true,
       "side": "right",
       "icon": "lightbulb",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
@@ -159,7 +546,7 @@
         "f2fc7a3f-142f-419a-b506-89331f201747",
         "dfb718f2-4d66-4435-9290-6645ec6a9426"
       ],
-      "collapsed": false,
+      "collapsed": true,
       "side": "right",
       "icon": "target",
       "color": "#10b981",
@@ -345,7 +732,7 @@
         "32907119-3c16-44c5-b383-b4173a35fe6a",
         "b8d1b33f-2110-4e27-ad81-4c4793832c1c"
       ],
-      "collapsed": false,
+      "collapsed": true,
       "side": "right",
       "icon": "layers",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
@@ -654,7 +1041,7 @@
         "1b4f8115-f9fe-48d7-8652-7b6e08432a77",
         "d1068bd5-2211-4615-b1c5-f5aa778be30e"
       ],
-      "collapsed": false,
+      "collapsed": true,
       "side": "right",
       "icon": "scale",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
@@ -832,7 +1219,7 @@
         "a2b72b5c-1f59-47d4-8baa-879eb37f7ad1",
         "c705dbef-93a7-4de2-a7c5-3bd00f4b9f52"
       ],
-      "collapsed": false,
+      "collapsed": true,
       "side": "right",
       "icon": "coins",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
@@ -1033,7 +1420,7 @@
         "ed5debd5-d013-4ad6-859f-4e9a2152ec80",
         "a0e93f09-9a26-4a77-9e0a-ed76a02c9c9e"
       ],
-      "collapsed": false,
+      "collapsed": true,
       "side": "left",
       "icon": "dollar",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
@@ -1153,7 +1540,7 @@
         "c3408f3d-5252-4b65-bed7-daf512b784c6",
         "b0528a32-df83-48f6-abb3-6762f9a43e90"
       ],
-      "collapsed": false,
+      "collapsed": true,
       "side": "left",
       "icon": "server",
       "color": "#ef4444",
@@ -1289,7 +1676,7 @@
         "e9aa976c-1bf2-42c4-abd2-fbef50975f23",
         "910897c9-e4e5-42fe-b70e-eb52c766e116"
       ],
-      "collapsed": false,
+      "collapsed": true,
       "side": "left",
       "icon": "building",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
@@ -1385,7 +1772,7 @@
         "349b87a3-5b4b-45aa-a93f-6a678d092d56",
         "ecef450b-9458-47ef-bbb0-6c3a48c46df8"
       ],
-      "collapsed": false,
+      "collapsed": true,
       "side": "left",
       "icon": "checks",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
