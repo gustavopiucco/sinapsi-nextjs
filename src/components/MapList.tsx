@@ -36,16 +36,22 @@ export default function MapList() {
 
   const list = Object.values(maps).sort((a, b) => b.updatedAt - a.updatedAt);
 
-  const createMap = () => {
-    const id = useMaps.getState().createMap(tDefaults("rootTopic"));
+  // With cacheComponents this page is kept (hidden) in an <Activity> while the editor is open,
+  // so its state survives navigation: reset the chooser before leaving for a new board.
+  const openNew = (id: string) => {
+    setChoosing(false);
+    setCategory("all");
     router.push(`/map/${id}`);
+  };
+
+  const createMap = () => {
+    openNew(useMaps.getState().createMap(tDefaults("rootTopic")));
   };
 
   const createDiagram = (template: TemplateId) => {
     const content = instantiateTemplate(template, { shape: (type) => tDiagram(`shapes.${type}`), word: tWords }, () => crypto.randomUUID());
     const title = template === "blank" ? tDefaults("diagramTitle") : t(`templates.${template}.name`);
-    const id = useMaps.getState().createDiagram(title, content);
-    router.push(`/map/${id}`);
+    openNew(useMaps.getState().createDiagram(title, content));
   };
 
   const templateCard = (id: TemplateId) => (
@@ -67,8 +73,7 @@ export default function MapList() {
     try {
       const data: unknown = JSON.parse(await file.text());
       if (!isMindMap(data)) throw new Error("invalid");
-      const id = useMaps.getState().importMap(data);
-      router.push(`/map/${id}`);
+      openNew(useMaps.getState().importMap(data));
     } catch {
       setError(t("importError"));
     }
