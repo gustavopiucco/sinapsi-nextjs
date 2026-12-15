@@ -123,6 +123,8 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const [exportOpen, setExportOpen] = useState(false);
   /** Whether the JSON export carries the board's edit (undo/redo) history. */
   const [exportHistory, setExportHistory] = useState(false);
+  /** The JSON export's options (shown only when there is a history to include). */
+  const [jsonOptions, setJsonOptions] = useState(false);
   // The history belongs to the saved board, not to an AI preview.
   const hasHistory = useHistory((s) => !!(s.boards[mapId]?.past.length || s.boards[mapId]?.future.length)) && !previewing;
   const [showHelp, setShowHelp] = useState(false);
@@ -1242,7 +1244,13 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
                 <rect x="6" y="14" width="12" height="8" />
               </svg>
             </button>
-            <button className={btn} onClick={() => setExportOpen((v) => !v)}>
+            <button
+              className={btn}
+              onClick={() => {
+                setExportOpen((v) => !v);
+                setJsonOptions(false);
+              }}
+            >
               {tEditor("export")}
             </button>
             {exportOpen && (
@@ -1252,26 +1260,32 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
                 </button>
                 <button
                   className="block w-full px-3 py-2 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-800"
+                  aria-expanded={hasHistory ? jsonOptions : undefined}
                   onClick={() => {
-                    exportJson(map, title, exportHistory && hasHistory ? useHistory.getState().boards[mapId] : undefined);
+                    if (hasHistory) return setJsonOptions((v) => !v);
+                    exportJson(map, title);
                     setExportOpen(false);
                   }}
                 >
                   {tEditor("exportJson")}
                 </button>
-                <label
-                  className={`flex items-center gap-2 border-t border-slate-200 dark:border-slate-700 px-3 py-2 text-xs text-slate-600 dark:text-slate-400 ${hasHistory ? "cursor-pointer" : "opacity-50"}`}
-                  title={tEditor("exportHistoryTitle")}
-                >
-                  <input
-                    type="checkbox"
-                    className="accent-violet-600"
-                    checked={exportHistory && hasHistory}
-                    disabled={!hasHistory}
-                    onChange={(e) => setExportHistory(e.target.checked)}
-                  />
-                  {tEditor("exportHistory")}
-                </label>
+                {hasHistory && jsonOptions && (
+                  <div className="space-y-2 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-3 py-2">
+                    <label className="flex cursor-pointer items-center gap-2 text-xs text-slate-600 dark:text-slate-400" title={tEditor("exportHistoryTitle")}>
+                      <input type="checkbox" className="accent-violet-600" checked={exportHistory} onChange={(e) => setExportHistory(e.target.checked)} />
+                      {tEditor("exportHistory")}
+                    </label>
+                    <button
+                      className="w-full rounded-md bg-violet-600 px-2 py-1 text-xs font-medium text-white hover:bg-violet-700"
+                      onClick={() => {
+                        exportJson(map, title, exportHistory ? useHistory.getState().boards[mapId] : undefined);
+                        setExportOpen(false);
+                      }}
+                    >
+                      {tEditor("download")}
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </div>
