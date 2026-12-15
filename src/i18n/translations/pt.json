@@ -149,7 +149,7 @@
       "duplicate": { "key": "⌘/Ctrl + D", "action": "Duplicar componente" },
       "esc": { "key": "Esc", "action": "Cancelar / desmarcar" },
       "drag": { "key": "Arrastar fundo", "action": "Mover o canvas" },
-      "zoom": { "key": "Ctrl/⌘ + scroll", "action": "Zoom" }
+      "zoom": { "key": "Roda do mouse", "action": "Zoom" }
     }
   },
   "diagram": {

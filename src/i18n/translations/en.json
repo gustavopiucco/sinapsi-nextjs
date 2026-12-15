@@ -149,7 +149,7 @@
       "duplicate": { "key": "⌘/Ctrl + D", "action": "Duplicate component" },
       "esc": { "key": "Esc", "action": "Cancel / deselect" },
       "drag": { "key": "Drag background", "action": "Pan the canvas" },
-      "zoom": { "key": "Ctrl/⌘ + scroll", "action": "Zoom" }
+      "zoom": { "key": "Scroll", "action": "Zoom" }
     }
   },
   "diagram": {

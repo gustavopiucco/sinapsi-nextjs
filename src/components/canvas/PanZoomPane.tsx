@@ -30,7 +30,7 @@ type Gesture =
   | { kind: "pinch"; distance: number; zoom: number; world: Point };
 
 /**
- * Infinite canvas surface: drag the background to pan, scroll to pan, Ctrl/⌘ + scroll (or pinch) to zoom,
+ * Infinite canvas surface: drag the background to pan, scroll (or pinch) to zoom, Shift + scroll to pan sideways,
  * and drag nodes. Elements inside nodes marked with `.nodrag` don't start a drag, `.nowheel` keep native scrolling.
  */
 export function PanZoomPane(props: PanZoomPaneProps) {
@@ -62,7 +62,8 @@ export function PanZoomPane(props: PanZoomPaneProps) {
     return () => ro.disconnect();
   }, [vp]);
 
-  // Wheel: pan, or zoom with Ctrl/⌘ (trackpad pinch also arrives as ctrl + wheel). Needs a non-passive listener.
+  // Wheel: zoom around the cursor, or pan sideways with Shift. Trackpad pinch arrives as ctrl + wheel with small
+  // deltas, so it gets a stronger factor. Needs a non-passive listener.
   useEffect(() => {
     const el = paneRef.current!;
     const onWheel = (e: WheelEvent) => {
@@ -72,13 +73,11 @@ export function PanZoomPane(props: PanZoomPaneProps) {
       const dx = e.deltaX * unit;
       const dy = e.deltaY * unit;
       const s = vp.get();
-      if (e.ctrlKey || e.metaKey) {
-        const rect = el.getBoundingClientRect();
-        vp.zoomBy(2 ** (-dy * 0.01), { x: e.clientX - rect.left, y: e.clientY - rect.top });
-      } else if (e.shiftKey && !dx) {
-        vp.set({ x: s.x - dy });
+      if (e.shiftKey) {
+        vp.set(dx ? { x: s.x - dx, y: s.y - dy } : { x: s.x - dy });
       } else {
-        vp.set({ x: s.x - dx, y: s.y - dy });
+        const rect = el.getBoundingClientRect();
+        vp.zoomBy(2 ** (-dy * (e.ctrlKey || e.metaKey ? 0.01 : 0.002)), { x: e.clientX - rect.left, y: e.clientY - rect.top });
       }
     };
     el.addEventListener("wheel", onWheel, { passive: false });
