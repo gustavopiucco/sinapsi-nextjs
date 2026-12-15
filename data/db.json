@@ -4,7 +4,7 @@
       "id": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d",
       "rootId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "createdAt": 1797263044213,
-      "updatedAt": 1797335736762,
+      "updatedAt": 1797335742562,
       "shapes": {},
       "edges": {}
     }
@@ -822,7 +822,7 @@
     },
     "c5b3fcaf-c413-4d92-b407-4e57c9436e40": {
       "id": "c5b3fcaf-c413-4d92-b407-4e57c9436e40",
-      "text": "Cost scenarios (4 domains)\n\n teq-automotive.com\nteq.ch\nteqmonitoring.com\n bussapiens.com",
+      "text": "Cost scenarios (4 domains)\n\nteq-automotive.com\nteq.ch\nteqmonitoring.com\nbussapiens.com",
       "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "children": [
         "0e279fbb-c42a-4820-9536-5ba703a81add",
@@ -2003,6 +2003,84 @@
               "after": {
                 "id": "c5b3fcaf-c413-4d92-b407-4e57c9436e40",
                 "text": "Cost scenarios (4 domains)\n\n teq-automotive.com\nteq.ch\nteqmonitoring.com\n bussapiens.com",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "0e279fbb-c42a-4820-9536-5ba703a81add",
+                  "55f682c9-b2b2-4c62-94c5-d3f84d23809b",
+                  "efd2635e-1341-4ab9-8bf3-f827168d3529",
+                  "e2ea138c-08df-4579-8618-9a677f8eee65",
+                  "a2b72b5c-1f59-47d4-8baa-879eb37f7ad1",
+                  "c705dbef-93a7-4de2-a7c5-3bd00f4b9f52"
+                ],
+                "collapsed": false,
+                "side": "right",
+                "icon": "coins"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797335739776,
+          "nodes": {
+            "c5b3fcaf-c413-4d92-b407-4e57c9436e40": {
+              "before": {
+                "id": "c5b3fcaf-c413-4d92-b407-4e57c9436e40",
+                "text": "Cost scenarios (4 domains)\n\n teq-automotive.com\nteq.ch\nteqmonitoring.com\n bussapiens.com",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "0e279fbb-c42a-4820-9536-5ba703a81add",
+                  "55f682c9-b2b2-4c62-94c5-d3f84d23809b",
+                  "efd2635e-1341-4ab9-8bf3-f827168d3529",
+                  "e2ea138c-08df-4579-8618-9a677f8eee65",
+                  "a2b72b5c-1f59-47d4-8baa-879eb37f7ad1",
+                  "c705dbef-93a7-4de2-a7c5-3bd00f4b9f52"
+                ],
+                "collapsed": false,
+                "side": "right",
+                "icon": "coins"
+              },
+              "after": {
+                "id": "c5b3fcaf-c413-4d92-b407-4e57c9436e40",
+                "text": "Cost scenarios (4 domains)\n\n teq-automotive.com\nteq.ch\nteqmonitoring.com\nbussapiens.com",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "0e279fbb-c42a-4820-9536-5ba703a81add",
+                  "55f682c9-b2b2-4c62-94c5-d3f84d23809b",
+                  "efd2635e-1341-4ab9-8bf3-f827168d3529",
+                  "e2ea138c-08df-4579-8618-9a677f8eee65",
+                  "a2b72b5c-1f59-47d4-8baa-879eb37f7ad1",
+                  "c705dbef-93a7-4de2-a7c5-3bd00f4b9f52"
+                ],
+                "collapsed": false,
+                "side": "right",
+                "icon": "coins"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797335742562,
+          "nodes": {
+            "c5b3fcaf-c413-4d92-b407-4e57c9436e40": {
+              "before": {
+                "id": "c5b3fcaf-c413-4d92-b407-4e57c9436e40",
+                "text": "Cost scenarios (4 domains)\n\n teq-automotive.com\nteq.ch\nteqmonitoring.com\nbussapiens.com",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "0e279fbb-c42a-4820-9536-5ba703a81add",
+                  "55f682c9-b2b2-4c62-94c5-d3f84d23809b",
+                  "efd2635e-1341-4ab9-8bf3-f827168d3529",
+                  "e2ea138c-08df-4579-8618-9a677f8eee65",
+                  "a2b72b5c-1f59-47d4-8baa-879eb37f7ad1",
+                  "c705dbef-93a7-4de2-a7c5-3bd00f4b9f52"
+                ],
+                "collapsed": false,
+                "side": "right",
+                "icon": "coins"
+              },
+              "after": {
+                "id": "c5b3fcaf-c413-4d92-b407-4e57c9436e40",
+                "text": "Cost scenarios (4 domains)\n\nteq-automotive.com\nteq.ch\nteqmonitoring.com\nbussapiens.com",
                 "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
                 "children": [
                   "0e279fbb-c42a-4820-9536-5ba703a81add",
