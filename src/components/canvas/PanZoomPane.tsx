@@ -30,7 +30,8 @@ type Gesture =
   | { kind: "pinch"; distance: number; zoom: number; world: Point };
 
 /**
- * Infinite canvas surface: drag the background to pan, scroll (or pinch) to zoom, Shift + scroll to pan sideways,
+ * Infinite canvas surface: drag the background to pan, scroll (or pinch) to zoom, Ctrl/⌘ + scroll to pan vertically,
+ * Shift + scroll to pan horizontally,
  * and drag nodes. Elements inside nodes marked with `.nodrag` don't start a drag, `.nowheel` keep native scrolling.
  */
 export function PanZoomPane(props: PanZoomPaneProps) {
@@ -62,10 +63,18 @@ export function PanZoomPane(props: PanZoomPaneProps) {
     return () => ro.disconnect();
   }, [vp]);
 
-  // Wheel: zoom around the cursor, or pan sideways with Shift. Trackpad pinch arrives as ctrl + wheel with small
-  // deltas, so it gets a stronger factor. Needs a non-passive listener.
+  // Wheel: zoom around the cursor, Ctrl/⌘ pans vertically, Shift pans horizontally. A trackpad pinch also arrives as
+  // ctrl + wheel, but the browser sets ctrlKey without a real Control keydown, so we track the physical key to tell
+  // them apart: a pinch still zooms. Needs a non-passive listener.
   useEffect(() => {
     const el = paneRef.current!;
+    let ctrlHeld = false;
+    const onKey = (e: KeyboardEvent) => {
+      ctrlHeld = e.ctrlKey;
+    };
+    const onBlur = () => {
+      ctrlHeld = false;
+    };
     const onWheel = (e: WheelEvent) => {
       if ((e.target as Element).closest(".nowheel")) return;
       e.preventDefault();
@@ -73,15 +82,26 @@ export function PanZoomPane(props: PanZoomPaneProps) {
       const dx = e.deltaX * unit;
       const dy = e.deltaY * unit;
       const s = vp.get();
+      const pinch = e.ctrlKey && !ctrlHeld && !e.metaKey;
       if (e.shiftKey) {
-        vp.set(dx ? { x: s.x - dx, y: s.y - dy } : { x: s.x - dy });
+        vp.set({ x: s.x - (dx || dy) });
+      } else if ((e.ctrlKey || e.metaKey) && !pinch) {
+        vp.set({ y: s.y - dy });
       } else {
         const rect = el.getBoundingClientRect();
-        vp.zoomBy(2 ** (-dy * (e.ctrlKey || e.metaKey ? 0.01 : 0.002)), { x: e.clientX - rect.left, y: e.clientY - rect.top });
+        vp.zoomBy(2 ** (-dy * (pinch ? 0.01 : 0.002)), { x: e.clientX - rect.left, y: e.clientY - rect.top });
       }
     };
     el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("keyup", onKey);
+    window.addEventListener("blur", onBlur);
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("keyup", onKey);
+      window.removeEventListener("blur", onBlur);
+    };
   }, [vp]);
 
   // Pointer gestures: pan, node drag, two-finger pinch.
