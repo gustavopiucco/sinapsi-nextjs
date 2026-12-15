@@ -963,7 +963,8 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     );
   };
 
-  const btn = "whitespace-nowrap rounded-lg px-3 py-1.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:hover:bg-transparent";
+  const btn = "inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2 2xl:px-3 py-1.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:hover:bg-transparent";
+  const lbl = "hidden 2xl:inline";
   const toggle = (on: boolean) => `${btn} ${on ? "bg-slate-100 dark:bg-slate-800 font-medium text-slate-900 dark:text-slate-100" : ""}`;
   const empty = Object.keys(shapes).length === 0 && Object.keys(map.nodes).length === 0;
   const anySelected = !!(selection || selectedTopic);
@@ -1105,15 +1106,21 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
 
         <Panel position="top-left">
           <div className="flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 p-1 shadow-sm backdrop-blur">
-            <Link href="/" className={btn} title={tEditor("myMaps")}>
-              {tEditor("maps")}
+            <Link href="/" className={btn} title={tEditor("myMaps")} aria-label={tEditor("myMaps")}>
+              <ToolIcon>
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+              </ToolIcon>
+              <span className={lbl}>{tEditor("maps")}</span>
             </Link>
-            <div className="mx-1 h-5 w-px bg-slate-200 dark:bg-slate-700" />
+            <div className="mx-0.5 h-5 w-px bg-slate-200 dark:bg-slate-700" />
             {renaming ? (
               <input
                 autoFocus
                 defaultValue={title}
-                className="w-56 rounded-md border border-sky-400 px-2 py-1 text-sm font-semibold outline-none"
+                className="w-40 rounded-md border border-sky-400 xl:w-56 px-2 py-1 text-sm font-semibold outline-none"
                 onBlur={(e) => {
                   const v = e.currentTarget.value.trim();
                   if (v && v !== title) useMaps.getState().renameMap(mapId, v);
@@ -1125,7 +1132,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
                 }}
               />
             ) : (
-              <button className="max-w-60 truncate rounded-md px-2 py-1 text-sm font-semibold text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800" title={t("renameTitle")} onClick={() => setRenaming(true)}>
+              <button className="max-w-36 truncate rounded-md px-2 py-1 text-sm font-semibold xl:max-w-60 text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800" title={t("renameTitle")} onClick={() => setRenaming(true)}>
                 {title}
               </button>
             )}
@@ -1146,7 +1153,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
             <button className={toggle(snapOn)} title={t("snapTitle")} onClick={() => setSnapOn((v) => !v)}>
               {t("snap")}
             </button>
-            <div className="mx-1 h-5 w-px bg-slate-200 dark:bg-slate-700" />
+            <div className="mx-0.5 h-5 w-px bg-slate-200 dark:bg-slate-700" />
             <button className={btn} disabled={!canUndo || previewing} title={tEditor("undoTitle")} aria-label={tEditor("undo")} onClick={() => stepHistory("undo")}>
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d="M9 14 4 9l5-5" />
@@ -1159,19 +1166,31 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
                 <path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" />
               </svg>
             </button>
-            <div className="mx-1 h-5 w-px bg-slate-200 dark:bg-slate-700" />
-            <button className={btn} disabled={!anySelected} title={tEditor("deleteTitle")} onClick={deleteSelection}>
-              {tEditor("delete")}
+            <div className="mx-0.5 h-5 w-px bg-slate-200 dark:bg-slate-700" />
+            <button className={btn} disabled={!anySelected} title={tEditor("deleteTitle")} aria-label={tEditor("delete")} onClick={deleteSelection}>
+              <ToolIcon>
+                <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6" />
+              </ToolIcon>
+              <span className={lbl}>{tEditor("delete")}</span>
             </button>
-            <button className={btn} title={tEditor("reorganizeTitle")} onClick={() => useMaps.getState().resetLayout(mapId)}>
-              {tEditor("reorganize")}
+            <button className={btn} title={tEditor("reorganizeTitle")} aria-label={tEditor("reorganize")} onClick={() => useMaps.getState().resetLayout(mapId)}>
+              <ToolIcon>
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18M9 21V9" />
+              </ToolIcon>
+              <span className={lbl}>{tEditor("reorganize")}</span>
             </button>
-            <button className={btn} title={tEditor("centerTitle")} onClick={() => fitView(300)}>
-              {tEditor("center")}
+            <button className={btn} title={tEditor("centerTitle")} aria-label={tEditor("center")} onClick={() => fitView(300)}>
+              <ToolIcon>
+                <path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3" />
+                <circle cx="12" cy="12" r="3" />
+              </ToolIcon>
+              <span className={lbl}>{tEditor("center")}</span>
             </button>
             <button
               className={toggle(showMiniMap)}
               title={t("minimapTitle")}
+              aria-label={t("minimap")}
               onClick={() =>
                 setShowMiniMap((v) => {
                   localStorage.setItem(MINIMAP_KEY, v ? "0" : "1");
@@ -1179,13 +1198,22 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
                 })
               }
             >
-              {t("minimap")}
+              <ToolIcon>
+                <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z" />
+                <path d="M9 4v14M15 6v14" />
+              </ToolIcon>
+              <span className={lbl}>{t("minimap")}</span>
             </button>
-            <div className="mx-1 h-5 w-px bg-slate-200 dark:bg-slate-700" />
-            <button className={btn} disabled={previewing} title={tEditor("presentTitle")} onClick={startPresenting}>
-              {tEditor("present")}
+            <div className="mx-0.5 h-5 w-px bg-slate-200 dark:bg-slate-700" />
+            <button className={btn} disabled={previewing} title={tEditor("presentTitle")} aria-label={tEditor("present")} onClick={startPresenting}>
+              <ToolIcon>
+                <rect x="2" y="4" width="20" height="13" rx="2" />
+                <path d="m10 8 5 2.5-5 2.5z" />
+                <path d="M8 21h8M12 17v4" />
+              </ToolIcon>
+              <span className={lbl}>{tEditor("present")}</span>
             </button>
-            <div className="mx-1 h-5 w-px bg-slate-200 dark:bg-slate-700" />
+            <div className="mx-0.5 h-5 w-px bg-slate-200 dark:bg-slate-700" />
             <button
               data-ai-toggle
               className={`${btn} font-medium text-violet-700 dark:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-950/40`}
@@ -1200,12 +1228,16 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
 
         <Panel position="top-right">
           <div className="relative flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 p-1 shadow-sm backdrop-blur">
-            <LocaleSwitcher className="border-0 py-1.5" />
-            <ThemeToggle className={`${btn} h-8`} />
-            <button className={btn} onClick={() => setShowHelp((v) => !v)} title={tEditor("shortcutsTitle")}>
-              {tEditor("shortcuts")}
+            <LocaleSwitcher className="border-0 px-2 py-1.5" />
+            <ThemeToggle className={`${btn} h-8 2xl:px-2`} />
+            <button className={btn} onClick={() => setShowHelp((v) => !v)} title={tEditor("shortcutsTitle")} aria-label={tEditor("shortcuts")}>
+              <ToolIcon>
+                <rect x="2" y="6" width="20" height="12" rx="2" />
+                <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10" />
+              </ToolIcon>
+              <span className={lbl}>{tEditor("shortcuts")}</span>
             </button>
-            <button className={`${btn} flex h-8 items-center px-2.5`} onClick={doPrint} title={tEditor("print")} aria-label={tEditor("print")}>
+            <button className={btn} onClick={doPrint} title={tEditor("print")} aria-label={tEditor("print")}>
               <svg viewBox="0 0 24 24" aria-hidden className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
                 <path d="M6 9V2h12v7" />
                 <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
@@ -1306,5 +1338,14 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         )}
       </div>
     </ViewportContext>
+  );
+}
+
+/** Toolbar icon: a 16px stroked SVG. */
+function ToolIcon({ children }: { children: React.ReactNode }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+      {children}
+    </svg>
   );
 }
