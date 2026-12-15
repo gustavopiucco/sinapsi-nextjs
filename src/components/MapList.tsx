@@ -1,8 +1,8 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useMemo, useRef, useState } from "react";
-import { Link, useRouter } from "@/i18n/navigation";
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useRouter } from "@/i18n/navigation";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
 import ThemeToggle from "@/components/ThemeToggle";
 import { getTitle, isMindMap, useMaps, useMapsStatus } from "@/lib/store";
@@ -15,6 +15,32 @@ import {
   type TemplateId,
 } from "@/lib/diagram/templates";
 import { TechIcon } from "@/components/diagram/icons";
+import BoardCard, { type BoardView } from "@/components/BoardCard";
+
+type Sort = "updated" | "created" | "name";
+const VIEW_KEY = "sinapsi:boardView";
+/** Steps from seconds up to years, each with the factor to the next unit. */
+const RELATIVE_UNITS: [number, Intl.RelativeTimeFormatUnit][] = [
+  [60, "second"],
+  [60, "minute"],
+  [24, "hour"],
+  [7, "day"],
+  [4.345, "week"],
+  [12, "month"],
+  [Infinity, "year"],
+];
+
+/** Current time, refreshed every minute; read only in the browser (the server snapshot is 0). */
+let clock = 0;
+const readClock = () => clock || (clock = Date.now());
+function subscribeClock(onChange: () => void) {
+  clock = Date.now();
+  const id = setInterval(() => {
+    clock = Date.now();
+    onChange();
+  }, 60_000);
+  return () => clearInterval(id);
+}
 
 export default function MapList() {
   const t = useTranslations("home");
@@ -35,7 +61,37 @@ export default function MapList() {
   const tDiagram = useTranslations("diagram");
   const tWords = useTranslations("diagram.words") as unknown as (key: string) => string;
 
-  const list = Object.values(maps).sort((a, b) => b.updatedAt - a.updatedAt);
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<Sort>("updated");
+  // Read on the client only: the list (and its toolbar) renders once the boards have loaded.
+  const [view, setView] = useState<BoardView>(() => (typeof window !== "undefined" && localStorage.getItem(VIEW_KEY) === "list" ? "list" : "grid"));
+  const changeView = (v: BoardView) => {
+    setView(v);
+    localStorage.setItem(VIEW_KEY, v);
+  };
+  const rtf = useMemo(() => new Intl.RelativeTimeFormat(locale, { numeric: "auto" }), [locale]);
+  // "Edited 5 minutes ago" stays current while the page is open.
+  const now = useSyncExternalStore(subscribeClock, readClock, () => 0);
+  const relative = (at: number) => {
+    let delta = (at - Math.max(now, at)) / 1000;
+    for (const [size, unit] of RELATIVE_UNITS) {
+      if (Math.abs(delta) < size) return rtf.format(Math.round(delta), unit);
+      delta /= size;
+    }
+    return dateFmt.format(at);
+  };
+
+  const list = Object.values(maps);
+  const needle = query.trim().toLocaleLowerCase(locale);
+  const shown = list
+    .filter((m) => !needle || getTitle(m, tDefaults("untitled")).toLocaleLowerCase(locale).includes(needle))
+    .sort((a, b) =>
+      sort === "name"
+        ? getTitle(a, "").localeCompare(getTitle(b, ""), locale, { sensitivity: "base", numeric: true })
+        : sort === "created"
+          ? b.createdAt - a.createdAt
+          : b.updatedAt - a.updatedAt,
+    );
 
   // With cacheComponents this page is kept (hidden) in an <Activity> while the editor is open,
   // so its state survives navigation: reset the chooser before leaving for a new board.
@@ -143,83 +199,140 @@ export default function MapList() {
           </button>
         </div>
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((m) => {
-            const title = getTitle(m, tDefaults("untitled"));
-            const topics = Object.keys(m.nodes).length;
-            const components = Object.keys(m.shapes ?? {}).length;
-            const connections = Object.keys(m.edges ?? {}).length;
-            const summary = [
-              topics && t("topicsCount", { count: topics }),
-              components && t("componentsCount", { count: components }),
-              connections && t("connectionsCount", { count: connections }),
-              t("edited", { date: dateFmt.format(m.updatedAt) }),
-            ].filter(Boolean);
-            return (
-              <li
-                key={m.id}
-                className="group flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 shadow-sm transition hover:shadow-md"
-              >
-                {renaming === m.id ? (
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      const value = new FormData(e.currentTarget).get("title")?.toString().trim();
-                      if (value) useMaps.getState().renameMap(m.id, value);
+        <>
+          <div className="mb-5 flex flex-wrap items-center gap-2">
+            <div className="relative min-w-48 flex-1">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden>
+                <circle cx="9" cy="9" r="5.5" />
+                <path d="m13.5 13.5 3.5 3.5" strokeLinecap="round" />
+              </svg>
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={t("search")}
+                aria-label={t("search")}
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 py-2 pl-9 pr-3 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20"
+              />
+            </div>
+            <select
+              value={sort}
+              onChange={(e) => setSort(e.target.value as Sort)}
+              aria-label={t("sortBy")}
+              className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-slate-700 dark:text-slate-300 outline-none focus:border-sky-400"
+            >
+              <option value="updated">{t("sortUpdated")}</option>
+              <option value="created">{t("sortCreated")}</option>
+              <option value="name">{t("sortName")}</option>
+            </select>
+            <div className="flex rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-0.5" role="group">
+              {(["grid", "list"] as const).map((v) => (
+                <button
+                  key={v}
+                  onClick={() => changeView(v)}
+                  aria-pressed={view === v}
+                  aria-label={t(v === "grid" ? "viewGrid" : "viewList")}
+                  title={t(v === "grid" ? "viewGrid" : "viewList")}
+                  className={`flex h-8 w-8 items-center justify-center rounded-md transition ${
+                    view === v ? "bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-slate-100" : "text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                  }`}
+                >
+                  <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4" aria-hidden>
+                    {v === "grid" ? (
+                      <path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z" />
+                    ) : (
+                      <path d="M3 4h3v3H3zM8 4.75h9v1.5H8zM3 8.5h3v3H3zM8 9.25h9v1.5H8zM3 13h3v3H3zM8 13.75h9v1.5H8z" />
+                    )}
+                  </svg>
+                </button>
+              ))}
+            </div>
+            <span className="ml-auto text-sm text-slate-400 dark:text-slate-500">{t("boardsCount", { count: list.length })}</span>
+          </div>
+
+          {shown.length === 0 ? (
+            <p className="rounded-xl border border-dashed border-slate-200 dark:border-slate-700 px-6 py-12 text-center text-slate-500 dark:text-slate-400">
+              {t("noResults", { query: query.trim() })}
+            </p>
+          ) : (
+            <ul className={view === "grid" ? "grid gap-5 sm:grid-cols-2 lg:grid-cols-3" : "flex flex-col gap-1"}>
+              {view === "grid" && !query.trim() && (
+                <li>
+                  <button
+                    onClick={() => setChoosing(true)}
+                    className="flex h-full min-h-48 w-full flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 transition hover:border-sky-400 hover:bg-sky-50/50 hover:text-sky-600 dark:hover:bg-sky-950/20 dark:hover:text-sky-400"
+                  >
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-2xl leading-none">+</span>
+                    <span className="text-sm font-medium">{t("newBoard")}</span>
+                  </button>
+                </li>
+              )}
+              {shown.map((m) => {
+                const title = getTitle(m, tDefaults("untitled"));
+                const topics = Object.keys(m.nodes).length;
+                const components = Object.keys(m.shapes ?? {}).length;
+                const connections = Object.keys(m.edges ?? {}).length;
+                const stats = [
+                  topics && t("topicsCount", { count: topics }),
+                  components && t("componentsCount", { count: components }),
+                  connections && t("connectionsCount", { count: connections }),
+                ].filter((x): x is string => !!x);
+                return (
+                  <BoardCard
+                    key={m.id}
+                    map={m}
+                    title={title}
+                    view={view}
+                    stats={stats}
+                    edited={t("edited", { date: relative(m.updatedAt) })}
+                    editedFull={dateFmt.format(m.updatedAt)}
+                    renaming={renaming === m.id}
+                    onRenameStart={() => setRenaming(m.id)}
+                    onRename={(value) => {
+                      if (value && value !== title) useMaps.getState().renameMap(m.id, value);
                       setRenaming(null);
                     }}
-                  >
-                    <input
-                      name="title"
-                      autoFocus
-                      defaultValue={title}
-                      onBlur={(e) => e.currentTarget.form?.requestSubmit()}
-                      onKeyDown={(e) => e.key === "Escape" && setRenaming(null)}
-                      className="w-full rounded-md border border-sky-400 px-2 py-1 text-lg font-semibold outline-none"
-                    />
-                  </form>
-                ) : (
-                  <Link href={`/map/${m.id}`} className="truncate text-lg font-semibold text-slate-900 dark:text-slate-100 hover:text-sky-600 dark:hover:text-sky-400">
-                    {title}
-                  </Link>
-                )}
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{summary.join(" · ")}</p>
-                <div className="mt-5 flex items-center gap-2 text-sm">
-                  <Link href={`/map/${m.id}`} className="rounded-md bg-slate-100 dark:bg-slate-800 px-3 py-1.5 font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700">
-                    {t("open")}
-                  </Link>
-                  <button onClick={() => setRenaming(m.id)} className="rounded-md px-3 py-1.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
-                    {t("rename")}
-                  </button>
-                  {confirmDelete === m.id ? (
-                    <span className="ml-auto flex items-center gap-1">
-                      <span className="text-slate-500 dark:text-slate-400">{t("deleteConfirm")}</span>
-                      <button
-                        onClick={() => {
-                          useMaps.getState().deleteMap(m.id);
-                          setConfirmDelete(null);
-                        }}
-                        className="rounded-md bg-red-600 px-2.5 py-1.5 font-medium text-white hover:bg-red-700"
-                      >
-                        {t("yes")}
-                      </button>
-                      <button onClick={() => setConfirmDelete(null)} className="rounded-md px-2 py-1.5 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
-                        {t("no")}
-                      </button>
-                    </span>
-                  ) : (
-                    <button
-                      onClick={() => setConfirmDelete(m.id)}
-                      className="ml-auto rounded-md px-3 py-1.5 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40"
-                    >
-                      {t("delete")}
-                    </button>
-                  )}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+                    onDuplicate={() => useMaps.getState().importMap({ ...m, title: t("copyOf", { title }) })}
+                    onDelete={() => setConfirmDelete(m.id)}
+                  />
+                );
+              })}
+            </ul>
+          )}
+        </>
+      )}
+
+      {confirmDelete && maps[confirmDelete] && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 dark:bg-black/60 backdrop-blur-sm"
+          onClick={(e) => e.target === e.currentTarget && setConfirmDelete(null)}
+          onKeyDown={(e) => e.key === "Escape" && setConfirmDelete(null)}
+        >
+          <div role="alertdialog" aria-modal className="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-2xl">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+              {t("deleteTitle", { title: getTitle(maps[confirmDelete], tDefaults("untitled")) })}
+            </h2>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{t("deleteText")}</p>
+            <div className="mt-6 flex justify-end gap-2">
+              <button
+                autoFocus
+                onClick={() => setConfirmDelete(null)}
+                className="rounded-lg px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+              >
+                {t("cancelDelete")}
+              </button>
+              <button
+                onClick={() => {
+                  useMaps.getState().deleteMap(confirmDelete);
+                  setConfirmDelete(null);
+                }}
+                className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
+              >
+                {t("delete")}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {choosing && (
