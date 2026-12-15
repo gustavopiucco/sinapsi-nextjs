@@ -125,12 +125,18 @@
     "presentTitle": "Nasconde tutto tranne la mappa, per presentare",
     "fullscreen": "Schermo intero",
     "exitFullscreen": "Esci da schermo intero",
-    "exitPresentation": "Esci (Esc)"
+    "exitPresentation": "Esci (Esc)",
+    "undo": "Annulla",
+    "undoTitle": "Annulla (⌘/Ctrl + Z)",
+    "redo": "Ripeti",
+    "redoTitle": "Ripeti (⇧⌘Z / Ctrl + Y)"
   },
   "shortcuts": {
     "heading": "Scorciatoie da tastiera",
     "close": "Chiudi",
     "items": {
+      "undo": { "key": "⌘/Ctrl + Z", "action": "Annulla modifica" },
+      "redo": { "key": "⇧⌘Z / Ctrl + Y", "action": "Ripeti modifica" },
       "tab": { "key": "Tab", "action": "Nuovo figlio" },
       "enter": { "key": "Invio", "action": "Nuovo fratello / conferma modifica" },
       "shiftEnter": { "key": "Maiusc + Invio", "action": "A capo durante la modifica" },

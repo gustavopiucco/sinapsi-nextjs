@@ -125,12 +125,18 @@
     "presentTitle": "Blendet alles außer der Karte aus, zum Präsentieren",
     "fullscreen": "Vollbild",
     "exitFullscreen": "Vollbild beenden",
-    "exitPresentation": "Beenden (Esc)"
+    "exitPresentation": "Beenden (Esc)",
+    "undo": "Rückgängig",
+    "undoTitle": "Rückgängig (⌘/Strg + Z)",
+    "redo": "Wiederholen",
+    "redoTitle": "Wiederholen (⇧⌘Z / Strg + Y)"
   },
   "shortcuts": {
     "heading": "Tastenkürzel",
     "close": "Schließen",
     "items": {
+      "undo": { "key": "⌘/Strg + Z", "action": "Änderung rückgängig machen" },
+      "redo": { "key": "⇧⌘Z / Strg + Y", "action": "Änderung wiederholen" },
       "tab": { "key": "Tab", "action": "Neues Unterthema" },
       "enter": { "key": "Enter", "action": "Neues Nebenthema / Bearbeitung bestätigen" },
       "shiftEnter": { "key": "Umschalt + Enter", "action": "Zeilenumbruch beim Bearbeiten" },

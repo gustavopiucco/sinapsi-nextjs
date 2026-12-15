@@ -125,12 +125,18 @@
     "presentTitle": "Masque tout sauf la carte, pour présenter",
     "fullscreen": "Plein écran",
     "exitFullscreen": "Quitter le plein écran",
-    "exitPresentation": "Quitter (Échap)"
+    "exitPresentation": "Quitter (Échap)",
+    "undo": "Annuler",
+    "undoTitle": "Annuler (⌘/Ctrl + Z)",
+    "redo": "Rétablir",
+    "redoTitle": "Rétablir (⇧⌘Z / Ctrl + Y)"
   },
   "shortcuts": {
     "heading": "Raccourcis clavier",
     "close": "Fermer",
     "items": {
+      "undo": { "key": "⌘/Ctrl + Z", "action": "Annuler la modification" },
+      "redo": { "key": "⇧⌘Z / Ctrl + Y", "action": "Rétablir la modification" },
       "tab": { "key": "Tab", "action": "Nouvel enfant" },
       "enter": { "key": "Entrée", "action": "Nouveau frère / valider la modification" },
       "shiftEnter": { "key": "Maj + Entrée", "action": "Saut de ligne pendant l'édition" },

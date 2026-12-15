@@ -75,3 +75,30 @@ export interface MindMap {
   createdAt: number;
   updatedAt: number;
 }
+
+/** One entity's value before and after a change (null = it didn't exist / was removed). */
+export interface Change<T> {
+  before: T | null;
+  after: T | null;
+}
+
+/** Board-level fields tracked by the undo history. */
+export interface BoardMeta {
+  title?: string;
+  rootId: string;
+}
+
+/** One undoable step: only the entities it touched, with their values before and after. */
+export interface HistoryEntry {
+  at: number;
+  nodes?: Record<string, Change<MindNode>>;
+  shapes?: Record<string, Change<DiagramShape>>;
+  edges?: Record<string, Change<DiagramEdge>>;
+  meta?: Change<BoardMeta>;
+}
+
+/** Undo/redo stacks of one board (most recent step last in each). */
+export interface MapHistory {
+  past: HistoryEntry[];
+  future: HistoryEntry[];
+}

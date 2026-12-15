@@ -24,6 +24,7 @@ import { DRAG_MIME, Palette, QuickAdd } from "./Palette";
 import { EdgeInspector, NodeInspector, ShapeInspector } from "./Inspector";
 import { TechIcon } from "./icons";
 import { useAI } from "@/lib/ai/client";
+import { beginStep, endStep, loadHistory, redo, undo, useCanRedo, useCanUndo } from "@/lib/history";
 import { CommandBar, QuickActions, ReviewBar, type AIContext, type AISubject } from "@/components/ai/CommandBar";
 
 const FIT = { padding: 0.25, maxZoom: 1 };
@@ -32,7 +33,7 @@ const snap = (v: number) => Math.round(v / GRID) * GRID;
 
 const MINIMAP_KEY = "sinapsi:minimap";
 
-const SHORTCUTS = ["tab", "enter", "shiftEnter", "f2", "doubleClick", "delete", "space", "arrows", "connect", "duplicate", "esc", "drag", "zoom"] as const;
+const SHORTCUTS = ["undo", "redo", "tab", "enter", "shiftEnter", "f2", "doubleClick", "delete", "space", "arrows", "connect", "duplicate", "esc", "drag", "zoom"] as const;
 
 /** Size used before an element has been measured. */
 function estimate(type: string, shape?: Pick<DiagramShape, "w" | "h">): { w: number; h: number } {
@@ -156,6 +157,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   useEffect(() => {
     useBoardUI.setState({ selection: null, editing: null });
     useEditor.getState().reset();
+    void loadHistory(mapId);
     return () => {
       if (useAI.getState().mapId === mapId) useAI.getState().discard();
       useAI.getState().closeBar();
@@ -349,6 +351,22 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     selectElement(null);
   }, [mapId, deleteTopic]);
 
+  // ---- Undo / redo ----
+  const canUndo = useCanUndo(mapId);
+  const canRedo = useCanRedo(mapId);
+  const stepHistory = useCallback(
+    (dir: "undo" | "redo") => {
+      if (!(dir === "undo" ? undo : redo)(mapId)) return;
+      // Drop a selection whose element the step removed.
+      const current = useMaps.getState().maps[mapId];
+      const topic = useEditor.getState().selectedId;
+      if (topic && !current?.nodes[topic]) selectTopic(null);
+      const sel = useBoardUI.getState().selection;
+      if (sel && !(sel.kind === "shape" ? current?.shapes?.[sel.id] : current?.edges?.[sel.id])) selectElement(null);
+    },
+    [mapId],
+  );
+
   // ---- Dragging (zones carry the shapes and trees inside them; a root carries its tree) ----
   const dragGroup = useRef<{ id: string; origin: Pt; shapes: Record<string, Pt>; roots: Record<string, Pt> } | null>(null);
   const getNodePosition = useCallback(
@@ -360,6 +378,8 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
       dragGroup.current = null;
       const current = useMaps.getState().maps[mapId];
       if (!current) return;
+      // The whole drag is one undo step.
+      beginStep(mapId);
       if (current.nodes[id]) {
         selectTopic(id);
         return;
@@ -381,6 +401,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     },
     [mapId],
   );
+  const onNodeDragEnd = useCallback(() => endStep(mapId), [mapId]);
   const onNodeDrag = useCallback(
     (id: string, pos: Pt) => {
       const store = useMaps.getState();
@@ -413,6 +434,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
       selectElement({ kind: "shape", id });
       const start = { x: e.clientX, y: e.clientY };
       const size = { w: s.w ?? ZONE_SIZE.w, h: s.h ?? ZONE_SIZE.h };
+      beginStep(mapId);
       const move = (ev: PointerEvent) => {
         const z = vp.get().zoom;
         const w = Math.max(160, size.w + (ev.clientX - start.x) / z);
@@ -423,6 +445,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         window.removeEventListener("pointermove", move);
         window.removeEventListener("pointerup", up);
         window.removeEventListener("pointercancel", up);
+        endStep(mapId);
       };
       window.addEventListener("pointermove", move);
       window.addEventListener("pointerup", up);
@@ -533,6 +556,12 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         else if (e.key === "Enter" && ai.status === "review") ai.accept();
         return;
       }
+      if (mod && (e.key.toLowerCase() === "z" || e.key.toLowerCase() === "y")) {
+        e.preventDefault();
+        if (e.key.toLowerCase() === "y" || e.shiftKey) stepHistory("redo");
+        else stepHistory("undo");
+        return;
+      }
       if (mod && e.key.toLowerCase() === "k") {
         e.preventDefault();
         if (ai.open) ai.closeBar();
@@ -614,7 +643,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [mapId, newTopic, deleteSelection, deleteTopic, duplicate, stopPresenting, toggleFullscreen]);
+  }, [mapId, newTopic, deleteSelection, deleteTopic, duplicate, stopPresenting, toggleFullscreen, stepHistory]);
 
   if (!map) return null;
   const title = getTitle(map, tDefaults("untitled"));
@@ -712,6 +741,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
             onNodeDragStart={locked ? undefined : onNodeDragStart}
             onNodeDoubleClick={locked ? undefined : onNodeDoubleClick}
             onNodeDrag={locked ? undefined : onNodeDrag}
+            onNodeDragEnd={onNodeDragEnd}
             onPaneClick={locked ? undefined : clearSelection}
           >
             {ordered.zones.map(renderShape)}
@@ -833,6 +863,19 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
             </button>
             <button className={toggle(snapOn)} title={t("snapTitle")} onClick={() => setSnapOn((v) => !v)}>
               {t("snap")}
+            </button>
+            <div className="mx-1 h-5 w-px bg-slate-200" />
+            <button className={btn} disabled={!canUndo || previewing} title={tEditor("undoTitle")} aria-label={tEditor("undo")} onClick={() => stepHistory("undo")}>
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M9 14 4 9l5-5" />
+                <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+              </svg>
+            </button>
+            <button className={btn} disabled={!canRedo || previewing} title={tEditor("redoTitle")} aria-label={tEditor("redo")} onClick={() => stepHistory("redo")}>
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="m15 14 5-5-5-5" />
+                <path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" />
+              </svg>
             </button>
             <div className="mx-1 h-5 w-px bg-slate-200" />
             <button className={btn} disabled={!anySelected} title={tEditor("deleteTitle")} onClick={deleteSelection}>

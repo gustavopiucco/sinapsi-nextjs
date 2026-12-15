@@ -1,4 +1,4 @@
-import type { MindMap } from "./types";
+import type { MapHistory, MindMap } from "./types";
 
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 
@@ -19,4 +19,29 @@ export function isMindMap(value: unknown): value is MindMap {
     (v.edges === undefined ||
       (isRecord(v.edges) && Object.values(v.edges).every((e) => isRecord(e) && typeof e.source === "string" && typeof e.target === "string")))
   );
+}
+
+/** Maximum undo steps kept per board (on each stack). */
+export const HISTORY_LIMIT = 100;
+
+const isChanges = (v: unknown) =>
+  v === undefined ||
+  (isRecord(v) && Object.values(v).every((c) => isRecord(c) && "before" in c && "after" in c));
+
+/** Minimal structural validation for a board's undo/redo history (API payloads). */
+export function isMapHistory(value: unknown): value is MapHistory {
+  if (!isRecord(value)) return false;
+  const isEntries = (list: unknown) =>
+    Array.isArray(list) &&
+    list.length <= HISTORY_LIMIT &&
+    list.every(
+      (e) =>
+        isRecord(e) &&
+        typeof e.at === "number" &&
+        isChanges(e.nodes) &&
+        isChanges(e.shapes) &&
+        isChanges(e.edges) &&
+        (e.meta === undefined || (isRecord(e.meta) && "before" in e.meta && "after" in e.meta)),
+    );
+  return isEntries(value.past) && isEntries(value.future);
 }

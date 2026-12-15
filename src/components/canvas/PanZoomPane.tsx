@@ -19,6 +19,8 @@ export interface PanZoomPaneProps {
   onNodeDoubleClick?: (id: string) => void;
   onNodeDragStart?: (id: string) => void;
   onNodeDrag?: (id: string, position: Point) => void;
+  /** Called once a drag that started (see onNodeDragStart) is over. */
+  onNodeDragEnd?: (id: string) => void;
   onPaneClick?: () => void;
 }
 
@@ -94,7 +96,13 @@ export function PanZoomPane(props: PanZoomPaneProps) {
       return { x: e.clientX - rect.left, y: e.clientY - rect.top };
     };
 
+    /** Ends a node drag in progress (released, cancelled or turned into a pinch). */
+    const endDrag = (g: Gesture | null) => {
+      if (g?.kind === "node" && g.draggable && g.moved) propsRef.current.onNodeDragEnd?.(g.id);
+    };
+
     const startPinch = () => {
+      endDrag(gesture);
       const [a, b] = [...pointers.values()];
       const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
       gesture = { kind: "pinch", distance: Math.hypot(a.x - b.x, a.y - b.y), zoom: vp.get().zoom, world: vp.screenToWorld(mid) };
@@ -163,6 +171,7 @@ export function PanZoomPane(props: PanZoomPaneProps) {
         return;
       }
       gesture = null;
+      endDrag(g);
       if (!g || g.moved || e.type === "pointercancel") return;
       if (g.kind === "node") propsRef.current.onNodeClick?.(g.id);
       else propsRef.current.onPaneClick?.();

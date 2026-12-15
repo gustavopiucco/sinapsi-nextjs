@@ -125,12 +125,18 @@
     "presentTitle": "Hides everything but the map, for presenting",
     "fullscreen": "Full screen",
     "exitFullscreen": "Exit full screen",
-    "exitPresentation": "Exit (Esc)"
+    "exitPresentation": "Exit (Esc)",
+    "undo": "Undo",
+    "undoTitle": "Undo (⌘/Ctrl + Z)",
+    "redo": "Redo",
+    "redoTitle": "Redo (⇧⌘Z / Ctrl + Y)"
   },
   "shortcuts": {
     "heading": "Keyboard shortcuts",
     "close": "Close",
     "items": {
+      "undo": { "key": "⌘/Ctrl + Z", "action": "Undo change" },
+      "redo": { "key": "⇧⌘Z / Ctrl + Y", "action": "Redo change" },
       "tab": { "key": "Tab", "action": "New child" },
       "enter": { "key": "Enter", "action": "New sibling / confirm edit" },
       "shiftEnter": { "key": "Shift + Enter", "action": "Line break while editing" },

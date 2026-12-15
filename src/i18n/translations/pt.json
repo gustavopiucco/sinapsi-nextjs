@@ -125,12 +125,18 @@
     "presentTitle": "Esconde tudo menos o mapa, para apresentar",
     "fullscreen": "Tela cheia",
     "exitFullscreen": "Sair da tela cheia",
-    "exitPresentation": "Sair (Esc)"
+    "exitPresentation": "Sair (Esc)",
+    "undo": "Desfazer",
+    "undoTitle": "Desfazer (⌘/Ctrl + Z)",
+    "redo": "Refazer",
+    "redoTitle": "Refazer (⇧⌘Z / Ctrl + Y)"
   },
   "shortcuts": {
     "heading": "Atalhos de teclado",
     "close": "Fechar",
     "items": {
+      "undo": { "key": "⌘/Ctrl + Z", "action": "Desfazer alteração" },
+      "redo": { "key": "⇧⌘Z / Ctrl + Y", "action": "Refazer alteração" },
       "tab": { "key": "Tab", "action": "Novo filho" },
       "enter": { "key": "Enter", "action": "Novo irmão / confirmar edição" },
       "shiftEnter": { "key": "Shift + Enter", "action": "Quebra de linha ao editar" },

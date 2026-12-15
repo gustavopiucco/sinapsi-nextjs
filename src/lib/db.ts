@@ -1,13 +1,14 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
-import type { MindMap, MindNode } from "./types";
+import type { MapHistory, MindMap, MindNode } from "./types";
 
 /**
  * Local JSON database: a single file holding every table.
  *
  * {
  *   "maps":  { [mapId]:  MapRow },
- *   "nodes": { [nodeId]: NodeRow }
+ *   "nodes":   { [nodeId]: NodeRow },
+ *   "history": { [mapId]:  MapHistory }   // undo/redo steps of each board
  * }
  */
 export type MapRow = Omit<MindMap, "nodes">;
@@ -16,11 +17,12 @@ export type NodeRow = MindNode & { mapId: string };
 export interface Database {
   maps: Record<string, MapRow>;
   nodes: Record<string, NodeRow>;
+  history: Record<string, MapHistory>;
 }
 
 const DB_FILE = path.join(process.cwd(), "data", "db.json");
 
-const empty = (): Database => ({ maps: {}, nodes: {} });
+const empty = (): Database => ({ maps: {}, nodes: {}, history: {} });
 
 async function load(): Promise<Database> {
   try {
@@ -106,5 +108,21 @@ export function deleteMap(mapId: string): Promise<void> {
   return transaction((db) => {
     removeNodesOf(db, mapId);
     delete db.maps[mapId];
+    delete db.history[mapId];
+  });
+}
+
+// ---- Undo/redo history (one row per board) ----
+
+export function loadHistory(mapId: string): Promise<MapHistory> {
+  return read((db) => db.history[mapId] ?? { past: [], future: [] });
+}
+
+export function saveHistory(mapId: string, history: MapHistory): Promise<void> {
+  return transaction((db) => {
+    // A board that was deleted meanwhile keeps no history.
+    if (!db.maps[mapId]) return;
+    if (!history.past.length && !history.future.length) delete db.history[mapId];
+    else db.history[mapId] = history;
   });
 }
