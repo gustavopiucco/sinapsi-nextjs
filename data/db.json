@@ -4,7 +4,7 @@
       "id": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d",
       "rootId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "createdAt": 1797263044213,
-      "updatedAt": 1797331704190,
+      "updatedAt": 1797331752558,
       "shapes": {},
       "edges": {}
     }
@@ -832,7 +832,7 @@
         "a2b72b5c-1f59-47d4-8baa-879eb37f7ad1",
         "c705dbef-93a7-4de2-a7c5-3bd00f4b9f52"
       ],
-      "collapsed": true,
+      "collapsed": false,
       "side": "right",
       "icon": "coins",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
