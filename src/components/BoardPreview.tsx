@@ -2,7 +2,7 @@
 
 import { memo } from "react";
 import { adaptInk, ROOT_COLOR } from "@/lib/colors";
-import { computeLayout } from "@/lib/layout";
+import { computeLayout, type LayoutBox } from "@/lib/layout";
 import { shapeDef, ZONE_SIZE } from "@/lib/diagram/catalog";
 import { edgePath, type Box } from "@/lib/diagram/geometry";
 import { TechIcon } from "@/components/diagram/icons";
@@ -25,17 +25,21 @@ function shapeSize(s: DiagramShape): { w: number; h: number } {
 }
 
 const PAD = 48;
-/** Past this board width, labels would be unreadable dots: draw text placeholders instead. */
-const TEXT_MAX_WIDTH = 1800;
+/** Past this many world units per screen pixel, labels would be unreadable dots: draw placeholders instead. */
+const TEXT_MAX_PX = 6;
+
+/** Boxes of every element, with diagram elements sized by estimate (the editor measures them instead). */
+function estimateGeometry(map: MindMap) {
+  const layout = computeLayout(map, {});
+  const boxes: Record<string, Box> = {};
+  for (const s of Object.values(map.shapes ?? {})) boxes[s.id] = { x: s.x, y: s.y, ...shapeSize(s) };
+  for (const [id, b] of Object.entries(layout)) boxes[id] = { x: b.x, y: b.y, w: b.w, h: b.h };
+  return { layout, boxes };
+}
 
 /** Static, non-interactive thumbnail of a board: its trees, diagram elements and connections. */
 export default memo(function BoardPreview({ map, emptyLabel }: { map: MindMap; emptyLabel: string }) {
-  const layout = computeLayout(map, {});
-  const shapes = Object.values(map.shapes ?? {});
-  const boxes: Record<string, Box> = {};
-  for (const s of shapes) boxes[s.id] = { x: s.x, y: s.y, ...shapeSize(s) };
-  for (const [id, b] of Object.entries(layout)) boxes[id] = { x: b.x, y: b.y, w: b.w, h: b.h };
-
+  const { layout, boxes } = estimateGeometry(map);
   const all = Object.values(boxes);
   if (all.length === 0) {
     return (
@@ -55,8 +59,35 @@ export default memo(function BoardPreview({ map, emptyLabel }: { map: MindMap; e
   const h = Math.max(maxY - minY, 400);
   const vx = minX - (w - (maxX - minX)) / 2;
   const vy = minY - (h - (maxY - minY)) / 2;
-  const showText = w <= TEXT_MAX_WIDTH;
 
+  return (
+    <svg viewBox={`${vx} ${vy} ${w} ${h}`} preserveAspectRatio="xMidYMid meet" className="h-full w-full" aria-hidden>
+      {/* A card is about 300px wide. */}
+      <BoardScene map={map} layout={layout} boxes={boxes} px={w / 300} />
+    </svg>
+  );
+});
+
+/**
+ * SVG content (no <svg> wrapper) drawing a whole board in world coordinates: shared by the home list
+ * thumbnails and the editor's minimap. `px` is about how many world units one screen pixel spans,
+ * so lines stay visible and labels turn into placeholders when they'd be too small to read.
+ */
+export const BoardScene = memo(function BoardScene({
+  map,
+  layout,
+  boxes,
+  px,
+}: {
+  map: MindMap;
+  layout: Record<string, LayoutBox>;
+  boxes: Record<string, Box>;
+  px: number;
+}) {
+  const showText = px <= TEXT_MAX_PX;
+  /** Line width in world units, never thinner than ~0.8 screen px. */
+  const sw = (base: number) => Math.max(base, px * 0.8);
+  const shapes = Object.values(map.shapes ?? {}).filter((s) => boxes[s.id]);
   const zones = shapes.filter((s) => shapeDef(s.type).kind === "zone");
   const others = shapes.filter((s) => shapeDef(s.type).kind !== "zone");
   const nodes = Object.values(map.nodes).filter((n) => layout[n.id]);
@@ -83,13 +114,13 @@ export default memo(function BoardPreview({ map, emptyLabel }: { map: MindMap; e
     );
 
   return (
-    <svg viewBox={`${vx} ${vy} ${w} ${h}`} preserveAspectRatio="xMidYMid meet" className="h-full w-full" aria-hidden>
+    <g aria-hidden>
       {zones.map((s) => {
         const b = boxes[s.id];
         const color = s.color ?? shapeDef(s.type).color;
         return (
           <g key={s.id}>
-            <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={18} fill={color} fillOpacity={0.06} stroke={color} strokeOpacity={0.6} strokeWidth={2} strokeDasharray="10 8" />
+            <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={18} fill={color} fillOpacity={0.06} stroke={color} strokeOpacity={0.6} strokeWidth={sw(2)} strokeDasharray="10 8" />
             {label(s.label, b.x + 20, b.y + 4, b.w - 40, 18, "fill-slate-600 dark:fill-slate-300", "start")}
           </g>
         );
@@ -105,7 +136,7 @@ export default memo(function BoardPreview({ map, emptyLabel }: { map: MindMap; e
         const y1 = p.y + p.h / 2;
         const y2 = c.y + c.h / 2;
         const mx = (x1 + x2) / 2;
-        return <path key={n.id} d={`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`} fill="none" stroke={n.color ?? c.color} strokeWidth={3} strokeLinecap="round" />;
+        return <path key={n.id} d={`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`} fill="none" stroke={n.color ?? c.color} strokeWidth={sw(3)} strokeLinecap="round" />;
       })}
 
       {Object.values(map.edges ?? {}).map((e) => {
@@ -118,7 +149,7 @@ export default memo(function BoardPreview({ map, emptyLabel }: { map: MindMap; e
             d={edgePath(a, b, e.routing).d}
             fill="none"
             style={{ stroke: adaptInk(e.color ?? "#94a3b8") }}
-            strokeWidth={2.5}
+            strokeWidth={sw(2.5)}
             strokeDasharray={e.style === "dashed" ? "10 7" : e.style === "dotted" ? "2 6" : undefined}
             strokeLinecap="round"
           />
@@ -156,7 +187,7 @@ export default memo(function BoardPreview({ map, emptyLabel }: { map: MindMap; e
           default:
             return (
               <g key={s.id}>
-                <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={16} style={{ fill: "var(--surface)" }} stroke="#94a3b8" strokeOpacity={0.45} strokeWidth={1.5} />
+                <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={16} style={{ fill: "var(--surface)" }} stroke="#94a3b8" strokeOpacity={0.45} strokeWidth={sw(1.5)} />
                 <rect x={b.x + b.w / 2 - 22} y={b.y + 12} width={44} height={44} rx={12} fill={color} fillOpacity={0.14} />
                 <TechIcon name={def.icon} x={b.x + b.w / 2 - 13} y={b.y + 21} width={26} height={26} style={{ color }} />
                 {label(s.label, b.x + b.w / 2, b.y + 78, b.w - 16, 14, "fill-slate-700 dark:fill-slate-200")}
@@ -176,11 +207,11 @@ export default memo(function BoardPreview({ map, emptyLabel }: { map: MindMap; e
           </g>
         ) : (
           <g key={n.id}>
-            <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={10} style={{ fill: "var(--surface)" }} stroke={color} strokeWidth={2.5} />
+            <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={10} style={{ fill: "var(--surface)" }} stroke={color} strokeWidth={sw(2.5)} />
             {label(n.text, b.x + b.w / 2, b.y + b.h / 2, b.w - 20, 14, "fill-slate-700 dark:fill-slate-200")}
           </g>
         );
       })}
-    </svg>
+    </g>
   );
 });

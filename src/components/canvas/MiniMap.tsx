@@ -1,23 +1,25 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { boundsOf, useViewport, useViewportState, type Rect } from "./viewport";
 import { Panel } from "./widgets";
-
-export type MiniMapNode = Rect & { id: string; color: string };
 
 const W = 200;
 const H = 150;
 const PAD = 5;
 
-/** Overview of the whole canvas. Drag it to pan, scroll on it to zoom. */
-export function MiniMap({ nodes }: { nodes: MiniMapNode[] }) {
+/**
+ * Overview of the whole canvas. Drag it to pan, scroll on it to zoom.
+ * `children` draws the board in world coordinates and gets the current world units per minimap pixel;
+ * `content` is the board's bounds (null when empty).
+ */
+export function MiniMap({ content, children }: { content: Rect | null; children: (px: number) => ReactNode }) {
   const vp = useViewport();
   const { x, y, zoom, width, height } = useViewportState((s) => s);
   const svgRef = useRef<SVGSVGElement>(null);
 
   const view: Rect = { x: -x / zoom, y: -y / zoom, w: width / zoom, h: height / zoom };
-  const b = boundsOf([...nodes, view]) ?? view;
+  const b = boundsOf(content ? [content, view] : [view]) ?? view;
   // World units per minimap px.
   const scale = Math.max(b.w / W, b.h / H) || 1;
   const vw = W * scale;
@@ -75,9 +77,8 @@ export function MiniMap({ nodes }: { nodes: MiniMapNode[] }) {
         className="touch-none cursor-grab rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm active:cursor-grabbing"
         onPointerDown={onPointerDown}
       >
-        {nodes.map((n) => (
-          <rect key={n.id} x={n.x} y={n.y} width={n.w} height={n.h} rx={6} style={{ fill: n.color }} />
-        ))}
+        {/* Rounded to a power of two: the board isn't redrawn on every pan that changes the scale a little. */}
+        {children(2 ** Math.round(Math.log2(scale)))}
         <path
           d={`M${vx - pad},${vy - pad}h${vw + 4 * pad}v${vh + 4 * pad}h${-vw - 4 * pad}z M${view.x},${view.y}h${view.w}v${view.h}h${-view.w}z`}
           style={{ fill: "var(--canvas-mask)", stroke: "var(--canvas-mask-stroke)" }}
