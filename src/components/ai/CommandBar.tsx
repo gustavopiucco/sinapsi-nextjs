@@ -47,7 +47,7 @@ export function useRunAI(mapId: string, getContext: AIContext) {
 }
 
 /** ⌘K bar: describe a change to the board, paste a long text or an image to turn into one. */
-export function CommandBar({ mapId, subject, getContext }: { mapId: string; subject: AISubject; getContext: AIContext }) {
+export function CommandBar({ mapId, getContext }: { mapId: string; getContext: AIContext }) {
   const t = useTranslations("ai");
   const open = useAI((s) => s.open);
   const [text, setText] = useState("");
@@ -194,16 +194,6 @@ export function CommandBar({ mapId, subject, getContext }: { mapId: string; subj
         <ContextChips mapId={mapId} />
 
         <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/80 px-3 py-2">
-          {QUICK_ACTIONS[subject].map((key) => (
-            <button
-              key={key}
-              type="button"
-              className="rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1 text-xs text-slate-600 dark:text-slate-400 hover:border-violet-300 dark:hover:border-violet-700 hover:text-violet-700 dark:hover:text-violet-300"
-              onClick={() => submit(t(`actions.${key}.prompt`))}
-            >
-              {t(`actions.${key}.label`)}
-            </button>
-          ))}
           <span className="ml-auto text-[11px] text-slate-400 dark:text-slate-500">{t("hint")}</span>
         </div>
       </div>

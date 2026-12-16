@@ -74,7 +74,7 @@ src/
     editor/                     Editor (carga), MindNodeView (tópico), MindEdges (ligações da árvore)
     diagram/                    BoardEditor (o editor), ShapeView, DiagramEdges, Palette, Inspector, BoardSearch, icons
     canvas/                     canvas genérico: viewport, pan/zoom, NodeFrame, MiniMap, ContextMenu, widgets
-    ai/                         CommandBar (caixa da IA, ações rápidas, barra de revisão), Markdown
+    ai/                         CommandBar (caixa da IA, ações rápidas do painel, barra de revisão), Markdown
     LocaleSwitcher, ThemeToggle, Flag, Loading
   lib/
     types.ts                    modelo de dados (MindMap, MindNode, DiagramShape, DiagramEdge, histórico)
@@ -265,7 +265,7 @@ rótulos traduzidos e ids novos.
 ### Fluxo
 
 1. O usuário escreve um pedido (opcionalmente com imagens) na `CommandBar`, ou escolhe uma ação
-   rápida no menu de contexto.
+   rápida no painel do elemento selecionado.
 2. `useAI.run` (`lib/ai/client.ts`) envia `POST /api/ai` com o board, as caixas renderizadas, a
    seleção, o contexto fixado (veja "Contexto da IA"), a área visível, o pedido, as imagens e o
    idioma (`AIRequest` em `lib/ai/protocol.ts`).
