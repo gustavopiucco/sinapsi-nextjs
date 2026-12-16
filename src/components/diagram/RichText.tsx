@@ -55,7 +55,7 @@ export function RichTextView({ value, className = "", inheritLinks = false }: { 
   // Running number of each ordered list level.
   const counters: number[] = [];
   return (
-    <div className={`break-words ${className}`}>
+    <div className={`wrap-anywhere ${className}`}>
       {lines.map((line, i) => {
         if (!line.list) {
           counters.length = 0;
@@ -356,7 +356,7 @@ export function RichTextEditor({
           role="textbox"
           aria-multiline
           spellCheck={false}
-          className={`max-h-80 ${compact ? "min-h-9" : "min-h-24"} overflow-y-auto px-2.5 py-1.5 text-sm leading-snug text-slate-800 dark:text-slate-200 outline-none select-text ${EDITOR_STYLE}`}
+          className={`max-h-80 ${compact ? "min-h-9" : "min-h-24"} overflow-y-auto wrap-anywhere px-2.5 py-1.5 text-sm leading-snug text-slate-800 dark:text-slate-200 outline-none select-text ${EDITOR_STYLE}`}
           onInput={emit}
           onBlur={emit}
           onPaste={(e) => {

@@ -56,8 +56,8 @@ function NodeEditor({ mapId, id, initial, seed, className }: { mapId: string; id
   };
 
   return (
-    <div className="grid">
-      <span aria-hidden className={`invisible col-start-1 row-start-1 whitespace-pre-wrap break-words ${className}`}>
+    <div className="grid grid-cols-[minmax(0,1fr)]">
+      <span aria-hidden className={`invisible col-start-1 row-start-1 whitespace-pre-wrap wrap-anywhere ${className}`}>
         {value + " "}
       </span>
       <textarea
@@ -83,7 +83,7 @@ function NodeEditor({ mapId, id, initial, seed, className }: { mapId: string; id
             if (newId) useEditor.getState().startEdit(newId);
           }
         }}
-        className={`nodrag nowheel col-start-1 select-text row-start-1 w-full min-w-0 resize-none overflow-hidden bg-transparent outline-none ${className}`}
+        className={`nodrag nowheel col-start-1 select-text row-start-1 w-full min-w-0 resize-none overflow-hidden bg-transparent outline-none wrap-anywhere ${className}`}
       />
     </div>
   );

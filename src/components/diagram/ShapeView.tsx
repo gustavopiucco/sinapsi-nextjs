@@ -42,8 +42,8 @@ export function InlineText({
     onDone(text);
   };
   return (
-    <div className="grid w-full">
-      <span aria-hidden className={`invisible col-start-1 row-start-1 whitespace-pre-wrap break-words ${className}`}>
+    <div className="grid w-full grid-cols-[minmax(0,1fr)]">
+      <span aria-hidden className={`invisible col-start-1 row-start-1 whitespace-pre-wrap wrap-anywhere ${className}`}>
         {(value || placeholder || "") + " "}
       </span>
       <textarea
@@ -67,7 +67,7 @@ export function InlineText({
             finish(value);
           }
         }}
-        className={`nodrag nowheel col-start-1 row-start-1 w-full min-w-0 resize-none overflow-hidden bg-transparent outline-none select-text ${className}`}
+        className={`nodrag nowheel col-start-1 row-start-1 w-full min-w-0 resize-none overflow-hidden bg-transparent outline-none select-text wrap-anywhere ${className}`}
       />
     </div>
   );
