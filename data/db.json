@@ -13,11 +13,6 @@
       "title": "Multiplayer game backend",
       "rootId": "",
       "edges": {
-        "05e610bc-9513-4f2d-9574-931896b226b1": {
-          "id": "05e610bc-9513-4f2d-9574-931896b226b1",
-          "source": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-          "target": "be785d3b-780e-4036-88e5-4def9fee99de"
-        },
         "d481eb0c-c3ef-41fb-96f3-35663888a0b1": {
           "id": "d481eb0c-c3ef-41fb-96f3-35663888a0b1",
           "source": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
@@ -108,10 +103,17 @@
           "target": "f6d6958b-e491-4931-8a8b-2a48c921318a",
           "style": "dashed",
           "label": "events"
+        },
+        "af7dc167-b433-4a17-a8b6-d103a975bb32": {
+          "id": "af7dc167-b433-4a17-a8b6-d103a975bb32",
+          "source": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+          "target": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
+          "routing": "curved",
+          "arrow": "none"
         }
       },
       "createdAt": 1797435518914,
-      "updatedAt": 1797439226671
+      "updatedAt": 1797439357525
     }
   },
   "nodes": {
@@ -1841,12 +1843,12 @@
     "87b8bb53-a907-4e4c-a353-32245e6efe49": {
       "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
       "type": "gamePc",
-      "x": 0,
-      "y": 0,
       "text": "PC",
       "parentId": null,
       "children": [],
       "collapsed": false,
+      "x": 50.30105330157687,
+      "y": -25.72966286136665,
       "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
     },
     "f63b02c1-30b0-4dc7-adb3-01002adb702f": {
@@ -1857,6 +1859,7 @@
       "text": "Console",
       "parentId": null,
       "children": [],
+      "collapsed": false,
       "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
     },
     "0af69d5f-836d-47ce-bc06-d6e09279df18": {
@@ -4770,6 +4773,254 @@
                 "parentId": null,
                 "children": [],
                 "collapsed": false
+              }
+            }
+          }
+        },
+        {
+          "at": 1797439295351,
+          "nodes": {
+            "87b8bb53-a907-4e4c-a353-32245e6efe49": {
+              "before": {
+                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "type": "gamePc",
+                "x": 0,
+                "y": 0,
+                "text": "PC",
+                "parentId": null,
+                "children": [],
+                "collapsed": false
+              },
+              "after": {
+                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "type": "gamePc",
+                "text": "PC",
+                "parentId": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
+                "children": [],
+                "collapsed": false,
+                "side": "right"
+              }
+            },
+            "f63b02c1-30b0-4dc7-adb3-01002adb702f": {
+              "before": {
+                "id": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
+                "type": "gameConsole",
+                "x": 0,
+                "y": 200,
+                "text": "Console",
+                "parentId": null,
+                "children": []
+              },
+              "after": {
+                "id": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
+                "type": "gameConsole",
+                "x": 0,
+                "y": 200,
+                "text": "Console",
+                "parentId": null,
+                "children": [
+                  "87b8bb53-a907-4e4c-a353-32245e6efe49"
+                ],
+                "collapsed": false
+              }
+            }
+          }
+        },
+        {
+          "at": 1797439298900,
+          "nodes": {
+            "87b8bb53-a907-4e4c-a353-32245e6efe49": {
+              "before": {
+                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "type": "gamePc",
+                "text": "PC",
+                "parentId": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
+                "children": [],
+                "collapsed": false,
+                "side": "right"
+              },
+              "after": {
+                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "type": "gamePc",
+                "text": "PC",
+                "parentId": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
+                "children": [],
+                "collapsed": false,
+                "side": "right",
+                "offset": {
+                  "x": -165.18535438567676,
+                  "y": -214.4786619168857
+                }
+              }
+            }
+          }
+        },
+        {
+          "at": 1797439300333,
+          "nodes": {
+            "87b8bb53-a907-4e4c-a353-32245e6efe49": {
+              "before": {
+                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "type": "gamePc",
+                "text": "PC",
+                "parentId": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
+                "children": [],
+                "collapsed": false,
+                "side": "right",
+                "offset": {
+                  "x": -165.18535438567676,
+                  "y": -214.4786619168857
+                }
+              },
+              "after": {
+                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "type": "gamePc",
+                "text": "PC",
+                "parentId": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
+                "children": [],
+                "collapsed": false,
+                "side": "right",
+                "offset": {
+                  "x": -149.69894669842313,
+                  "y": -225.72966286136665
+                }
+              }
+            }
+          }
+        },
+        {
+          "at": 1797439306760,
+          "edges": {
+            "05e610bc-9513-4f2d-9574-931896b226b1": {
+              "before": {
+                "id": "05e610bc-9513-4f2d-9574-931896b226b1",
+                "source": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "target": "be785d3b-780e-4036-88e5-4def9fee99de"
+              },
+              "after": null
+            }
+          }
+        },
+        {
+          "at": 1797439319330,
+          "nodes": {
+            "87b8bb53-a907-4e4c-a353-32245e6efe49": {
+              "before": {
+                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "type": "gamePc",
+                "text": "PC",
+                "parentId": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
+                "children": [],
+                "collapsed": false,
+                "side": "right",
+                "offset": {
+                  "x": -149.69894669842313,
+                  "y": -225.72966286136665
+                }
+              },
+              "after": {
+                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "type": "gamePc",
+                "text": "PC",
+                "parentId": null,
+                "children": [],
+                "collapsed": false,
+                "x": 50.30105330157687,
+                "y": -25.72966286136665
+              }
+            },
+            "f63b02c1-30b0-4dc7-adb3-01002adb702f": {
+              "before": {
+                "id": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
+                "type": "gameConsole",
+                "x": 0,
+                "y": 200,
+                "text": "Console",
+                "parentId": null,
+                "children": [
+                  "87b8bb53-a907-4e4c-a353-32245e6efe49"
+                ],
+                "collapsed": false
+              },
+              "after": {
+                "id": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
+                "type": "gameConsole",
+                "x": 0,
+                "y": 200,
+                "text": "Console",
+                "parentId": null,
+                "children": [],
+                "collapsed": false
+              }
+            }
+          }
+        },
+        {
+          "at": 1797439323271,
+          "edges": {
+            "af7dc167-b433-4a17-a8b6-d103a975bb32": {
+              "before": null,
+              "after": {
+                "id": "af7dc167-b433-4a17-a8b6-d103a975bb32",
+                "source": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "target": "f63b02c1-30b0-4dc7-adb3-01002adb702f"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797439327937,
+          "edges": {
+            "af7dc167-b433-4a17-a8b6-d103a975bb32": {
+              "before": {
+                "id": "af7dc167-b433-4a17-a8b6-d103a975bb32",
+                "source": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "target": "f63b02c1-30b0-4dc7-adb3-01002adb702f"
+              },
+              "after": {
+                "id": "af7dc167-b433-4a17-a8b6-d103a975bb32",
+                "source": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "target": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
+                "routing": "straight"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797439329741,
+          "edges": {
+            "af7dc167-b433-4a17-a8b6-d103a975bb32": {
+              "before": {
+                "id": "af7dc167-b433-4a17-a8b6-d103a975bb32",
+                "source": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "target": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
+                "routing": "straight"
+              },
+              "after": {
+                "id": "af7dc167-b433-4a17-a8b6-d103a975bb32",
+                "source": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "target": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
+                "routing": "curved"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797439331429,
+          "edges": {
+            "af7dc167-b433-4a17-a8b6-d103a975bb32": {
+              "before": {
+                "id": "af7dc167-b433-4a17-a8b6-d103a975bb32",
+                "source": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "target": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
+                "routing": "curved"
+              },
+              "after": {
+                "id": "af7dc167-b433-4a17-a8b6-d103a975bb32",
+                "source": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "target": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
+                "routing": "curved",
+                "arrow": "none"
               }
             }
           }
