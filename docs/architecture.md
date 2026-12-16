@@ -381,7 +381,8 @@ textos ficam em `home.mindTemplates.<id>.topics.<chave>` (a raiz é `root`); `in
 gera os nós com ids novos, alternando os filhos da raiz entre direita e esquerda, e
 `createMap(título, árvore)` cria o board com essa árvore.
 
-Ao lado de "Em branco" há o card **"Criar com IA"**, que troca o modal por um campo de pedido. Ao
+Ao lado de "Em branco" há o card **"Criar com IA"**, que troca o modal por um campo de pedido; o
+botão "Criar com IA" no cabeçalho da home, ao lado de "Novo Sinapsi", abre o modal já nesse campo. Ao
 enviar, o `MapList` cria um board vazio, enfileira o pedido (embrulhado em `home.aiCreatePrompt`,
 que pede para montar do zero e dar um título) com `useAI.queue(mapId, prompt)` e abre o editor. O
 `BoardEditor`, assim que a vista está posicionada (`fitted`), retira o pedido com

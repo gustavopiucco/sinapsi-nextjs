@@ -256,6 +256,16 @@ export default function MapList() {
             {t("importJson")}
           </button>
           <button
+            onClick={() => {
+              setAiPrompt("");
+              setChoosing(true);
+            }}
+            className="flex items-center gap-1.5 rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white hover:bg-violet-700"
+          >
+            <span aria-hidden>✦</span>
+            {t("aiCreate")}
+          </button>
+          <button
             onClick={() => setChoosing(true)}
             className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-300"
           >
