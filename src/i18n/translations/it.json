@@ -157,10 +157,22 @@
     "redo": "Ripeti",
     "redoTitle": "Ripeti (⇧⌘Z / Ctrl + Y)"
   },
+  "search": {
+    "button": "Cerca",
+    "buttonTitle": "Cerca nella board (⌘/Ctrl + F)",
+    "placeholder": "Cerca argomenti ed elementi…",
+    "count": "{current} di {total}",
+    "none": "0",
+    "empty": "Nessun risultato.",
+    "close": "Chiudi",
+    "untitled": "Senza titolo",
+    "topic": "Argomento"
+  },
   "shortcuts": {
     "heading": "Scorciatoie da tastiera",
     "close": "Chiudi",
     "items": {
+      "search": { "key": "⌘/Ctrl + F o /", "action": "Cerca nella board" },
       "undo": { "key": "⌘/Ctrl + Z", "action": "Annulla modifica" },
       "redo": { "key": "⇧⌘Z / Ctrl + Y", "action": "Ripeti modifica" },
       "tab": { "key": "Tab", "action": "Nuovo figlio" },

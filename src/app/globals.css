@@ -114,3 +114,11 @@ body {
   animation: menu-pop 90ms ease-out;
   transform-origin: top left;
 }
+
+/* Search result being looked at. */
+.search-hit > * {
+  outline: 2px solid #0ea5e9;
+  outline-offset: 5px;
+  border-radius: 14px;
+  box-shadow: 0 0 0 8px rgba(14, 165, 233, 0.18);
+}

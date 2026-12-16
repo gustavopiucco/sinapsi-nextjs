@@ -157,10 +157,22 @@
     "redo": "Refazer",
     "redoTitle": "Refazer (⇧⌘Z / Ctrl + Y)"
   },
+  "search": {
+    "button": "Buscar",
+    "buttonTitle": "Buscar no board (⌘/Ctrl + F)",
+    "placeholder": "Buscar tópicos e elementos…",
+    "count": "{current} de {total}",
+    "none": "0",
+    "empty": "Nada encontrado.",
+    "close": "Fechar",
+    "untitled": "Sem título",
+    "topic": "Tópico"
+  },
   "shortcuts": {
     "heading": "Atalhos de teclado",
     "close": "Fechar",
     "items": {
+      "search": { "key": "⌘/Ctrl + F ou /", "action": "Buscar no board" },
       "undo": { "key": "⌘/Ctrl + Z", "action": "Desfazer alteração" },
       "redo": { "key": "⇧⌘Z / Ctrl + Y", "action": "Refazer alteração" },
       "tab": { "key": "Tab", "action": "Novo filho" },

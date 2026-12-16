@@ -157,10 +157,22 @@
     "redo": "Wiederholen",
     "redoTitle": "Wiederholen (⇧⌘Z / Strg + Y)"
   },
+  "search": {
+    "button": "Suchen",
+    "buttonTitle": "Im Board suchen (⌘/Ctrl + F)",
+    "placeholder": "Themen und Elemente suchen…",
+    "count": "{current} von {total}",
+    "none": "0",
+    "empty": "Nichts gefunden.",
+    "close": "Schließen",
+    "untitled": "Ohne Titel",
+    "topic": "Thema"
+  },
   "shortcuts": {
     "heading": "Tastenkürzel",
     "close": "Schließen",
     "items": {
+      "search": { "key": "⌘/Ctrl + F oder /", "action": "Im Board suchen" },
       "undo": { "key": "⌘/Strg + Z", "action": "Änderung rückgängig machen" },
       "redo": { "key": "⇧⌘Z / Strg + Y", "action": "Änderung wiederholen" },
       "tab": { "key": "Tab", "action": "Neues Unterthema" },

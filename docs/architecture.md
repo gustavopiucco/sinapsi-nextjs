@@ -72,7 +72,7 @@ src/
     MapList.tsx                 página inicial: criar, abrir, renomear, excluir, importar
     BoardCard.tsx, BoardPreview.tsx   cartão e miniatura (SVG) de cada board
     editor/                     Editor (carga), MindNodeView (tópico), MindEdges (ligações da árvore)
-    diagram/                    BoardEditor (o editor), ShapeView, DiagramEdges, Palette, Inspector, icons
+    diagram/                    BoardEditor (o editor), ShapeView, DiagramEdges, Palette, Inspector, BoardSearch, icons
     canvas/                     canvas genérico: viewport, pan/zoom, NodeFrame, MiniMap, ContextMenu, widgets
     ai/                         CommandBar (caixa da IA, ações rápidas, barra de revisão), Markdown
     LocaleSwitcher, ThemeToggle, Flag, Loading
@@ -85,6 +85,7 @@ src/
     layout.ts                   layout automático das árvores
     colors.ts, theme.ts         paleta dos ramos; tema claro/escuro
     export.ts                   exportar PNG/JSON, imprimir
+    search.ts                   busca fuzzy client-side (usada pela busca do editor)
     diagram/                    catálogo de elementos, templates, geometria das conexões
     ai/                         protocolo, operações, agente (servidor) e cliente (navegador)
 ```
@@ -234,8 +235,21 @@ O componente central. Em resumo:
    contexto, paleta, inspector, copiar/colar, duplicar, atalhos de teclado.
 4. **Modos:** apresentação (somente leitura, controles somem), tela cheia, minimapa. Os toggles
    Componentes (paleta), Grade (snap) e Minimapa sempre começam desligados ao abrir o editor.
-5. **Barra de ferramentas:** desfazer/refazer, renomear, reorganizar, centralizar, atalhos,
+5. **Barra de ferramentas:** busca, desfazer/refazer, renomear, reorganizar, centralizar, atalhos,
    imprimir, exportar, IA.
+
+### Busca (`BoardSearch` + `lib/search.ts`)
+
+A lupa da barra (ou ⌘/Ctrl+F, ou `/`) abre uma caixa que procura tópicos (texto) e elementos
+(rótulo, `detail` e nome do tipo), inteiramente no navegador. `createSearchIndex` normaliza os
+textos uma vez (sem acentos, minúsculas, guardando o mapa de índices para destacar o trecho
+original) e pontua cada palavra da consulta, que precisa casar com algum campo (E lógico), pelo
+melhor de: substring (bônus no início do texto/de palavra e palavra inteira), subsequência com
+lacunas limitadas ("pgsql" → "PostgreSQL"; com 2 letras, só iniciais) e um erro de digitação
+contra uma palavra (distância de edição ≤ 1, para palavras de 4+ letras). O título pesa mais que o
+detalhe e o tipo. Navegar pelos resultados centraliza e contorna (`.search-hit`) cada um; um
+tópico dentro de ramo recolhido mostra o ramo sem expandi-lo. Enter/clique seleciona o resultado,
+expandindo os ramos acima dele (no preview da IA, só centraliza).
 
 Templates de diagrama (`lib/diagram/templates.ts`) são instanciados na página inicial com
 rótulos traduzidos e ids novos.

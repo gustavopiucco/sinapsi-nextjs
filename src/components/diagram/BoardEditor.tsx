@@ -27,6 +27,7 @@ import { DiagramEdges } from "./DiagramEdges";
 import { DRAG_MIME, Palette, QuickAdd } from "./Palette";
 import { EdgeInspector, NodeInspector, ShapeInspector } from "./Inspector";
 import { TechIcon } from "./icons";
+import { BoardSearch, type SearchItem } from "./BoardSearch";
 import { useAI } from "@/lib/ai/client";
 import { beginStep, endStep, loadHistory, redo, undo, useCanRedo, useCanUndo, useHistory } from "@/lib/history";
 import { CommandBar, QUICK_ACTIONS, QuickActions, ReviewBar, type AIContext, type AISubject } from "@/components/ai/CommandBar";
@@ -37,7 +38,7 @@ const GRID = 12;
 const snap = (v: number) => Math.round(v / GRID) * GRID;
 
 
-const SHORTCUTS = ["undo", "redo", "tab", "enter", "shiftEnter", "f2", "doubleClick", "delete", "space", "arrows", "connect", "duplicate", "copyPaste", "rightClick", "esc", "drag", "zoom"] as const;
+const SHORTCUTS = ["search", "undo", "redo", "tab", "enter", "shiftEnter", "f2", "doubleClick", "delete", "space", "arrows", "connect", "duplicate", "copyPaste", "rightClick", "esc", "drag", "zoom"] as const;
 
 /** Size used before an element has been measured. */
 function estimate(type: string, shape?: Pick<DiagramShape, "w" | "h">): { w: number; h: number } {
@@ -141,6 +142,9 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const hasHistory = useHistory((s) => !!(s.boards[mapId]?.past.length || s.boards[mapId]?.future.length)) && !previewing;
   const [showHelp, setShowHelp] = useState(false);
   const [showMiniMap, setShowMiniMap] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  /** Search result being looked at (outlined on the canvas). */
+  const [searchActive, setSearchActive] = useState<string | null>(null);
   /** Presentation mode: only the board is shown, read-only. */
   const [presenting, setPresenting] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
@@ -165,6 +169,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const tm = useTranslations("diagram.menu");
   const ti = useTranslations("diagram.inspector");
   const tDefaults = useTranslations("defaults");
+  const tSearch = useTranslations("search");
   const newTopic = tDefaults("newTopic");
 
   const shapes = useMemo(() => map?.shapes ?? {}, [map?.shapes]);
@@ -196,6 +201,85 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     const zones = list.filter((s) => shapeDef(s.type).kind === "zone").sort((a, b) => area(b) - area(a));
     return { zones, others: list.filter((s) => shapeDef(s.type).kind !== "zone") };
   }, [shapes]);
+
+  // ---- Search ----
+  const searchItems = useMemo<SearchItem[]>(() => {
+    if (!map) return [];
+    const topicName = tSearch("topic");
+    return [
+      ...Object.values(map.nodes).map((n) => ({ id: n.id, title: n.text, typeName: topicName, icon: n.icon ?? "lightbulb", color: n.color })),
+      ...Object.values(shapes).map((s) => {
+        const def = shapeDef(s.type);
+        return { id: s.id, title: s.label, detail: s.detail, typeName: typeName(s.type), icon: def.icon, color: s.color ?? def.color };
+      }),
+    ];
+  }, [map, shapes, typeName, tSearch]);
+
+  /** Centers the view on a box, zooming in only if it's too far out to read. */
+  const centerOn = useCallback(
+    (b: Box) => {
+      const { width, height, zoom } = vp.get();
+      const z = Math.min(vp.maxZoom, Math.max(zoom, 0.8));
+      if (b.w * z > width * 0.8 || b.h * z > height * 0.8) return vp.fitBounds(b, { padding: 0.3, maxZoom: z, duration: 350 });
+      const w = width / z;
+      const h = height / z;
+      vp.fitBounds({ x: b.x + b.w / 2 - w / 2, y: b.y + b.h / 2 - h / 2, w, h }, { padding: 0, maxZoom: z, duration: 350 });
+    },
+    [vp],
+  );
+  /** Element to center once it has a box (a topic inside a branch just expanded has none yet). */
+  const focusTarget = useRef<string | null>(null);
+  const focusOn = useCallback(
+    (id: string) => {
+      const b = boxesRef.current[id];
+      focusTarget.current = b ? null : id;
+      if (b) centerOn(b);
+    },
+    [centerOn],
+  );
+  useEffect(() => {
+    const b = focusTarget.current ? boxes[focusTarget.current] : undefined;
+    if (!b) return;
+    focusTarget.current = null;
+    centerOn(b);
+  }, [boxes, centerOn]);
+
+  /** The topmost collapsed ancestor of a topic (what's shown in its place), or null if the topic is visible. */
+  const hiddenBy = useCallback(
+    (id: string) => {
+      const nodes = map?.nodes ?? {};
+      let shown: string | null = null;
+      for (let p = nodes[id]?.parentId; p && nodes[p]; p = nodes[p].parentId) if (nodes[p].collapsed) shown = p;
+      return shown;
+    },
+    [map?.nodes],
+  );
+  const onSearchActive = useCallback(
+    (id: string | null) => {
+      // Just looking: show (and outline) the collapsed branch that holds the topic, without expanding it.
+      const shown = id && (hiddenBy(id) ?? id);
+      setSearchActive(shown || null);
+      if (shown) focusOn(shown);
+    },
+    [hiddenBy, focusOn],
+  );
+  const onSearchPick = useCallback(
+    (id: string) => {
+      setSearchOpen(false);
+      if (previewing) return focusOn(hiddenBy(id) ?? id);
+      const nodes = useMaps.getState().maps[mapId]?.nodes ?? {};
+      if (nodes[id]) {
+        // Open every collapsed branch above the topic.
+        for (let p = nodes[id].parentId; p && nodes[p]; p = nodes[p].parentId) {
+          if (nodes[p].collapsed) useMaps.getState().toggleCollapse(mapId, p, false);
+        }
+        selectTopic(id);
+      } else selectElement({ kind: "shape", id });
+      // A topic inside a branch just expanded has no box yet: it's centered once laid out.
+      focusOn(id);
+    },
+    [previewing, mapId, hiddenBy, focusOn],
+  );
 
   useEffect(() => {
     useBoardUI.setState({ selection: null, editing: null });
@@ -612,6 +696,11 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         else if (e.key.toLowerCase() === "f" && !mod && !e.altKey) toggleFullscreen();
         return;
       }
+      if ((mod && e.key.toLowerCase() === "f" && !e.shiftKey && !e.altKey) || (e.key === "/" && !mod && !e.altKey)) {
+        e.preventDefault();
+        setSearchOpen(true);
+        return;
+      }
       const ai = useAI.getState();
       if (ai.mapId === mapId) {
         if (e.key === "Escape") {
@@ -954,7 +1043,8 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     ];
   };
 
-  const ghost = (id: string) => (!previewing ? "" : aiDiff.added.has(id) ? "ai-added" : aiDiff.changed.has(id) ? "ai-changed" : "");
+  const ghost = (id: string) =>
+    `${!previewing ? "" : aiDiff.added.has(id) ? "ai-added" : aiDiff.changed.has(id) ? "ai-changed" : ""}${searchOpen && searchActive === id ? " search-hit" : ""}`;
 
   const renderShape = (s: DiagramShape) => {
     const zone = shapeDef(s.type).kind === "zone";
@@ -1158,7 +1248,19 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         )}
 
         <Panel position="top-center">
-          <div className="flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 p-1 shadow-sm backdrop-blur">
+          <div className="relative flex items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 p-1 shadow-sm backdrop-blur">
+            <button className={toggle(searchOpen)} title={tSearch("buttonTitle")} aria-label={tSearch("button")} aria-expanded={searchOpen} onClick={() => setSearchOpen((v) => !v)}>
+              <ToolIcon>
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </ToolIcon>
+            </button>
+            {searchOpen && (
+              <div className="absolute left-1/2 top-full mt-2 -translate-x-1/2">
+                <BoardSearch items={searchItems} onActive={onSearchActive} onPick={onSearchPick} onClose={() => setSearchOpen(false)} />
+              </div>
+            )}
+            <div className="mx-0.5 h-5 w-px bg-slate-200 dark:bg-slate-700" />
             <button className={toggle(paletteOpen)} title={t("componentsTitle")} onClick={() => setPaletteOpen((v) => !v)}>
               {t("components")}
             </button>

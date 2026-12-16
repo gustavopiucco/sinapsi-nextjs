@@ -157,10 +157,22 @@
     "redo": "Redo",
     "redoTitle": "Redo (⇧⌘Z / Ctrl + Y)"
   },
+  "search": {
+    "button": "Search",
+    "buttonTitle": "Search the board (⌘/Ctrl + F)",
+    "placeholder": "Search topics and elements…",
+    "count": "{current} of {total}",
+    "none": "0",
+    "empty": "Nothing found.",
+    "close": "Close",
+    "untitled": "Untitled",
+    "topic": "Topic"
+  },
   "shortcuts": {
     "heading": "Keyboard shortcuts",
     "close": "Close",
     "items": {
+      "search": { "key": "⌘/Ctrl + F or /", "action": "Search the board" },
       "undo": { "key": "⌘/Ctrl + Z", "action": "Undo change" },
       "redo": { "key": "⇧⌘Z / Ctrl + Y", "action": "Redo change" },
       "tab": { "key": "Tab", "action": "New child" },

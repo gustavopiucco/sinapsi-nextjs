@@ -157,10 +157,22 @@
     "redo": "Rétablir",
     "redoTitle": "Rétablir (⇧⌘Z / Ctrl + Y)"
   },
+  "search": {
+    "button": "Rechercher",
+    "buttonTitle": "Rechercher dans le tableau (⌘/Ctrl + F)",
+    "placeholder": "Rechercher des sujets et des éléments…",
+    "count": "{current} sur {total}",
+    "none": "0",
+    "empty": "Aucun résultat.",
+    "close": "Fermer",
+    "untitled": "Sans titre",
+    "topic": "Sujet"
+  },
   "shortcuts": {
     "heading": "Raccourcis clavier",
     "close": "Fermer",
     "items": {
+      "search": { "key": "⌘/Ctrl + F ou /", "action": "Rechercher dans le tableau" },
       "undo": { "key": "⌘/Ctrl + Z", "action": "Annuler la modification" },
       "redo": { "key": "⇧⌘Z / Ctrl + Y", "action": "Rétablir la modification" },
       "tab": { "key": "Tab", "action": "Nouvel enfant" },
