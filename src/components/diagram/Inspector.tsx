@@ -149,7 +149,6 @@ export function ShapeInspector({
               <RichTextEditor
                 key={shape.id}
                 compact
-                placeholder={def.kind === "zone" ? "10.0.0.0/16" : "PostgreSQL 16 · t3.large"}
                 value={shape.detail ?? ""}
                 onChange={(detail) => onChange({ detail: detail || undefined })}
               />
