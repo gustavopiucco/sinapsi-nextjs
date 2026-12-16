@@ -14,7 +14,8 @@ interface MapsState {
   /** "ready" once the maps were loaded from the local JSON database (see /api/maps). */
   status: "idle" | "loading" | "ready" | "error";
   load: () => Promise<void>;
-  createMap: (title: string) => string;
+  /** New mind map board: a single root topic titled `title`, or the given tree (e.g. from a mind map template). */
+  createMap: (title: string, tree?: Pick<MindMap, "rootId" | "nodes">) => string;
   deleteMap: (mapId: string) => void;
   renameMap: (mapId: string, title: string) => void;
   /** Replaces a whole board (e.g. with the accepted AI preview). */
@@ -145,14 +146,14 @@ export const useMaps = create<MapsState>()(
       }
     },
 
-    createMap: (title) => {
+    createMap: (title, tree) => {
       const id = uid();
-      const rootId = uid();
+      const rootId = tree?.rootId ?? uid();
       const now = Date.now();
       const map: MindMap = {
         id,
         rootId,
-        nodes: { [rootId]: { id: rootId, text: title, parentId: null, children: [] } },
+        nodes: tree?.nodes ?? { [rootId]: { id: rootId, text: title, parentId: null, children: [] } },
         createdAt: now,
         updatedAt: now,
       };

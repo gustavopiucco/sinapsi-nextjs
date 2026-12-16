@@ -44,7 +44,8 @@
       "electronics": "Électronique",
       "marketing": "Marketing",
       "finance": "Finance",
-      "accounting": "Comptabilité"
+      "accounting": "Comptabilité",
+      "games": "Jeux vidéo"
     },
     "templates": {
       "blank": {
@@ -53,31 +54,31 @@
       },
       "webApp": {
         "name": "Application web 3-tiers",
-        "desc": "CDN, répartiteur, serveurs, cache et base répliquée dans un VPC."
+        "desc": "CDN avec WAF, répartiteur de charge, serveurs, cache, base répliquée, assets statiques et supervision."
       },
       "microservices": {
         "name": "Microservices",
-        "desc": "Passerelle API, services avec leur base et bus d'événements."
+        "desc": "API Gateway, services avec leur propre base, cache, bus d'événements, notifications et tracing."
       },
       "cicd": {
         "name": "Pipeline CI/CD",
-        "desc": "Du git push au déploiement en préprod et prod, avec supervision."
+        "desc": "Du git push au déploiement : build, tests, analyse de sécurité, IaC, feature flags et supervision."
       },
       "kubernetes": {
         "name": "Cluster Kubernetes",
-        "desc": "Ingress, services, deployments, secrets et base managée."
+        "desc": "Ingress, services, deployments, secrets, GitOps, observabilité et base managée."
       },
       "network": {
         "name": "Réseau d'entreprise",
-        "desc": "Internet, pare-feu, routeur, VLAN et accès distant par VPN."
+        "desc": "Internet, pare-feu, routeur, VLAN, DNS/DHCP, Wi-Fi avec BYOD, supervision et VPN."
       },
       "iotBoard": {
         "name": "Carte capteur IoT",
-        "desc": "Conception électronique : MCU, alimentation, capteur, LED, relais et Wi-Fi."
+        "desc": "Microcontrôleur, alimentation, capteur, LED, relais et Wi-Fi envoyant la télémétrie par MQTT vers un tableau de bord."
       },
       "marketingFunnel": {
         "name": "Entonnoir marketing",
-        "desc": "De la campagne et des canaux à la landing page, aux prospects et aux KPI."
+        "desc": "De la campagne et des canaux à la landing page, aux leads, au nurturing, aux clients, à la rétention et aux KPI."
       },
       "financialPlan": {
         "name": "Planification financière",
@@ -86,6 +87,190 @@
       "monthClose": {
         "name": "Clôture mensuelle",
         "desc": "Cycle comptable : écritures, grand livre, rapprochement, impôts, états financiers et audit."
+      },
+      "ragAi": {
+        "name": "Application IA avec RAG",
+        "desc": "LLM, orchestrateur, recherche vectorielle, ingestion de documents et observabilité."
+      },
+      "hybridCloud": {
+        "name": "Cloud hybride",
+        "desc": "Data center sur site relié au cloud par VPN : ERP, base de données, NAS, applications et sauvegarde."
+      },
+      "robot": {
+        "name": "Robot suiveur de ligne",
+        "desc": "Batterie, régulateur, capteurs IR, microcontrôleur, pont en H, moteurs et Bluetooth."
+      },
+      "contentMarketing": {
+        "name": "Marketing de contenu et SEO",
+        "desc": "Calendrier éditorial, SEO, réseaux sociaux, newsletter, blog, leads et indicateurs."
+      },
+      "saasMetrics": {
+        "name": "Indicateurs SaaS",
+        "desc": "Tarification, MRR, CAC, LTV, marge brute, churn, runway et levée de fonds."
+      },
+      "procureToPay": {
+        "name": "Achats et fournisseurs",
+        "desc": "Du bon de commande au paiement : réception, facture fournisseur, rapprochement à trois voies et écriture."
+      },
+      "engine3d": {
+        "name": "Moteur 3D et pipeline de rendu",
+        "desc": "Assets, boucle de jeu, ECS, physique, culling, G-buffer, éclairage, post-traitement et GPU."
+      },
+      "platformer2d": {
+        "name": "Jeu de plateforme 2D",
+        "desc": "Sprites, tilemap, éditeur de niveaux, joueur, ennemis, collisions, caméra, HUD et plateformes."
+      },
+      "multiplayer": {
+        "name": "Backend de jeu multijoueur",
+        "desc": "Netcode, matchmaking, lobby, serveur dédié, relais, anti-triche, classement et télémétrie."
+      }
+    },
+    "mindTemplates": {
+      "blank": {
+        "name": "Vide",
+        "desc": "Un sujet central pour partir de zéro."
+      },
+      "roadmap": {
+        "name": "Roadmap produit",
+        "desc": "Trimestres, livrables, objectifs et risques.",
+        "topics": {
+          "root": "Roadmap 2027",
+          "q1": "T1 · Fondations",
+          "q1a": "Nouvel onboarding",
+          "q1b": "Connexion sociale",
+          "q1c": "Métriques d'usage",
+          "q2": "T2 · Croissance",
+          "q2a": "Offre payante",
+          "q2b": "Intégrations",
+          "q2c": "App mobile",
+          "q3": "T3 · Passage à l'échelle",
+          "q3a": "Performance",
+          "q3b": "Internationalisation",
+          "q3c": "API publique",
+          "q4": "T4 · Expansion",
+          "q4a": "Marketplace",
+          "q4b": "Fonctions IA",
+          "q4c": "Entreprise et SSO",
+          "goals": "Objectifs",
+          "goalsA": "10 000 utilisateurs actifs",
+          "goalsB": "NPS ≥ 50",
+          "risks": "Risques",
+          "risksA": "Petite équipe",
+          "risksB": "Dépendances externes"
+        }
+      },
+      "study": {
+        "name": "Plan d'étude",
+        "desc": "Bases, ressources, pratique, planning et révision.",
+        "topics": {
+          "root": "Sujet d'étude",
+          "basics": "Bases",
+          "basicsA": "Concepts clés",
+          "basicsB": "Vocabulaire",
+          "basicsC": "Prérequis",
+          "resources": "Ressources",
+          "resourcesA": "Livres",
+          "resourcesB": "Cours et vidéos",
+          "resourcesC": "Documentation officielle",
+          "practice": "Pratique",
+          "practiceA": "Exercices",
+          "practiceB": "Projet personnel",
+          "practiceC": "Expliquer à quelqu'un",
+          "schedule": "Planning",
+          "scheduleA": "Semaines 1–2 : bases",
+          "scheduleB": "Semaines 3–4 : approfondir",
+          "scheduleC": "Semaine 5 : révision",
+          "review": "Révision",
+          "reviewA": "Fiches",
+          "reviewB": "Résumés",
+          "reviewC": "Examens blancs"
+        }
+      },
+      "brainstorm": {
+        "name": "Brainstorming",
+        "desc": "Problème, idées, public, avantages, inconvénients et prochaines étapes.",
+        "topics": {
+          "root": "Idée centrale",
+          "problem": "Problème",
+          "problemA": "Qui ressent le problème ?",
+          "problemB": "Comment est-il résolu aujourd'hui ?",
+          "ideas": "Idées",
+          "ideasA": "Idée A",
+          "ideasB": "Idée B",
+          "ideasC": "Idée C",
+          "audience": "Public",
+          "audienceA": "Persona principale",
+          "audienceB": "Early adopters",
+          "pros": "Avantages",
+          "prosA": "Rapide à valider",
+          "prosB": "Faible coût",
+          "cons": "Inconvénients et risques",
+          "consA": "Concurrence",
+          "consB": "Complexité technique",
+          "next": "Prochaines étapes",
+          "nextA": "Interroger 5 utilisateurs",
+          "nextB": "Prototype en 1 semaine"
+        }
+      },
+      "requirements": {
+        "name": "Exigences logicielles",
+        "desc": "Fonctionnelles, non fonctionnelles, sécurité, intégrations et contraintes.",
+        "topics": {
+          "root": "Système",
+          "functional": "Fonctionnelles",
+          "functionalA": "Inscription et connexion",
+          "functionalB": "Recherche et filtres",
+          "functionalC": "Notifications",
+          "functionalD": "Rapports",
+          "nonFunctional": "Non fonctionnelles",
+          "nonFunctionalA": "p95 < 200 ms",
+          "nonFunctionalB": "Disponibilité 99,9 %",
+          "nonFunctionalC": "Scalabilité",
+          "nonFunctionalD": "Accessibilité",
+          "security": "Sécurité",
+          "securityA": "Authentification et permissions",
+          "securityB": "Chiffrement",
+          "securityC": "RGPD",
+          "integrations": "Intégrations",
+          "integrationsA": "Paiements",
+          "integrationsB": "E-mail",
+          "integrationsC": "API publique",
+          "constraints": "Contraintes",
+          "constraintsA": "Délai",
+          "constraintsB": "Budget",
+          "constraintsC": "Stack imposée"
+        }
+      },
+      "gameDesign": {
+        "name": "Document de game design",
+        "desc": "Concept, mécaniques, univers, art et audio, technique et business.",
+        "topics": {
+          "root": "Mon jeu",
+          "concept": "Concept",
+          "conceptA": "Genre",
+          "conceptB": "Public cible",
+          "conceptC": "Pitch en une phrase",
+          "mechanics": "Mécaniques",
+          "mechanicsA": "Boucle principale",
+          "mechanicsB": "Contrôles",
+          "mechanicsC": "Progression",
+          "world": "Univers et histoire",
+          "worldA": "Cadre",
+          "worldB": "Personnages",
+          "worldC": "Intrigue",
+          "art": "Art et audio",
+          "artA": "Style visuel",
+          "artB": "Bande-son",
+          "artC": "Effets sonores",
+          "tech": "Technique",
+          "techA": "Moteur",
+          "techB": "Plateformes",
+          "techC": "Multijoueur",
+          "business": "Business",
+          "businessA": "Monétisation",
+          "businessB": "Marketing",
+          "businessC": "Lancement"
+        }
       }
     },
     "chooserHint": "Tout est sur le même tableau : vous pourrez ensuite mélanger cartes mentales, composants et liaisons librement.",
@@ -574,7 +759,97 @@
       "external": "externe",
       "depreciation": "amortissement",
       "structure": "structure",
-      "posting": "imputation"
+      "posting": "imputation",
+      "staticAssets": "Assets statiques",
+      "origin": "origine",
+      "tracing": "Tracing",
+      "traces": "traces",
+      "securityScan": "Analyse de sécurité",
+      "provision": "provisionne",
+      "sync": "synchronise",
+      "telemetry": "télémétrie",
+      "customers": "Clients",
+      "purchase": "achat",
+      "retention": "rétention",
+      "aiOrchestrator": "Orchestrateur IA",
+      "observability": "Observabilité",
+      "retrieval": "Récupération (RAG)",
+      "vectorDb": "Base vectorielle",
+      "documents": "Documents",
+      "ingestion": "Ingestion",
+      "promptContext": "prompt + contexte",
+      "query": "requête",
+      "similarity": "similarité",
+      "embeddings": "embeddings",
+      "onPremises": "Sur site",
+      "apps": "Applications",
+      "backup": "Sauvegarde",
+      "controlBoard": "Carte de contrôle",
+      "irSensors": "Capteurs IR",
+      "motorDriver": "Driver moteur",
+      "hBridge": "pont en H",
+      "leftMotor": "Moteur gauche",
+      "rightMotor": "Moteur droit",
+      "status": "État",
+      "editorialCalendar": "Calendrier éditorial",
+      "weekly": "hebdomadaire",
+      "keywords": "mots-clés",
+      "leadMagnet": "lead magnet",
+      "webAnalytics": "Web analytics",
+      "insights": "insights",
+      "organicTraffic": "trafic organique",
+      "marketingSales": "marketing + ventes",
+      "subscriptions": "abonnements",
+      "cogs": "Coût des ventes (COGS)",
+      "infraSupport": "infra + support",
+      "runway": "runway de 18 mois",
+      "fundraising": "Levée de fonds",
+      "seedSeriesA": "Seed / Série A",
+      "grossMargin": "Marge brute",
+      "churnRate": "3 % par mois",
+      "growthScenarios": "scénarios de croissance",
+      "requester": "Demandeur",
+      "purchaseOrder": "Bon de commande",
+      "goodsReceipt": "Réception",
+      "supplierInvoice": "Facture fournisseur",
+      "withholding": "retenues à la source",
+      "approvalStep": "Approbation",
+      "approvalLimits": "seuils d'approbation",
+      "threeWayMatch": "Rapprochement à 3 voies",
+      "payment": "Paiement",
+      "paymentRun": "campagne de paiement",
+      "apEntry": "D Fournisseurs · C Banque",
+      "request": "demande",
+      "dueDate": "échéance",
+      "engineRuntime": "Runtime du moteur",
+      "renderer": "Moteur de rendu",
+      "display": "Écran",
+      "gameRuntime": "Runtime du jeu",
+      "characters": "Personnages",
+      "level1": "Niveau 1",
+      "keyboardGamepad": "clavier · manette",
+      "player": "Joueur",
+      "enemies": "Ennemis",
+      "patrol": "patrouille",
+      "gameStates": "États du jeu",
+      "followPlayer": "suit le joueur",
+      "renderer2d": "Rendu 2D",
+      "load": "charge",
+      "exportLevel": "exporte",
+      "music": "musique",
+      "gameBackend": "Backend du jeu",
+      "clientNetcode": "Netcode client",
+      "predictionInterp": "prédiction · interpolation",
+      "skillBased": "selon le niveau",
+      "dedicatedServer": "Serveur dédié",
+      "natFallback": "repli NAT",
+      "allocate": "alloue",
+      "ticket": "ticket",
+      "validation": "validation",
+      "results": "résultats",
+      "progress": "progression",
+      "events": "événements",
+      "playerData": "Données des joueurs"
     },
     "confirmDeleteTree": "Supprimer toute cette carte mentale et ses sujets ?"
   },

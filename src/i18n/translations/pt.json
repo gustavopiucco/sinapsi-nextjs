@@ -44,7 +44,8 @@
       "electronics": "Eletrônica",
       "marketing": "Marketing",
       "finance": "Finanças",
-      "accounting": "Contabilidade"
+      "accounting": "Contabilidade",
+      "games": "Jogos"
     },
     "templates": {
       "blank": {
@@ -53,31 +54,31 @@
       },
       "webApp": {
         "name": "Aplicação web em 3 camadas",
-        "desc": "CDN, load balancer, servidores, cache e banco com réplica numa VPC."
+        "desc": "CDN com WAF, load balancer, servidores, cache, banco com réplica, assets estáticos e monitoramento."
       },
       "microservices": {
         "name": "Microsserviços",
-        "desc": "API Gateway, serviços com banco próprio e barramento de eventos."
+        "desc": "API Gateway, serviços com banco próprio, cache, barramento de eventos, notificações e tracing."
       },
       "cicd": {
         "name": "Pipeline CI/CD",
-        "desc": "Do git push ao deploy em homologação e produção, com monitoramento."
+        "desc": "Do git push ao deploy: build, testes, varredura de segurança, IaC, feature flags e monitoramento."
       },
       "kubernetes": {
         "name": "Cluster Kubernetes",
-        "desc": "Ingress, services, deployments, segredos e banco gerenciado."
+        "desc": "Ingress, services, deployments, segredos, GitOps, observabilidade e banco gerenciado."
       },
       "network": {
         "name": "Rede corporativa",
-        "desc": "Internet, firewall, roteador, VLANs e acesso remoto por VPN."
+        "desc": "Internet, firewall, roteador, VLANs, DNS/DHCP, Wi-Fi com BYOD, monitoramento e VPN."
       },
       "iotBoard": {
         "name": "Placa de sensor IoT",
-        "desc": "Projeto eletrônico: microcontrolador, alimentação, sensor, LED, relé e Wi-Fi."
+        "desc": "Microcontrolador, alimentação, sensor, LED, relé e Wi-Fi enviando telemetria por MQTT a um dashboard."
       },
       "marketingFunnel": {
         "name": "Funil de marketing",
-        "desc": "Da campanha e canais à landing page, leads, nutrição e KPIs."
+        "desc": "Da campanha e canais à landing page, leads, nutrição, clientes, retenção e KPIs."
       },
       "financialPlan": {
         "name": "Planejamento financeiro",
@@ -86,6 +87,190 @@
       "monthClose": {
         "name": "Fechamento contábil",
         "desc": "Ciclo contábil: lançamentos, razão, conciliação, impostos, balanço, DRE e auditoria."
+      },
+      "ragAi": {
+        "name": "App de IA com RAG",
+        "desc": "LLM, orquestrador, busca vetorial, ingestão de documentos e observabilidade."
+      },
+      "hybridCloud": {
+        "name": "Nuvem híbrida",
+        "desc": "Data center local ligado à nuvem por VPN: ERP, banco, NAS, aplicações e backup."
+      },
+      "robot": {
+        "name": "Robô seguidor de linha",
+        "desc": "Bateria, regulador, sensores IR, microcontrolador, ponte H, motores e Bluetooth."
+      },
+      "contentMarketing": {
+        "name": "Marketing de conteúdo e SEO",
+        "desc": "Calendário editorial, SEO, redes sociais, newsletter, blog, leads e métricas."
+      },
+      "saasMetrics": {
+        "name": "Métricas de SaaS",
+        "desc": "Precificação, MRR, CAC, LTV, margem bruta, churn, runway e captação."
+      },
+      "procureToPay": {
+        "name": "Contas a pagar (compras)",
+        "desc": "Do pedido de compra ao pagamento: recebimento, nota fiscal, conciliação em 3 vias e lançamento."
+      },
+      "engine3d": {
+        "name": "Engine 3D e pipeline de renderização",
+        "desc": "Assets, game loop, ECS, física, culling, G-buffer, iluminação, pós-processamento e GPU."
+      },
+      "platformer2d": {
+        "name": "Jogo de plataforma 2D",
+        "desc": "Sprites, tilemap, editor de níveis, jogador, inimigos, colisão, câmera, HUD e plataformas."
+      },
+      "multiplayer": {
+        "name": "Backend de jogo multiplayer",
+        "desc": "Netcode, matchmaking, lobby, servidor dedicado, relay, anti-cheat, ranking e telemetria."
+      }
+    },
+    "mindTemplates": {
+      "blank": {
+        "name": "Em branco",
+        "desc": "Um tópico central para começar do zero."
+      },
+      "roadmap": {
+        "name": "Roadmap de produto",
+        "desc": "Trimestres, entregas, metas e riscos.",
+        "topics": {
+          "root": "Roadmap 2027",
+          "q1": "T1 · Fundação",
+          "q1a": "Novo onboarding",
+          "q1b": "Login social",
+          "q1c": "Métricas de uso",
+          "q2": "T2 · Crescimento",
+          "q2a": "Plano pago",
+          "q2b": "Integrações",
+          "q2c": "App mobile",
+          "q3": "T3 · Escala",
+          "q3a": "Performance",
+          "q3b": "Internacionalização",
+          "q3c": "API pública",
+          "q4": "T4 · Expansão",
+          "q4a": "Marketplace",
+          "q4b": "Recursos de IA",
+          "q4c": "Enterprise e SSO",
+          "goals": "Metas",
+          "goalsA": "10 mil usuários ativos",
+          "goalsB": "NPS ≥ 50",
+          "risks": "Riscos",
+          "risksA": "Equipe enxuta",
+          "risksB": "Dependências externas"
+        }
+      },
+      "study": {
+        "name": "Plano de estudos",
+        "desc": "Fundamentos, materiais, prática, cronograma e revisão.",
+        "topics": {
+          "root": "Tema de estudo",
+          "basics": "Fundamentos",
+          "basicsA": "Conceitos-chave",
+          "basicsB": "Vocabulário",
+          "basicsC": "Pré-requisitos",
+          "resources": "Materiais",
+          "resourcesA": "Livros",
+          "resourcesB": "Cursos e vídeos",
+          "resourcesC": "Documentação oficial",
+          "practice": "Prática",
+          "practiceA": "Exercícios",
+          "practiceB": "Projeto pessoal",
+          "practiceC": "Ensinar alguém",
+          "schedule": "Cronograma",
+          "scheduleA": "Semanas 1–2: base",
+          "scheduleB": "Semanas 3–4: aprofundar",
+          "scheduleC": "Semana 5: revisão",
+          "review": "Revisão",
+          "reviewA": "Flashcards",
+          "reviewB": "Resumos",
+          "reviewC": "Simulados"
+        }
+      },
+      "brainstorm": {
+        "name": "Brainstorm",
+        "desc": "Problema, ideias, público, prós, contras e próximos passos.",
+        "topics": {
+          "root": "Ideia central",
+          "problem": "Problema",
+          "problemA": "Quem sente a dor?",
+          "problemB": "Como resolvem hoje?",
+          "ideas": "Ideias",
+          "ideasA": "Ideia A",
+          "ideasB": "Ideia B",
+          "ideasC": "Ideia C",
+          "audience": "Público",
+          "audienceA": "Persona principal",
+          "audienceB": "Early adopters",
+          "pros": "Prós",
+          "prosA": "Rápido de validar",
+          "prosB": "Baixo custo",
+          "cons": "Contras e riscos",
+          "consA": "Concorrência",
+          "consB": "Complexidade técnica",
+          "next": "Próximos passos",
+          "nextA": "Entrevistar 5 usuários",
+          "nextB": "Protótipo em 1 semana"
+        }
+      },
+      "requirements": {
+        "name": "Requisitos de software",
+        "desc": "Funcionais, não funcionais, segurança, integrações e restrições.",
+        "topics": {
+          "root": "Sistema",
+          "functional": "Funcionais",
+          "functionalA": "Cadastro e login",
+          "functionalB": "Busca e filtros",
+          "functionalC": "Notificações",
+          "functionalD": "Relatórios",
+          "nonFunctional": "Não funcionais",
+          "nonFunctionalA": "p95 < 200 ms",
+          "nonFunctionalB": "Disponibilidade 99,9%",
+          "nonFunctionalC": "Escalabilidade",
+          "nonFunctionalD": "Acessibilidade",
+          "security": "Segurança",
+          "securityA": "Autenticação e permissões",
+          "securityB": "Criptografia",
+          "securityC": "LGPD",
+          "integrations": "Integrações",
+          "integrationsA": "Pagamentos",
+          "integrationsB": "E-mail",
+          "integrationsC": "API pública",
+          "constraints": "Restrições",
+          "constraintsA": "Prazo",
+          "constraintsB": "Orçamento",
+          "constraintsC": "Stack definida"
+        }
+      },
+      "gameDesign": {
+        "name": "Game design (GDD)",
+        "desc": "Conceito, mecânicas, mundo, arte e áudio, tecnologia e negócio.",
+        "topics": {
+          "root": "Meu jogo",
+          "concept": "Conceito",
+          "conceptA": "Gênero",
+          "conceptB": "Público-alvo",
+          "conceptC": "Pitch em uma frase",
+          "mechanics": "Mecânicas",
+          "mechanicsA": "Loop principal",
+          "mechanicsB": "Controles",
+          "mechanicsC": "Progressão",
+          "world": "Mundo e narrativa",
+          "worldA": "Ambientação",
+          "worldB": "Personagens",
+          "worldC": "História",
+          "art": "Arte e áudio",
+          "artA": "Estilo visual",
+          "artB": "Trilha sonora",
+          "artC": "Efeitos sonoros",
+          "tech": "Tecnologia",
+          "techA": "Engine",
+          "techB": "Plataformas",
+          "techC": "Multiplayer",
+          "business": "Negócio",
+          "businessA": "Monetização",
+          "businessB": "Marketing",
+          "businessC": "Lançamento"
+        }
       }
     },
     "chooserHint": "Tudo fica no mesmo quadro: depois você pode misturar mapas mentais, componentes e conexões à vontade.",
@@ -574,7 +759,97 @@
       "external": "externa",
       "depreciation": "depreciação",
       "structure": "estrutura",
-      "posting": "lançamento"
+      "posting": "lançamento",
+      "staticAssets": "Assets estáticos",
+      "origin": "origem",
+      "tracing": "Tracing",
+      "traces": "traces",
+      "securityScan": "Varredura de segurança",
+      "provision": "provisiona",
+      "sync": "sincroniza",
+      "telemetry": "telemetria",
+      "customers": "Clientes",
+      "purchase": "compra",
+      "retention": "retenção",
+      "aiOrchestrator": "Orquestrador de IA",
+      "observability": "Observabilidade",
+      "retrieval": "Recuperação (RAG)",
+      "vectorDb": "Banco vetorial",
+      "documents": "Documentos",
+      "ingestion": "Ingestão",
+      "promptContext": "prompt + contexto",
+      "query": "consulta",
+      "similarity": "similaridade",
+      "embeddings": "embeddings",
+      "onPremises": "Data center local",
+      "apps": "Aplicações",
+      "backup": "Backup",
+      "controlBoard": "Placa de controle",
+      "irSensors": "Sensores IR",
+      "motorDriver": "Driver de motor",
+      "hBridge": "ponte H",
+      "leftMotor": "Motor esquerdo",
+      "rightMotor": "Motor direito",
+      "status": "Status",
+      "editorialCalendar": "Calendário editorial",
+      "weekly": "semanal",
+      "keywords": "palavras-chave",
+      "leadMagnet": "isca digital",
+      "webAnalytics": "Web analytics",
+      "insights": "insights",
+      "organicTraffic": "tráfego orgânico",
+      "marketingSales": "marketing + vendas",
+      "subscriptions": "assinaturas",
+      "cogs": "Custo do serviço (CSP)",
+      "infraSupport": "infra + suporte",
+      "runway": "runway de 18 meses",
+      "fundraising": "Captação",
+      "seedSeriesA": "Seed / Série A",
+      "grossMargin": "Margem bruta",
+      "churnRate": "3% ao mês",
+      "growthScenarios": "cenários de crescimento",
+      "requester": "Solicitante",
+      "purchaseOrder": "Pedido de compra",
+      "goodsReceipt": "Recebimento",
+      "supplierInvoice": "Nota fiscal do fornecedor",
+      "withholding": "retenções",
+      "approvalStep": "Aprovação",
+      "approvalLimits": "alçadas",
+      "threeWayMatch": "Conciliação em 3 vias",
+      "payment": "Pagamento",
+      "paymentRun": "lote de pagamento",
+      "apEntry": "D Fornecedores · C Banco",
+      "request": "solicita",
+      "dueDate": "vencimento",
+      "engineRuntime": "Runtime da engine",
+      "renderer": "Renderizador",
+      "display": "Tela",
+      "gameRuntime": "Runtime do jogo",
+      "characters": "Personagens",
+      "level1": "Fase 1",
+      "keyboardGamepad": "teclado · gamepad",
+      "player": "Jogador",
+      "enemies": "Inimigos",
+      "patrol": "patrulha",
+      "gameStates": "Estados do jogo",
+      "followPlayer": "segue o jogador",
+      "renderer2d": "Renderizador 2D",
+      "load": "carrega",
+      "exportLevel": "exporta",
+      "music": "música",
+      "gameBackend": "Backend do jogo",
+      "clientNetcode": "Netcode do cliente",
+      "predictionInterp": "predição · interpolação",
+      "skillBased": "por habilidade",
+      "dedicatedServer": "Servidor dedicado",
+      "natFallback": "fallback de NAT",
+      "allocate": "aloca",
+      "ticket": "ticket",
+      "validation": "validação",
+      "results": "resultados",
+      "progress": "progresso",
+      "events": "eventos",
+      "playerData": "Dados dos jogadores"
     },
     "confirmDeleteTree": "Excluir este mapa mental inteiro, com todos os tópicos?"
   },

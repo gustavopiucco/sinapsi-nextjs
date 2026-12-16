@@ -16,6 +16,7 @@ import {
   type TemplateCategory,
   type TemplateId,
 } from "@/lib/diagram/templates";
+import { instantiateMindTemplate, MIND_TEMPLATES, MIND_TEMPLATE_IDS, type MindTemplateId } from "@/lib/mindTemplates";
 import { TechIcon } from "@/components/diagram/icons";
 import BoardCard, { type BoardView } from "@/components/BoardCard";
 
@@ -64,6 +65,7 @@ export default function MapList() {
   const [category, setCategory] = useState<TemplateCategory | "all">("all");
   const tDiagram = useTranslations("diagram");
   const tWords = useTranslations("diagram.words") as unknown as (key: string) => string;
+  const tMind = useTranslations("home.mindTemplates") as unknown as (key: string) => string;
 
   const [query, setQuery] = useState("");
   const [sort, setSortState] = useState<Sort>(() => {
@@ -142,9 +144,24 @@ export default function MapList() {
     router.push(`/map/${id}`);
   };
 
-  const createMap = () => {
-    openNew(useMaps.getState().createMap(tDefaults("rootTopic")));
+  const createMap = (template?: MindTemplateId) => {
+    const tree = template && instantiateMindTemplate(template, (key) => tMind(`${template}.topics.${key}`), () => crypto.randomUUID());
+    openNew(useMaps.getState().createMap(tDefaults("rootTopic"), tree));
   };
+
+  const mindCard = (id: MindTemplateId | "blank") => (
+    <button
+      key={id}
+      onClick={() => createMap(id === "blank" ? undefined : id)}
+      className="flex flex-col items-start rounded-xl border border-slate-200 dark:border-slate-700 p-4 text-left transition hover:border-sky-400 hover:bg-sky-50/50 dark:hover:bg-sky-950/30"
+    >
+      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-400">
+        <TechIcon name={id === "blank" ? "lightbulb" : MIND_TEMPLATES[id].icon} className="h-5 w-5" />
+      </span>
+      <span className="mt-3 font-semibold text-slate-900 dark:text-slate-100">{t(`mindTemplates.${id}.name`)}</span>
+      <span className="mt-0.5 text-sm leading-snug text-slate-500 dark:text-slate-400">{t(`mindTemplates.${id}.desc`)}</span>
+    </button>
+  );
 
   const createDiagram = (template: TemplateId) => {
     const content = instantiateTemplate(template, { shape: (type) => tDiagram(`shapes.${type}`), word: tWords }, () => crypto.randomUUID());
@@ -415,20 +432,11 @@ export default function MapList() {
               </button>
             </div>
 
-            <button
-              onClick={createMap}
-              className="flex w-full items-center gap-4 rounded-xl border border-slate-200 dark:border-slate-700 p-4 text-left transition hover:border-sky-400 hover:bg-sky-50/50 dark:hover:bg-sky-950/30"
-            >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-400">
-                <TechIcon name="lightbulb" className="h-6 w-6" />
-              </span>
-              <span>
-                <span className="block font-semibold text-slate-900 dark:text-slate-100">{t("mindMap")}</span>
-                <span className="block text-sm text-slate-500 dark:text-slate-400">{t("mindMapDesc")}</span>
-              </span>
-            </button>
+            <h3 className="font-semibold text-slate-900 dark:text-slate-100">{t("mindMap")}</h3>
+            <p className="mb-3 text-sm text-slate-500 dark:text-slate-400">{t("mindMapDesc")}</p>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{(["blank", ...MIND_TEMPLATE_IDS] as const).map(mindCard)}</div>
 
-            <h3 className="mt-6 font-semibold text-slate-900 dark:text-slate-100">{t("diagram")}</h3>
+            <h3 className="mt-8 font-semibold text-slate-900 dark:text-slate-100">{t("diagram")}</h3>
             <p className="mb-3 text-sm text-slate-500 dark:text-slate-400">{t("diagramDesc")}</p>
             <div className="mb-4 flex flex-wrap gap-1.5" role="tablist">
               {(["all", ...TEMPLATE_CATEGORIES] as const).map((c) => (

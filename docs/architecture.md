@@ -87,6 +87,7 @@ src/
     export.ts                   exportar PNG/JSON, imprimir
     search.ts                   busca fuzzy client-side (usada pela busca do editor)
     richtext.ts                 texto rico das notas e do texto livre (Markdown leve ↔ HTML do editor)
+    mindTemplates.ts            modelos de mapa mental do modal "novo" (árvores de tópicos traduzidas)
     diagram/                    catálogo de elementos, templates, geometria das conexões
     ai/                         protocolo, operações, agente (servidor) e cliente (navegador)
 ```
@@ -287,7 +288,12 @@ tópico dentro de ramo recolhido mostra o ramo sem expandi-lo. Enter/clique sele
 expandindo os ramos acima dele (no preview da IA, só centraliza).
 
 Templates de diagrama (`lib/diagram/templates.ts`) são instanciados na página inicial com
-rótulos traduzidos e ids novos.
+rótulos traduzidos e ids novos. Cada um pertence a uma categoria (`TEMPLATE_CATEGORIES`, as abas do
+modal "novo"); nome e descrição ficam em `home.templates.<id>`, e rótulos começando com `@` em
+`diagram.words`. Modelos de mapa mental (`lib/mindTemplates.ts`) descrevem árvores de tópicos cujos
+textos ficam em `home.mindTemplates.<id>.topics.<chave>` (a raiz é `root`); `instantiateMindTemplate`
+gera os nós com ids novos, alternando os filhos da raiz entre direita e esquerda, e
+`createMap(título, árvore)` cria o board com essa árvore.
 
 ## IA
 

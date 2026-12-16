@@ -44,7 +44,8 @@
       "electronics": "Electronics",
       "marketing": "Marketing",
       "finance": "Finance",
-      "accounting": "Accounting"
+      "accounting": "Accounting",
+      "games": "Games"
     },
     "templates": {
       "blank": {
@@ -53,31 +54,31 @@
       },
       "webApp": {
         "name": "Three-tier web app",
-        "desc": "CDN, load balancer, servers, cache and a replicated database in a VPC."
+        "desc": "CDN with WAF, load balancer, servers, cache, replicated database, static assets and monitoring."
       },
       "microservices": {
         "name": "Microservices",
-        "desc": "API gateway, services with their own databases and an event bus."
+        "desc": "API gateway, services with their own databases, cache, event bus, notifications and tracing."
       },
       "cicd": {
         "name": "CI/CD pipeline",
-        "desc": "From git push to staging and production deploys, with monitoring."
+        "desc": "From git push to deploy: build, tests, security scan, IaC, feature flags and monitoring."
       },
       "kubernetes": {
         "name": "Kubernetes cluster",
-        "desc": "Ingress, services, deployments, secrets and a managed database."
+        "desc": "Ingress, services, deployments, secrets, GitOps, observability and a managed database."
       },
       "network": {
         "name": "Corporate network",
-        "desc": "Internet, firewall, router, VLANs and remote access over VPN."
+        "desc": "Internet, firewall, router, VLANs, DNS/DHCP, Wi-Fi with BYOD, monitoring and VPN."
       },
       "iotBoard": {
         "name": "IoT sensor board",
-        "desc": "Electronic design: MCU, power supply, sensor, LED, relay and Wi-Fi."
+        "desc": "Microcontroller, power, sensor, LED, relay and Wi-Fi sending telemetry over MQTT to a dashboard."
       },
       "marketingFunnel": {
         "name": "Marketing funnel",
-        "desc": "From campaign and channels to landing page, leads, nurturing and KPIs."
+        "desc": "From campaign and channels to landing page, leads, nurturing, customers, retention and KPIs."
       },
       "financialPlan": {
         "name": "Financial planning",
@@ -86,6 +87,190 @@
       "monthClose": {
         "name": "Month-end close",
         "desc": "Accounting cycle: entries, ledger, reconciliation, taxes, financial statements and audit."
+      },
+      "ragAi": {
+        "name": "AI app with RAG",
+        "desc": "LLM, orchestrator, vector search, document ingestion and observability."
+      },
+      "hybridCloud": {
+        "name": "Hybrid cloud",
+        "desc": "On-premises data center linked to the cloud over VPN: ERP, database, NAS, apps and backup."
+      },
+      "robot": {
+        "name": "Line-following robot",
+        "desc": "Battery, regulator, IR sensors, microcontroller, H-bridge, motors and Bluetooth."
+      },
+      "contentMarketing": {
+        "name": "Content marketing & SEO",
+        "desc": "Editorial calendar, SEO, social media, newsletter, blog, leads and metrics."
+      },
+      "saasMetrics": {
+        "name": "SaaS metrics",
+        "desc": "Pricing, MRR, CAC, LTV, gross margin, churn, runway and fundraising."
+      },
+      "procureToPay": {
+        "name": "Procure-to-pay",
+        "desc": "From purchase order to payment: goods receipt, supplier invoice, three-way match and posting."
+      },
+      "engine3d": {
+        "name": "3D engine & rendering pipeline",
+        "desc": "Assets, game loop, ECS, physics, culling, G-buffer, lighting, post-processing and GPU."
+      },
+      "platformer2d": {
+        "name": "2D platformer",
+        "desc": "Sprites, tilemap, level editor, player, enemies, collision, camera, HUD and platforms."
+      },
+      "multiplayer": {
+        "name": "Multiplayer game backend",
+        "desc": "Netcode, matchmaking, lobby, dedicated server, relay, anti-cheat, leaderboard and telemetry."
+      }
+    },
+    "mindTemplates": {
+      "blank": {
+        "name": "Blank",
+        "desc": "A central topic to start from scratch."
+      },
+      "roadmap": {
+        "name": "Product roadmap",
+        "desc": "Quarters, deliverables, goals and risks.",
+        "topics": {
+          "root": "Roadmap 2027",
+          "q1": "Q1 · Foundation",
+          "q1a": "New onboarding",
+          "q1b": "Social login",
+          "q1c": "Usage metrics",
+          "q2": "Q2 · Growth",
+          "q2a": "Paid plan",
+          "q2b": "Integrations",
+          "q2c": "Mobile app",
+          "q3": "Q3 · Scale",
+          "q3a": "Performance",
+          "q3b": "Internationalization",
+          "q3c": "Public API",
+          "q4": "Q4 · Expansion",
+          "q4a": "Marketplace",
+          "q4b": "AI features",
+          "q4c": "Enterprise & SSO",
+          "goals": "Goals",
+          "goalsA": "10k active users",
+          "goalsB": "NPS ≥ 50",
+          "risks": "Risks",
+          "risksA": "Small team",
+          "risksB": "External dependencies"
+        }
+      },
+      "study": {
+        "name": "Study plan",
+        "desc": "Basics, resources, practice, schedule and review.",
+        "topics": {
+          "root": "Study topic",
+          "basics": "Basics",
+          "basicsA": "Key concepts",
+          "basicsB": "Vocabulary",
+          "basicsC": "Prerequisites",
+          "resources": "Resources",
+          "resourcesA": "Books",
+          "resourcesB": "Courses & videos",
+          "resourcesC": "Official docs",
+          "practice": "Practice",
+          "practiceA": "Exercises",
+          "practiceB": "Side project",
+          "practiceC": "Teach someone",
+          "schedule": "Schedule",
+          "scheduleA": "Weeks 1–2: basics",
+          "scheduleB": "Weeks 3–4: deep dive",
+          "scheduleC": "Week 5: review",
+          "review": "Review",
+          "reviewA": "Flashcards",
+          "reviewB": "Summaries",
+          "reviewC": "Practice tests"
+        }
+      },
+      "brainstorm": {
+        "name": "Brainstorm",
+        "desc": "Problem, ideas, audience, pros, cons and next steps.",
+        "topics": {
+          "root": "Central idea",
+          "problem": "Problem",
+          "problemA": "Who feels the pain?",
+          "problemB": "How is it solved today?",
+          "ideas": "Ideas",
+          "ideasA": "Idea A",
+          "ideasB": "Idea B",
+          "ideasC": "Idea C",
+          "audience": "Audience",
+          "audienceA": "Main persona",
+          "audienceB": "Early adopters",
+          "pros": "Pros",
+          "prosA": "Quick to validate",
+          "prosB": "Low cost",
+          "cons": "Cons & risks",
+          "consA": "Competition",
+          "consB": "Technical complexity",
+          "next": "Next steps",
+          "nextA": "Interview 5 users",
+          "nextB": "Prototype in 1 week"
+        }
+      },
+      "requirements": {
+        "name": "Software requirements",
+        "desc": "Functional, non-functional, security, integrations and constraints.",
+        "topics": {
+          "root": "System",
+          "functional": "Functional",
+          "functionalA": "Sign-up & login",
+          "functionalB": "Search & filters",
+          "functionalC": "Notifications",
+          "functionalD": "Reports",
+          "nonFunctional": "Non-functional",
+          "nonFunctionalA": "p95 < 200 ms",
+          "nonFunctionalB": "99.9% availability",
+          "nonFunctionalC": "Scalability",
+          "nonFunctionalD": "Accessibility",
+          "security": "Security",
+          "securityA": "Authentication & permissions",
+          "securityB": "Encryption",
+          "securityC": "Privacy (GDPR)",
+          "integrations": "Integrations",
+          "integrationsA": "Payments",
+          "integrationsB": "Email",
+          "integrationsC": "Public API",
+          "constraints": "Constraints",
+          "constraintsA": "Deadline",
+          "constraintsB": "Budget",
+          "constraintsC": "Fixed tech stack"
+        }
+      },
+      "gameDesign": {
+        "name": "Game design document",
+        "desc": "Concept, mechanics, world, art & audio, tech and business.",
+        "topics": {
+          "root": "My game",
+          "concept": "Concept",
+          "conceptA": "Genre",
+          "conceptB": "Target audience",
+          "conceptC": "One-line pitch",
+          "mechanics": "Mechanics",
+          "mechanicsA": "Core loop",
+          "mechanicsB": "Controls",
+          "mechanicsC": "Progression",
+          "world": "World & story",
+          "worldA": "Setting",
+          "worldB": "Characters",
+          "worldC": "Plot",
+          "art": "Art & audio",
+          "artA": "Visual style",
+          "artB": "Soundtrack",
+          "artC": "Sound effects",
+          "tech": "Tech",
+          "techA": "Engine",
+          "techB": "Platforms",
+          "techC": "Multiplayer",
+          "business": "Business",
+          "businessA": "Monetization",
+          "businessB": "Marketing",
+          "businessC": "Launch"
+        }
       }
     },
     "chooserHint": "Everything lives on one board: you can mix mind maps, components and connections freely later.",
@@ -574,7 +759,97 @@
       "external": "external",
       "depreciation": "depreciation",
       "structure": "structure",
-      "posting": "posting"
+      "posting": "posting",
+      "staticAssets": "Static assets",
+      "origin": "origin",
+      "tracing": "Tracing",
+      "traces": "traces",
+      "securityScan": "Security scan",
+      "provision": "provisions",
+      "sync": "sync",
+      "telemetry": "telemetry",
+      "customers": "Customers",
+      "purchase": "purchase",
+      "retention": "retention",
+      "aiOrchestrator": "AI orchestrator",
+      "observability": "Observability",
+      "retrieval": "Retrieval (RAG)",
+      "vectorDb": "Vector database",
+      "documents": "Documents",
+      "ingestion": "Ingestion",
+      "promptContext": "prompt + context",
+      "query": "query",
+      "similarity": "similarity",
+      "embeddings": "embeddings",
+      "onPremises": "On-premises",
+      "apps": "Applications",
+      "backup": "Backup",
+      "controlBoard": "Control board",
+      "irSensors": "IR sensors",
+      "motorDriver": "Motor driver",
+      "hBridge": "H-bridge",
+      "leftMotor": "Left motor",
+      "rightMotor": "Right motor",
+      "status": "Status",
+      "editorialCalendar": "Editorial calendar",
+      "weekly": "weekly",
+      "keywords": "keywords",
+      "leadMagnet": "lead magnet",
+      "webAnalytics": "Web analytics",
+      "insights": "insights",
+      "organicTraffic": "organic traffic",
+      "marketingSales": "marketing + sales",
+      "subscriptions": "subscriptions",
+      "cogs": "Cost of revenue (COGS)",
+      "infraSupport": "infra + support",
+      "runway": "18-month runway",
+      "fundraising": "Fundraising",
+      "seedSeriesA": "Seed / Series A",
+      "grossMargin": "Gross margin",
+      "churnRate": "3% per month",
+      "growthScenarios": "growth scenarios",
+      "requester": "Requester",
+      "purchaseOrder": "Purchase order",
+      "goodsReceipt": "Goods receipt",
+      "supplierInvoice": "Supplier invoice",
+      "withholding": "withholding taxes",
+      "approvalStep": "Approval",
+      "approvalLimits": "approval limits",
+      "threeWayMatch": "Three-way match",
+      "payment": "Payment",
+      "paymentRun": "payment run",
+      "apEntry": "Dr AP · Cr Bank",
+      "request": "requests",
+      "dueDate": "due date",
+      "engineRuntime": "Engine runtime",
+      "renderer": "Renderer",
+      "display": "Display",
+      "gameRuntime": "Game runtime",
+      "characters": "Characters",
+      "level1": "Level 1",
+      "keyboardGamepad": "keyboard · gamepad",
+      "player": "Player",
+      "enemies": "Enemies",
+      "patrol": "patrol",
+      "gameStates": "Game states",
+      "followPlayer": "follows the player",
+      "renderer2d": "2D renderer",
+      "load": "load",
+      "exportLevel": "export",
+      "music": "music",
+      "gameBackend": "Game backend",
+      "clientNetcode": "Client netcode",
+      "predictionInterp": "prediction · interpolation",
+      "skillBased": "skill-based",
+      "dedicatedServer": "Dedicated server",
+      "natFallback": "NAT fallback",
+      "allocate": "allocate",
+      "ticket": "ticket",
+      "validation": "validation",
+      "results": "results",
+      "progress": "progress",
+      "events": "events",
+      "playerData": "Player data"
     },
     "confirmDeleteTree": "Delete this whole mind map, with all its topics?"
   },
