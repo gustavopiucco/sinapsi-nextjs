@@ -4,7 +4,7 @@
       "id": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d",
       "rootId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "createdAt": 1797263044213,
-      "updatedAt": 1797426649978,
+      "updatedAt": 1797426718685,
       "shapes": {},
       "edges": {},
       "position": 0
@@ -47,9 +47,9 @@
         "10d7185a-29ff-43a6-b25d-d4a9586688fb",
         "d4efe30f-0220-476f-9b5d-03741e441094"
       ],
-      "collapsed": false,
       "side": "right",
       "icon": "lightbulb",
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "e9d1fca5-7fbc-4697-bf7a-6a25a36938cd": {
@@ -88,7 +88,7 @@
         "c38e1a80-37dd-47a3-9d4f-017aea4d9f2f",
         "045b4e16-0041-4c36-a3e8-1d3a5adb1fa9"
       ],
-      "collapsed": false,
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "cbce90d9-f544-496c-acde-b5f56e959409": {
@@ -160,10 +160,10 @@
         "f2fc7a3f-142f-419a-b506-89331f201747",
         "dfb718f2-4d66-4435-9290-6645ec6a9426"
       ],
-      "collapsed": false,
       "side": "right",
       "icon": "target",
       "color": "#10b981",
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "47bc91bf-c102-4a61-a21f-de826c27aa21": {
@@ -183,8 +183,8 @@
         "8bb7c15c-eb61-4711-9804-cddf3e70016b",
         "2d3cf4a7-9ceb-46eb-bc8c-092332198bf0"
       ],
-      "collapsed": false,
       "icon": "star",
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "8bb7c15c-eb61-4711-9804-cddf3e70016b": {
@@ -211,7 +211,7 @@
         "4d5ae254-4c53-4bb1-9b00-189b5d19c472",
         "5a9a37fd-bcd8-43f9-9a06-ad5244d9f9b3"
       ],
-      "collapsed": false,
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "4d5ae254-4c53-4bb1-9b00-189b5d19c472": {
@@ -240,8 +240,8 @@
         "6fe5f441-6383-4077-876f-9e8148fc8042",
         "caf8f01c-df41-491c-a116-0aaa1c38e116"
       ],
-      "collapsed": false,
       "icon": "listTree",
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "6bd05cc3-446e-4024-931e-504c38a1df6d": {
@@ -286,9 +286,9 @@
         "d3e8ab7e-5d54-46f8-8b08-5d2668a1ff8b",
         "399a5666-3f42-4753-a939-7eb8a0873f40"
       ],
-      "collapsed": false,
       "icon": "risk",
       "color": "#ef4444",
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "4c6aac53-3102-475c-ad53-d8dc59541760": {
@@ -322,7 +322,7 @@
       "children": [
         "5b71bbec-d627-43c8-970c-182c81e94629"
       ],
-      "collapsed": false,
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "5b71bbec-d627-43c8-970c-182c81e94629": {
@@ -346,9 +346,9 @@
         "32907119-3c16-44c5-b383-b4173a35fe6a",
         "b8d1b33f-2110-4e27-ad81-4c4793832c1c"
       ],
-      "collapsed": false,
       "side": "right",
       "icon": "layers",
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "00a29e1d-0e67-4e00-b5e1-498183e0a35f": {
@@ -362,8 +362,8 @@
         "bcf67224-8945-4cde-a130-97cb41449447",
         "861f5da8-da7d-47d5-9fc4-98823547dcbc"
       ],
-      "collapsed": false,
       "icon": "tag",
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "9044a149-4bf3-451f-ba28-b6e0b5029983": {
@@ -418,8 +418,8 @@
         "d82926b2-2fb3-4617-97e7-4161ffe90627",
         "39f2d2e8-faa9-46b4-8d9e-a04a85d75f35"
       ],
-      "collapsed": false,
       "icon": "tag",
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "8b4ae3d0-acad-4ef6-b97f-bec5d452c883": {
@@ -476,8 +476,8 @@
         "8bbf5a83-67bf-425e-808a-34a6ca101d59",
         "68222a89-7fec-400a-907e-3917b54d7125"
       ],
-      "collapsed": false,
       "icon": "tag",
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "c7475305-b619-4fd0-876b-e6d65a55f25d": {
@@ -557,8 +557,8 @@
         "8b5fd6eb-51d2-40b8-8172-c06e3ba97f20",
         "caacb662-273c-4a57-b5a6-d7501174e078"
       ],
-      "collapsed": false,
       "icon": "building",
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "c17468d7-9bd0-4e56-984e-930e9ae47c0a": {
@@ -655,9 +655,9 @@
         "1b4f8115-f9fe-48d7-8652-7b6e08432a77",
         "d1068bd5-2211-4615-b1c5-f5aa778be30e"
       ],
-      "collapsed": false,
       "side": "right",
       "icon": "scale",
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "73ce9780-3f38-4301-8607-1e463b20275f": {
@@ -679,7 +679,7 @@
         "a98afbe2-afd0-4e95-aa9c-5926271c18c0",
         "8a5fb3ac-7747-491e-aa3e-f555402a1596"
       ],
-      "collapsed": false,
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "22369346-eef2-4b18-95b3-3e5733edd20d": {
@@ -736,8 +736,8 @@
         "af1c7856-d04e-40c7-bb36-a74ae20854b2",
         "449e7e60-5529-44c4-ac75-1294973f9932"
       ],
-      "collapsed": false,
       "icon": "gauge",
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "4673c96d-a998-4f7a-b6fd-f218c499e1d9": {
@@ -833,9 +833,9 @@
         "a2b72b5c-1f59-47d4-8baa-879eb37f7ad1",
         "c705dbef-93a7-4de2-a7c5-3bd00f4b9f52"
       ],
-      "collapsed": false,
       "side": "right",
       "icon": "coins",
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "0e279fbb-c42a-4820-9536-5ba703a81add": {
@@ -846,7 +846,7 @@
         "553f5f6b-c86f-41f2-8e5a-ab8394fa6d9c",
         "eef62769-0ef3-4e5c-8c21-7e833d654d5e"
       ],
-      "collapsed": false,
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "553f5f6b-c86f-41f2-8e5a-ab8394fa6d9c": {
@@ -873,7 +873,7 @@
         "a48ede6c-5cc0-4899-96e8-4a6d2d068ab4",
         "fe5bb4d2-c547-496f-ad3f-8911d152c726"
       ],
-      "collapsed": false,
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "a48ede6c-5cc0-4899-96e8-4a6d2d068ab4": {
@@ -900,9 +900,9 @@
         "d1f8b556-acab-4227-8788-e8830f9a4d51",
         "54b3f35b-282f-4435-a220-1035c4365c56"
       ],
-      "collapsed": false,
       "icon": "star",
       "color": "#10b981",
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "d1f8b556-acab-4227-8788-e8830f9a4d51": {
@@ -929,7 +929,7 @@
         "21517e5c-1426-49cc-8be8-9682aac1d50a",
         "f433d609-2c33-47e1-9f51-3ddc173c115c"
       ],
-      "collapsed": false,
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "21517e5c-1426-49cc-8be8-9682aac1d50a": {
@@ -956,7 +956,7 @@
         "efbcec58-b94b-4b72-8a4b-262df0efe260",
         "f24b9d49-4d0e-44b0-93ef-d92133383805"
       ],
-      "collapsed": false,
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "efbcec58-b94b-4b72-8a4b-262df0efe260": {
@@ -985,8 +985,8 @@
         "156200d7-3628-4709-a39a-006562e981c6",
         "852dd926-e5f8-4a33-98be-cf58a7abf410"
       ],
-      "collapsed": false,
       "icon": "note",
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "c5d5fff3-262f-40b8-93e8-e61a1e4c4647": {
@@ -1034,9 +1034,9 @@
         "ed5debd5-d013-4ad6-859f-4e9a2152ec80",
         "a0e93f09-9a26-4a77-9e0a-ed76a02c9c9e"
       ],
-      "collapsed": false,
       "side": "left",
       "icon": "dollar",
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "cede8e6e-3e2a-41e8-8960-206cfb346101": {
@@ -1082,8 +1082,8 @@
         "be57936a-5f4b-438f-a6d0-eeec6541c422",
         "8b063102-ecc3-4f51-bacf-c7b4d2b9fd21"
       ],
-      "collapsed": false,
       "icon": "plug",
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "5e9ca7b8-56e7-459b-9706-b01c95187c3b": {
@@ -1125,7 +1125,7 @@
       "children": [
         "a781f3fa-cef4-4275-9b94-41bf714c2df5"
       ],
-      "collapsed": false,
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "a781f3fa-cef4-4275-9b94-41bf714c2df5": {
@@ -1154,10 +1154,10 @@
         "c3408f3d-5252-4b65-bed7-daf512b784c6",
         "b0528a32-df83-48f6-abb3-6762f9a43e90"
       ],
-      "collapsed": false,
       "side": "left",
       "icon": "server",
       "color": "#ef4444",
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "102a2b32-c190-4b7d-b2b7-99fd68526e36": {
@@ -1170,8 +1170,8 @@
         "602e27b9-6ca9-4b95-b846-ea4ff3ce5457",
         "73d78075-9e80-4afa-a798-78d777248d57"
       ],
-      "collapsed": false,
       "icon": "risk",
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "2c85b09e-2310-427b-988c-d028a10a881d": {
@@ -1215,8 +1215,8 @@
         "5b09a7bc-4e9f-4c84-a3ea-49778508b8e4",
         "b473159c-0afa-4b62-af03-9319148704d6"
       ],
-      "collapsed": false,
       "icon": "firewall",
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "e9ee12fd-c32a-4bd0-a362-e930d7a17075": {
@@ -1252,8 +1252,8 @@
         "90595bba-3406-4ca5-a725-16a613fcfb0a",
         "292485ae-1745-49f9-b40e-5ad986dc1287"
       ],
-      "collapsed": false,
       "icon": "checks",
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "2370c0ad-c5f4-451c-8ab1-50510e997ed8": {
@@ -1290,9 +1290,9 @@
         "e9aa976c-1bf2-42c4-abd2-fbef50975f23",
         "910897c9-e4e5-42fe-b70e-eb52c766e116"
       ],
-      "collapsed": false,
       "side": "left",
       "icon": "building",
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "7ea1b611-7fa6-4aae-af4d-e4e12986ea5c": {
@@ -1323,7 +1323,7 @@
         "c9eb83a3-11eb-4be0-8361-e15eca600377",
         "a6e8ca19-2aa8-4003-91d0-40e460dd6843"
       ],
-      "collapsed": false,
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "e0263264-db27-44a7-9cf6-28a7c4a15eef": {
@@ -1386,9 +1386,9 @@
         "349b87a3-5b4b-45aa-a93f-6a678d092d56",
         "ecef450b-9458-47ef-bbb0-6c3a48c46df8"
       ],
-      "collapsed": false,
       "side": "left",
       "icon": "checks",
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "382a3246-b75e-4b59-ba66-93854e6af443": {
@@ -1458,9 +1458,9 @@
         "d95fd285-5410-4f08-89b5-fa95fbcea870",
         "91e4b2a8-10cb-4e91-a131-feff302febab"
       ],
-      "collapsed": false,
       "side": "left",
       "icon": "book",
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "09c03123-9f4e-47c9-9cda-332be2422765": {
