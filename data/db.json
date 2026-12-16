@@ -4,7 +4,7 @@
       "id": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d",
       "rootId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "createdAt": 1797263044213,
-      "updatedAt": 1797425415983,
+      "updatedAt": 1797426473313,
       "shapes": {},
       "edges": {},
       "position": 0
@@ -47,7 +47,7 @@
         "10d7185a-29ff-43a6-b25d-d4a9586688fb",
         "d4efe30f-0220-476f-9b5d-03741e441094"
       ],
-      "collapsed": true,
+      "collapsed": false,
       "side": "right",
       "icon": "lightbulb",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
@@ -160,7 +160,7 @@
         "f2fc7a3f-142f-419a-b506-89331f201747",
         "dfb718f2-4d66-4435-9290-6645ec6a9426"
       ],
-      "collapsed": true,
+      "collapsed": false,
       "side": "right",
       "icon": "target",
       "color": "#10b981",
@@ -346,7 +346,7 @@
         "32907119-3c16-44c5-b383-b4173a35fe6a",
         "b8d1b33f-2110-4e27-ad81-4c4793832c1c"
       ],
-      "collapsed": true,
+      "collapsed": false,
       "side": "right",
       "icon": "layers",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
@@ -655,7 +655,7 @@
         "1b4f8115-f9fe-48d7-8652-7b6e08432a77",
         "d1068bd5-2211-4615-b1c5-f5aa778be30e"
       ],
-      "collapsed": true,
+      "collapsed": false,
       "side": "right",
       "icon": "scale",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
@@ -833,7 +833,7 @@
         "a2b72b5c-1f59-47d4-8baa-879eb37f7ad1",
         "c705dbef-93a7-4de2-a7c5-3bd00f4b9f52"
       ],
-      "collapsed": true,
+      "collapsed": false,
       "side": "right",
       "icon": "coins",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
@@ -1154,7 +1154,7 @@
         "c3408f3d-5252-4b65-bed7-daf512b784c6",
         "b0528a32-df83-48f6-abb3-6762f9a43e90"
       ],
-      "collapsed": true,
+      "collapsed": false,
       "side": "left",
       "icon": "server",
       "color": "#ef4444",
