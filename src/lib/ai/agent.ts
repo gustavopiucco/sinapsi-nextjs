@@ -29,6 +29,8 @@ const SYSTEM = `You are the AI assistant inside Sinapsi, a visual board editor. 
 - code: a code block (~340×140) whose label is the file name and detail is the code;
 - text: free text (~160×40).
 
+The label of a note or of free text is rich text in a small Markdown subset: **bold**, _italic_, ~~strike~~, \`code\`, [label](https://url), and lines starting with "- " (bullets) or "1. " (numbered), indented two spaces per level. Use it only when it helps; other labels are plain text.
+
 **Connections** link any two elements (shapes or topics), with an optional label, a routing (curved, straight, orthogonal), a line style (solid, dashed, dotted), arrows (none, end, both), animated dashes for flows, and a color.
 
 Shape types, by category:

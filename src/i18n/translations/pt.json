@@ -207,6 +207,7 @@
     "minimap": "Minimapa",
     "minimapTitle": "Mostrar/esconder a visão geral no canto inferior direito",
     "connectTitle": "Arraste para conectar",
+    "openPanel": "Mais opções",
     "renameTitle": "Clique para renomear",
     "emptyTitle": "Quadro vazio",
     "emptyText": "Adicione um mapa mental ou componentes pela paleta, ou dê um duplo clique no canvas.",
@@ -263,7 +264,20 @@
       "code": "Código",
       "topic": "Tópico",
       "rootTopic": "Tópico central",
-      "deleteTree": "Excluir mapa mental"
+      "deleteTree": "Excluir mapa mental",
+      "rich": {
+        "bold": "Negrito",
+        "italic": "Itálico",
+        "strike": "Tachado",
+        "code": "Código",
+        "link": "Link",
+        "bulletList": "Lista com marcadores",
+        "numberedList": "Lista numerada",
+        "clear": "Limpar formatação",
+        "linkPlaceholder": "Cole ou digite um link",
+        "apply": "Aplicar",
+        "removeLink": "Remover"
+      }
     },
     "categories": {
       "mind": "Ideias",

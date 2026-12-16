@@ -130,7 +130,11 @@ export function QuickAdd({
           onKeyDown={(e) => {
             e.stopPropagation();
             if (e.key === "Escape") onClose();
-            if (e.key === "Enter" && first) onPick(first);
+            if (e.key === "Enter" && first) {
+              // Without this, the Enter also lands in the text field of the element just created.
+              e.preventDefault();
+              onPick(first);
+            }
           }}
           placeholder={t("quickAdd")}
           className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 text-sm outline-none focus:border-sky-400 focus:bg-white dark:focus:bg-slate-900"

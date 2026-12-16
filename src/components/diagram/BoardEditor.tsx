@@ -32,6 +32,7 @@ import { contextOf, useAI } from "@/lib/ai/client";
 import { beginStep, endStep, loadHistory, redo, undo, useCanRedo, useCanUndo, useHistory } from "@/lib/history";
 import { CommandBar, QuickActions, ReviewBar, type AIContext, type AISubject } from "@/components/ai/CommandBar";
 import { DEFAULT_EDGE_COLOR } from "./DiagramEdges";
+import { plainText } from "@/lib/richtext";
 
 const FIT = { padding: 0.25, maxZoom: 1 };
 const GRID = 12;
@@ -117,6 +118,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const selection = useBoardUI((s) => s.selection);
   const editing = useBoardUI((s) => s.editing);
   const topicId = useEditor((s) => s.selectedId);
+  const editingTopic = useEditor((s) => s.editing);
   const { sizes, observer } = useMeasuredSizes();
   const [vp] = useState(() => createViewport({ minZoom: 0.1, maxZoom: 2.5 }));
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -159,8 +161,25 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const [quickAdd, setQuickAdd] = useState<{ screen: Pt; world: Pt; source: string | null; retype?: string } | null>(null);
   /** Open context menu: where, and its entries (built when it opens). */
   const [menu, setMenu] = useState<{ screen: Pt; entries: MenuEntry[] } | null>(null);
-  /** Element selected by a right click: its panel stays closed until it is clicked with the left button. */
-  const [menuPick, setMenuPick] = useState<string | null>(null);
+  /** Element whose panel (inspector, rich text, AI actions) was opened with its button; selecting doesn't open it. */
+  const [panelFor, setPanelFor] = useState<string | null>(null);
+  // Selecting something else closes the panel: it opens only from the button.
+  useEffect(() => {
+    const current = () => useEditor.getState().selectedId ?? useBoardUI.getState().selection?.id ?? null;
+    let last = current();
+    const check = () => {
+      const now = current();
+      if (now === last) return;
+      last = now;
+      setPanelFor(null);
+    };
+    const offEditor = useEditor.subscribe(check);
+    const offBoard = useBoardUI.subscribe(check);
+    return () => {
+      offEditor();
+      offBoard();
+    };
+  }, []);
   const closeMenu = useCallback(() => setMenu(null), []);
   /** Last pointer position over the board (client px), where ⌘V pastes. */
   const lastPointer = useRef<Pt | null>(null);
@@ -214,7 +233,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
       ...Object.values(map.nodes).map((n) => ({ id: n.id, title: n.text, typeName: topicName, icon: n.icon ?? "lightbulb", color: n.color })),
       ...Object.values(shapes).map((s) => {
         const def = shapeDef(s.type);
-        return { id: s.id, title: s.label, detail: s.detail, typeName: typeName(s.type), icon: def.icon, color: s.color ?? def.color };
+        return { id: s.id, title: plainText(s.label), detail: s.detail, typeName: typeName(s.type), icon: def.icon, color: s.color ?? def.color };
       }),
     ];
   }, [map, shapes, typeName, tSearch]);
@@ -698,13 +717,9 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     },
     [mapId],
   );
-  const selectEdge = useCallback((id: string) => {
-    setMenuPick(null);
-    selectElement({ kind: "edge", id });
-  }, []);
+  const selectEdge = useCallback((id: string) => selectElement({ kind: "edge", id }), []);
   const editEdge = useCallback((id: string) => editElement({ kind: "edge", id }), []);
   const onNodeClick = useCallback((id: string) => {
-    setMenuPick(null);
     if (useMaps.getState().maps[mapId]?.nodes[id]) selectTopic(id);
     else selectElement({ kind: "shape", id });
   }, [mapId]);
@@ -873,7 +888,9 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const selectedShape = selection?.kind === "shape" ? shapes[selection.id] : undefined;
   const selectedEdge = selection?.kind === "edge" ? map.edges?.[selection.id] : undefined;
   const selectedTopic = topicId ? map.nodes[topicId] : undefined;
-  const labelOf = (id: string) => shapes[id]?.label || map.nodes[id]?.text || typeName(shapes[id]?.type ?? "");
+  /** Selected box (topic or element) that shows the button opening its panel. */
+  const panelTarget = selectedTopic?.id ?? selectedShape?.id ?? null;
+  const labelOf = (id: string) => plainText(shapes[id]?.label ?? "") || map.nodes[id]?.text || typeName(shapes[id]?.type ?? "");
 
   const doExportPng = async () => {
     setExportOpen(false);
@@ -913,7 +930,6 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     setQuickAdd(null);
     const edgeId = target.closest<HTMLElement>("[data-edge-id]")?.dataset.edgeId;
     const nodeId = target.closest<HTMLElement>("[data-node-id]")?.dataset.nodeId;
-    setMenuPick(edgeId ?? nodeId ?? null);
     let menuTarget: MenuTarget = { kind: "canvas" };
     if (edgeId && map.edges?.[edgeId]) {
       menuTarget = { kind: "edge", id: edgeId };
@@ -1050,7 +1066,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
       if (!s) return [];
       const def = shapeDef(s.type);
       return [
-        { type: "header", label: s.label || typeName(s.type), icon: <TechIcon name={def.icon} className="h-3.5 w-3.5" style={{ color: s.color ?? def.color }} /> },
+        { type: "header", label: plainText(s.label) || typeName(s.type), icon: <TechIcon name={def.icon} className="h-3.5 w-3.5" style={{ color: s.color ?? def.color }} /> },
         colorTiles(DIAGRAM_COLORS, s.color, (color) => useMaps.getState().updateShape(mapId, s.id, { color })),
         { type: "item", label: tm("edit"), icon: "✎", hint: "Enter", onSelect: () => editElement({ kind: "shape", id: s.id }) },
         { type: "item", label: tm("connect"), icon: "→", onSelect: () => connectFrom(s.id, screen) },
@@ -1124,6 +1140,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const toggle = (on: boolean) => `${btn} ${on ? "bg-slate-100 dark:bg-slate-800 font-medium text-slate-900 dark:text-slate-100" : ""}`;
   const empty = Object.keys(shapes).length === 0 && Object.keys(map.nodes).length === 0;
   const anySelected = !!(selection || selectedTopic);
+  const panelButtonBox = panelTarget && !locked && !previewing && !connect && !editing && !editingTopic ? boxes[panelTarget] : undefined;
 
   return (
     <ViewportContext value={vp}>
@@ -1205,6 +1222,25 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
                 </NodeFrame>
               );
             })}
+            {panelButtonBox && (
+              <button
+                type="button"
+                title={t("openPanel")}
+                aria-label={t("openPanel")}
+                aria-expanded={panelFor === panelTarget}
+                onClick={() => setPanelFor((cur) => (cur === panelTarget ? null : panelTarget))}
+                className={`nodrag absolute z-20 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white dark:border-slate-900 shadow-md transition-colors ${
+                  panelFor === panelTarget ? "bg-sky-600 text-white" : "bg-white text-slate-600 hover:bg-sky-50 hover:text-sky-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                }`}
+                style={{ left: panelButtonBox.x + panelButtonBox.w - 10, top: panelButtonBox.y - 14 }}
+              >
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round">
+                  <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
+                  <circle cx="16" cy="7" r="2" />
+                  <circle cx="10" cy="17" r="2" />
+                </svg>
+              </button>
+            )}
           </PanZoomPane>
 
           {quickAdd && !locked && (
@@ -1492,7 +1528,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
             </div>
           </Panel>
         ) : (
-          !previewing && !menu && (selectedShape || selectedEdge || selectedTopic) && menuPick !== (selectedTopic?.id ?? selection?.id) && (
+          !previewing && !menu && (selectedEdge || (panelTarget && panelFor === panelTarget)) && (
             <Panel position="top-right" style={{ top: 68 }}>
               {selectedTopic ? (
                 <NodeInspector

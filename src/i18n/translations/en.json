@@ -207,6 +207,7 @@
     "minimap": "Minimap",
     "minimapTitle": "Show/hide the overview in the bottom-right corner",
     "connectTitle": "Drag to connect",
+    "openPanel": "More options",
     "renameTitle": "Click to rename",
     "emptyTitle": "Empty board",
     "emptyText": "Add a mind map or components from the palette, or double-click the canvas.",
@@ -263,7 +264,20 @@
       "code": "Code",
       "topic": "Topic",
       "rootTopic": "Central topic",
-      "deleteTree": "Delete mind map"
+      "deleteTree": "Delete mind map",
+      "rich": {
+        "bold": "Bold",
+        "italic": "Italic",
+        "strike": "Strikethrough",
+        "code": "Code",
+        "link": "Link",
+        "bulletList": "Bulleted list",
+        "numberedList": "Numbered list",
+        "clear": "Clear formatting",
+        "linkPlaceholder": "Paste or type a link",
+        "apply": "Apply",
+        "removeLink": "Remove"
+      }
     },
     "categories": {
       "mind": "Ideas",

@@ -72,7 +72,7 @@ src/
     MapList.tsx                 página inicial: criar, abrir, renomear, excluir, importar
     BoardCard.tsx, BoardPreview.tsx   cartão e miniatura (SVG) de cada board
     editor/                     Editor (carga), MindNodeView (tópico), MindEdges (ligações da árvore)
-    diagram/                    BoardEditor (o editor), ShapeView, DiagramEdges, Palette, Inspector, BoardSearch, icons
+    diagram/                    BoardEditor (o editor), ShapeView, DiagramEdges, Palette, Inspector, RichText, BoardSearch, icons
     canvas/                     canvas genérico: viewport, pan/zoom, NodeFrame, MiniMap, ContextMenu, widgets
     ai/                         CommandBar (caixa da IA, ações rápidas do painel, barra de revisão), Markdown
     LocaleSwitcher, ThemeToggle, Flag, Loading
@@ -86,6 +86,7 @@ src/
     colors.ts, theme.ts         paleta dos ramos; tema claro/escuro
     export.ts                   exportar PNG/JSON, imprimir
     search.ts                   busca fuzzy client-side (usada pela busca do editor)
+    richtext.ts                 texto rico das notas e do texto livre (Markdown leve ↔ HTML do editor)
     diagram/                    catálogo de elementos, templates, geometria das conexões
     ai/                         protocolo, operações, agente (servidor) e cliente (navegador)
 ```
@@ -115,6 +116,8 @@ MindMap {
   `type` do catálogo (`lib/diagram/catalog.ts`). O catálogo define o tipo de desenho de cada um:
   `component`, `zone` (moldura com `w`/`h`), `note`, `code`, `text`; `tree` é só a entrada da
   paleta que cria uma árvore nova. Tipos desconhecidos viram um componente genérico.
+  O `label` de `note` e `text` é **texto rico** num subconjunto de Markdown (veja "Texto rico");
+  nos outros tipos é texto simples.
 - **Conexões (`DiagramEdge`)** ligam dois ids quaisquer (elemento ou tópico), com rótulo,
   roteamento (`curved`/`straight`/`orthogonal`), estilo, setas, animação e cor. O caminho é
   calculado em `lib/diagram/geometry.ts` a partir das caixas renderizadas.
@@ -233,6 +236,12 @@ O componente central. Em resumo:
    `useBoardUI`, local ao editor; os dois nunca ficam selecionados ao mesmo tempo), arrastar com
    snap de 12 px, redimensionar zonas, criar conexões puxando as alças, `QuickAdd`, menu de
    contexto, paleta, inspector, copiar/colar, duplicar, atalhos de teclado.
+   Um clique só seleciona. O painel do elemento (inspector, editor rico e ações rápidas da IA) abre
+   pelo botãozinho que aparece no canto da caixa selecionada (tópico ou elemento); fica em
+   `panelFor` e fecha quando a seleção muda (inclusive pelo clique direito, que só abre o menu).
+   Conexões abrem o painel direto ao serem clicadas. O duplo clique é a edição rápida em texto
+   simples: Enter salva e Shift+Enter quebra a linha (no bloco de código, Enter quebra e ⌘/Ctrl+Enter
+   salva).
 4. **Modos:** apresentação (somente leitura, controles somem), tela cheia, minimapa. Os toggles
    Componentes (paleta), Grade (snap) e Minimapa sempre começam desligados ao abrir o editor.
 5. **Barra de ferramentas:** busca, desfazer/refazer, renomear, reorganizar, expandir/recolher tudo,
@@ -243,6 +252,23 @@ O componente central. Em resumo:
    tópico), para que seus filhos diretos continuem visíveis; expandir remove a flag. Depois, a view
    se ajusta ao board (ou à subárvore) assim que o novo layout é medido, e um tópico selecionado que
    ficou oculto passa a seleção ao ramo recolhido que o contém.
+
+### Texto rico
+
+Notas e texto livre guardam o `label` num Markdown leve (`lib/richtext.ts`), então labels antigos
+continuam válidos e a IA, a busca e a exportação seguem lendo texto:
+
+- Inline: `**negrito**`, `_itálico_` (ou `*itálico*`), `~~tachado~~`, `` `código` ``,
+  `[rótulo](url)` e escapes com `\`. Linhas: `- item` / `1. item`, com 2 espaços por nível; as
+  outras linhas são linhas de texto, como nos labels simples.
+- `parse` gera linhas com nós inline; `RichTextView` (`components/diagram/RichText.tsx`) as desenha na
+  caixa (links abrem em nova aba e não selecionam a caixa). `plainText` tira a marcação para busca,
+  títulos e menus.
+- `RichTextEditor` (no inspector) é um `contentEditable` sem bibliotecas: `toHtml` carrega o valor,
+  `document.execCommand` aplica negrito/itálico/tachado/listas/links, e `fromDom` converte o DOM de
+  volta em Markdown a cada edição. Código inline e links têm lógica própria; colar entra só como
+  texto simples; URLs passam por `safeUrl` (só http(s), mailto, tel e links relativos; domínio sem esquema vira
+  https). Atalhos: ⌘/Ctrl+B, I, ⇧X, E e K.
 
 ### Busca (`BoardSearch` + `lib/search.ts`)
 

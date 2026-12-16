@@ -207,6 +207,7 @@
     "minimap": "Mini-carte",
     "minimapTitle": "Afficher/masquer la vue d'ensemble en bas à droite",
     "connectTitle": "Glisser pour relier",
+    "openPanel": "Plus d’options",
     "renameTitle": "Cliquer pour renommer",
     "emptyTitle": "Tableau vide",
     "emptyText": "Ajoutez une carte mentale ou des composants depuis la palette, ou double-cliquez sur le canevas.",
@@ -263,7 +264,20 @@
       "code": "Code",
       "topic": "Sujet",
       "rootTopic": "Sujet central",
-      "deleteTree": "Supprimer la carte"
+      "deleteTree": "Supprimer la carte",
+      "rich": {
+        "bold": "Gras",
+        "italic": "Italique",
+        "strike": "Barré",
+        "code": "Code",
+        "link": "Lien",
+        "bulletList": "Liste à puces",
+        "numberedList": "Liste numérotée",
+        "clear": "Effacer la mise en forme",
+        "linkPlaceholder": "Collez ou saisissez un lien",
+        "apply": "Appliquer",
+        "removeLink": "Supprimer"
+      }
     },
     "categories": {
       "mind": "Idées",

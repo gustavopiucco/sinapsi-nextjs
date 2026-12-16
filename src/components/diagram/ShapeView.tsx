@@ -5,6 +5,7 @@ import { adaptInk } from "@/lib/colors";
 import { shapeDef } from "@/lib/diagram/catalog";
 import type { DiagramShape } from "@/lib/types";
 import { TechIcon } from "./icons";
+import { RichTextView } from "./RichText";
 
 export type ConnectStart = (sourceId: string, e: React.PointerEvent) => void;
 
@@ -23,7 +24,7 @@ export function InlineText({
   multiline?: boolean;
   className?: string;
   placeholder?: string;
-  /** Called once with the new text, or null when cancelled. */
+  /** Called once with the new text, or null when cancelled. Enter saves and Shift+Enter breaks the line; with `multiline` (code), Enter breaks it and ⌘/Ctrl+Enter saves. */
   onDone: (text: string | null) => void;
 }) {
   const [value, setValue] = useState(initial);
@@ -206,9 +207,11 @@ function ShapeViewInner(p: ShapeViewProps) {
           style={{ background: tint(color, 28), borderTop: `4px solid ${tint(color, 80)}` }}
         >
           {editing ? (
-            <InlineText initial={shape.label} multiline placeholder={p.placeholders.note} className="text-sm leading-snug" onDone={(t) => done(t === null ? null : { label: t })} />
+            <InlineText initial={shape.label} placeholder={p.placeholders.note} className="text-sm leading-snug" onDone={(t) => done(t === null ? null : { label: t })} />
+          ) : shape.label ? (
+            <RichTextView value={shape.label} />
           ) : (
-            <div className="whitespace-pre-wrap break-words">{shape.label || <span className="text-slate-400 dark:text-slate-500">{p.placeholders.note}</span>}</div>
+            <div className="text-slate-400 dark:text-slate-500">{p.placeholders.note}</div>
           )}
         </div>
         <Handles id={shape.id} visible={selected} onConnectStart={p.onConnectStart} title={p.connectTitle} />
@@ -245,9 +248,9 @@ function ShapeViewInner(p: ShapeViewProps) {
       <div className="group relative">
         <div className={`min-w-16 max-w-[420px] rounded-md px-2 py-1 text-xl font-bold leading-snug ${ring}`} style={{ color }}>
           {editing ? (
-            <InlineText initial={shape.label} multiline className="text-xl font-bold leading-snug" onDone={(t) => done(t === null ? null : { label: t.trim() || p.typeName })} />
+            <InlineText initial={shape.label} className="text-xl font-bold leading-snug" onDone={(t) => done(t === null ? null : { label: t.trim() || p.typeName })} />
           ) : (
-            <div className="whitespace-pre-wrap break-words">{shape.label}</div>
+            <RichTextView value={shape.label} />
           )}
         </div>
         <Handles id={shape.id} visible={selected} onConnectStart={p.onConnectStart} title={p.connectTitle} />

@@ -207,6 +207,7 @@
     "minimap": "Minikarte",
     "minimapTitle": "Übersicht unten rechts ein-/ausblenden",
     "connectTitle": "Ziehen zum Verbinden",
+    "openPanel": "Weitere Optionen",
     "renameTitle": "Klicken zum Umbenennen",
     "emptyTitle": "Leeres Board",
     "emptyText": "Füge über die Palette eine Mindmap oder Komponenten hinzu oder doppelklicke auf die Fläche.",
@@ -263,7 +264,20 @@
       "code": "Code",
       "topic": "Thema",
       "rootTopic": "Zentrales Thema",
-      "deleteTree": "Mindmap löschen"
+      "deleteTree": "Mindmap löschen",
+      "rich": {
+        "bold": "Fett",
+        "italic": "Kursiv",
+        "strike": "Durchgestrichen",
+        "code": "Code",
+        "link": "Link",
+        "bulletList": "Aufzählung",
+        "numberedList": "Nummerierte Liste",
+        "clear": "Formatierung entfernen",
+        "linkPlaceholder": "Link einfügen oder eingeben",
+        "apply": "Übernehmen",
+        "removeLink": "Entfernen"
+      }
     },
     "categories": {
       "mind": "Ideen",

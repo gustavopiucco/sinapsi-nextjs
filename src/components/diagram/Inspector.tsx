@@ -6,6 +6,7 @@ import { CATEGORY_IDS, DIAGRAM_COLORS, isShapeType, MIND_ICONS, shapeDef, shapeI
 import { BRANCH_COLORS } from "@/lib/colors";
 import type { DiagramEdge, DiagramShape, EdgeArrow, EdgeRouting, EdgeStyle, MindNode } from "@/lib/types";
 import { TechIcon } from "./icons";
+import { RichTextEditor } from "./RichText";
 import { DEFAULT_EDGE_COLOR } from "./DiagramEdges";
 
 const input =
@@ -124,13 +125,16 @@ export function ShapeInspector({
         </>
       ) : (
         <>
-          <Field label={def.kind === "note" ? ti("text") : ti("label")}>
-            {def.kind === "note" || def.kind === "text" ? (
-              <textarea className={`${input} min-h-20 resize-y`} value={shape.label} onChange={(e) => onChange({ label: e.target.value })} />
-            ) : (
+          {def.kind === "note" || def.kind === "text" ? (
+            <div>
+              <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">{ti("text")}</span>
+              <RichTextEditor key={shape.id} value={shape.label} placeholder={def.kind === "note" ? t("defaults.note") : undefined} onChange={(label) => onChange({ label })} />
+            </div>
+          ) : (
+            <Field label={ti("label")}>
               <input className={input} value={shape.label} onChange={(e) => onChange({ label: e.target.value })} />
-            )}
-          </Field>
+            </Field>
+          )}
           {(def.kind === "component" || def.kind === "zone") && (
             <Field label={ti("detail")}>
               <input

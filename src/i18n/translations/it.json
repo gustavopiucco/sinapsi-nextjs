@@ -207,6 +207,7 @@
     "minimap": "Minimappa",
     "minimapTitle": "Mostra/nascondi la panoramica in basso a destra",
     "connectTitle": "Trascina per collegare",
+    "openPanel": "Altre opzioni",
     "renameTitle": "Clicca per rinominare",
     "emptyTitle": "Lavagna vuota",
     "emptyText": "Aggiungi una mappa mentale o dei componenti dalla palette, oppure fai doppio clic sul canvas.",
@@ -263,7 +264,20 @@
       "code": "Codice",
       "topic": "Argomento",
       "rootTopic": "Argomento centrale",
-      "deleteTree": "Elimina mappa mentale"
+      "deleteTree": "Elimina mappa mentale",
+      "rich": {
+        "bold": "Grassetto",
+        "italic": "Corsivo",
+        "strike": "Barrato",
+        "code": "Codice",
+        "link": "Link",
+        "bulletList": "Elenco puntato",
+        "numberedList": "Elenco numerato",
+        "clear": "Cancella formattazione",
+        "linkPlaceholder": "Incolla o digita un link",
+        "apply": "Applica",
+        "removeLink": "Rimuovi"
+      }
     },
     "categories": {
       "mind": "Idee",
