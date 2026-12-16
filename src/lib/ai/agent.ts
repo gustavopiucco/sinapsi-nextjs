@@ -41,6 +41,8 @@ Topic icons: ${MIND_ICONS.join(", ")}.
 
 Each request includes a snapshot of the board. Existing elements have short ids: t… for topics, s… for shapes, e… for connections. Boxes are given as x,y wxh. For each tree you also get the box it currently occupies. When you create an element you choose its ref (for example n1, n2…), which you can use right away, in the same batch of calls, to connect it, nest topics under it or update it.
 
+Sometimes the person pins part of the board as the context of the request. The snapshot then says so and describes only that part (plus the selection and what connects to it); the rest of the board appears only as occupied areas. Treat the pinned part as the starting point and the reference: build on it, edit it or use it as the model for what you create, place new elements next to it and clear of the occupied areas, and only refer to elements that have an id in the snapshot.
+
 ## Doing the work
 
 - Make all the changes of a step in parallel tool calls in a single response, rather than one call per response.
@@ -228,43 +230,130 @@ function union(boxes: Box[]): Box | null {
   return { x, y, w: r - x, h: btm - y };
 }
 
+const inBox = (b: Box, z: Box) => b.x >= z.x && b.y >= z.y && b.x + b.w <= z.x + z.w && b.y + b.h <= z.y + z.h;
+
+/**
+ * What the AI sees when the person pinned a context: the pinned elements, with a topic's subtree and
+ * a zone's contents, and the selected elements themselves. Null when nothing (still on the board)
+ * is pinned.
+ */
+function scopeOf(req: AIRequest): Set<string> | null {
+  const { map, boxes } = req;
+  const shapes = map.shapes ?? {};
+  const pinned = req.context.filter((id) => map.nodes[id] || shapes[id]);
+  if (!pinned.length) return null;
+  const scope = new Set<string>();
+  const addTopic = (id: string) => {
+    const n = map.nodes[id];
+    if (!n) return;
+    scope.add(id);
+    for (const c of n.children) addTopic(c);
+  };
+  /** `deep`: with a topic's subtree and a zone's contents. */
+  const add = (id: string, deep: boolean) => {
+    if (map.nodes[id]) {
+      if (deep) addTopic(id);
+      else scope.add(id);
+    } else if (shapes[id]) {
+      scope.add(id);
+      const zone = boxes[id];
+      if (deep && shapeDef(shapes[id].type).kind === "zone" && zone) {
+        for (const s of Object.values(shapes)) if (s.id !== id && boxes[s.id] && inBox(boxes[s.id], zone)) scope.add(s.id);
+      }
+    } else if (map.edges?.[id]) {
+      add(map.edges[id].source, false);
+      add(map.edges[id].target, false);
+    }
+  };
+  for (const id of pinned) add(id, true);
+  for (const id of req.selection) add(id, false);
+  return scope;
+}
+
 function describeBoard(req: AIRequest, ids: Ids): string {
   const { map, boxes } = req;
+  const scope = scopeOf(req);
+  const shown = (id: string) => !scope || scope.has(id);
   const lines: string[] = [`Board title: ${quote(map.title || map.nodes[map.rootId]?.text || "(untitled)")}`];
+  if (scope) {
+    lines.push(
+      "",
+      "The person pinned part of the board as the context of this request: only that part (with a topic's subtree, a zone's contents and the selection) is described below, and the rest only as occupied areas.",
+    );
+  }
 
   // Aliases first, so connections can refer to anything.
-  const roots = Object.values(map.nodes).filter((n) => !n.parentId);
+  const allRoots = Object.values(map.nodes).filter((n) => !n.parentId);
   const walk = (id: string, depth: number, out: string[], members: Box[]) => {
     const n = map.nodes[id];
     if (!n) return;
     const short = ids.alias(id, "t");
     if (boxes[id]) members.push(boxes[id]);
     const extras = [n.color && `color=${n.color}`, n.icon && `icon=${n.icon}`, n.collapsed && "collapsed"].filter(Boolean).join(" ");
-    const pos = depth === 0 ? ` center=${round(n.offset?.x ?? 0)},${round(n.offset?.y ?? 0)}` : "";
+    const pos = !n.parentId ? ` center=${round(n.offset?.x ?? 0)},${round(n.offset?.y ?? 0)}` : "";
     out.push(`${"  ".repeat(depth + 1)}${short} ${quote(n.text)}${pos}${extras ? ` ${extras}` : ""}`);
-    for (const c of n.children) walk(c, depth + 1, out, members);
+    for (const c of n.children) if (shown(c)) walk(c, depth + 1, out, members);
   };
-  if (roots.length) {
-    lines.push("", "Mind map trees:");
-    for (const r of roots) {
-      const out: string[] = [];
-      const members: Box[] = [];
-      walk(r.id, 0, out, members);
-      const area = union(members);
-      lines.push(`- tree${area ? ` occupying ${fmtBox(area)}` : ""}:`, ...out);
+  /** Box occupied by a whole tree. */
+  const treeArea = (rootId: string) => {
+    const members: Box[] = [];
+    const visit = (id: string) => {
+      const n = map.nodes[id];
+      if (!n) return;
+      if (boxes[id]) members.push(boxes[id]);
+      n.children.forEach(visit);
+    };
+    visit(rootId);
+    return union(members);
+  };
+  const rootOf = (id: string) => {
+    let n = map.nodes[id];
+    while (n?.parentId && map.nodes[n.parentId]) n = map.nodes[n.parentId];
+    return n?.id ?? id;
+  };
+  /** Ancestors of a topic, from its root, as text. */
+  const pathOf = (id: string) => {
+    const path: string[] = [];
+    for (let n = map.nodes[map.nodes[id]?.parentId ?? ""]; n; n = map.nodes[n.parentId ?? ""]) path.unshift(quote(n.text, 60));
+    return path.join(" > ");
+  };
+
+  if (!scope) {
+    if (allRoots.length) {
+      lines.push("", "Mind map trees:");
+      for (const r of allRoots) {
+        const out: string[] = [];
+        const members: Box[] = [];
+        walk(r.id, 0, out, members);
+        const area = union(members);
+        lines.push(`- tree${area ? ` occupying ${fmtBox(area)}` : ""}:`, ...out);
+      }
+    }
+  } else {
+    // Each pinned branch: the topics above it as a path, then its subtree.
+    const branches = Object.values(map.nodes).filter((n) => scope.has(n.id) && !(n.parentId && scope.has(n.parentId)));
+    if (branches.length) {
+      lines.push("", "Mind map branches in the context:");
+      for (const b of branches) {
+        const out: string[] = [];
+        walk(b.id, 0, out, []);
+        const area = treeArea(rootOf(b.id));
+        const path = pathOf(b.id);
+        lines.push(`- ${path ? `under ${path}, ` : ""}in a tree occupying ${area ? fmtBox(area) : "?"}:`, ...out);
+      }
     }
   }
 
-  const shapes = Object.values(map.shapes ?? {});
+  const allShapes = Object.values(map.shapes ?? {});
+  const shapes = allShapes.filter((s) => shown(s.id));
   for (const s of shapes) ids.alias(s.id, "s");
+  const zones = allShapes.filter((s) => shapeDef(s.type).kind === "zone");
+  const boxOf = (id: string) => boxes[id] ?? (map.shapes?.[id] ? { x: map.shapes[id].x, y: map.shapes[id].y, w: map.shapes[id].w ?? 128, h: map.shapes[id].h ?? 104 } : null);
   if (shapes.length) {
-    lines.push("", "Shapes:");
-    const zones = shapes.filter((s) => shapeDef(s.type).kind === "zone");
+    lines.push("", scope ? "Shapes in the context:" : "Shapes:");
     for (const s of shapes) {
-      const b = boxes[s.id] ?? { x: s.x, y: s.y, w: s.w ?? 128, h: s.h ?? 104 };
-      const inside = zones.find(
-        (z) => z.id !== s.id && boxes[z.id] && b.x >= boxes[z.id].x && b.y >= boxes[z.id].y && b.x + b.w <= boxes[z.id].x + boxes[z.id].w && b.y + b.h <= boxes[z.id].y + boxes[z.id].h,
-      );
+      const b = boxOf(s.id)!;
+      const inside = zones.find((z) => z.id !== s.id && boxes[z.id] && inBox(b, boxes[z.id]));
       const parts = [
         ids.short(s.id),
         s.type,
@@ -272,13 +361,29 @@ function describeBoard(req: AIRequest, ids: Ids): string {
         s.detail && `detail=${quote(s.detail, shapeDef(s.type).kind === "code" ? 600 : 200)}`,
         `box=${fmtBox(b)}`,
         s.color && `color=${s.color}`,
-        inside && `in=${ids.short(inside.id)}`,
+        inside && (ids.has(ids.short(inside.id)) ? `in=${ids.short(inside.id)}` : `in zone ${quote(inside.label, 60)}`),
       ];
       lines.push(`- ${parts.filter(Boolean).join(" ")}`);
     }
   }
 
-  const edges = Object.values(map.edges ?? {});
+  // With a context, connections touching it are kept; their far end is described briefly.
+  const edges = Object.values(map.edges ?? {}).filter((e) => shown(e.source) || shown(e.target));
+  const outside: string[] = [];
+  const aliasOutside = (id: string) => {
+    if (shown(id) || ids.has(ids.short(id))) return;
+    if (map.nodes[id]) {
+      outside.push(`- ${ids.alias(id, "t")} topic ${quote(map.nodes[id].text, 80)}${boxes[id] ? ` box=${fmtBox(boxes[id])}` : ""}`);
+    } else if (map.shapes?.[id]) {
+      const s = map.shapes[id];
+      outside.push(`- ${ids.alias(id, "s")} ${s.type} ${quote(s.label, 80)} box=${fmtBox(boxOf(id)!)}`);
+    }
+  };
+  for (const e of edges) {
+    aliasOutside(e.source);
+    aliasOutside(e.target);
+  }
+  if (outside.length) lines.push("", "Connected elements outside the context:", ...outside);
   if (edges.length) {
     lines.push("", "Connections:");
     for (const e of edges) {
@@ -296,9 +401,41 @@ function describeBoard(req: AIRequest, ids: Ids): string {
     }
   }
 
-  if (!roots.length && !shapes.length) lines.push("", "The board is empty.");
+  if (scope) {
+    // Everything else, only as areas to keep clear.
+    const areas: Box[] = [];
+    const described = (id: string) => scope.has(id) || ids.has(ids.short(id));
+    let hidden = 0;
+    for (const r of allRoots) {
+      const members = Object.keys(map.nodes).filter((id) => rootOf(id) === r.id);
+      const hiddenHere = members.filter((id) => !described(id)).length;
+      hidden += hiddenHere;
+      if (hiddenHere && !members.some((id) => scope.has(id))) {
+        const area = treeArea(r.id);
+        if (area) areas.push(area);
+      }
+    }
+    for (const s of allShapes) {
+      if (described(s.id)) continue;
+      hidden++;
+      areas.push(boxOf(s.id)!);
+    }
+    if (hidden) {
+      const MAX_AREAS = 80;
+      lines.push(
+        "",
+        `Outside the context: ${hidden} more elements${
+          areas.length
+            ? `. Other areas they occupy (keep new elements clear of them): ${areas.slice(0, MAX_AREAS).map(fmtBox).join("; ")}${areas.length > MAX_AREAS ? `; and ${areas.length - MAX_AREAS} more` : ""}`
+            : ", inside the tree areas above"
+        }.`,
+      );
+    }
+  }
+
+  if (!allRoots.length && !allShapes.length) lines.push("", "The board is empty.");
   lines.push("", `Visible area: ${fmtBox(req.view)}`);
-  const selected = req.selection.filter((id) => map.nodes[id] || map.shapes?.[id] || map.edges?.[id]).map((id) => ids.short(id));
+  const selected = req.selection.filter((id) => ids.has(ids.short(id))).map((id) => ids.short(id));
   lines.push(selected.length ? `Selected: ${selected.join(", ")}` : "Nothing is selected.");
   return lines.join("\n");
 }

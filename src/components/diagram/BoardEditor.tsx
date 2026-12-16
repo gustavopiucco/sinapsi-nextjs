@@ -28,7 +28,7 @@ import { DRAG_MIME, Palette, QuickAdd } from "./Palette";
 import { EdgeInspector, NodeInspector, ShapeInspector } from "./Inspector";
 import { TechIcon } from "./icons";
 import { BoardSearch, type SearchItem } from "./BoardSearch";
-import { useAI } from "@/lib/ai/client";
+import { contextOf, useAI } from "@/lib/ai/client";
 import { beginStep, endStep, loadHistory, redo, undo, useCanRedo, useCanUndo, useHistory } from "@/lib/history";
 import { CommandBar, QUICK_ACTIONS, QuickActions, ReviewBar, type AIContext, type AISubject } from "@/components/ai/CommandBar";
 import { DEFAULT_EDGE_COLOR } from "./DiagramEdges";
@@ -109,6 +109,9 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   /** While the AI works on this board (and until its changes are accepted or discarded), its preview is shown read-only. */
   const aiPreview = useAI((s) => (s.mapId === mapId ? s.preview : null));
   const aiDiff = useAI((s) => s.diff);
+  /** Elements pinned as the AI context (see useAI.context). */
+  const pinnedIds = useAI((s) => s.context[mapId]);
+  const pinned = useMemo(() => new Set(contextOf(savedMap, pinnedIds)), [savedMap, pinnedIds]);
   const previewing = !!aiPreview;
   const map = aiPreview ?? savedMap;
   const selection = useBoardUI((s) => s.selection);
@@ -288,6 +291,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     return () => {
       if (useAI.getState().mapId === mapId) useAI.getState().discard();
       useAI.getState().closeBar();
+      useAI.getState().clearContext(mapId);
     };
   }, [mapId]);
 
@@ -924,6 +928,12 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
   const mod = isMac ? "⌘" : "Ctrl+";
   const runAI = (prompt: string) => void useAI.getState().run(mapId, { ...aiContext(), prompt, images: [], locale });
+  const pinItem = (id: string): MenuEntry => ({
+    type: "item",
+    label: pinned.has(id) ? tm("unpinAI") : tm("pinAI"),
+    icon: <span className="text-violet-500 dark:text-violet-400">{pinned.has(id) ? "⊖" : "⊕"}</span>,
+    onSelect: () => useAI.getState().toggleContext(mapId, id),
+  });
   const aiChips = (subject: AISubject): MenuEntry => ({
     type: "chips",
     title: tAI("title"),
@@ -974,6 +984,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         { type: "item", label: tEditor("collapseAll"), icon: "▾", disabled: !collapsible.collapse, onSelect: () => collapseAll(true) },
         { type: "sep" },
         { type: "item", label: tm("askAI"), icon: <span className="text-violet-500 dark:text-violet-400">✦</span>, hint: `${mod}K`, onSelect: () => useAI.getState().openBar() },
+        ...(pinned.size ? [{ type: "item" as const, label: tm("clearAIContext", { count: pinned.size }), icon: "⊖", onSelect: () => useAI.getState().clearContext(mapId) }] : []),
         aiChips("board"),
       ];
     }
@@ -1030,6 +1041,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         })(),
         { type: "item", label: tm("connect"), icon: "→", onSelect: () => connectFrom(node.id, screen) },
         { type: "sep" },
+        pinItem(node.id),
         aiChips("topic"),
         { type: "sep" },
         { type: "item", label: wholeTree ? ti("deleteTree") : tEditor("delete"), danger: true, hint: wholeTree ? undefined : "Del", onSelect: () => deleteTopic(node.id, true) },
@@ -1050,6 +1062,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         { type: "item", label: ti("duplicate"), icon: "⧉", hint: `${mod}D`, onSelect: () => duplicate(s.id) },
         { type: "item", label: tm("copy"), hint: `${mod}C`, onSelect: () => copyShape(s.id) },
         { type: "sep" },
+        pinItem(s.id),
         aiChips("shape"),
         { type: "sep" },
         { type: "item", label: tEditor("delete"), danger: true, hint: "Del", onSelect: deleteSelection },
@@ -1092,7 +1105,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   };
 
   const ghost = (id: string) =>
-    `${!previewing ? "" : aiDiff.added.has(id) ? "ai-added" : aiDiff.changed.has(id) ? "ai-changed" : ""}${searchOpen && searchActive === id ? " search-hit" : ""}`;
+    `${previewing && aiDiff.added.has(id) ? "ai-added" : previewing && aiDiff.changed.has(id) ? "ai-changed" : pinned.has(id) ? "ai-pinned" : ""}${searchOpen && searchActive === id ? " search-hit" : ""}`;
 
   const renderShape = (s: DiagramShape) => {
     const zone = shapeDef(s.type).kind === "zone";
@@ -1389,6 +1402,11 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
               onClick={() => (useAI.getState().open ? useAI.getState().closeBar() : useAI.getState().openBar())}
             >
               ✦ {tAI("button")}
+              {pinned.size > 0 && (
+                <span title={tAI("contextTitle")} className="rounded-full bg-violet-100 dark:bg-violet-900/60 px-1.5 text-[11px] leading-4 text-violet-700 dark:text-violet-300">
+                  {pinned.size}
+                </span>
+              )}
             </button>
           </div>
         </Panel>

@@ -229,7 +229,10 @@
       "addChild": "Add child",
       "addSibling": "Add sibling",
       "space": "Space",
-      "askAI": "Ask AI…"
+      "askAI": "Ask AI…",
+      "pinAI": "Add to AI context",
+      "unpinAI": "Remove from AI context",
+      "clearAIContext": "Clear AI context ({count})"
     },
     "inspector": {
       "label": "Label",
@@ -475,6 +478,11 @@
     "discard": "Discard",
     "accept": "Accept",
     "ok": "OK",
+    "contextTitle": "AI context",
+    "contextHint": "The AI only gets these elements (with their branches and zone contents) and works from them, using fewer tokens.",
+    "contextBranch": "branch",
+    "contextRemove": "Remove from context",
+    "contextClear": "Clear",
     "actions": {
       "expand": {
         "label": "Expand ideas",

@@ -2,7 +2,8 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
-import { useAI } from "@/lib/ai/client";
+import { contextOf, useAI } from "@/lib/ai/client";
+import { useMaps } from "@/lib/store";
 import { Markdown } from "./Markdown";
 import type { AIImage, AIRequest } from "@/lib/ai/protocol";
 
@@ -190,6 +191,8 @@ export function CommandBar({ mapId, subject, getContext }: { mapId: string; subj
           </div>
         )}
 
+        <ContextChips mapId={mapId} />
+
         <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/80 px-3 py-2">
           {QUICK_ACTIONS[subject].map((key) => (
             <button
@@ -204,6 +207,46 @@ export function CommandBar({ mapId, subject, getContext }: { mapId: string; subj
           <span className="ml-auto text-[11px] text-slate-400 dark:text-slate-500">{t("hint")}</span>
         </div>
       </div>
+    </div>
+  );
+}
+
+/** The elements pinned as the AI context, each removable: only they are sent to the AI. */
+function ContextChips({ mapId }: { mapId: string }) {
+  const t = useTranslations("ai");
+  const map = useMaps((s) => s.maps[mapId]);
+  const ids = contextOf(map, useAI((s) => s.context[mapId]));
+  if (!map || !ids.length) return null;
+  const { toggleContext, clearContext } = useAI.getState();
+  return (
+    <div className="flex flex-wrap items-center gap-1.5 border-t border-violet-100 dark:border-violet-900/60 bg-violet-50/60 dark:bg-violet-950/30 px-3 py-2">
+      <span className="text-[11px] font-medium text-violet-600 dark:text-violet-400" title={t("contextHint")}>
+        {t("contextTitle")}
+      </span>
+      {ids.map((id) => {
+        const topic = map.nodes[id];
+        const label = topic ? topic.text : map.shapes?.[id]?.label || map.shapes?.[id]?.type || "";
+        return (
+          <span key={id} className="inline-flex max-w-48 items-center gap-1 rounded-full border border-violet-200 dark:border-violet-800 bg-white dark:bg-slate-900 py-0.5 pl-2.5 pr-1 text-xs text-slate-700 dark:text-slate-300">
+            <span className="truncate">
+              {label}
+              {topic && topic.children.length > 0 && <span className="text-slate-400 dark:text-slate-500"> +{t("contextBranch")}</span>}
+            </span>
+            <button
+              type="button"
+              aria-label={t("contextRemove")}
+              title={t("contextRemove")}
+              className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200"
+              onClick={() => toggleContext(mapId, id)}
+            >
+              ✕
+            </button>
+          </span>
+        );
+      })}
+      <button type="button" className="ml-auto text-[11px] text-slate-400 dark:text-slate-500 hover:text-violet-600 dark:hover:text-violet-400" onClick={() => clearContext(mapId)}>
+        {t("contextClear")}
+      </button>
     </div>
   );
 }

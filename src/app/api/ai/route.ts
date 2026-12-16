@@ -18,6 +18,9 @@ function isRequest(v: unknown): v is AIRequest {
     !!r.boxes &&
     typeof r.boxes === "object" &&
     Array.isArray(r.selection) &&
+    Array.isArray(r.context) &&
+    r.context.length <= 500 &&
+    r.context.every((id) => typeof id === "string") &&
     !!r.view &&
     typeof r.locale === "string" &&
     Array.isArray(r.images) &&

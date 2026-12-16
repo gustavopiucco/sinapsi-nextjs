@@ -229,7 +229,10 @@
       "addChild": "Aggiungi figlio",
       "addSibling": "Aggiungi fratello",
       "space": "Spazio",
-      "askAI": "Chiedi all'IA…"
+      "askAI": "Chiedi all'IA…",
+      "pinAI": "Aggiungi al contesto dell'IA",
+      "unpinAI": "Rimuovi dal contesto dell'IA",
+      "clearAIContext": "Svuota contesto dell'IA ({count})"
     },
     "inspector": {
       "label": "Etichetta",
@@ -475,6 +478,11 @@
     "discard": "Scarta",
     "accept": "Accetta",
     "ok": "OK",
+    "contextTitle": "Contesto dell'IA",
+    "contextHint": "L'IA riceve solo questi elementi (con i rami e il contenuto delle zone) e lavora a partire da essi, usando meno token.",
+    "contextBranch": "ramo",
+    "contextRemove": "Rimuovi dal contesto",
+    "contextClear": "Svuota",
     "actions": {
       "expand": {
         "label": "Espandi idee",

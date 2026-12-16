@@ -229,7 +229,10 @@
       "addChild": "Unterthema hinzufügen",
       "addSibling": "Nebenthema hinzufügen",
       "space": "Leertaste",
-      "askAI": "KI fragen…"
+      "askAI": "KI fragen…",
+      "pinAI": "Zum KI-Kontext hinzufügen",
+      "unpinAI": "Aus dem KI-Kontext entfernen",
+      "clearAIContext": "KI-Kontext leeren ({count})"
     },
     "inspector": {
       "label": "Bezeichnung",
@@ -475,6 +478,11 @@
     "discard": "Verwerfen",
     "accept": "Übernehmen",
     "ok": "OK",
+    "contextTitle": "KI-Kontext",
+    "contextHint": "Die KI erhält nur diese Elemente (mit ihren Zweigen und dem Inhalt der Zonen) und arbeitet von ihnen aus, mit weniger Tokens.",
+    "contextBranch": "Zweig",
+    "contextRemove": "Aus dem Kontext entfernen",
+    "contextClear": "Leeren",
     "actions": {
       "expand": {
         "label": "Ideen erweitern",

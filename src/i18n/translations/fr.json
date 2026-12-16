@@ -229,7 +229,10 @@
       "addChild": "Ajouter un enfant",
       "addSibling": "Ajouter un frère",
       "space": "Espace",
-      "askAI": "Demander à l'IA…"
+      "askAI": "Demander à l'IA…",
+      "pinAI": "Ajouter au contexte de l'IA",
+      "unpinAI": "Retirer du contexte de l'IA",
+      "clearAIContext": "Vider le contexte de l'IA ({count})"
     },
     "inspector": {
       "label": "Libellé",
@@ -475,6 +478,11 @@
     "discard": "Annuler",
     "accept": "Accepter",
     "ok": "OK",
+    "contextTitle": "Contexte de l'IA",
+    "contextHint": "L'IA ne reçoit que ces éléments (avec leurs branches et le contenu des zones) et travaille à partir d'eux, en utilisant moins de tokens.",
+    "contextBranch": "branche",
+    "contextRemove": "Retirer du contexte",
+    "contextClear": "Vider",
     "actions": {
       "expand": {
         "label": "Développer les idées",

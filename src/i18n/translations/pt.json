@@ -229,7 +229,10 @@
       "addChild": "Adicionar filho",
       "addSibling": "Adicionar irmão",
       "space": "Espaço",
-      "askAI": "Pedir à IA…"
+      "askAI": "Pedir à IA…",
+      "pinAI": "Adicionar ao contexto da IA",
+      "unpinAI": "Remover do contexto da IA",
+      "clearAIContext": "Limpar contexto da IA ({count})"
     },
     "inspector": {
       "label": "Nome",
@@ -475,6 +478,11 @@
     "discard": "Descartar",
     "accept": "Aceitar",
     "ok": "OK",
+    "contextTitle": "Contexto da IA",
+    "contextHint": "A IA recebe só estes elementos (com os ramos e o conteúdo das zonas) e trabalha a partir deles, gastando menos tokens.",
+    "contextBranch": "ramo",
+    "contextRemove": "Remover do contexto",
+    "contextClear": "Limpar",
     "actions": {
       "expand": {
         "label": "Expandir ideias",

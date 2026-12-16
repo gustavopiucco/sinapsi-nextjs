@@ -16,6 +16,12 @@ export interface AIRequest {
   boxes: Record<string, Box>;
   /** Ids of the selected elements. */
   selection: string[];
+  /**
+   * Topics and shapes the person pinned as the AI context. When not empty, only they (with a topic's
+   * subtree and a zone's contents), the selection and what connects to them are described to the
+   * AI; the rest of the board is given only as occupied areas.
+   */
+  context: string[];
   /** World area currently visible on screen. */
   view: Box;
   prompt: string;

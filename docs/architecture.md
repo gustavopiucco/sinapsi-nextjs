@@ -267,7 +267,8 @@ rótulos traduzidos e ids novos.
 1. O usuário escreve um pedido (opcionalmente com imagens) na `CommandBar`, ou escolhe uma ação
    rápida no menu de contexto.
 2. `useAI.run` (`lib/ai/client.ts`) envia `POST /api/ai` com o board, as caixas renderizadas, a
-   seleção, a área visível, o pedido, as imagens e o idioma (`AIRequest` em `lib/ai/protocol.ts`).
+   seleção, o contexto fixado (veja "Contexto da IA"), a área visível, o pedido, as imagens e o
+   idioma (`AIRequest` em `lib/ai/protocol.ts`).
 3. No servidor, `runBoardAgent` (`lib/ai/agent.ts`) descreve o board em texto (com ids curtos:
    `t…` tópicos, `s…` elementos, `e…` conexões) e roda um loop de até 8 turnos com o Claude, que
    altera o board por **ferramentas** (`add_topic`, `add_shape`, `connect`, `update`, `delete`,
@@ -279,6 +280,28 @@ rótulos traduzidos e ids novos.
    editor mostra a cópia em modo somente leitura, destacando o que foi adicionado ou alterado.
 6. Ao final, a `ReviewBar` permite **aceitar** (`replaceMap(preview)`, que vira um passo do
    histórico e é sincronizado normalmente) ou **descartar**.
+
+### Contexto da IA
+
+O usuário pode fixar tópicos e elementos como **contexto da IA** (menu de contexto → "Adicionar ao
+contexto da IA"), para usar uma parte do board como ponto de partida ou referência e gastar menos
+tokens.
+
+- **Estado:** `useAI.context` (`{ [mapId]: ids[] }`), só na sessão e fora do `MindMap`: não entra no
+  banco, no histórico nem na exportação. Continua entre pedidos (para seguir editando a partir dali)
+  e é limpo ao sair do editor. `contextOf` descarta ids que não existem mais no board.
+- **Interface:** os elementos fixados ganham um contorno violeta (`.ai-pinned`). O botão IA mostra
+  quantos são, e a `CommandBar` os lista como chips removíveis. O menu do canvas tem "Limpar contexto
+  da IA".
+- **Pedido:** `useAI.run` envia os ids em `AIRequest.context`. Com contexto, `describeBoard`
+  (`lib/ai/agent.ts`) descreve só o recorte:
+  - os elementos fixados, com a subárvore de um tópico e o que está dentro de uma zona;
+  - os selecionados, sem subárvore;
+  - o caminho até a raiz e a área da árvore, para os ramos;
+  - as conexões que tocam o recorte, com a outra ponta resumida.
+
+  O resto do board vira só uma contagem e as áreas ocupadas, para a IA não sobrepor nada. O system
+  prompt explica esse modo num parágrafo fixo, para não invalidar o cache.
 
 O stream é NDJSON: um `AIEvent` por linha (`op`, `message`, `error`, `done`). Erros da API são
 convertidos em códigos (`auth`, `rate_limit`, `overloaded`…) traduzidos na interface. A chave da

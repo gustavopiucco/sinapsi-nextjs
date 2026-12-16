@@ -39,6 +39,12 @@ function sameTopic(a: unknown, b: unknown) {
   return JSON.stringify(x) === JSON.stringify(y);
 }
 
+/** The pinned ids still on the board. */
+export function contextOf(map: MindMap | undefined, ids: string[] | undefined): string[] {
+  if (!map || !ids) return [];
+  return ids.filter((id) => map.nodes[id] || map.shapes?.[id]);
+}
+
 export type AIStatus = "idle" | "running" | "review";
 
 interface AIState {
@@ -55,9 +61,16 @@ interface AIState {
   /** Error code (see the ai.errors translations). */
   error: string | null;
   controller: AbortController | null;
+  /**
+   * Elements pinned as the AI context, per board: when there are any, requests describe only them
+   * (see AIRequest.context). Kept for the session, across requests.
+   */
+  context: Record<string, string[]>;
+  toggleContext: (mapId: string, id: string) => void;
+  clearContext: (mapId: string) => void;
   openBar: () => void;
   closeBar: () => void;
-  run: (mapId: string, input: Omit<AIRequest, "map">) => Promise<void>;
+  run: (mapId: string, input: Omit<AIRequest, "map" | "context">) => Promise<void>;
   stop: () => void;
   accept: () => void;
   discard: () => void;
@@ -73,6 +86,24 @@ export const useAI = create<AIState>()((set, get) => ({
   message: "",
   error: null,
   controller: null,
+  context: {},
+
+  toggleContext: (mapId, id) =>
+    set((s) => {
+      const cur = s.context[mapId] ?? [];
+      const next = cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id];
+      const context = { ...s.context };
+      if (next.length) context[mapId] = next;
+      else delete context[mapId];
+      return { context };
+    }),
+  clearContext: (mapId) =>
+    set((s) => {
+      if (!s.context[mapId]) return {};
+      const context = { ...s.context };
+      delete context[mapId];
+      return { context };
+    }),
 
   openBar: () => {
     if (get().status === "idle") set({ open: true });
@@ -107,7 +138,7 @@ export const useAI = create<AIState>()((set, get) => ({
       const res = await fetch("/api/ai", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...input, map: base } satisfies AIRequest),
+        body: JSON.stringify({ ...input, context: contextOf(base, get().context[mapId]), map: base } satisfies AIRequest),
         signal: controller.signal,
       });
       if (!res.ok || !res.body) throw new Error(`POST /api/ai ${res.status}`);
