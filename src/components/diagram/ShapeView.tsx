@@ -3,7 +3,7 @@
 import { memo, useEffect, useRef, useState, type ReactNode } from "react";
 import { adaptInk } from "@/lib/colors";
 import { shapeDef } from "@/lib/diagram/catalog";
-import type { DiagramShape } from "@/lib/types";
+import type { BoardNode } from "@/lib/types";
 import { TechIcon } from "./icons";
 import { RichTextView } from "./RichText";
 
@@ -140,7 +140,7 @@ export function Handles({
 // ---- Shapes ----
 
 export type ShapeViewProps = {
-  shape: DiagramShape;
+  shape: BoardNode;
   selected: boolean;
   /** Highlighted as the drop target of a connection being drawn. */
   targeted: boolean;
@@ -149,7 +149,7 @@ export type ShapeViewProps = {
   placeholders: { note: string; code: string };
   connectTitle: string;
   onConnectStart: ConnectStart;
-  onEditDone: (id: string, patch: Partial<DiagramShape> | null) => void;
+  onEditDone: (id: string, patch: Partial<BoardNode> | null) => void;
   onResizeStart?: (id: string, e: React.PointerEvent) => void;
 };
 
@@ -158,7 +158,7 @@ function ShapeViewInner(p: ShapeViewProps) {
   const def = shapeDef(shape.type);
   const color = adaptInk(shape.color ?? def.color);
   const ring = selected ? "ring-2 ring-sky-500 ring-offset-2" : targeted ? "ring-2 ring-sky-300 ring-offset-2" : "";
-  const done = (patch: Partial<DiagramShape> | null) => p.onEditDone(shape.id, patch);
+  const done = (patch: Partial<BoardNode> | null) => p.onEditDone(shape.id, patch);
 
   if (def.kind === "zone") {
     return (
@@ -179,10 +179,10 @@ function ShapeViewInner(p: ShapeViewProps) {
           <TechIcon name={def.icon} className="h-3.5 w-3.5 shrink-0" />
           {editing ? (
             <div className="min-w-24">
-              <InlineText initial={shape.label} className="text-xs font-semibold" onDone={(t) => done(t === null ? null : { label: t.trim() || p.typeName })} />
+              <InlineText initial={shape.text} className="text-xs font-semibold" onDone={(t) => done(t === null ? null : { text: t.trim() || p.typeName })} />
             </div>
           ) : (
-            <RichTextView value={shape.label} className="shrink-0 whitespace-nowrap text-xs font-semibold" />
+            <RichTextView value={shape.text} className="shrink-0 whitespace-nowrap text-xs font-semibold" />
           )}
           {shape.detail && !editing && <span className="min-w-0 truncate font-mono text-[10.5px] text-slate-500 dark:text-slate-400">{shape.detail}</span>}
         </div>
@@ -207,9 +207,9 @@ function ShapeViewInner(p: ShapeViewProps) {
           style={{ background: tint(color, 28), borderTop: `4px solid ${tint(color, 80)}` }}
         >
           {editing ? (
-            <InlineText initial={shape.label} placeholder={p.placeholders.note} className="text-sm leading-snug" onDone={(t) => done(t === null ? null : { label: t })} />
-          ) : shape.label ? (
-            <RichTextView value={shape.label} />
+            <InlineText initial={shape.text} placeholder={p.placeholders.note} className="text-sm leading-snug" onDone={(t) => done(t === null ? null : { text: t })} />
+          ) : shape.text ? (
+            <RichTextView value={shape.text} />
           ) : (
             <div className="text-slate-400 dark:text-slate-500">{p.placeholders.note}</div>
           )}
@@ -228,7 +228,7 @@ function ShapeViewInner(p: ShapeViewProps) {
             <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-            <span className="ml-2 truncate font-mono text-[11px] text-slate-400">{shape.label}</span>
+            <span className="ml-2 truncate font-mono text-[11px] text-slate-400">{shape.text}</span>
           </div>
           <div className="px-3 py-2.5 font-mono text-[12px] leading-relaxed text-slate-100">
             {editing ? (
@@ -248,9 +248,9 @@ function ShapeViewInner(p: ShapeViewProps) {
       <div className="group relative">
         <div className={`min-w-16 max-w-[420px] rounded-md px-2 py-1 text-xl font-bold leading-snug ${ring}`} style={{ color }}>
           {editing ? (
-            <InlineText initial={shape.label} className="text-xl font-bold leading-snug" onDone={(t) => done(t === null ? null : { label: t.trim() || p.typeName })} />
+            <InlineText initial={shape.text} className="text-xl font-bold leading-snug" onDone={(t) => done(t === null ? null : { text: t.trim() || p.typeName })} />
           ) : (
-            <RichTextView value={shape.label} />
+            <RichTextView value={shape.text} />
           )}
         </div>
         <Handles id={shape.id} visible={selected} onConnectStart={p.onConnectStart} title={p.connectTitle} />
@@ -266,9 +266,9 @@ function ShapeViewInner(p: ShapeViewProps) {
         </div>
         <div className="mt-2 w-full text-center text-[13px] font-semibold leading-tight text-slate-800 dark:text-slate-200">
           {editing ? (
-            <InlineText initial={shape.label} className="text-center text-[13px] font-semibold leading-tight" onDone={(t) => done(t === null ? null : { label: t.trim() || p.typeName })} />
+            <InlineText initial={shape.text} className="text-center text-[13px] font-semibold leading-tight" onDone={(t) => done(t === null ? null : { text: t.trim() || p.typeName })} />
           ) : (
-            <RichTextView value={shape.label} />
+            <RichTextView value={shape.text} />
           )}
         </div>
         {shape.detail && <div className="mt-0.5 w-full break-words text-center font-mono text-[10.5px] leading-tight text-slate-500 dark:text-slate-400">{shape.detail}</div>}

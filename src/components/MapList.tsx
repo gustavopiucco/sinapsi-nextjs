@@ -5,9 +5,10 @@ import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "@/i18n/navigation";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
 import ThemeToggle from "@/components/ThemeToggle";
-import { getTitle, isMindMap, saveNow, useMaps, useMapsStatus } from "@/lib/store";
+import { getTitle, saveNow, useMaps, useMapsStatus } from "@/lib/store";
 import { importHistory } from "@/lib/history";
-import { isMapHistory } from "@/lib/validate";
+import { parseBoard, parseHistory } from "@/lib/validate";
+import { isTopic } from "@/lib/types";
 import {
   instantiateTemplate,
   TEMPLATE_CATEGORIES,
@@ -187,10 +188,12 @@ export default function MapList() {
     setError(null);
     try {
       const data: unknown = JSON.parse(await file.text());
-      if (!isMindMap(data)) throw new Error("invalid");
+      // Files exported by older versions are converted to the current format.
+      const board = parseBoard(data);
+      if (!board) throw new Error("invalid");
       // A file exported with its edit history carries it next to the board; an invalid one is skipped.
-      const saved = (data as { history?: unknown }).history;
-      const { id, history } = useMaps.getState().importMap(data, isMapHistory(saved) ? saved : undefined);
+      const saved = parseHistory((data as { history?: unknown }).history);
+      const { id, history } = useMaps.getState().importMap(board, saved ?? undefined);
       if (history) {
         // The server keeps history only for boards it has: save the board first.
         await saveNow();
@@ -343,8 +346,9 @@ export default function MapList() {
               )}
               {shown.map((m) => {
                 const title = getTitle(m, tDefaults("untitled"));
-                const topics = Object.keys(m.nodes).length;
-                const components = Object.keys(m.shapes ?? {}).length;
+                const all = Object.values(m.nodes);
+                const topics = all.filter(isTopic).length;
+                const components = all.length - topics;
                 const connections = Object.keys(m.edges ?? {}).length;
                 const stats = [
                   topics && t("topicsCount", { count: topics }),

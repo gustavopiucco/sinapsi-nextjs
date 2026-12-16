@@ -1,4 +1,4 @@
-import type { MindNode } from "./types";
+import { TOPIC, type BoardNode } from "./types";
 
 /**
  * Starter mind maps. Topic texts are translated under `home.mindTemplates.<id>.topics.<key>`;
@@ -82,17 +82,17 @@ export function instantiateMindTemplate(
   id: MindTemplateId,
   tr: (key: string) => string,
   uid: () => string,
-): { rootId: string; nodes: Record<string, MindNode> } {
+): { rootId: string; nodes: Record<string, BoardNode> } {
   const tpl: MindTemplate = MIND_TEMPLATES[id];
-  const nodes: Record<string, MindNode> = {};
-  const add = (topic: MindTemplateTopic, parentId: string, side?: MindNode["side"]): string => {
+  const nodes: Record<string, BoardNode> = {};
+  const add = (topic: MindTemplateTopic, parentId: string, side?: BoardNode["side"]): string => {
     const nid = uid();
-    nodes[nid] = { id: nid, text: tr(topic.key), parentId, children: [], ...(side ? { side } : {}), ...(topic.icon ? { icon: topic.icon } : {}) };
+    nodes[nid] = { id: nid, type: TOPIC, text: tr(topic.key), parentId, children: [], ...(side ? { side } : {}), ...(topic.icon ? { icon: topic.icon } : {}) };
     nodes[nid].children = (topic.children ?? []).map((c) => add(c, nid));
     return nid;
   };
   const rootId = uid();
-  nodes[rootId] = { id: rootId, text: tr("root"), parentId: null, children: [], icon: tpl.icon };
+  nodes[rootId] = { id: rootId, type: TOPIC, text: tr("root"), parentId: null, children: [], icon: tpl.icon, x: 0, y: 0 };
   nodes[rootId].children = tpl.branches.map((b, i) => add(b, rootId, i % 2 === 0 ? "right" : "left"));
   return { rootId, nodes };
 }

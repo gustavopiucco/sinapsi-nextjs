@@ -1,14 +1,15 @@
 import type { NextRequest } from "next/server";
 import { deleteMap, saveMap } from "@/lib/db";
-import { isMindMap } from "@/lib/validate";
+import { parseBoard } from "@/lib/validate";
 
 export async function PUT(request: NextRequest, ctx: RouteContext<"/api/maps/[id]">) {
   const { id } = await ctx.params;
-  const body: unknown = await request.json();
-  if (!isMindMap(body) || body.id !== id) {
+  // A board in an older format (e.g. from a tab still running an old version) is converted, not refused.
+  const map = parseBoard(await request.json());
+  if (!map || map.id !== id) {
     return Response.json({ error: "invalid map" }, { status: 400 });
   }
-  await saveMap(body);
+  await saveMap(map);
   return new Response(null, { status: 204 });
 }
 

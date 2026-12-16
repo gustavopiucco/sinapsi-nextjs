@@ -1,4 +1,4 @@
-import type { DiagramEdge, DiagramShape } from "../types";
+import type { BoardNode, DiagramEdge } from "../types";
 import type { ShapeType } from "./catalog";
 
 /**
@@ -737,15 +737,16 @@ export function instantiateTemplate(
   id: TemplateId,
   tr: { shape: (type: ShapeType) => string; word: (key: string) => string },
   uid: () => string,
-): { shapes: Record<string, DiagramShape>; edges: Record<string, DiagramEdge> } {
+): { nodes: Record<string, BoardNode>; edges: Record<string, DiagramEdge> } {
   const tpl: DiagramTemplate = TEMPLATES[id];
   const ids = new Map(tpl.shapes.map((s) => [s.id, uid()]));
   const text = (s: string | undefined) => (s?.startsWith("@") ? tr.word(s.slice(1)) : s);
-  const shapes: Record<string, DiagramShape> = {};
+  const nodes: Record<string, BoardNode> = {};
   for (const s of tpl.shapes) {
     const nid = ids.get(s.id)!;
-    shapes[nid] = { ...s, id: nid, label: text(s.label) ?? tr.shape(s.type), detail: text(s.detail) };
-    if (shapes[nid].detail === undefined) delete shapes[nid].detail;
+    const { label, ...rest } = s;
+    nodes[nid] = { ...rest, id: nid, text: text(label) ?? tr.shape(s.type), detail: text(s.detail), parentId: null, children: [] };
+    if (nodes[nid].detail === undefined) delete nodes[nid].detail;
   }
   const edges: Record<string, DiagramEdge> = {};
   for (const [source, target, label, opts] of tpl.edges) {
@@ -753,5 +754,5 @@ export function instantiateTemplate(
     const eid = uid();
     edges[eid] = { id: eid, source: ids.get(source)!, target: ids.get(target)!, ...opts, ...(label ? { label: text(label) } : {}) };
   }
-  return { shapes, edges };
+  return { nodes, edges };
 }

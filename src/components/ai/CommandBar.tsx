@@ -215,13 +215,13 @@ function ContextChips({ mapId }: { mapId: string }) {
         {t("contextTitle")}
       </span>
       {ids.map((id) => {
-        const topic = map.nodes[id];
-        const label = plainText(topic ? topic.text : map.shapes?.[id]?.label ?? "") || map.shapes?.[id]?.type || "";
+        const node = map.nodes[id];
+        const label = plainText(node?.text ?? "") || node?.type || "";
         return (
           <span key={id} className="inline-flex max-w-48 items-center gap-1 rounded-full border border-violet-200 dark:border-violet-800 bg-white dark:bg-slate-900 py-0.5 pl-2.5 pr-1 text-xs text-slate-700 dark:text-slate-300">
             <span className="truncate">
               {label}
-              {topic && topic.children.length > 0 && <span className="text-slate-400 dark:text-slate-500"> +{t("contextBranch")}</span>}
+              {node && node.children.length > 0 && <span className="text-slate-400 dark:text-slate-500"> +{t("contextBranch")}</span>}
             </span>
             <button
               type="button"

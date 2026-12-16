@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { CATEGORY_IDS, DIAGRAM_COLORS, isShapeType, MIND_ICONS, shapeDef, shapeIdsOf } from "@/lib/diagram/catalog";
 import { BRANCH_COLORS } from "@/lib/colors";
-import type { DiagramEdge, DiagramShape, EdgeArrow, EdgeRouting, EdgeStyle, MindNode } from "@/lib/types";
+import type { BoardNode, DiagramEdge, EdgeArrow, EdgeRouting, EdgeStyle } from "@/lib/types";
 import { TechIcon } from "./icons";
 import { RichTextEditor } from "./RichText";
 import { DEFAULT_EDGE_COLOR } from "./DiagramEdges";
@@ -99,8 +99,8 @@ export function ShapeInspector({
   onDuplicate,
   onDelete,
 }: {
-  shape: DiagramShape;
-  onChange: (patch: Partial<DiagramShape>) => void;
+  shape: BoardNode;
+  onChange: (patch: Partial<BoardNode>) => void;
   onDuplicate: () => void;
   onDelete: () => void;
 }) {
@@ -122,7 +122,7 @@ export function ShapeInspector({
       {def.kind === "code" ? (
         <>
           <Field label={ti("fileName")}>
-            <input className={`${input} font-mono`} value={shape.label} onChange={(e) => onChange({ label: e.target.value })} />
+            <input className={`${input} font-mono`} value={shape.text} onChange={(e) => onChange({ text: e.target.value })} />
           </Field>
           <Field label={ti("code")}>
             <textarea
@@ -137,11 +137,11 @@ export function ShapeInspector({
         <>
           {def.kind === "note" || def.kind === "text" ? (
             <RichField label={ti("text")}>
-              <RichTextEditor key={shape.id} value={shape.label} placeholder={def.kind === "note" ? t("defaults.note") : undefined} onChange={(label) => onChange({ label })} />
+              <RichTextEditor key={shape.id} value={shape.text} placeholder={def.kind === "note" ? t("defaults.note") : undefined} onChange={(text) => onChange({ text })} />
             </RichField>
           ) : (
             <RichField label={ti("label")}>
-              <RichTextEditor key={shape.id} compact value={shape.label} onChange={(label) => onChange({ label })} />
+              <RichTextEditor key={shape.id} compact value={shape.text} onChange={(text) => onChange({ text })} />
             </RichField>
           )}
           {(def.kind === "component" || def.kind === "zone") && (
@@ -281,7 +281,7 @@ export function NodeInspector({
   onToggleCollapse,
   onDelete,
 }: {
-  node: MindNode;
+  node: BoardNode;
   /** Color the topic currently shows (inherited from its branch unless overridden). */
   color: string;
   onText: (text: string) => void;

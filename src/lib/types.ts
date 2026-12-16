@@ -1,52 +1,49 @@
 export type Side = "left" | "right";
 
-export interface MindNode {
-  id: string;
-  text: string;
-  parentId: string | null;
-  children: string[];
-  /** Only meaningful for direct children of the root. */
-  side?: Side;
-  /** Manual color override (otherwise inherited from the branch). */
-  color?: string;
-  /** Optional icon from the tech catalog (see lib/diagram/catalog). */
-  icon?: string;
-  collapsed?: boolean;
-  /**
-   * Manual offset from the auto-layout position, applied to the whole subtree.
-   * For a root (no parent) it is the tree's position on the board.
-   */
-  offset?: { x: number; y: number };
-}
+/** Type of the mind map topics; every other node type is an element of the catalog (see lib/diagram/catalog). */
+export const TOPIC = "topic";
 
 /**
- * Legacy marker of what a map was created as. Every map is now a board that can hold
- * mind map trees (`nodes`) and diagram elements (`shapes` + `edges`) together.
+ * One element of a board. Every element is a node: mind map topics (`type` "topic") and diagram
+ * elements (components, zones, notes, code blocks, free text) alike. Any node can be the parent of
+ * any other (but zones are never children): a node without a parent is a root, placed freely on the
+ * board; its descendants are laid out automatically around it, as a mind map tree.
  */
-export type MapKind = "mind" | "diagram";
+export interface BoardNode {
+  id: string;
+  /** TOPIC, or a catalog id (unknown ids are drawn as a generic component). */
+  type: string;
+  /** Rich text (see lib/richtext): a topic's text, an element's name, a note's text. A code block's file name. */
+  text: string;
+  /** Secondary line of a component or zone (technology, version, CIDR…), or the body of a code block. */
+  detail?: string;
+  parentId: string | null;
+  children: string[];
+  /** Only meaningful for direct children of a root: the side of the root they grow on. */
+  side?: Side;
+  /** Manual color. On a topic it is inherited by its branch; on an element it is only its own look. */
+  color?: string;
+  /** Topics: optional icon from the tech catalog. */
+  icon?: string;
+  /** Children hidden (a view preference, not recorded in the history). */
+  collapsed?: boolean;
+  /** Roots only: position on the board. The center of a topic; the top-left corner of any other element. */
+  x?: number;
+  y?: number;
+  /** Children only: manual offset from the auto-layout position, applied to the whole subtree. */
+  offset?: { x: number; y: number };
+  /** Zones only (other elements are sized by their content). */
+  w?: number;
+  h?: number;
+}
+
+export const isTopic = (n: Pick<BoardNode, "type"> | undefined | null): boolean => n?.type === TOPIC;
 
 export type EdgeRouting = "curved" | "straight" | "orthogonal";
 export type EdgeStyle = "solid" | "dashed" | "dotted";
 export type EdgeArrow = "none" | "end" | "both";
 
-/** One element of a tech diagram: a component, a zone (group), a note, a code block or free text. */
-export interface DiagramShape {
-  id: string;
-  /** Catalog id (see lib/diagram/catalog). */
-  type: string;
-  /** Top-left corner in world coordinates. */
-  x: number;
-  y: number;
-  /** Only for zones (groups); other shapes are sized by their content. */
-  w?: number;
-  h?: number;
-  label: string;
-  /** Secondary line (technology, version, CIDR…) — or the body of a code block. */
-  detail?: string;
-  color?: string;
-}
-
-/** A connection between any two elements of the board: shapes and/or mind map topics. */
+/** A connection between any two nodes of the board. */
 export interface DiagramEdge {
   id: string;
   source: string;
@@ -60,17 +57,15 @@ export interface DiagramEdge {
   color?: string;
 }
 
+/** A board (the name is historical): nodes of every type on one canvas, plus free connections between them. */
 export interface MindMap {
   id: string;
-  kind?: MapKind;
   /** Board title; when missing, the primary tree's root text is used. */
   title?: string;
-  /** Primary tree (used as the title fallback). Empty when the board has no tree. Other trees are nodes without a parent. */
+  /** Primary tree: a root topic, used as the title fallback. Empty when the board has no root topic. */
   rootId: string;
-  /** Topics of every mind map tree on the board. */
-  nodes: Record<string, MindNode>;
-  /** Diagram elements and connections. */
-  shapes?: Record<string, DiagramShape>;
+  /** Every element of the board. */
+  nodes: Record<string, BoardNode>;
   edges?: Record<string, DiagramEdge>;
   createdAt: number;
   updatedAt: number;
@@ -93,8 +88,7 @@ export interface BoardMeta {
 /** One undoable step: only the entities it touched, with their values before and after. */
 export interface HistoryEntry {
   at: number;
-  nodes?: Record<string, Change<MindNode>>;
-  shapes?: Record<string, Change<DiagramShape>>;
+  nodes?: Record<string, Change<BoardNode>>;
   edges?: Record<string, Change<DiagramEdge>>;
   meta?: Change<BoardMeta>;
 }

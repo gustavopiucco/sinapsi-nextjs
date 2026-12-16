@@ -2,14 +2,14 @@
 
 import { create } from "zustand";
 import { useMaps } from "./store";
-import type { BoardMeta, Change, HistoryEntry, MapHistory, MindMap, MindNode } from "./types";
-import { HISTORY_LIMIT } from "./validate";
+import type { BoardMeta, BoardNode, Change, HistoryEntry, MapHistory, MindMap } from "./types";
+import { HISTORY_LIMIT, parseHistory } from "./validate";
 
 /**
  * Undo/redo for boards, saved in the database (see /api/maps/:id/history).
  *
  * Every change to a board in `useMaps` is recorded automatically: the previous and the new
- * board are diffed per entity (topics, shapes, connections, title/primary root) and the
+ * board are diffed per entity (nodes, connections, title/primary root) and the
  * touched entities are kept with their values before and after. Undo writes the `before`
  * values back, redo the `after` values.
  *
@@ -46,8 +46,8 @@ function equal(a: unknown, b: unknown): boolean {
   return ka.length === keys(b).length && ka.every((k) => equal((a as Rec)[k], (b as Rec)[k]));
 }
 
-/** Collapsing a topic is a view preference: it is neither recorded nor undone. */
-function viewless(node: MindNode | null): MindNode | null {
+/** Collapsing a node is a view preference: it is neither recorded nor undone. */
+function viewless(node: BoardNode | null): BoardNode | null {
   if (!node || node.collapsed === undefined) return node;
   const copy = { ...node };
   delete copy.collapsed;
@@ -72,21 +72,19 @@ const metaOf = (map: MindMap): BoardMeta => ({ title: map.title, rootId: map.roo
 function diffMaps(prev: MindMap, next: MindMap): HistoryEntry | null {
   const entry: HistoryEntry = { at: Date.now() };
   const nodes = diffRecords(prev.nodes, next.nodes, viewless);
-  const shapes = diffRecords(prev.shapes, next.shapes, same);
   const edges = diffRecords(prev.edges, next.edges, same);
   if (nodes) entry.nodes = nodes;
-  if (shapes) entry.shapes = shapes;
   if (edges) entry.edges = edges;
   const before = metaOf(prev);
   const after = metaOf(next);
   if (!equal(before, after)) entry.meta = { before, after };
-  return nodes || shapes || edges || entry.meta ? entry : null;
+  return nodes || edges || entry.meta ? entry : null;
 }
 
 /** Which entities a step touches, to tell whether two steps can be merged. */
 function signature(e: HistoryEntry) {
   const ids = (prefix: string, r?: Record<string, unknown>) => Object.keys(r ?? {}).map((k) => prefix + k);
-  return [...ids("n:", e.nodes), ...ids("s:", e.shapes), ...ids("e:", e.edges), ...(e.meta ? ["meta"] : [])].sort().join(",");
+  return [...ids("n:", e.nodes), ...ids("e:", e.edges), ...(e.meta ? ["meta"] : [])].sort().join(",");
 }
 
 function mergeRecords<T>(a: Record<string, Change<T>> | undefined, b: Record<string, Change<T>> | undefined, norm: (v: T | null) => T | null) {
@@ -101,14 +99,12 @@ function mergeRecords<T>(a: Record<string, Change<T>> | undefined, b: Record<str
 function merge(a: HistoryEntry, b: HistoryEntry): HistoryEntry | null {
   const entry: HistoryEntry = { at: b.at };
   const nodes = mergeRecords(a.nodes, b.nodes, viewless);
-  const shapes = mergeRecords(a.shapes, b.shapes, same);
   const edges = mergeRecords(a.edges, b.edges, same);
   if (nodes) entry.nodes = nodes;
-  if (shapes) entry.shapes = shapes;
   if (edges) entry.edges = edges;
   const meta = a.meta && b.meta ? { before: a.meta.before, after: b.meta.after } : (a.meta ?? b.meta);
   if (meta && !equal(meta.before, meta.after)) entry.meta = meta;
-  return nodes || shapes || edges || entry.meta ? entry : null;
+  return nodes || edges || entry.meta ? entry : null;
 }
 
 // ---- Recording ----
@@ -161,7 +157,6 @@ function apply(mapId: string, entry: HistoryEntry, dir: "undo" | "redo"): boolea
     !changes || Object.entries(changes).every(([id, c]) => equal(norm(cur?.[id] ?? null), norm(from(c))));
   if (
     !fits(map.nodes, entry.nodes, viewless) ||
-    !fits(map.shapes, entry.shapes, same) ||
     !fits(map.edges, entry.edges, same) ||
     (entry.meta && !equal(metaOf(map), from(entry.meta)))
   ) {
@@ -181,7 +176,6 @@ function apply(mapId: string, entry: HistoryEntry, dir: "undo" | "redo"): boolea
   const next: MindMap = {
     ...map,
     nodes: patch(map.nodes, entry.nodes, (v, cur) => (cur ? { ...v, collapsed: cur.collapsed } : v)) ?? {},
-    shapes: patch(map.shapes, entry.shapes),
     edges: patch(map.edges, entry.edges),
     // Assigned field by field: a saved `title: undefined` comes back from JSON without the key.
     ...(entry.meta ? { title: to(entry.meta)?.title, rootId: to(entry.meta)?.rootId ?? map.rootId } : {}),
@@ -246,7 +240,8 @@ export async function loadHistory(mapId: string) {
   try {
     const res = await fetch(url(mapId), { cache: "no-store" });
     if (!res.ok) throw new Error(`GET ${url(mapId)} ${res.status}`);
-    const saved = (await res.json()) as MapHistory;
+    // Steps saved by older versions are converted to the current format.
+    const saved = parseHistory(await res.json()) ?? { past: [], future: [] };
     loaded.add(mapId);
     const local = useHistory.getState().boards[mapId];
     if (local?.past.length) setHistory(mapId, { past: [...saved.past, ...local.past].slice(-HISTORY_LIMIT), future: local.future });

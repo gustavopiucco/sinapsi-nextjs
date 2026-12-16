@@ -5,11 +5,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { create, useStore } from "zustand";
 import { collapseTargets, getTitle, useEditor, useMaps } from "@/lib/store";
 import { exportJson, exportPng, printDiagram } from "@/lib/export";
-import { computeLayout, navigateTree, treeRoots } from "@/lib/layout";
-import { DIAGRAM_COLORS, isShapeType, shapeDef, ZONE_SIZE, type ShapeType } from "@/lib/diagram/catalog";
-import { BRANCH_COLORS } from "@/lib/colors";
+import { computeLayout, navigateTree, treeRoots, type LayoutBox } from "@/lib/layout";
+import { DIAGRAM_COLORS, isShapeType, nodeTypeOf, shapeDef, ZONE_SIZE, type ShapeType } from "@/lib/diagram/catalog";
+import { adaptInk, BRANCH_COLORS } from "@/lib/colors";
 import { contains, intersects, type Box, type Pt } from "@/lib/diagram/geometry";
-import type { DiagramEdge, DiagramShape, MindMap, MindNode } from "@/lib/types";
+import { attachError, estimateSize, isZone, kindOf, rootPosition, topNodes } from "@/lib/nodes";
+import { isTopic, TOPIC, type BoardNode, type DiagramEdge, type MindMap } from "@/lib/types";
+import type { NodeInit } from "@/lib/store";
 import { Link } from "@/i18n/navigation";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -41,32 +43,14 @@ const snap = (v: number) => Math.round(v / GRID) * GRID;
 
 const SHORTCUTS = ["search", "undo", "redo", "tab", "enter", "shiftEnter", "f2", "doubleClick", "delete", "space", "arrows", "connect", "select", "shiftClick", "selectAll", "duplicate", "copyPaste", "rightClick", "esc", "drag", "zoom"] as const;
 
-/** Size used before an element has been measured. */
-function estimate(type: string, shape?: Pick<DiagramShape, "w" | "h">): { w: number; h: number } {
-  switch (shapeDef(type).kind) {
-    case "zone":
-      return { w: shape?.w ?? ZONE_SIZE.w, h: shape?.h ?? ZONE_SIZE.h };
-    case "note":
-      return { w: 208, h: 100 };
-    case "code":
-      return { w: 340, h: 140 };
-    case "text":
-      return { w: 160, h: 40 };
-    case "tree":
-      return { w: 320, h: 160 };
-    default:
-      return { w: 128, h: 104 };
-  }
-}
-
-/** Selected diagram element. Mind map topics use the `useEditor` store (shared with their node view). */
-type Selection = { kind: "shape" | "edge"; id: string } | null;
+/** Selected connection. Nodes (of every type) use the `useEditor` store, shared with the topic view. */
+type Selection = { kind: "edge"; id: string } | null;
 
 /** Ephemeral board UI state (not persisted). */
 const useBoardUI = create<{
   selection: Selection;
   editing: Selection;
-  /** Several topics and elements selected together (two or more; one is a regular selection). */
+  /** Several nodes selected together (two or more; one is a regular selection). */
   multi: string[];
   select: (s: Selection) => void;
   edit: (s: Selection) => void;
@@ -78,63 +62,64 @@ const useBoardUI = create<{
   edit: (editing) => set(editing ? { editing, selection: editing, multi: [] } : { editing: null }),
 }));
 
-// A single topic and a single diagram element are never selected at the same time; a multiple selection
-// (`multi`) replaces both.
-const selectTopic = (id: string | null) => {
+// A node, a connection and a multiple selection (`multi`) are never selected at the same time.
+const selectNode = (id: string | null) => {
   useBoardUI.setState({ selection: null, editing: null, multi: [] });
   useEditor.getState().select(id);
 };
-const selectElement = (sel: Selection) => {
-  useEditor.setState({ selectedId: null, editing: null });
-  useBoardUI.getState().select(sel);
+/** Starts editing a node's text in place (`seed`: the first key typed, for topics). */
+const editNode = (id: string, seed?: string) => {
+  useBoardUI.setState({ selection: null, editing: null, multi: [] });
+  useEditor.getState().startEdit(id, seed);
 };
-const editElement = (sel: Selection) => {
+const selectEdgeOnly = (id: string) => {
   useEditor.setState({ selectedId: null, editing: null });
-  useBoardUI.getState().edit(sel);
+  useBoardUI.getState().select({ kind: "edge", id });
 };
-const clearSelection = () => selectElement(null);
+const editEdgeOnly = (id: string) => {
+  useEditor.setState({ selectedId: null, editing: null });
+  useBoardUI.getState().edit({ kind: "edge", id });
+};
+const clearSelection = () => {
+  useEditor.setState({ selectedId: null, editing: null });
+  useBoardUI.setState({ selection: null, editing: null, multi: [] });
+};
 
-/** Selects topics and elements together; one falls back to the single selection, none clears it. */
-const selectMany = (ids: string[], isTopic: (id: string) => boolean) => {
-  if (ids.length <= 1) {
-    const id = ids[0];
-    if (!id) return clearSelection();
-    return isTopic(id) ? selectTopic(id) : selectElement({ kind: "shape", id });
-  }
+/** Selects nodes together; one falls back to the single selection, none clears it. */
+const selectMany = (ids: string[]) => {
+  if (ids.length <= 1) return ids[0] ? selectNode(ids[0]) : clearSelection();
   useEditor.setState({ selectedId: null, editing: null });
   useBoardUI.setState({ selection: null, editing: null, multi: ids });
 };
 
-/** The selected topics and elements (not connections). */
+/** The selected nodes (not connections). */
 const selectedIds = (): string[] => {
   const ui = useBoardUI.getState();
   if (ui.multi.length) return ui.multi;
-  const topic = useEditor.getState().selectedId;
-  if (topic) return [topic];
-  return ui.selection?.kind === "shape" ? [ui.selection.id] : [];
+  const id = useEditor.getState().selectedId;
+  return id ? [id] : [];
 };
 
 const sameIds = (a: string[], b: string[]) => a.length === b.length && a.every((id, i) => id === b[i]);
 
 /**
- * Topics and elements copied with ⌘C / the context menu (shared by every board, kept for the session). Each copied
- * topic carries its subtree and becomes a tree of its own when pasted (`tops`, with its center as the root offset).
+ * Nodes copied with ⌘C / the context menu (shared by every board, kept for the session). Each copied node
+ * carries its subtree and becomes a root of its own when pasted (`tops`, placed where its box was).
  */
-type Snapshot = { nodes: MindNode[]; tops: string[]; shapes: DiagramShape[]; edges: DiagramEdge[]; bounds: Box };
+type Snapshot = { nodes: BoardNode[]; tops: string[]; edges: DiagramEdge[]; bounds: Box };
 let clipboard: Snapshot | null = null;
 
-/** The selected topics that no other selected topic contains (an ancestor already carries its subtree). */
-function topTopics(map: MindMap, ids: string[]): string[] {
-  const set = new Set(ids);
-  return ids.filter((id) => {
-    if (!map.nodes[id]) return false;
-    for (let p = map.nodes[id].parentId; p && map.nodes[p]; p = map.nodes[p].parentId) if (set.has(p)) return false;
-    return true;
-  });
-}
+/** Whether a node has no parent on the board (it is placed freely, with its tree around it). */
+const isRootIn = (map: MindMap, id: string) => {
+  const p = map.nodes[id]?.parentId;
+  return !p || !map.nodes[p];
+};
 
 /** What a right click landed on. */
-type MenuTarget = { kind: "canvas" } | { kind: "multi" } | { kind: "shape" | "topic" | "edge"; id: string };
+type MenuTarget = { kind: "canvas" } | { kind: "multi" } | { kind: "node" | "edge"; id: string };
+
+/** How a line drawn from a node ends: a connection, or the node hung under the target (`attach`). */
+type LinkMode = "connect" | "attach";
 
 /** Quick-create buttons at the top of the canvas menu. */
 const QUICK_CREATE: ShapeType[] = ["mindmap", "note", "text", "zone", "code"];
@@ -159,8 +144,8 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const editing = useBoardUI((s) => s.editing);
   const multi = useBoardUI((s) => s.multi);
   const multiSet = useMemo(() => new Set(multi), [multi]);
-  const topicId = useEditor((s) => s.selectedId);
-  const editingTopic = useEditor((s) => s.editing);
+  const selectedId = useEditor((s) => s.selectedId);
+  const editingNode = useEditor((s) => s.editing);
   const { sizes, observer } = useMeasuredSizes();
   const [vp] = useState(() => createViewport({ minZoom: 0.1, maxZoom: 2.5 }));
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -198,9 +183,12 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   /** Presentation controls are shown while the mouse moves, then fade out. */
   const [controlsAwake, setControlsAwake] = useState(true);
   const [renaming, setRenaming] = useState(false);
-  const [connect, setConnect] = useState<{ source: string; to: Pt; target: string | null } | null>(null);
-  /** Element picker at a point: creates an element (connected to `source`), or changes the type of `retype`. */
-  const [quickAdd, setQuickAdd] = useState<{ screen: Pt; world: Pt; source: string | null; retype?: string } | null>(null);
+  const [connect, setConnect] = useState<{ source: string; to: Pt; target: string | null; mode: LinkMode } | null>(null);
+  /**
+   * Element picker at a point: creates an element (connected to `source`, or as a child of `parent`),
+   * or turns `retype` into the picked type.
+   */
+  const [quickAdd, setQuickAdd] = useState<{ screen: Pt; world: Pt; source: string | null; parent?: string; retype?: string } | null>(null);
   /** Open context menu: where, and its entries (built when it opens). */
   const [menu, setMenu] = useState<{ screen: Pt; entries: MenuEntry[] } | null>(null);
   /** Element whose panel (inspector, rich text, AI actions) was opened with its button; selecting doesn't open it. */
@@ -217,7 +205,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     };
     const offEditor = useEditor.subscribe(check);
     const offBoard = useBoardUI.subscribe(check);
-    // Selecting or editing a single topic (from anywhere) ends a multiple selection.
+    // Selecting or editing a single node (from anywhere) ends a multiple selection.
     const offMulti = useEditor.subscribe((s) => {
       if (s.selectedId && useBoardUI.getState().multi.length) useBoardUI.setState({ multi: [] });
     });
@@ -242,48 +230,50 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const tSearch = useTranslations("search");
   const newTopic = tDefaults("newTopic");
 
-  const shapes = useMemo(() => map?.shapes ?? {}, [map?.shapes]);
+  const nodes = useMemo(() => map?.nodes ?? {}, [map?.nodes]);
   const edges = useMemo(() => Object.values(map?.edges ?? {}), [map?.edges]);
-  const typeName = useCallback((type: string) => (isShapeType(type) ? t(`shapes.${type}`) : type), [t]);
+  const typeName = useCallback(
+    (type: string) => (type === TOPIC ? tSearch("topic") : isShapeType(type) ? t(`shapes.${type}`) : type),
+    [t, tSearch],
+  );
 
-  // ---- Geometry: tree layout + shape boxes, in one id space ----
+  // ---- Geometry: every node's box, from its position (roots) or its tree's layout (children) ----
   const layout = useMemo(() => (map ? computeLayout(map, sizes) : {}), [map, sizes]);
   const boxes = useMemo(() => {
     const out: Record<string, Box> = {};
-    for (const s of Object.values(shapes)) {
-      const size = shapeDef(s.type).kind === "zone" ? estimate(s.type, s) : (sizes[s.id] ?? estimate(s.type));
-      out[s.id] = { x: s.x, y: s.y, w: size.w, h: size.h };
-    }
     for (const [id, b] of Object.entries(layout)) out[id] = { x: b.x, y: b.y, w: b.w, h: b.h };
     return out;
-  }, [shapes, sizes, layout]);
+  }, [layout]);
   const boxesRef = useRef(boxes);
   const layoutRef = useRef(layout);
   useEffect(() => {
     boxesRef.current = boxes;
     layoutRef.current = layout;
   }, [boxes, layout]);
+  /** Whether a shown node has its rendered size (zones have their own size and are never measured). */
+  const measured = useCallback((id: string) => !!sizes[id] || isZone(nodes[id]), [sizes, nodes]);
 
-  // Zones behind (largest first), then everything else.
+  // Zones behind (largest first), then the other elements, then the topics.
   const ordered = useMemo(() => {
-    const list = Object.values(shapes);
-    const area = (s: DiagramShape) => (s.w ?? 0) * (s.h ?? 0);
-    const zones = list.filter((s) => shapeDef(s.type).kind === "zone").sort((a, b) => area(b) - area(a));
-    return { zones, others: list.filter((s) => shapeDef(s.type).kind !== "zone") };
-  }, [shapes]);
+    const list = Object.keys(layout).map((id) => nodes[id]).filter(Boolean);
+    const area = (n: BoardNode) => (n.w ?? 0) * (n.h ?? 0);
+    return {
+      zones: list.filter((n) => isZone(n)).sort((a, b) => area(b) - area(a)),
+      others: list.filter((n) => !isZone(n) && !isTopic(n)),
+      topics: list.filter((n) => isTopic(n)),
+    };
+  }, [layout, nodes]);
 
   // ---- Search ----
-  const searchItems = useMemo<SearchItem[]>(() => {
-    if (!map) return [];
-    const topicName = tSearch("topic");
-    return [
-      ...Object.values(map.nodes).map((n) => ({ id: n.id, title: plainText(n.text), typeName: topicName, icon: n.icon ?? "lightbulb", color: n.color })),
-      ...Object.values(shapes).map((s) => {
-        const def = shapeDef(s.type);
-        return { id: s.id, title: plainText(s.label), detail: s.detail, typeName: typeName(s.type), icon: def.icon, color: s.color ?? def.color };
+  const searchItems = useMemo<SearchItem[]>(
+    () =>
+      Object.values(nodes).map((n) => {
+        if (isTopic(n)) return { id: n.id, title: plainText(n.text), typeName: typeName(TOPIC), icon: n.icon ?? "lightbulb", color: n.color };
+        const def = shapeDef(n.type);
+        return { id: n.id, title: plainText(n.text), detail: n.detail, typeName: typeName(n.type), icon: def.icon, color: n.color ?? def.color };
       }),
-    ];
-  }, [map, shapes, typeName, tSearch]);
+    [nodes, typeName],
+  );
 
   /** Centers the view on a box, zooming in only if it's too far out to read. */
   const centerOn = useCallback(
@@ -314,19 +304,18 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     centerOn(b);
   }, [boxes, centerOn]);
 
-  /** The topmost collapsed ancestor of a topic (what's shown in its place), or null if the topic is visible. */
+  /** The topmost collapsed ancestor of a node (what's shown in its place), or null if the node is visible. */
   const hiddenBy = useCallback(
     (id: string) => {
-      const nodes = map?.nodes ?? {};
       let shown: string | null = null;
       for (let p = nodes[id]?.parentId; p && nodes[p]; p = nodes[p].parentId) if (nodes[p].collapsed) shown = p;
       return shown;
     },
-    [map?.nodes],
+    [nodes],
   );
   const onSearchActive = useCallback(
     (id: string | null) => {
-      // Just looking: show (and outline) the collapsed branch that holds the topic, without expanding it.
+      // Just looking: show (and outline) the collapsed branch that holds the node, without expanding it.
       const shown = id && (hiddenBy(id) ?? id);
       setSearchActive(shown || null);
       if (shown) focusOn(shown);
@@ -338,22 +327,20 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
       setSearchOpen(false);
       if (previewing) return focusOn(hiddenBy(id) ?? id);
       const nodes = useMaps.getState().maps[mapId]?.nodes ?? {};
-      if (nodes[id]) {
-        // Open every collapsed branch above the topic.
-        for (let p = nodes[id].parentId; p && nodes[p]; p = nodes[p].parentId) {
-          if (nodes[p].collapsed) useMaps.getState().toggleCollapse(mapId, p, false);
-        }
-        selectTopic(id);
-      } else selectElement({ kind: "shape", id });
-      // A topic inside a branch just expanded has no box yet: it's centered once laid out.
+      if (!nodes[id]) return;
+      // Open every collapsed branch above the node.
+      for (let p = nodes[id].parentId; p && nodes[p]; p = nodes[p].parentId) {
+        if (nodes[p].collapsed) useMaps.getState().toggleCollapse(mapId, p, false);
+      }
+      selectNode(id);
+      // A node inside a branch just expanded has no box yet: it's centered once laid out.
       focusOn(id);
     },
     [previewing, mapId, hiddenBy, focusOn],
   );
 
   useEffect(() => {
-    useBoardUI.setState({ selection: null, editing: null, multi: [] });
-    useEditor.getState().reset();
+    clearSelection();
     void loadHistory(mapId);
     return () => {
       if (useAI.getState().mapId === mapId) useAI.getState().discard();
@@ -386,9 +373,8 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const fitted = useStore(vp.store, (s) => s.fitted);
   useEffect(() => {
     if (vp.get().fitted || !paneWidth) return;
-    const measured = ordered.others.every((s) => sizes[s.id]) && Object.keys(layout).every((id) => sizes[id]);
-    if (measured) fitView();
-  }, [vp, paneWidth, ordered, layout, sizes, fitView]);
+    if (Object.keys(layout).every(measured)) fitView();
+  }, [vp, paneWidth, layout, measured, fitView]);
 
   // ---- Expand / collapse all ----
   /** After expanding/collapsing all, what to fit once the new layout is measured: the board, or a subtree's top. */
@@ -397,13 +383,13 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     (collapsed: boolean, scopeId?: string) => {
       const store = useMaps.getState();
       store.setCollapsedAll(mapId, collapsed, scopeId);
-      // A selected topic that got hidden hands the selection to the branch now shown in its place.
+      // A selected node that got hidden hands the selection to the branch now shown in its place.
       const nodes = store.maps[mapId]?.nodes ?? {};
       const sel = useEditor.getState().selectedId;
       if (sel && nodes[sel]) {
         let shown: string | null = null;
         for (let p = nodes[sel].parentId; p && nodes[p]; p = nodes[p].parentId) if (nodes[p].collapsed) shown = p;
-        if (shown) selectTopic(shown);
+        if (shown) selectNode(shown);
       }
       refit.current = { scope: scopeId };
     },
@@ -411,11 +397,10 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   );
   useEffect(() => {
     const pending = refit.current;
-    if (!pending || !Object.keys(layout).every((id) => sizes[id])) return;
+    if (!pending || !Object.keys(layout).every(measured)) return;
     refit.current = null;
     if (!pending.scope) return fitView(300);
-    // A subtree: fit its visible topics (the layout only holds visible ones).
-    const nodes = map?.nodes ?? {};
+    // A subtree: fit its visible nodes (the layout only holds visible ones).
     const ids: string[] = [];
     for (const stack = [pending.scope]; stack.length; ) {
       const id = stack.pop()!;
@@ -425,7 +410,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     }
     const b = boundsOf(ids.map((id) => boxes[id]));
     if (b) vp.fitBounds(b, { ...FIT, duration: 300 });
-  }, [layout, sizes, boxes, map?.nodes, fitView, vp]);
+  }, [layout, measured, boxes, nodes, fitView, vp]);
   const collapsible = useMemo(() => collapseTargets(map), [map]);
 
   // ---- Presentation mode ----
@@ -494,39 +479,46 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   };
 
   // ---- Creating elements ----
+  /**
+   * Creates a node of a palette `type` (the mind map entry makes a topic): centered on `center`, or as the last
+   * child of `parentId`; connected from `connectFrom` when given.
+   */
   const addShapeAt = useCallback(
-    (type: ShapeType, center: Pt, connectFrom?: string | null) => {
-      const def = shapeDef(type);
+    (type: ShapeType, center: Pt, connectFrom?: string | null, parentId?: string) => {
+      const nodeType = nodeTypeOf(type);
       const store = useMaps.getState();
-      if (def.kind === "tree") {
-        const id = store.addTree(mapId, tDefaults("rootTopic"), { x: snap(center.x), y: snap(center.y) });
-        if (!id) return;
-        if (connectFrom) store.addEdge(mapId, connectFrom, id, edgeDefaults);
-        useBoardUI.setState({ selection: null, editing: null, multi: [] });
-        useEditor.getState().startEdit(id);
-        return;
+      let id: string | null;
+      if (nodeType === TOPIC) {
+        id = parentId ? store.addChild(mapId, parentId, newTopic) : store.addTree(mapId, tDefaults("rootTopic"), { x: snap(center.x), y: snap(center.y) });
+      } else {
+        const kind = shapeDef(type).kind;
+        const base: NodeInit = { type, text: typeName(type) };
+        if (kind === "note") base.text = "";
+        if (kind === "code") {
+          base.text = t("defaults.codeFile");
+          base.detail = t("defaults.code");
+        }
+        if (kind === "zone") Object.assign(base, ZONE_SIZE);
+        if (parentId) {
+          id = store.addNode(mapId, base, parentId);
+        } else {
+          const size = estimateSize(base, 0);
+          id = store.addNode(mapId, { ...base, x: snap(center.x - size.w / 2), y: snap(center.y - size.h / 2) });
+        }
       }
-      const base: Omit<DiagramShape, "id" | "x" | "y"> = { type, label: typeName(type) };
-      if (def.kind === "note") base.label = "";
-      if (def.kind === "code") {
-        base.label = t("defaults.codeFile");
-        base.detail = t("defaults.code");
-      }
-      if (def.kind === "zone") Object.assign(base, ZONE_SIZE);
-      const size = estimate(type, base);
-      const id = store.addShape(mapId, { ...base, x: snap(center.x - size.w / 2), y: snap(center.y - size.h / 2) });
       if (!id) return;
       if (connectFrom) store.addEdge(mapId, connectFrom, id, edgeDefaults);
-      if (def.kind === "note" || def.kind === "text") editElement({ kind: "shape", id });
-      else selectElement({ kind: "shape", id });
+      const kind = kindOf({ type: nodeType });
+      if (kind === "topic" || kind === "note" || kind === "text") editNode(id);
+      else selectNode(id);
     },
-    [mapId, t, tDefaults, typeName, edgeDefaults],
+    [mapId, t, tDefaults, typeName, newTopic, edgeDefaults],
   );
 
   /** Nearest point to `c` (spiralling out) where an element of `type` doesn't overlap anything but zones. */
   const freeSpot = (type: ShapeType, c: Pt): Pt => {
     if (shapeDef(type).kind === "zone") return c;
-    const size = estimate(type);
+    const size = estimateSize({ type: nodeTypeOf(type), text: typeName(type) }, 0);
     const zoneIds = new Set(ordered.zones.map((z) => z.id));
     const others = Object.entries(boxes)
       .filter(([id]) => !zoneIds.has(id))
@@ -549,17 +541,42 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   };
   const addFromPalette = (type: ShapeType) => addShapeAt(type, freeSpot(type, viewCenter()));
 
-  /** Copies topics (with their subtrees) and elements, plus the connections between them. */
+  /**
+   * Turns a node into another type (the mind map entry makes it a topic), keeping its id, text, children and
+   * connections. A root keeps its box where it is (topics are placed by their center, other nodes by their corner).
+   */
+  const convertNode = useCallback(
+    (id: string, paletteType: ShapeType) => {
+      const n = useMaps.getState().maps[mapId]?.nodes[id];
+      const type = nodeTypeOf(paletteType);
+      if (!n || type === n.type) return;
+      const kind = kindOf({ type });
+      const patch: Partial<BoardNode> = { type, color: undefined };
+      // A text still equal to the old type's name (or empty) follows the new type.
+      if (!n.text || n.text === typeName(n.type) || (isTopic(n) && n.text === newTopic)) {
+        patch.text = kind === "topic" ? newTopic : kind === "note" ? "" : typeName(type);
+      }
+      // A code block's detail is its code: it doesn't carry over to or from other types.
+      if ((kind === "code") !== (kindOf(n) === "code")) patch.detail = undefined;
+      if (kind === "zone") Object.assign(patch, { w: n.w ?? ZONE_SIZE.w, h: n.h ?? ZONE_SIZE.h });
+      else Object.assign(patch, { w: undefined, h: undefined });
+      const box = boxesRef.current[id];
+      if (!n.parentId && box) Object.assign(patch, rootPosition(type, box, estimateSize({ ...n, ...patch } as BoardNode, 0)));
+      useMaps.getState().updateNode(mapId, id, patch);
+    },
+    [mapId, typeName, newTopic],
+  );
+
+  /** Copies nodes (with their subtrees), plus the connections between them. */
   const snapshot = useCallback(
     (ids: string[]): Snapshot | null => {
       const current = useMaps.getState().maps[mapId];
       if (!current) return null;
       const boxes = boxesRef.current;
       const layout = layoutRef.current;
-      const shapes = ids.map((id) => current.shapes?.[id]).filter((s): s is DiagramShape => !!s).map((s) => ({ ...s }));
-      const tops = topTopics(current, ids);
-      const nodes: MindNode[] = [];
-      const shown: Box[] = shapes.map((s) => boxes[s.id]).filter(Boolean);
+      const tops = topNodes(current.nodes, ids);
+      const nodes: BoardNode[] = [];
+      const shown: Box[] = [];
       for (const top of tops) {
         const box = layout[top];
         const side = box?.side;
@@ -569,24 +586,25 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
           if (!n) continue;
           stack.push(...n.children);
           if (boxes[id]) shown.push(boxes[id]);
-          const copy: MindNode = { ...n, children: [...n.children] };
+          const copy: BoardNode = { ...n, children: [...n.children] };
           if (id === top) {
-            // The top becomes a root: its offset is its position (center) on the board.
+            // The top becomes a root, placed where its box is.
             copy.parentId = null;
             delete copy.side;
-            copy.offset = box ? { x: box.x + box.w / 2, y: box.y + box.h / 2 } : { x: 0, y: 0 };
-          } else if (n.parentId === top && current.nodes[top].parentId && (side === "left" || side === "right")) {
+            delete copy.offset;
+            Object.assign(copy, box ? rootPosition(n.type, box, box) : { x: n.x ?? 0, y: n.y ?? 0 });
+          } else if (n.parentId === top && !isRootIn(current, top) && (side === "left" || side === "right")) {
             // A branch keeps the side it grew on.
             copy.side = side;
           }
           nodes.push(copy);
         }
       }
-      const inside = new Set([...nodes.map((n) => n.id), ...shapes.map((s) => s.id)]);
+      const inside = new Set(nodes.map((n) => n.id));
       const edges = Object.values(current.edges ?? {}).filter((e) => inside.has(e.source) && inside.has(e.target)).map((e) => ({ ...e }));
       const bounds = boundsOf(shown);
-      if (!bounds || (!shapes.length && !nodes.length)) return null;
-      return { nodes, tops, shapes, edges, bounds };
+      if (!bounds || !nodes.length) return null;
+      return { nodes, tops, edges, bounds };
     },
     [mapId],
   );
@@ -604,13 +622,11 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         id: fresh(n.id),
         parentId: n.parentId && !tops.has(n.id) ? fresh(n.parentId) : null,
         children: n.children.map(fresh),
-        ...(tops.has(n.id) && n.offset ? { offset: { x: n.offset.x + delta.x, y: n.offset.y + delta.y } } : {}),
+        ...(tops.has(n.id) ? { x: (n.x ?? 0) + delta.x, y: (n.y ?? 0) + delta.y } : {}),
       }));
-      const shapes = snap.shapes.map((s) => ({ ...s, id: fresh(s.id), x: s.x + delta.x, y: s.y + delta.y }));
       const edges = snap.edges.map((e) => ({ ...e, id: crypto.randomUUID(), source: fresh(e.source), target: fresh(e.target) }));
-      useMaps.getState().addElements(mapId, { nodes, shapes, edges });
-      const added = [...snap.tops.map(fresh), ...shapes.map((s) => s.id)];
-      selectMany(added, (id) => nodes.some((n) => n.id === id));
+      useMaps.getState().addElements(mapId, { nodes, edges });
+      selectMany(snap.tops.map(fresh));
     },
     [mapId],
   );
@@ -639,33 +655,30 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     [insertSnapshot],
   );
 
-  /** Deletes a topic (a root takes its whole tree, after confirmation if it has topics). */
-  const deleteTopic = useCallback(
+  /** Deletes a node with its subtree (a root with children, after confirmation) and selects a neighbor. */
+  const deleteNode = useCallback(
     (id: string, confirmTree: boolean) => {
       const current = useMaps.getState().maps[mapId];
       const node = current?.nodes[id];
       if (!node) return;
-      if (!node.parentId && node.children.length && confirmTree && !window.confirm(t("confirmDeleteTree"))) return;
+      if (isRootIn(current, id) && node.children.length && confirmTree && !window.confirm(t("confirmDeleteTree"))) return;
       const parent = node.parentId ? current.nodes[node.parentId] : undefined;
       const idx = parent ? parent.children.indexOf(id) : -1;
       const next = parent ? (parent.children[idx + 1] ?? parent.children[idx - 1] ?? parent.id) : null;
       useMaps.getState().deleteNode(mapId, id);
-      selectTopic(next);
+      selectNode(next);
     },
     [mapId, t],
   );
 
-  /** Deletes several topics (with their subtrees) and elements, as one undo step. */
+  /** Deletes several nodes (with their subtrees) as one undo step. */
   const deleteMany = useCallback(
     (ids: string[]) => {
       const current = useMaps.getState().maps[mapId];
       if (!current) return;
-      const tops = topTopics(current, ids);
-      if (tops.some((id) => !current.nodes[id].parentId && current.nodes[id].children.length) && !window.confirm(t("confirmDeleteTree"))) return;
-      beginStep(mapId);
-      useMaps.getState().deleteElements(mapId, ids.filter((id) => current.shapes?.[id]));
-      for (const id of tops) useMaps.getState().deleteNode(mapId, id);
-      endStep(mapId);
+      const tops = topNodes(current.nodes, ids);
+      if (tops.some((id) => isRootIn(current, id) && current.nodes[id].children.length) && !window.confirm(t("confirmDeleteTree"))) return;
+      useMaps.getState().deleteElements(mapId, tops);
       clearSelection();
     },
     [mapId, t],
@@ -674,14 +687,13 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const deleteSelection = useCallback(() => {
     const multi = useBoardUI.getState().multi;
     if (multi.length) return deleteMany(multi);
-    const topic = useEditor.getState().selectedId;
-    if (topic) return deleteTopic(topic, true);
+    const node = useEditor.getState().selectedId;
+    if (node) return deleteNode(node, true);
     const sel = useBoardUI.getState().selection;
     if (!sel) return;
-    if (sel.kind === "shape") useMaps.getState().deleteElements(mapId, [sel.id]);
-    else useMaps.getState().deleteElements(mapId, [], [sel.id]);
-    selectElement(null);
-  }, [mapId, deleteTopic, deleteMany]);
+    useMaps.getState().deleteElements(mapId, [], [sel.id]);
+    clearSelection();
+  }, [mapId, deleteNode, deleteMany]);
 
   // ---- Undo / redo ----
   const canUndo = useCanUndo(mapId);
@@ -691,73 +703,70 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
       if (!(dir === "undo" ? undo : redo)(mapId)) return;
       // Drop a selection whose element the step removed.
       const current = useMaps.getState().maps[mapId];
-      const topic = useEditor.getState().selectedId;
-      if (topic && !current?.nodes[topic]) selectTopic(null);
+      const node = useEditor.getState().selectedId;
+      if (node && !current?.nodes[node]) selectNode(null);
       const sel = useBoardUI.getState().selection;
-      if (sel && !(sel.kind === "shape" ? current?.shapes?.[sel.id] : current?.edges?.[sel.id])) selectElement(null);
+      if (sel && !current?.edges?.[sel.id]) clearSelection();
       const multi = useBoardUI.getState().multi;
-      const kept = multi.filter((id) => current?.nodes[id] || current?.shapes?.[id]);
-      if (kept.length !== multi.length) selectMany(kept, (id) => !!current?.nodes[id]);
+      const kept = multi.filter((id) => current?.nodes[id]);
+      if (kept.length !== multi.length) selectMany(kept);
     },
     [mapId],
   );
 
-  // ---- Dragging (zones carry the shapes and trees inside them; a root carries its tree; a multiple selection moves together) ----
-  /** What a drag moves: shapes (by position) and topics (by offset), from where they were when it started. */
-  const dragGroup = useRef<{ id: string; origin: Pt; shapes: Record<string, Pt>; offsets: Record<string, Pt> } | null>(null);
-  /** The shapes and topic offsets that move with `ids`: zones carry what's inside them, a topic its subtree. */
+  // ---- Dragging (a root carries its tree, a zone the roots inside it, a child its subtree; a multiple selection moves together) ----
+  /** What a drag moves: roots (by position) and children (by offset), from where they were when it started. */
+  const dragGroup = useRef<{ id: string; origin: Pt; positions: Record<string, Pt>; offsets: Record<string, Pt> } | null>(null);
+  /** The root positions and child offsets that move with `ids`: a zone carries the roots inside it. */
   const collectGroup = useCallback(
     (ids: string[]) => {
       const current = useMaps.getState().maps[mapId];
-      const shapes: Record<string, Pt> = {};
-      const topics = new Set<string>();
-      if (!current) return { shapes, offsets: {} as Record<string, Pt> };
-      const boxes = boxesRef.current;
-      for (const id of ids) {
-        if (current.nodes[id]) topics.add(id);
-        const self = current.shapes?.[id];
-        if (!self) continue;
-        shapes[id] = { x: self.x, y: self.y };
-        if (shapeDef(self.type).kind !== "zone" || !boxes[id]) continue;
-        for (const s of Object.values(current.shapes ?? {})) {
-          if (s.id !== id && boxes[s.id] && contains(boxes[id], boxes[s.id])) shapes[s.id] = { x: s.x, y: s.y };
-        }
-        for (const r of treeRoots(current)) if (boxes[r] && contains(boxes[id], boxes[r])) topics.add(r);
-      }
+      const positions: Record<string, Pt> = {};
       const offsets: Record<string, Pt> = {};
-      for (const id of topTopics(current, [...topics])) offsets[id] = current.nodes[id].offset ?? { x: 0, y: 0 };
-      return { shapes, offsets };
+      if (!current) return { positions, offsets };
+      const boxes = boxesRef.current;
+      const roots = new Set<string>();
+      const children: string[] = [];
+      for (const id of topNodes(current.nodes, ids)) {
+        if (isRootIn(current, id)) roots.add(id);
+        else children.push(id);
+      }
+      for (const id of [...roots]) {
+        if (!isZone(current.nodes[id]) || !boxes[id]) continue;
+        for (const r of treeRoots(current)) if (r !== id && boxes[r] && contains(boxes[id], boxes[r])) roots.add(r);
+      }
+      const rootOf = (id: string) => {
+        let cur = id;
+        while (!isRootIn(current, cur)) cur = current.nodes[cur].parentId!;
+        return cur;
+      };
+      for (const id of roots) positions[id] = { x: current.nodes[id].x ?? 0, y: current.nodes[id].y ?? 0 };
+      // A child whose tree already moves (its root is carried by a zone) stays where it is in it.
+      for (const id of children) if (!roots.has(rootOf(id))) offsets[id] = current.nodes[id].offset ?? { x: 0, y: 0 };
+      return { positions, offsets };
     },
     [mapId],
   );
-  const getNodePosition = useCallback(
-    (id: string) => useMaps.getState().maps[mapId]?.shapes?.[id] ?? layoutRef.current[id],
-    [mapId],
-  );
+  const getNodePosition = useCallback((id: string) => layoutRef.current[id], []);
   const onNodeDragStart = useCallback(
     (id: string) => {
       dragGroup.current = null;
       const current = useMaps.getState().maps[mapId];
-      if (!current) return;
+      if (!current?.nodes[id]) return;
       // The whole drag is one undo step.
       beginStep(mapId);
+      const origin = layoutRef.current[id];
       // Dragging one of several selected items moves them all.
       const multi = useBoardUI.getState().multi;
       if (multi.includes(id)) {
-        const origin = getNodePosition(id);
         if (origin) dragGroup.current = { id, origin: { x: origin.x, y: origin.y }, ...collectGroup(multi) };
         return;
       }
-      if (current.nodes[id]) {
-        selectTopic(id);
-        return;
-      }
-      selectElement({ kind: "shape", id });
-      const self = current.shapes?.[id];
-      if (!self) return;
-      dragGroup.current = { id, origin: { x: self.x, y: self.y }, ...collectGroup([id]) };
+      selectNode(id);
+      // A child is moved by its own offset (see onNodeDrag); a root moves with what it carries.
+      if (isRootIn(current, id) && origin) dragGroup.current = { id, origin: { x: origin.x, y: origin.y }, ...collectGroup([id]) };
     },
-    [mapId, getNodePosition, collectGroup],
+    [mapId, collectGroup],
   );
   const onNodeDragEnd = useCallback(() => endStep(mapId), [mapId]);
   const onNodeDrag = useCallback(
@@ -765,7 +774,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
       const store = useMaps.getState();
       const g = dragGroup.current;
       if (!g || g.id !== id) {
-        // A single topic: its offset follows the pointer.
+        // A single child: its offset follows the pointer.
         const box = layoutRef.current[id];
         if (box && store.maps[mapId]?.nodes[id]) store.setOffset(mapId, id, { x: pos.x - box.baseX, y: pos.y - box.baseY });
         return;
@@ -773,11 +782,8 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
       const p = snapOn ? { x: snap(pos.x), y: snap(pos.y) } : pos;
       const dx = p.x - g.origin.x;
       const dy = p.y - g.origin.y;
-      const positions: Record<string, Pt> = {};
-      const offsets: Record<string, Pt> = {};
-      for (const [sid, o] of Object.entries(g.shapes)) positions[sid] = { x: o.x + dx, y: o.y + dy };
-      for (const [nid, o] of Object.entries(g.offsets)) offsets[nid] = { x: o.x + dx, y: o.y + dy };
-      store.moveBoard(mapId, positions, offsets);
+      const move = (r: Record<string, Pt>) => Object.fromEntries(Object.entries(r).map(([k, o]) => [k, { x: o.x + dx, y: o.y + dy }]));
+      store.moveBoard(mapId, move(g.positions), move(g.offsets));
     },
     [mapId, snapOn],
   );
@@ -786,9 +792,9 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const onResizeStart = useCallback(
     (id: string, e: React.PointerEvent) => {
       e.preventDefault();
-      const s = useMaps.getState().maps[mapId]?.shapes?.[id];
+      const s = useMaps.getState().maps[mapId]?.nodes[id];
       if (!s) return;
-      selectElement({ kind: "shape", id });
+      selectNode(id);
       const start = { x: e.clientX, y: e.clientY };
       const size = { w: s.w ?? ZONE_SIZE.w, h: s.h ?? ZONE_SIZE.h };
       beginStep(mapId);
@@ -796,7 +802,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         const z = vp.get().zoom;
         const w = Math.max(160, size.w + (ev.clientX - start.x) / z);
         const h = Math.max(96, size.h + (ev.clientY - start.y) / z);
-        useMaps.getState().updateShape(mapId, id, { w: snapOn ? snap(w) : w, h: snapOn ? snap(h) : h });
+        useMaps.getState().updateNode(mapId, id, { w: snapOn ? snap(w) : w, h: snapOn ? snap(h) : h });
       };
       const up = () => {
         window.removeEventListener("pointermove", move);
@@ -811,20 +817,22 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     [mapId, vp, snapOn],
   );
 
-  // ---- Drawing connections (from shapes or topics, to shapes or topics) ----
-  const onConnectStart = useCallback(
-    (source: string, e: Pick<React.PointerEvent, "clientX" | "clientY" | "preventDefault" | "stopPropagation">) => {
+  // ---- Drawing a line from a node: a connection to another node, or (attach) hanging the node under it ----
+  const startLink = useCallback(
+    (source: string, e: Pick<React.PointerEvent, "clientX" | "clientY" | "preventDefault" | "stopPropagation">, mode: LinkMode) => {
       e.preventDefault();
       e.stopPropagation();
-      if (useMaps.getState().maps[mapId]?.nodes[source]) selectTopic(source);
-      else selectElement({ kind: "shape", id: source });
+      selectNode(source);
       const targetAt = (ev: PointerEvent) => {
         const id = (document.elementFromPoint(ev.clientX, ev.clientY) as HTMLElement | null)?.closest<HTMLElement>("[data-node-id]")?.dataset.nodeId;
-        return id && id !== source ? id : null;
+        if (!id || id === source) return null;
+        // Only a node the source can go under is a target for attaching.
+        const nodes = useMaps.getState().maps[mapId]?.nodes ?? {};
+        return mode === "attach" && attachError(nodes, source, id) ? null : id;
       };
       const start = { x: e.clientX, y: e.clientY };
-      setConnect({ source, to: toWorld(e.clientX, e.clientY), target: null });
-      const move = (ev: PointerEvent) => setConnect({ source, to: toWorld(ev.clientX, ev.clientY), target: targetAt(ev) });
+      setConnect({ source, to: toWorld(e.clientX, e.clientY), target: null, mode });
+      const move = (ev: PointerEvent) => setConnect({ source, to: toWorld(ev.clientX, ev.clientY), target: targetAt(ev), mode });
       const up = (ev: PointerEvent) => {
         window.removeEventListener("pointermove", move);
         window.removeEventListener("pointerup", up);
@@ -832,9 +840,13 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         setConnect(null);
         if (ev.type === "pointercancel") return;
         const target = targetAt(ev);
+        if (mode === "attach") {
+          if (target && useMaps.getState().setParent(mapId, source, target)) selectNode(source);
+          return;
+        }
         if (target) {
           const id = useMaps.getState().addEdge(mapId, source, target, edgeDefaults);
-          if (id) selectElement({ kind: "edge", id });
+          if (id) selectEdgeOnly(id);
           return;
         }
         // Dropped on empty canvas: pick an element to create there, already connected.
@@ -847,12 +859,27 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     },
     [mapId, toWorld, toLocal, edgeDefaults],
   );
+  const onConnectStart = useCallback(
+    (source: string, e: Pick<React.PointerEvent, "clientX" | "clientY" | "preventDefault" | "stopPropagation">) => startLink(source, e, "connect"),
+    [startLink],
+  );
+
+  /** Makes a child a root again, where its box is now. */
+  const detach = useCallback(
+    (id: string) => {
+      const n = useMaps.getState().maps[mapId]?.nodes[id];
+      const box = boxesRef.current[id];
+      if (!n || !box) return;
+      useMaps.getState().setParent(mapId, id, null, rootPosition(n.type, box, box));
+    },
+    [mapId],
+  );
 
   // ---- Editing ----
   const onShapeEditDone = useCallback(
-    (id: string, patch: Partial<DiagramShape> | null) => {
-      if (patch) useMaps.getState().updateShape(mapId, id, patch);
-      useBoardUI.getState().edit(null);
+    (id: string, patch: Partial<BoardNode> | null) => {
+      if (patch) useMaps.getState().updateNode(mapId, id, patch);
+      useEditor.getState().stopEdit();
     },
     [mapId],
   );
@@ -863,21 +890,16 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     },
     [mapId],
   );
-  const selectEdge = useCallback((id: string) => selectElement({ kind: "edge", id }), []);
-  const editEdge = useCallback((id: string) => editElement({ kind: "edge", id }), []);
-  const isTopic = useCallback((id: string) => !!useMaps.getState().maps[mapId]?.nodes[id], [mapId]);
-  const onNodeClick = useCallback(
-    (id: string, mods: SelectModifiers) => {
-      // Shift/⌘ + click adds the item to the selection, or takes it out.
-      if (mods.additive) {
-        const ids = selectedIds();
-        return selectMany(ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id], isTopic);
-      }
-      if (isTopic(id)) selectTopic(id);
-      else selectElement({ kind: "shape", id });
-    },
-    [isTopic],
-  );
+  const selectEdge = useCallback((id: string) => selectEdgeOnly(id), []);
+  const editEdge = useCallback((id: string) => editEdgeOnly(id), []);
+  const onNodeClick = useCallback((id: string, mods: SelectModifiers) => {
+    // Shift/⌘ + click adds the item to the selection, or takes it out.
+    if (mods.additive) {
+      const ids = selectedIds();
+      return selectMany(ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]);
+    }
+    selectNode(id);
+  }, []);
   const onPaneClick = useCallback((mods: SelectModifiers) => {
     if (!mods.additive) clearSelection();
   }, []);
@@ -888,24 +910,18 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
       marqueeBase.current ??= additive ? selectedIds() : [];
       const base = marqueeBase.current;
       if (done) marqueeBase.current = null;
-      const shapes = useMaps.getState().maps[mapId]?.shapes ?? {};
+      const nodes = useMaps.getState().maps[mapId]?.nodes ?? {};
       const hit = new Set(base);
       for (const [id, b] of Object.entries(boxesRef.current)) {
         // A zone only when fully inside: its body is where rectangles start.
-        const zone = shapes[id] && shapeDef(shapes[id].type).kind === "zone";
-        if (zone ? contains(r, b) : intersects(r, b)) hit.add(id);
+        if (isZone(nodes[id]) ? contains(r, b) : intersects(r, b)) hit.add(id);
       }
       const ids = [...hit];
-      if (!sameIds(ids, selectedIds())) selectMany(ids, isTopic);
+      if (!sameIds(ids, selectedIds())) selectMany(ids);
     },
-    [mapId, isTopic],
+    [mapId],
   );
-  const onNodeDoubleClick = useCallback((id: string) => {
-    if (useMaps.getState().maps[mapId]?.nodes[id]) {
-      useBoardUI.setState({ selection: null, editing: null, multi: [] });
-      useEditor.getState().startEdit(id);
-    } else editElement({ kind: "shape", id });
-  }, [mapId]);
+  const onNodeDoubleClick = useCallback((id: string) => editNode(id), []);
 
   const sharedProps = useMemo<Pick<ShapeViewProps, "placeholders" | "connectTitle" | "onConnectStart" | "onEditDone">>(
     () => ({
@@ -980,7 +996,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
       }
       if (mod && e.key.toLowerCase() === "a" && !e.shiftKey && !e.altKey) {
         e.preventDefault();
-        selectMany([...Object.keys(current.shapes ?? {}), ...Object.keys(layoutRef.current)], (id) => !!current.nodes[id]);
+        selectMany(Object.keys(layoutRef.current));
         return;
       }
       if (e.key === "?") {
@@ -1005,42 +1021,50 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
           const dy = e.key === "ArrowUp" ? -step : e.key === "ArrowDown" ? step : 0;
           const g = collectGroup(ui.multi);
           const move = (r: Record<string, Pt>) => Object.fromEntries(Object.entries(r).map(([id, p]) => [id, { x: p.x + dx, y: p.y + dy }]));
-          store.moveBoard(mapId, move(g.shapes), move(g.offsets));
+          store.moveBoard(mapId, move(g.positions), move(g.offsets));
         }
         return;
       }
 
-      // Mind map topic selected: tree editing keys.
-      const topic = ed.selectedId && current.nodes[ed.selectedId] ? ed.selectedId : null;
-      if (topic) {
-        const node = current.nodes[topic];
+      // A node selected. Tab adds a child topic to any node; topics also take Enter for a sibling and typing to edit.
+      const id = ed.selectedId && current.nodes[ed.selectedId] ? ed.selectedId : null;
+      if (id) {
+        const node = current.nodes[id];
+        const topic = isTopic(node);
         if (e.key === "Tab") {
           e.preventDefault();
-          const id = store.addChild(mapId, topic, newTopic);
-          if (id) ed.startEdit(id);
+          const child = store.addChild(mapId, id, newTopic);
+          if (child) editNode(child);
         } else if (e.key === "Enter") {
           if (e.isComposing) return;
           e.preventDefault();
-          const id = store.addSibling(mapId, topic, newTopic);
-          if (id) ed.startEdit(id);
+          const sibling = topic ? store.addSibling(mapId, id, newTopic) : null;
+          editNode(sibling ?? id);
         } else if (e.key === "Delete" || e.key === "Backspace") {
           e.preventDefault();
-          // A whole tree is only deleted from the button/inspector, never by a stray key press.
-          if (!node.parentId && node.children.length) return;
-          deleteTopic(topic, false);
+          deleteNode(id, true);
         } else if (e.key === "F2") {
           e.preventDefault();
-          ed.startEdit(topic);
+          editNode(id);
         } else if (e.key === " ") {
           e.preventDefault();
-          store.toggleCollapse(mapId, topic);
+          store.toggleCollapse(mapId, id);
         } else if (e.key.startsWith("Arrow")) {
           e.preventDefault();
-          const next = navigateTree(current, layoutRef.current, topic, e.key);
-          if (next) ed.select(next);
-        } else if (e.key.length === 1 && !mod && !e.altKey) {
+          if (topic || !isRootIn(current, id)) {
+            // Along the tree.
+            const next = navigateTree(current, layoutRef.current, id, e.key);
+            if (next) selectNode(next);
+          } else {
+            // A free element is nudged.
+            const step = e.shiftKey ? GRID * 2 : 1;
+            const dx = e.key === "ArrowLeft" ? -step : e.key === "ArrowRight" ? step : 0;
+            const dy = e.key === "ArrowUp" ? -step : e.key === "ArrowDown" ? step : 0;
+            store.moveBoard(mapId, { [id]: { x: (node.x ?? 0) + dx, y: (node.y ?? 0) + dy } }, {});
+          }
+        } else if (topic && e.key.length === 1 && !mod && !e.altKey) {
           e.preventDefault();
-          ed.startEdit(topic, e.key);
+          editNode(id, e.key);
         }
         return;
       }
@@ -1050,35 +1074,29 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         // Nothing selected: Tab/Enter/arrows start on the primary tree, if there is one.
         if ((e.key === "Tab" || e.key === "Enter" || e.key.startsWith("Arrow")) && current.nodes[current.rootId]) {
           e.preventDefault();
-          selectTopic(current.rootId);
+          selectNode(current.rootId);
         }
         return;
       }
+      // A connection selected.
       if (e.key === "Delete" || e.key === "Backspace") {
         e.preventDefault();
         deleteSelection();
       } else if (e.key === "Enter" || e.key === "F2") {
         e.preventDefault();
         ui.edit(sel);
-      } else if (e.key.startsWith("Arrow") && sel.kind === "shape") {
-        e.preventDefault();
-        const s = current.shapes?.[sel.id];
-        if (!s) return;
-        const step = e.shiftKey ? GRID * 2 : 1;
-        const dx = e.key === "ArrowLeft" ? -step : e.key === "ArrowRight" ? step : 0;
-        const dy = e.key === "ArrowUp" ? -step : e.key === "ArrowDown" ? step : 0;
-        store.moveShapes(mapId, { [sel.id]: { x: s.x + dx, y: s.y + dy } });
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [mapId, newTopic, deleteSelection, deleteTopic, duplicate, copyItems, paste, collectGroup, toWorld, stopPresenting, toggleFullscreen, stepHistory]);
+  }, [mapId, newTopic, deleteSelection, deleteNode, duplicate, copyItems, paste, collectGroup, toWorld, stopPresenting, toggleFullscreen, stepHistory]);
 
   if (!map) return null;
   const title = getTitle(map, tDefaults("untitled"));
   const locked = presenting || previewing;
 
-  const aiSubject: AISubject = topicId && map.nodes[topicId] ? "topic" : selection?.kind === "shape" && shapes[selection.id] ? "shape" : selection?.kind === "edge" ? "edge" : "board";
+  const selectedNode = selectedId ? map.nodes[selectedId] : undefined;
+  const aiSubject: AISubject = selectedNode ? (isTopic(selectedNode) ? "topic" : "shape") : selection?.kind === "edge" ? "edge" : "board";
   const aiContext: AIContext = () => {
     const { width, height } = vp.get();
     const a = vp.screenToWorld({ x: leftInset, y: 0 });
@@ -1088,12 +1106,12 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     return { boxes: boxesRef.current, selection: multi.length ? multi : sel ? [sel] : [], view: { x: a.x, y: a.y, w: b.x - a.x, h: b.y - a.y } };
   };
 
-  const selectedShape = selection?.kind === "shape" ? shapes[selection.id] : undefined;
   const selectedEdge = selection?.kind === "edge" ? map.edges?.[selection.id] : undefined;
-  const selectedTopic = topicId ? map.nodes[topicId] : undefined;
-  /** Selected box (topic or element) that shows the button opening its panel. */
-  const panelTarget = selectedTopic?.id ?? selectedShape?.id ?? null;
-  const labelOf = (id: string) => plainText(shapes[id]?.label ?? "") || plainText(map.nodes[id]?.text ?? "") || typeName(shapes[id]?.type ?? "");
+  const selectedTopic = selectedNode && isTopic(selectedNode) ? selectedNode : undefined;
+  const selectedShape = selectedNode && !isTopic(selectedNode) ? selectedNode : undefined;
+  /** Selected node whose box shows the button opening its panel. */
+  const panelTarget = selectedNode?.id ?? null;
+  const labelOf = (id: string) => plainText(map.nodes[id]?.text ?? "") || typeName(map.nodes[id]?.type ?? "");
 
   const doExportPng = async () => {
     setExportOpen(false);
@@ -1139,13 +1157,10 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
       menuTarget = { kind: "multi" };
     } else if (edgeId && map.edges?.[edgeId]) {
       menuTarget = { kind: "edge", id: edgeId };
-      selectElement({ kind: "edge", id: edgeId });
+      selectEdgeOnly(edgeId);
     } else if (nodeId && map.nodes[nodeId]) {
-      menuTarget = { kind: "topic", id: nodeId };
-      selectTopic(nodeId);
-    } else if (nodeId && shapes[nodeId]) {
-      menuTarget = { kind: "shape", id: nodeId };
-      selectElement({ kind: "shape", id: nodeId });
+      menuTarget = { kind: "node", id: nodeId };
+      selectNode(nodeId);
     } else clearSelection();
     useEditor.getState().stopEdit();
     useBoardUI.getState().edit(null);
@@ -1161,10 +1176,10 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     icon: <span className="text-violet-500 dark:text-violet-400">{pinned.has(id) ? "⊖" : "⊕"}</span>,
     onSelect: () => useAI.getState().toggleContext(mapId, id),
   });
-  /** Starts drawing a connection from `id` that follows the mouse until the next click. */
-  const connectFrom = (id: string, at: Pt) => {
+  /** Starts drawing a line from `id` (a connection, or attaching it) that follows the mouse until the next click. */
+  const linkFrom = (id: string, at: Pt, mode: LinkMode) => {
     const r = surfaceRef.current!.getBoundingClientRect();
-    onConnectStart(id, { clientX: at.x + r.left, clientY: at.y + r.top, preventDefault() {}, stopPropagation() {} });
+    startLink(id, { clientX: at.x + r.left, clientY: at.y + r.top, preventDefault() {}, stopPropagation() {} }, mode);
   };
   const swatch = (c: string, active: boolean) => (
     <span className={`h-4 w-4 rounded-full ${active ? "ring-2 ring-slate-400 dark:ring-slate-500 ring-offset-1" : ""}`} style={{ background: c }} />
@@ -1229,24 +1244,26 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         { type: "item", label: tEditor("delete"), danger: true, hint: "Del", onSelect: deleteSelection },
       ];
     }
-    if (target.kind === "topic") {
+    if (target.kind === "node") {
       const node = map.nodes[target.id];
       if (!node) return [];
-      const wholeTree = !node.parentId && node.children.length > 0;
+      const topic = isTopic(node);
+      const def = shapeDef(node.type);
+      const root = isRootIn(map, node.id);
+      const wholeTree = root && node.children.length > 0;
+      const addChild = () => {
+        const id = useMaps.getState().addChild(mapId, node.id, newTopic);
+        if (id) editNode(id);
+      };
       return [
-        { type: "header", label: plainText(node.text) || newTopic },
-        colorTiles(BRANCH_COLORS, node.color, (c) => useMaps.getState().setColor(mapId, node.id, c)),
-        {
-          type: "item",
-          label: tm("addChild"),
-          icon: "↳",
-          hint: "Tab",
-          onSelect: () => {
-            const id = useMaps.getState().addChild(mapId, node.id, newTopic);
-            if (id) useEditor.getState().startEdit(id);
-          },
-        },
-        ...(node.parentId
+        topic
+          ? { type: "header", label: plainText(node.text) || newTopic }
+          : { type: "header", label: plainText(node.text) || typeName(node.type), icon: <TechIcon name={def.icon} className="h-3.5 w-3.5" style={{ color: node.color ?? def.color }} /> },
+        topic
+          ? colorTiles(BRANCH_COLORS, node.color, (c) => useMaps.getState().setColor(mapId, node.id, c))
+          : colorTiles(DIAGRAM_COLORS, node.color, (color) => useMaps.getState().updateNode(mapId, node.id, { color })),
+        { type: "item", label: tm("addChild"), icon: "↳", hint: "Tab", onSelect: addChild },
+        ...(topic && !root
           ? [
               {
                 type: "item" as const,
@@ -1255,12 +1272,13 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
                 hint: "Enter",
                 onSelect: () => {
                   const id = useMaps.getState().addSibling(mapId, node.id, newTopic);
-                  if (id) useEditor.getState().startEdit(id);
+                  if (id) editNode(id);
                 },
               },
             ]
           : []),
-        { type: "item", label: tm("edit"), icon: "✎", hint: "F2", onSelect: () => useEditor.getState().startEdit(node.id) },
+        { type: "item", label: tm("addChildElement"), icon: "⊞", onSelect: () => setQuickAdd({ screen, world, source: null, parent: node.id }) },
+        { type: "item", label: tm("edit"), icon: "✎", hint: topic ? "F2" : "Enter", onSelect: () => editNode(node.id) },
         ...(node.children.length
           ? [
               {
@@ -1280,31 +1298,17 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
           if (c.collapse) entries.push({ type: "item", label: tm("collapseBranch"), icon: "▾", onSelect: () => collapseAll(true, node.id) });
           return entries;
         })(),
-        { type: "item", label: tm("connect"), icon: "→", onSelect: () => connectFrom(node.id, screen) },
+        { type: "sep" },
+        { type: "item", label: tm("connect"), icon: "→", onSelect: () => linkFrom(node.id, screen, "connect") },
+        { type: "item", label: tm("convertTo"), icon: "⇄", onSelect: () => setQuickAdd({ screen, world, source: null, retype: node.id }) },
+        ...(isZone(node) ? [] : [{ type: "item" as const, label: tm("attachTo"), icon: "⤷", onSelect: () => linkFrom(node.id, screen, "attach") }]),
+        ...(root ? [] : [{ type: "item" as const, label: tm("detach"), icon: "⤴", onSelect: () => detach(node.id) }]),
+        { type: "item", label: ti("duplicate"), icon: "⧉", hint: `${mod}D`, onSelect: () => duplicate([node.id]) },
+        { type: "item", label: tm("copy"), hint: `${mod}C`, onSelect: () => copyItems([node.id]) },
         { type: "sep" },
         pinItem(node.id),
         { type: "sep" },
-        { type: "item", label: wholeTree ? ti("deleteTree") : tEditor("delete"), danger: true, hint: wholeTree ? undefined : "Del", onSelect: () => deleteTopic(node.id, true) },
-      ];
-    }
-    if (target.kind === "shape") {
-      const s = shapes[target.id];
-      if (!s) return [];
-      const def = shapeDef(s.type);
-      return [
-        { type: "header", label: plainText(s.label) || typeName(s.type), icon: <TechIcon name={def.icon} className="h-3.5 w-3.5" style={{ color: s.color ?? def.color }} /> },
-        colorTiles(DIAGRAM_COLORS, s.color, (color) => useMaps.getState().updateShape(mapId, s.id, { color })),
-        { type: "item", label: tm("edit"), icon: "✎", hint: "Enter", onSelect: () => editElement({ kind: "shape", id: s.id }) },
-        { type: "item", label: tm("connect"), icon: "→", onSelect: () => connectFrom(s.id, screen) },
-        ...(def.kind === "component" || def.kind === "zone"
-          ? [{ type: "item" as const, label: tm("changeType"), icon: "⇄", onSelect: () => setQuickAdd({ screen, world, source: null, retype: s.id }) }]
-          : []),
-        { type: "item", label: ti("duplicate"), icon: "⧉", hint: `${mod}D`, onSelect: () => duplicate([s.id]) },
-        { type: "item", label: tm("copy"), hint: `${mod}C`, onSelect: () => copyItems([s.id]) },
-        { type: "sep" },
-        pinItem(s.id),
-        { type: "sep" },
-        { type: "item", label: tEditor("delete"), danger: true, hint: "Del", onSelect: deleteSelection },
+        { type: "item", label: wholeTree ? ti("deleteTree") : tEditor("delete"), danger: true, hint: "Del", onSelect: () => deleteNode(node.id, true) },
       ];
     }
     const edge = map.edges?.[target.id];
@@ -1327,7 +1331,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         })),
       },
       colorTiles(DIAGRAM_COLORS, edge.color === DEFAULT_EDGE_COLOR ? undefined : edge.color, (color) => changeEdge(edge.id, { color })),
-      { type: "item", label: tm("editLabel"), icon: "✎", hint: "Enter", onSelect: () => editElement({ kind: "edge", id: edge.id }) },
+      { type: "item", label: tm("editLabel"), icon: "✎", hint: "Enter", onSelect: () => editEdgeOnly(edge.id) },
       { type: "item", label: ti("reverse"), icon: "⇆", onSelect: () => changeEdge(edge.id, { source: edge.target, target: edge.source }) },
       { type: "item", label: ti("animated"), checked: !!edge.animated, onSelect: () => changeEdge(edge.id, { animated: !edge.animated }) },
       {
@@ -1344,29 +1348,54 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const ghost = (id: string) =>
     `${previewing && aiDiff.added.has(id) ? "ai-added" : previewing && aiDiff.changed.has(id) ? "ai-changed" : pinned.has(id) ? "ai-pinned" : ""}${searchOpen && searchActive === id ? " search-hit" : ""}${multiSet.has(id) ? " multi-selected" : ""}`;
 
-  const renderShape = (s: DiagramShape) => {
-    const zone = shapeDef(s.type).kind === "zone";
+  /** A diagram element (anything but a topic), at its box. */
+  const renderShape = (s: BoardNode) => {
+    const b = layout[s.id];
+    if (!b) return null;
+    const zone = isZone(s);
     return (
-      <NodeFrame key={s.id} id={s.id} x={s.x} y={s.y} observer={zone ? null : observer} className={`${zone ? "pointer-events-none" : ""} ${ghost(s.id)}`}>
-        <ShapeView
-          shape={s}
-          selected={selection?.kind === "shape" && selection.id === s.id}
-          targeted={connect?.target === s.id}
-          editing={editing?.kind === "shape" && editing.id === s.id}
-          typeName={typeName(s.type)}
-          onResizeStart={zone ? onResizeStart : undefined}
-          {...sharedProps}
-        />
+      <NodeFrame key={s.id} id={s.id} x={b.x} y={b.y} observer={zone ? null : observer} className={`${zone ? "pointer-events-none" : ""} ${ghost(s.id)}`}>
+        <div className="group relative">
+          <ShapeView
+            shape={s}
+            selected={selectedId === s.id}
+            targeted={connect?.target === s.id}
+            editing={editingNode?.id === s.id}
+            typeName={typeName(s.type)}
+            onResizeStart={zone ? onResizeStart : undefined}
+            {...sharedProps}
+          />
+          {s.children.length > 0 && collapseToggle(s, b)}
+        </div>
       </NodeFrame>
     );
   };
 
+  /** The button on an element with children that hides or shows them (topics draw their own). */
+  const collapseToggle = ({ id, children, collapsed }: BoardNode, { color, side }: LayoutBox) => (
+    <button
+      type="button"
+      title={collapsed ? tEditor("expand") : tEditor("collapse")}
+      onClick={(e) => {
+        e.stopPropagation();
+        useMaps.getState().toggleCollapse(mapId, id);
+      }}
+      onDoubleClick={(e) => e.stopPropagation()}
+      className={`nodrag pointer-events-auto absolute z-10 flex h-5 min-w-5 items-center justify-center rounded-full border-2 bg-white dark:bg-slate-900 px-1 text-[10px] font-bold leading-none transition-opacity ${
+        collapsed ? "opacity-100" : "edit-only opacity-0 hover:opacity-100 group-hover:opacity-100"
+      } ${side === "left" ? "-left-2.5 top-1/2 -translate-y-1/2" : side === "right" ? "-right-2.5 top-1/2 -translate-y-1/2" : "-bottom-2.5 left-1/2 -translate-x-1/2"}`}
+      style={{ borderColor: adaptInk(color), color: adaptInk(color) }}
+    >
+      {collapsed ? children.length : "−"}
+    </button>
+  );
+
   const btn = "inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2 2xl:px-3 py-1.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:hover:bg-transparent";
   const lbl = "hidden 2xl:inline";
   const toggle = (on: boolean) => `${btn} ${on ? "bg-slate-100 dark:bg-slate-800 font-medium text-slate-900 dark:text-slate-100" : ""}`;
-  const empty = Object.keys(shapes).length === 0 && Object.keys(map.nodes).length === 0;
+  const empty = Object.keys(map.nodes).length === 0;
   const anySelected = !!(selection || selectedTopic || multi.length);
-  const panelButtonBox = panelTarget && !locked && !previewing && !connect && !editing && !editingTopic ? boxes[panelTarget] : undefined;
+  const panelButtonBox = panelTarget && !locked && !previewing && !connect && !editing && !editingNode ? boxes[panelTarget] : undefined;
 
   return (
     <ViewportContext value={vp}>
@@ -1428,13 +1457,13 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
               onEditDone={onEdgeEditDone}
             />
             {ordered.others.map(renderShape)}
-            {Object.entries(layout).map(([id, b]) => {
-              const n = map.nodes[id];
+            {ordered.topics.map((n) => {
+              const b = layout[n.id];
               return (
-                <NodeFrame key={id} id={id} x={b.x} y={b.y} observer={observer} className={ghost(id)}>
-                  <div className={`group relative rounded-2xl ${connect?.target === id ? "ring-2 ring-sky-300 ring-offset-4" : ""}`}>
+                <NodeFrame key={n.id} id={n.id} x={b.x} y={b.y} observer={observer} className={ghost(n.id)}>
+                  <div className={`group relative rounded-2xl ${connect?.target === n.id ? "ring-2 ring-sky-300 ring-offset-4" : ""}`}>
                     <MindNodeView
-                      id={id}
+                      id={n.id}
                       mapId={mapId}
                       text={n.text}
                       icon={n.icon}
@@ -1444,7 +1473,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
                       childCount={n.children.length}
                       collapsed={!!n.collapsed}
                     />
-                    <Handles id={id} visible={topicId === id} onConnectStart={onConnectStart} title={t("connectTitle")} sides={["top", "bottom"]} />
+                    <Handles id={n.id} visible={selectedId === n.id} onConnectStart={onConnectStart} title={t("connectTitle")} sides={["top", "bottom"]} />
                   </div>
                 </NodeFrame>
               );
@@ -1476,17 +1505,13 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
               y={quickAdd.screen.y}
               onClose={() => setQuickAdd(null)}
               accept={(() => {
-                const kind = quickAdd.retype && shapes[quickAdd.retype] ? shapeDef(shapes[quickAdd.retype].type).kind : null;
-                return kind ? (type: ShapeType) => shapeDef(type).kind === kind : undefined;
+                // A zone is never a child.
+                const child = quickAdd.parent ?? (quickAdd.retype && map.nodes[quickAdd.retype]?.parentId);
+                return child ? (type: ShapeType) => shapeDef(type).kind !== "zone" : undefined;
               })()}
               onPick={(type) => {
-                const old = quickAdd.retype ? shapes[quickAdd.retype] : undefined;
-                if (old) {
-                  // A label still equal to the old type's name follows the new type.
-                  const patch: Partial<DiagramShape> = { type, color: undefined };
-                  if (!old.label || old.label === typeName(old.type)) patch.label = typeName(type);
-                  useMaps.getState().updateShape(mapId, old.id, patch);
-                } else addShapeAt(type, quickAdd.world, quickAdd.source);
+                if (quickAdd.retype) convertNode(quickAdd.retype, type);
+                else addShapeAt(type, quickAdd.world, quickAdd.source, quickAdd.parent);
                 setQuickAdd(null);
               }}
             />
@@ -1767,20 +1792,20 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
                   onColor={(color) => useMaps.getState().setColor(mapId, selectedTopic.id, color)}
                   onAddChild={() => {
                     const id = useMaps.getState().addChild(mapId, selectedTopic.id, newTopic);
-                    if (id) useEditor.getState().startEdit(id);
+                    if (id) editNode(id);
                   }}
                   onAddSibling={() => {
                     const id = useMaps.getState().addSibling(mapId, selectedTopic.id, newTopic);
-                    if (id) useEditor.getState().startEdit(id);
+                    if (id) editNode(id);
                   }}
                   onToggleCollapse={() => useMaps.getState().toggleCollapse(mapId, selectedTopic.id)}
-                  onDelete={() => deleteTopic(selectedTopic.id, true)}
+                  onDelete={() => deleteNode(selectedTopic.id, true)}
                 />
               ) : selectedShape ? (
                 <ShapeInspector
                   key={selectedShape.id}
                   shape={selectedShape}
-                  onChange={(patch) => useMaps.getState().updateShape(mapId, selectedShape.id, patch)}
+                  onChange={(patch) => useMaps.getState().updateNode(mapId, selectedShape.id, patch)}
                   onDuplicate={() => duplicate([selectedShape.id])}
                   onDelete={deleteSelection}
                 />

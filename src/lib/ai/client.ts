@@ -19,7 +19,6 @@ function diff(base: MindMap, next: MindMap): AIDiff {
   const out: AIDiff = { added: new Set(), changed: new Set(), removed: new Set() };
   const tables = [
     [base.nodes, next.nodes],
-    [base.shapes ?? {}, next.shapes ?? {}],
     [base.edges ?? {}, next.edges ?? {}],
   ] as [Record<string, unknown>, Record<string, unknown>][];
   for (const [a, b] of tables) {
@@ -32,7 +31,7 @@ function diff(base: MindMap, next: MindMap): AIDiff {
   return out;
 }
 
-/** A parent topic only gaining or losing children isn't shown as changed. */
+/** A parent only gaining or losing children isn't shown as changed. */
 function sameTopic(a: unknown, b: unknown) {
   const x = { ...(a as Record<string, unknown>), children: undefined, collapsed: undefined };
   const y = { ...(b as Record<string, unknown>), children: undefined, collapsed: undefined };
@@ -42,7 +41,7 @@ function sameTopic(a: unknown, b: unknown) {
 /** The pinned ids still on the board. */
 export function contextOf(map: MindMap | undefined, ids: string[] | undefined): string[] {
   if (!map || !ids) return [];
-  return ids.filter((id) => map.nodes[id] || map.shapes?.[id]);
+  return ids.filter((id) => map.nodes[id]);
 }
 
 export type AIStatus = "idle" | "running" | "review";

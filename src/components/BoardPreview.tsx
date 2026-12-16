@@ -3,37 +3,20 @@
 import { memo } from "react";
 import { adaptInk, ROOT_COLOR } from "@/lib/colors";
 import { computeLayout, type LayoutBox } from "@/lib/layout";
-import { shapeDef, ZONE_SIZE } from "@/lib/diagram/catalog";
+import { shapeDef } from "@/lib/diagram/catalog";
 import { edgePath, type Box } from "@/lib/diagram/geometry";
 import { TechIcon } from "@/components/diagram/icons";
-import type { DiagramShape, MindMap } from "@/lib/types";
+import { isTopic, type MindMap } from "@/lib/types";
 import { plainText } from "@/lib/richtext";
-
-/** Approximate rendered size of a diagram element (the editor measures them; a thumbnail doesn't need to). */
-function shapeSize(s: DiagramShape): { w: number; h: number } {
-  switch (shapeDef(s.type).kind) {
-    case "zone":
-      return { w: s.w ?? ZONE_SIZE.w, h: s.h ?? ZONE_SIZE.h };
-    case "note":
-      return { w: 208, h: 100 };
-    case "code":
-      return { w: 340, h: 140 };
-    case "text":
-      return { w: Math.min(420, Math.max(64, plainText(s.label).length * 12 + 16)), h: 40 };
-    default:
-      return { w: 128, h: 104 };
-  }
-}
 
 const PAD = 48;
 /** Past this many world units per screen pixel, labels would be unreadable dots: draw placeholders instead. */
 const TEXT_MAX_PX = 6;
 
-/** Boxes of every element, with diagram elements sized by estimate (the editor measures them instead). */
+/** Boxes of every element, sized by estimate (the editor measures them instead). */
 function estimateGeometry(map: MindMap) {
   const layout = computeLayout(map, {});
   const boxes: Record<string, Box> = {};
-  for (const s of Object.values(map.shapes ?? {})) boxes[s.id] = { x: s.x, y: s.y, ...shapeSize(s) };
   for (const [id, b] of Object.entries(layout)) boxes[id] = { x: b.x, y: b.y, w: b.w, h: b.h };
   return { layout, boxes };
 }
@@ -88,10 +71,10 @@ export const BoardScene = memo(function BoardScene({
   const showText = px <= TEXT_MAX_PX;
   /** Line width in world units, never thinner than ~0.8 screen px. */
   const sw = (base: number) => Math.max(base, px * 0.8);
-  const shapes = Object.values(map.shapes ?? {}).filter((s) => boxes[s.id]);
-  const zones = shapes.filter((s) => shapeDef(s.type).kind === "zone");
-  const others = shapes.filter((s) => shapeDef(s.type).kind !== "zone");
-  const nodes = Object.values(map.nodes).filter((n) => layout[n.id]);
+  const visible = Object.values(map.nodes).filter((n) => layout[n.id] && boxes[n.id]);
+  const zones = visible.filter((s) => shapeDef(s.type).kind === "zone");
+  const others = visible.filter((s) => !isTopic(s) && shapeDef(s.type).kind !== "zone");
+  const topics = visible.filter(isTopic);
 
   /** A label, or a rounded bar standing in for it when the board is too large to read. */
   const label = (text: string, x: number, y: number, maxW: number, size: number, cls: string, anchor: "middle" | "start" = "middle", fill?: string) =>
@@ -122,12 +105,12 @@ export const BoardScene = memo(function BoardScene({
         return (
           <g key={s.id}>
             <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={18} fill={color} fillOpacity={0.06} stroke={color} strokeOpacity={0.6} strokeWidth={sw(2)} strokeDasharray="10 8" />
-            {label(plainText(s.label), b.x + 20, b.y + 4, b.w - 40, 18, "fill-slate-600 dark:fill-slate-300", "start")}
+            {label(plainText(s.text), b.x + 20, b.y + 4, b.w - 40, 18, "fill-slate-600 dark:fill-slate-300", "start")}
           </g>
         );
       })}
 
-      {nodes.map((n) => {
+      {visible.map((n) => {
         if (!n.parentId || !layout[n.parentId]) return null;
         const p = layout[n.parentId];
         const c = layout[n.id];
@@ -137,7 +120,7 @@ export const BoardScene = memo(function BoardScene({
         const y1 = p.y + p.h / 2;
         const y2 = c.y + c.h / 2;
         const mx = (x1 + x2) / 2;
-        return <path key={n.id} d={`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`} fill="none" stroke={n.color ?? c.color} strokeWidth={sw(3)} strokeLinecap="round" />;
+        return <path key={n.id} d={`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`} fill="none" stroke={c.color} strokeWidth={sw(3)} strokeLinecap="round" />;
       })}
 
       {Object.values(map.edges ?? {}).map((e) => {
@@ -167,7 +150,7 @@ export const BoardScene = memo(function BoardScene({
               <g key={s.id}>
                 <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={6} fill={color} fillOpacity={0.22} />
                 <rect x={b.x} y={b.y} width={b.w} height={5} rx={2} fill={color} fillOpacity={0.8} />
-                {label(plainText(s.label).split("\n")[0], b.x + 14, b.y + 28, b.w - 28, 15, "fill-slate-700 dark:fill-slate-200", "start")}
+                {label(plainText(s.text).split("\n")[0], b.x + 14, b.y + 28, b.w - 28, 15, "fill-slate-700 dark:fill-slate-200", "start")}
               </g>
             );
           case "code":
@@ -184,23 +167,23 @@ export const BoardScene = memo(function BoardScene({
               </g>
             );
           case "text":
-            return <g key={s.id}>{label(plainText(s.label).split("\n")[0], b.x + 8, b.y + b.h / 2, b.w - 8, 22, "", "start", adaptInk(color))}</g>;
+            return <g key={s.id}>{label(plainText(s.text).split("\n")[0], b.x + 8, b.y + b.h / 2, b.w - 8, 22, "", "start", adaptInk(color))}</g>;
           default:
             return (
               <g key={s.id}>
                 <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={16} style={{ fill: "var(--surface)" }} stroke="#94a3b8" strokeOpacity={0.45} strokeWidth={sw(1.5)} />
                 <rect x={b.x + b.w / 2 - 22} y={b.y + 12} width={44} height={44} rx={12} fill={color} fillOpacity={0.14} />
                 <TechIcon name={def.icon} x={b.x + b.w / 2 - 13} y={b.y + 21} width={26} height={26} style={{ color }} />
-                {label(plainText(s.label), b.x + b.w / 2, b.y + 78, b.w - 16, 14, "fill-slate-700 dark:fill-slate-200")}
+                {label(plainText(s.text), b.x + b.w / 2, b.y + 78, b.w - 16, 14, "fill-slate-700 dark:fill-slate-200")}
               </g>
             );
         }
       })}
 
-      {nodes.map((n) => {
+      {topics.map((n) => {
         const b = layout[n.id];
-        const root = !n.parentId;
-        const color = n.color ?? b.color;
+        const root = b.depth === 0;
+        const color = b.color;
         return root ? (
           <g key={n.id}>
             <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={14} style={{ fill: adaptInk(color) }} />

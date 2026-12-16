@@ -1,5 +1,6 @@
-import { isShapeType } from "../diagram/catalog";
-import type { DiagramEdge, DiagramShape, EdgeArrow, EdgeRouting, EdgeStyle, MindMap, MindNode } from "../types";
+import { isShapeType, shapeDef, ZONE_SIZE } from "../diagram/catalog";
+import { addNodeIn, attachError, estimateSize, isZone, moveNodeIn, primaryRoot, removeIn, rootCorner, rootPosition } from "../nodes";
+import { TOPIC, type BoardNode, type DiagramEdge, type EdgeArrow, type EdgeRouting, type EdgeStyle, type MindMap } from "../types";
 
 /**
  * Board changes made by the AI, with real element ids. The server checks each one against its
@@ -7,36 +8,29 @@ import type { DiagramEdge, DiagramShape, EdgeArrow, EdgeRouting, EdgeStyle, Mind
  * which applies the same function to the preview copy of the board.
  */
 export type AIOp =
-  | {
-      op: "add_topic";
-      id: string;
-      /** null starts a new tree; `at` is then the root's center. */
-      parentId: string | null;
-      text: string;
-      at?: { x: number; y: number };
-      color?: string;
-      icon?: string;
-    }
-  | { op: "add_shape"; shape: DiagramShape }
+  /** A root (`parentId` null, placed by its x/y) or a child of any node (laid out in its tree). */
+  | { op: "add_node"; node: BoardNode }
   | { op: "connect"; edge: DiagramEdge }
   | { op: "update"; id: string; patch: AIPatch }
   | { op: "delete"; ids: string[] }
   | { op: "rename_board"; title: string };
 
 export interface AIPatch {
+  /** A node's text, or a connection's label. */
   text?: string;
-  label?: string;
   detail?: string;
+  /** Any node type, TOPIC included. */
   type?: string;
   /** null clears the manual color / icon. */
   color?: string | null;
   icon?: string | null;
+  /** Roots: new position (a topic's center, another node's top-left corner). Also where a detached node goes. */
   x?: number;
   y?: number;
   w?: number;
   h?: number;
-  /** Topics only: moves the topic (with its subtree) under another topic. */
-  parentId?: string;
+  /** Moves the node (with its subtree) under another node; null makes it a root at x/y. */
+  parentId?: string | null;
   routing?: EdgeRouting;
   style?: EdgeStyle;
   arrow?: EdgeArrow;
@@ -63,65 +57,52 @@ function checkColor(c: string | null | undefined) {
 function checkNumber(n: unknown, name: string) {
   if (n !== undefined && (typeof n !== "number" || !Number.isFinite(n))) throw new OpError(`${name} must be a number`);
 }
+/** A node type the board can hold: TOPIC or a catalog element (the palette's mind map entry is not one). */
+function checkType(type: string) {
+  if (type !== TOPIC && (!isShapeType(type) || shapeDef(type).kind === "topic")) throw new OpError(`unknown type "${type}"`);
+}
 
 /** Applies one change to a copy of the board. Throws OpError when it can't be applied. */
 export function applyOp(map: MindMap, op: AIOp): { map: MindMap; touched: Touched } {
   const nodes = { ...map.nodes };
-  const shapes = { ...map.shapes };
   const edges = { ...map.edges };
   const touched: Touched = { added: [], changed: [], removed: [] };
-  const exists = (id: string) => !!nodes[id] || !!shapes[id];
-  let { rootId, title } = map;
+  let { title } = map;
 
   switch (op.op) {
-    case "add_topic": {
-      if (exists(op.id) || edges[op.id]) throw new OpError(`id ${op.id} already exists`);
-      if (!op.text.trim()) throw new OpError("text is empty");
-      checkColor(op.color);
-      if (op.parentId === null) {
-        const at = op.at ?? { x: 0, y: 0 };
-        checkNumber(at.x, "x");
-        checkNumber(at.y, "y");
-        nodes[op.id] = { id: op.id, text: op.text, parentId: null, children: [], offset: { x: at.x, y: at.y }, color: op.color, icon: op.icon };
-        if (!nodes[rootId]) rootId = op.id;
+    case "add_node": {
+      const n: BoardNode = { ...op.node, children: [] };
+      if (nodes[n.id] || edges[n.id]) throw new OpError(`id ${n.id} already exists`);
+      checkType(n.type);
+      if (n.type === TOPIC && !n.text.trim()) throw new OpError("text is empty");
+      checkColor(n.color);
+      for (const k of ["x", "y", "w", "h"] as const) checkNumber(n[k], k);
+      if (isZone(n)) {
+        n.w ??= ZONE_SIZE.w;
+        n.h ??= ZONE_SIZE.h;
       } else {
-        const parent = nodes[op.parentId];
-        if (!parent) throw new OpError(`parent ${op.parentId} is not a mind map topic`);
-        let side: MindNode["side"];
-        if (!parent.parentId) {
-          let left = 0;
-          let right = 0;
-          for (const c of parent.children) {
-            if (nodes[c]?.side === "left") left++;
-            else right++;
-          }
-          side = right <= left ? "right" : "left";
-        }
-        nodes[op.id] = { id: op.id, text: op.text, parentId: parent.id, children: [], side, color: op.color, icon: op.icon };
-        nodes[parent.id] = { ...parent, collapsed: false, children: [...parent.children, op.id] };
+        delete n.w;
+        delete n.h;
       }
-      touched.added.push(op.id);
-      break;
-    }
-
-    case "add_shape": {
-      const s = op.shape;
-      if (exists(s.id) || edges[s.id]) throw new OpError(`id ${s.id} already exists`);
-      if (!isShapeType(s.type) || s.type === "mindmap") throw new OpError(`unknown shape type "${s.type}"`);
-      checkNumber(s.x, "x");
-      checkNumber(s.y, "y");
-      checkNumber(s.w, "w");
-      checkNumber(s.h, "h");
-      checkColor(s.color);
-      shapes[s.id] = s;
-      touched.added.push(s.id);
+      if (n.parentId) {
+        if (!nodes[n.parentId]) throw new OpError(`parent ${n.parentId} not found`);
+        const err = attachError({ ...nodes, [n.id]: n }, n.id, n.parentId);
+        if (err) throw new OpError(err);
+        delete n.x;
+        delete n.y;
+      } else {
+        n.x ??= 0;
+        n.y ??= 0;
+      }
+      addNodeIn(nodes, n);
+      touched.added.push(n.id);
       break;
     }
 
     case "connect": {
       const e = op.edge;
-      if (!exists(e.source)) throw new OpError(`source ${e.source} not found`);
-      if (!exists(e.target)) throw new OpError(`target ${e.target} not found`);
+      if (!nodes[e.source]) throw new OpError(`source ${e.source} not found`);
+      if (!nodes[e.target]) throw new OpError(`target ${e.target} not found`);
       if (e.source === e.target) throw new OpError("source and target are the same element");
       if (edges[e.id]) throw new OpError(`id ${e.id} already exists`);
       const dup = Object.values(edges).find((x) => x.source === e.source && x.target === e.target);
@@ -141,50 +122,64 @@ export function applyOp(map: MindMap, op: AIOp): { map: MindMap; touched: Touche
       for (const k of ["x", "y", "w", "h"] as const) checkNumber(p[k], k);
       const color = p.color === null ? undefined : p.color;
       if (nodes[op.id]) {
-        const n = { ...nodes[op.id] };
-        if (p.text !== undefined || p.label !== undefined) n.text = (p.text ?? p.label)!;
-        if (p.color !== undefined) n.color = color;
-        if (p.icon !== undefined) n.icon = p.icon ?? undefined;
-        if (!n.parentId && (p.x !== undefined || p.y !== undefined)) {
-          n.offset = { x: p.x ?? n.offset?.x ?? 0, y: p.y ?? n.offset?.y ?? 0 };
+        // Moving first: x/y then apply to the node where it ends up.
+        let detached = false;
+        if (p.parentId !== undefined && p.parentId !== nodes[op.id].parentId) {
+          if (p.parentId === null) {
+            if (p.x === undefined || p.y === undefined) throw new OpError("detaching (parent null) needs x and y");
+            moveNodeIn(nodes, op.id, null, { x: p.x, y: p.y });
+            detached = true;
+          } else {
+            const err = attachError(nodes, op.id, p.parentId);
+            if (err) throw new OpError(err);
+            moveNodeIn(nodes, op.id, p.parentId);
+          }
         }
-        if (p.parentId !== undefined && p.parentId !== n.parentId) {
-          const parent = nodes[p.parentId];
-          if (!parent) throw new OpError(`new parent ${p.parentId} is not a mind map topic`);
-          for (let cur: MindNode | undefined = parent; cur; cur = cur.parentId ? nodes[cur.parentId] : undefined) {
-            if (cur.id === n.id) throw new OpError("cannot move a topic under its own subtree");
+        const n = { ...nodes[op.id] };
+        if (p.type !== undefined && p.type !== n.type) {
+          checkType(p.type);
+          const next = { ...n, type: p.type };
+          if (n.parentId && isZone(next)) throw new OpError("a zone can't be a child");
+          if (!n.parentId) {
+            // Topics are placed by their center, other nodes by their corner: keep the box where it was.
+            const corner = rootCorner(n, estimateSize(n, 0));
+            Object.assign(n, rootPosition(p.type, corner, estimateSize(next, 0)));
           }
-          if (n.parentId && nodes[n.parentId]) {
-            const old = nodes[n.parentId];
-            nodes[old.id] = { ...old, children: old.children.filter((c) => c !== n.id) };
-          } else if (rootId === n.id) {
-            rootId = "";
+          n.type = p.type;
+          if (isZone(n)) {
+            n.w ??= ZONE_SIZE.w;
+            n.h ??= ZONE_SIZE.h;
+          } else {
+            delete n.w;
+            delete n.h;
           }
-          const fresh = nodes[parent.id];
-          nodes[parent.id] = { ...fresh, collapsed: false, children: [...fresh.children, n.id] };
-          n.parentId = parent.id;
-          n.offset = undefined;
-          n.side = fresh.parentId ? undefined : n.side;
-          if (!rootId) rootId = Object.values(nodes).find((x) => !x.parentId && x.id !== n.id)?.id ?? "";
+        }
+        if (p.text !== undefined) n.text = p.text;
+        if (p.detail !== undefined) {
+          if (p.detail) n.detail = p.detail;
+          else delete n.detail;
+        }
+        if (p.color !== undefined) {
+          if (color) n.color = color;
+          else delete n.color;
+        }
+        if (p.icon !== undefined) {
+          if (p.icon) n.icon = p.icon;
+          else delete n.icon;
+        }
+        if ((p.x !== undefined || p.y !== undefined) && !detached) {
+          if (n.parentId) throw new OpError("x/y only apply to roots: this element is laid out in its tree");
+          n.x = p.x ?? n.x ?? 0;
+          n.y = p.y ?? n.y ?? 0;
+        }
+        if (isZone(n)) {
+          if (p.w !== undefined) n.w = p.w;
+          if (p.h !== undefined) n.h = p.h;
         }
         nodes[n.id] = n;
-      } else if (shapes[op.id]) {
-        const s = { ...shapes[op.id] };
-        if (p.type !== undefined) {
-          if (!isShapeType(p.type) || p.type === "mindmap") throw new OpError(`unknown shape type "${p.type}"`);
-          s.type = p.type;
-        }
-        if (p.label !== undefined || p.text !== undefined) s.label = (p.label ?? p.text)!;
-        if (p.detail !== undefined) s.detail = p.detail || undefined;
-        if (p.color !== undefined) s.color = color;
-        if (p.x !== undefined) s.x = p.x;
-        if (p.y !== undefined) s.y = p.y;
-        if (p.w !== undefined) s.w = p.w;
-        if (p.h !== undefined) s.h = p.h;
-        shapes[s.id] = s;
       } else if (edges[op.id]) {
         const e = { ...edges[op.id] };
-        if (p.label !== undefined || p.text !== undefined) e.label = (p.label ?? p.text) || undefined;
+        if (p.text !== undefined) e.label = p.text || undefined;
         if (p.routing !== undefined) {
           if (!ROUTINGS.includes(p.routing)) throw new OpError("invalid routing");
           e.routing = p.routing;
@@ -208,38 +203,8 @@ export function applyOp(map: MindMap, op: AIOp): { map: MindMap; touched: Touche
     }
 
     case "delete": {
-      const gone = new Set<string>();
-      for (const id of op.ids) {
-        if (shapes[id]) {
-          delete shapes[id];
-          gone.add(id);
-        } else if (edges[id]) {
-          delete edges[id];
-          gone.add(id);
-        } else if (nodes[id]) {
-          const node = nodes[id];
-          const stack = [id];
-          while (stack.length) {
-            const cur = stack.pop()!;
-            stack.push(...(nodes[cur]?.children ?? []));
-            delete nodes[cur];
-            gone.add(cur);
-          }
-          if (node.parentId && nodes[node.parentId]) {
-            const parent = nodes[node.parentId];
-            nodes[parent.id] = { ...parent, children: parent.children.filter((c) => c !== id) };
-          }
-        } else if (!gone.has(id)) {
-          throw new OpError(`element ${id} not found`);
-        }
-      }
-      for (const [id, e] of Object.entries(edges)) {
-        if (gone.has(e.source) || gone.has(e.target)) {
-          delete edges[id];
-          gone.add(id);
-        }
-      }
-      if (gone.has(rootId)) rootId = Object.values(nodes).find((n) => !n.parentId)?.id ?? "";
+      for (const id of op.ids) if (!nodes[id] && !edges[id] && !map.nodes[id] && !map.edges?.[id]) throw new OpError(`element ${id} not found`);
+      const gone = removeIn(nodes, edges, op.ids.filter((id) => nodes[id]), op.ids.filter((id) => edges[id]));
       touched.removed.push(...gone);
       break;
     }
@@ -251,5 +216,5 @@ export function applyOp(map: MindMap, op: AIOp): { map: MindMap; touched: Touche
     }
   }
 
-  return { map: { ...map, title, rootId, nodes, shapes, edges }, touched };
+  return { map: { ...map, title, rootId: primaryRoot(nodes, map.rootId), nodes, edges }, touched };
 }

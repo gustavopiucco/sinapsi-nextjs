@@ -1,18 +1,19 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
-import type { MapHistory, MindMap, MindNode } from "./types";
+import { migrateHistory, migrateNode, migrateShape } from "./migrate";
+import type { BoardNode, MapHistory, MindMap } from "./types";
 
 /**
  * Local JSON database: a single file holding every table.
  *
  * {
  *   "maps":  { [mapId]:  MapRow },
- *   "nodes":   { [nodeId]: NodeRow },
+ *   "nodes":   { [nodeId]: NodeRow },     // every element of every board (ids are unique across boards)
  *   "history": { [mapId]:  MapHistory }   // undo/redo steps of each board
  * }
  */
 export type MapRow = Omit<MindMap, "nodes">;
-export type NodeRow = MindNode & { mapId: string };
+export type NodeRow = BoardNode & { mapId: string };
 
 export interface Database {
   maps: Record<string, MapRow>;
@@ -25,13 +26,55 @@ const DB_FILE = path.join(process.cwd(), "data", "db.json");
 const empty = (): Database => ({ maps: {}, nodes: {}, history: {} });
 
 async function load(): Promise<Database> {
+  let db: Database;
   try {
     const raw = JSON.parse(await readFile(DB_FILE, "utf8")) as Partial<Database>;
-    return { ...empty(), ...raw };
+    db = { ...empty(), ...raw };
   } catch (err) {
     if ((err as NodeJS.ErrnoException).code === "ENOENT") return empty();
     throw err;
   }
+  // Older files are read in the current format (see lib/migrate.ts): only in memory, so merely reading
+  // never rewrites the file; the first write (any transaction) saves it converted.
+  migrate(db);
+  return db;
+}
+
+/**
+ * Converts a database written before every element became a node: topics get their type, and the
+ * diagram elements kept in each board row (`shapes`) move to the nodes table. Returns whether
+ * anything changed.
+ */
+function migrate(db: Database): boolean {
+  let changed = false;
+  for (const [id, row] of Object.entries(db.nodes)) {
+    if (typeof row.type === "string") continue;
+    db.nodes[id] = { ...migrateNode(row), mapId: row.mapId };
+    changed = true;
+  }
+  for (const [mapId, row] of Object.entries(db.maps) as [string, MapRow & { shapes?: Record<string, unknown>; kind?: unknown }][]) {
+    if (!("shapes" in row) && !("kind" in row)) continue;
+    for (const [id, shape] of Object.entries(row.shapes ?? {})) {
+      // Element ids were only unique within their board: one taken by another board's node keeps its old place.
+      if (db.nodes[id] && db.nodes[id].mapId !== mapId) {
+        console.warn(`db: element ${id} of board ${mapId} clashes with another board's node; skipped`);
+        continue;
+      }
+      db.nodes[id] = { ...migrateShape(shape), mapId };
+    }
+    const next = { ...row };
+    delete next.shapes;
+    delete next.kind;
+    db.maps[mapId] = next;
+    changed = true;
+  }
+  for (const [mapId, history] of Object.entries(db.history)) {
+    const next = migrateHistory(history) as MapHistory;
+    if (JSON.stringify(next) === JSON.stringify(history)) continue;
+    db.history[mapId] = next;
+    changed = true;
+  }
+  return changed;
 }
 
 async function save(db: Database) {
@@ -69,7 +112,7 @@ export function transaction<T>(fn: (db: Database) => T): Promise<T> {
 function toMindMap(row: MapRow, nodes: NodeRow[]): MindMap {
   const map: MindMap = { ...row, nodes: {} };
   for (const row of nodes) {
-    const node: MindNode & { mapId?: string } = { ...row };
+    const node: BoardNode & { mapId?: string } = { ...row };
     delete node.mapId;
     map.nodes[node.id] = node;
   }

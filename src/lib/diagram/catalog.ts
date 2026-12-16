@@ -1,13 +1,15 @@
+import { TOPIC } from "../types";
+
 /**
  * Catalog of the elements that can be placed on a tech diagram.
  * Names are translated under `diagram.shapes.<id>` and categories under `diagram.categories.<id>`.
  */
 
 /**
- * How an element is drawn: a component card, a zone that frames others, a sticky note, a code block or free text.
- * "tree" is the palette entry that starts a new mind map tree (stored as topics, not as a shape).
+ * How an element is drawn: a mind map topic, a component card, a zone that frames others, a sticky note, a code
+ * block or free text. The palette's "mindmap" entry creates topics (nodes of type TOPIC).
  */
-export type ShapeKind = "component" | "zone" | "note" | "code" | "text" | "tree";
+export type ShapeKind = "topic" | "component" | "zone" | "note" | "code" | "text";
 
 export interface ShapeDef {
   icon: string;
@@ -280,7 +282,7 @@ export type CategoryId = keyof typeof CATEGORIES;
 export type ShapeType = { [C in CategoryId]: keyof (typeof CATEGORIES)[C] }[CategoryId];
 
 const KIND_BY_CATEGORY: Partial<Record<CategoryId, ShapeKind>> = { zones: "zone" };
-const KIND_BY_TYPE: Partial<Record<ShapeType, ShapeKind>> = { note: "note", code: "code", text: "text", mindmap: "tree" };
+const KIND_BY_TYPE: Partial<Record<ShapeType, ShapeKind>> = { note: "note", code: "code", text: "text", mindmap: "topic" };
 
 export const SHAPES = Object.fromEntries(
   (Object.entries(CATEGORIES) as [CategoryId, Record<string, { icon: string; color: string }>][]).flatMap(([cat, items]) =>
@@ -296,10 +298,17 @@ export const shapeIdsOf = (cat: CategoryId) => Object.keys(CATEGORIES[cat]) as S
 
 export const isShapeType = (t: string): t is ShapeType => t in SHAPES;
 
-/** Definition of a shape type; unknown types (e.g. from a newer file) fall back to a generic component. */
+/** Definition of a node type (TOPIC included); unknown types (e.g. from a newer file) fall back to a generic component. */
 export function shapeDef(type: string): ShapeDef {
+  if (type === TOPIC) return SHAPES.mindmap;
   return isShapeType(type) ? SHAPES[type] : { icon: "grid", color: "#64748b", kind: "component" };
 }
+
+/** The node type a palette entry creates: TOPIC for the mind map entry, the entry itself otherwise. */
+export const nodeTypeOf = (type: string) => (type === TOPIC || shapeDef(type).kind === "topic" ? TOPIC : type);
+
+/** The palette entry that stands for a node type (the mind map entry for topics). */
+export const paletteTypeOf = (type: string): string => (type === TOPIC ? "mindmap" : type);
 
 /** Default size of a newly created zone. */
 export const ZONE_SIZE = { w: 480, h: 320 };

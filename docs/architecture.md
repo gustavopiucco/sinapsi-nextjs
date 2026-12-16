@@ -1,8 +1,9 @@
 # Arquitetura do Sinapsi
 
-Sinapsi é um editor visual de **boards**: num canvas infinito convivem árvores de mapa mental e
-elementos de diagrama técnico (componentes, zonas, notas, blocos de código, texto), ligados por
-conexões livres. Uma IA (Claude) pode criar e alterar o board a partir de um pedido em linguagem
+Sinapsi é um editor visual de **boards**: num canvas infinito, tudo é um **nó** — tópicos de mapa
+mental e elementos de diagrama técnico (componentes, zonas, notas, blocos de código, texto) — e
+qualquer nó pode ser pai de qualquer outro, misturando mapa mental e diagrama à vontade, além de
+conexões livres entre eles. Uma IA (Claude) pode criar e alterar o board a partir de um pedido em linguagem
 natural.
 
 > **Mantenha este documento atualizado.** Toda mudança que altere algo descrito aqui (fluxo de
@@ -77,12 +78,14 @@ src/
     ai/                         CommandBar (caixa da IA, ações rápidas do painel, barra de revisão), Markdown
     LocaleSwitcher, ThemeToggle, Flag, Loading
   lib/
-    types.ts                    modelo de dados (MindMap, MindNode, DiagramShape, DiagramEdge, histórico)
-    validate.ts                 validação estrutural (isMindMap, isMapHistory)
-    store.ts                    store dos boards + sincronização com a API; store do editor de tópicos
+    types.ts                    modelo de dados (MindMap, BoardNode, DiagramEdge, histórico)
+    nodes.ts                    funções puras sobre nós (tamanho estimado, anexar, mover, remover), usadas pelo store e pela IA
+    migrate.ts                  conversão de boards e históricos do formato antigo (tópicos + shapes separados)
+    validate.ts                 validação estrutural (parseBoard, parseHistory, isMindMap, isMapHistory)
+    store.ts                    store dos boards + sincronização com a API; store da seleção de nós
     history.ts                  desfazer/refazer, gravado no banco
     db.ts                       banco JSON (somente servidor)
-    layout.ts                   layout automático das árvores
+    layout.ts                   posição de cada nó: raízes livres, descendentes em árvore
     colors.ts, theme.ts         paleta dos ramos; tema claro/escuro
     export.ts                   exportar PNG/JSON, imprimir
     search.ts                   busca fuzzy client-side (usada pela busca do editor)
@@ -94,37 +97,63 @@ src/
 
 ## Modelo de dados (`lib/types.ts`)
 
-Um board é um `MindMap` (o nome é histórico: hoje todo board pode ter árvores e diagrama juntos).
+Um board é um `MindMap` (o nome é histórico). **Todo elemento do board é um nó (`BoardNode`)**:
+tópicos de mapa mental e elementos de diagrama têm o mesmo formato e vivem na mesma tabela.
 
 ```ts
 MindMap {
-  id, title?, kind?          // kind é legado ("mind" | "diagram")
-  rootId                     // árvore principal (fallback do título); "" se não houver árvore
-  nodes:  { [id]: MindNode }       // tópicos de todas as árvores
-  shapes?: { [id]: DiagramShape }  // elementos de diagrama
-  edges?:  { [id]: DiagramEdge }   // conexões entre quaisquer elementos
-  createdAt, updatedAt
+  id, title?
+  rootId                     // tópico raiz principal (fallback do título); "" se não houver
+  nodes:  { [id]: BoardNode }      // todos os elementos do board
+  edges?: { [id]: DiagramEdge }    // conexões entre quaisquer nós
+  createdAt, updatedAt, position?
+}
+
+BoardNode {
+  id, type                   // "topic" (TOPIC) ou um id do catálogo
+  text                       // texto rico; num bloco de código, o nome do arquivo
+  detail?                    // linha secundária de componente/zona, ou o código do bloco de código
+  parentId, children         // árvore: qualquer nó pode ser pai de qualquer nó (menos zonas como filhas)
+  side?                      // lado (esquerda/direita) dos filhos diretos de uma raiz
+  x?, y?                     // só raízes: posição no board (centro de um tópico; canto superior esquerdo dos demais)
+  offset?                    // só filhos: ajuste manual sobre o layout, aplicado à subárvore
+  w?, h?                     // só zonas
+  color?, icon?, collapsed?
 }
 ```
 
-- **Tópicos (`MindNode`)** formam árvores por `parentId`/`children`. Um tópico sem pai é a raiz de
-  uma árvore; um board pode ter várias. A posição **não** é guardada: vem do layout automático
-  (`lib/layout.ts`) mais um `offset` opcional. Na raiz, o `offset` é a posição da árvore no board;
-  num tópico filho, é um ajuste manual aplicado a toda a subárvore. `side` (esquerda/direita) só
-  vale para filhos diretos da raiz. `collapsed` é preferência de visualização (não entra no
-  histórico).
-- **Elementos (`DiagramShape`)** têm posição explícita (`x`, `y` = canto superior esquerdo) e um
-  `type` do catálogo (`lib/diagram/catalog.ts`). O catálogo define o tipo de desenho de cada um:
-  `component`, `zone` (moldura com `w`/`h`), `note`, `code`, `text`; `tree` é só a entrada da
-  paleta que cria uma árvore nova. Tipos desconhecidos viram um componente genérico.
-  O `label` dos elementos (menos o bloco de código, cujo `label` é o nome do arquivo) é **texto
-  rico** num subconjunto de Markdown (veja "Texto rico"), assim como o `text` dos tópicos e o
-  `label` das conexões.
-- **Conexões (`DiagramEdge`)** ligam dois ids quaisquer (elemento ou tópico), com rótulo,
-  roteamento (`curved`/`straight`/`orthogonal`), estilo, setas, animação e cor. O caminho é
-  calculado em `lib/diagram/geometry.ts` a partir das caixas renderizadas.
+- **Raízes e árvores.** Um nó sem pai é uma raiz, posicionada livremente (`x`/`y`). Seus descendentes,
+  de qualquer tipo, são posicionados pelo layout automático (`lib/layout.ts`) como uma árvore de
+  mapa mental, ramos à esquerda e à direita, cada um com o tamanho medido da sua caixa. Assim um
+  mapa mental pode sair de um componente, e um tópico pode ter notas, blocos de código ou
+  componentes como filhos. Zonas nunca são filhas (`attachError` em `lib/nodes.ts` também impede
+  ciclos). `collapsed` esconde os filhos e é preferência de visualização (não entra no histórico).
+- **Tipos.** `type` é `"topic"` ou um id do catálogo (`lib/diagram/catalog.ts`), que define como o nó
+  é desenhado (`shapeDef(type).kind`): `topic`, `component`, `zone` (moldura com `w`/`h`), `note`,
+  `code`, `text`. A entrada `mindmap` da paleta cria tópicos (`nodeTypeOf`). Tipos desconhecidos
+  viram um componente genérico. Trocar o `type` converte o nó mantendo id, texto, filhos e conexões.
+- **Cor.** A cor de um tópico é herdada pelo seu ramo; a de um elemento é só a sua aparência. Os
+  filhos diretos de uma raiz recebem as cores de ramo (`BRANCH_COLORS`).
+- O `text` de todos os nós (menos o nome do arquivo de um bloco de código) é **texto rico** num
+  subconjunto de Markdown (veja "Texto rico"), assim como o `label` das conexões.
+- **Conexões (`DiagramEdge`)** ligam dois nós quaisquer, com rótulo, roteamento
+  (`curved`/`straight`/`orthogonal`), estilo, setas, animação e cor. O caminho é calculado em
+  `lib/diagram/geometry.ts` a partir das caixas renderizadas. A ligação pai–filho já é desenhada
+  pela árvore (`MindEdges`); conexões são para as outras relações.
 
 Toda validação de dados vindos de fora (API, importação, IA) passa por `lib/validate.ts`.
+
+### Formato antigo (`lib/migrate.ts`)
+
+Antes, os tópicos (`MindNode`, sem `type`, com a posição da raiz no `offset`, que era o seu centro)
+ficavam em `nodes` e os elementos de diagrama (`DiagramShape`, com `label` e `x`/`y`) em
+`map.shapes`; havia também `kind` ("mind" | "diagram"). `migrateMap`, `migrateHistory` e
+`migrateNode`/`migrateShape` convertem isso **por entidade**, de forma pura e idempotente: o
+`offset` de uma raiz vira `x`/`y` (o centro continua sendo o centro, sem precisar de medidas), o
+`label` vira `text`, e as shapes entram em `nodes`. O mesmo valor antigo sempre vira o mesmo valor
+novo, então um board e os passos de histórico que o tocam continuam batendo. A conversão roda em
+toda entrada de dados: ao carregar o banco, nas rotas `PUT` (`parseBoard`/`parseHistory`), ao ler o
+histórico no navegador e ao importar arquivos.
 
 ## Persistência
 
@@ -134,15 +163,18 @@ Um único arquivo, `data/db.json`, com três "tabelas":
 
 ```
 { "maps":    { [mapId]:  MapRow },      // o board sem os nodes
-  "nodes":   { [nodeId]: NodeRow },     // tópicos de todos os boards, com mapId
+  "nodes":   { [nodeId]: NodeRow },     // nós de todos os boards, com mapId
   "history": { [mapId]:  MapHistory } } // pilhas de desfazer/refazer
 ```
 
-- Os tópicos ficam numa tabela global, então **ids de tópico precisam ser únicos entre boards**
-  (por isso a importação gera ids novos).
+- Os nós ficam numa tabela global, então **ids de nó precisam ser únicos entre boards** (por isso a
+  importação gera ids novos para todos os nós, inclusive os que só existem no histórico).
+- `load` converte um arquivo no formato antigo (veja "Formato antigo") só em memória: as `shapes` de
+  cada board vão para a tabela `nodes`, e o histórico é convertido. Ler nunca regrava o arquivo; a
+  primeira escrita (`transaction`) o grava já convertido.
 - Todo acesso passa por uma fila (`run`), então leituras e escritas concorrentes nunca se
   intercalam. `transaction` lê, aplica e grava; a gravação é atômica (arquivo temporário + `rename`).
-- `saveMap` substitui o board inteiro (linha + todos os tópicos). `deleteMap` remove também o
+- `saveMap` substitui o board inteiro (linha + todos os nós). `deleteMap` remove também o
   histórico. `saveHistory` ignora boards que não existem.
 - O `data/db.json` é versionado no git (veja as regras de commit no `CLAUDE.md`).
 - O caminho é relativo a `process.cwd()`; no container isso é `/app`, então o banco fica em
@@ -165,10 +197,10 @@ Um único arquivo, `data/db.json`, com três "tabelas":
 
 | Rota | Método | O que faz |
 | --- | --- | --- |
-| `/api/maps` | GET | Lista todos os boards (com tópicos) |
-| `/api/maps/[id]` | PUT | Cria ou substitui um board (valida com `isMindMap`, o id precisa bater) |
+| `/api/maps` | GET | Lista todos os boards (com seus nós) |
+| `/api/maps/[id]` | PUT | Cria ou substitui um board (`parseBoard`: aceita e converte o formato antigo; o id precisa bater) |
 | `/api/maps/[id]` | DELETE | Exclui o board e seu histórico |
-| `/api/maps/[id]/history` | GET / PUT | Lê / grava o histórico do board (valida com `isMapHistory`) |
+| `/api/maps/[id]/history` | GET / PUT | Lê / grava o histórico do board (`parseHistory` no PUT) |
 | `/api/ai` | POST | Executa a IA e responde em stream NDJSON |
 
 As rotas GET chamam `connection()` para sempre ler o arquivo na hora (nunca pré-renderizar).
@@ -182,14 +214,17 @@ sem mudanças. As requisições são encadeadas para chegar na ordem; falhas sã
 esconder ou fechar a aba, a fila é enviada na hora (`keepalive`). `saveNow()` força o envio e
 resolve quando o servidor recebeu.
 
-As ações da store (`addChild`, `addShape`, `addElements`, `moveBoard`, `deleteElements`, `replaceMap`,
-`importMap`…) são funções puras sobre cópias: cada mudança gera um novo objeto de board, o que
-alimenta tanto a sincronização quanto o histórico.
+As ações da store (`addNode`, `addChild`, `addSibling`, `updateNode`, `setParent`, `addElements`,
+`moveBoard`, `deleteElements`, `replaceMap`, `importMap`…) são funções puras sobre cópias (com os
+helpers de `lib/nodes.ts`): cada mudança gera um novo objeto de board, o que alimenta tanto a
+sincronização quanto o histórico. Toda mudança recalcula o `rootId` (`primaryRoot`): ele só aponta
+para um tópico raiz, nunca para um elemento solto. `updateNode` remove as chaves passadas como
+`undefined`, para o board ficar igual ao JSON gravado.
 
 ## Desfazer / refazer (`lib/history.ts`)
 
 - **Gravação automática:** uma assinatura em `useMaps` compara o board anterior com o novo por
-  entidade (tópicos, elementos, conexões e `title`/`rootId`) e registra só o que mudou, com o
+  entidade (nós, conexões e `title`/`rootId`) e registra só o que mudou, com o
   valor antes e depois (`HistoryEntry`).
 - **Agrupamento:** tudo entre `beginStep` e `endStep` (um arraste, um redimensionamento) vira um
   passo; mudanças nas mesmas entidades com menos de 800 ms de intervalo (digitação, setas) também
@@ -234,40 +269,49 @@ Canvas genérico, sem conhecimento de boards:
 
 O componente central. Em resumo:
 
-1. **Geometria:** `computeLayout(map, sizes)` posiciona os tópicos de todas as árvores; os
-   elementos usam sua posição e o tamanho medido (ou estimado). Tudo vira um único mapa de caixas
-   `boxes` (id → x, y, w, h), usado por conexões, seleção, minimapa, exportação e IA.
+1. **Geometria:** `computeLayout(map, sizes)` dá a caixa de cada nó visível: as raízes pela sua
+   posição, os descendentes pela árvore, todos com o tamanho medido (ou estimado, `estimateSize`;
+   zonas usam `w`/`h`). Tudo vira um único mapa de caixas `boxes` (id → x, y, w, h), usado por
+   conexões, seleção, minimapa, exportação e IA.
 2. **Renderização:** zonas atrás (maiores primeiro), depois conexões, ligações das árvores,
-   elementos e tópicos (`ShapeView`, `MindNodeView`, `DiagramEdges`, `MindEdges`).
-3. **Interação:** seleção (tópicos usam `useEditor` em `store.ts`; elementos e conexões usam
-   `useBoardUI`, local ao editor; os dois nunca ficam selecionados ao mesmo tempo), seleção múltipla
-   (veja abaixo), arrastar com
-   snap de 12 px, redimensionar zonas, criar conexões puxando as alças, `QuickAdd`, menu de
-   contexto, paleta, inspector, copiar/colar, duplicar, atalhos de teclado.
+   elementos e tópicos (`ShapeView`, `MindNodeView`, `DiagramEdges`, `MindEdges`). Um elemento com
+   filhos ganha o botão de recolher/expandir (tópicos têm o seu).
+3. **Interação:** seleção (um nó de qualquer tipo fica em `useEditor`, em `store.ts`; conexões e a
+   seleção múltipla ficam em `useBoardUI`, local ao editor; nunca juntos), seleção múltipla (veja
+   abaixo), arrastar com snap de 12 px (uma raiz move a árvore e, se for zona, as raízes dentro dela;
+   um filho muda o seu `offset`), redimensionar zonas, criar conexões puxando as alças, `QuickAdd`,
+   menu de contexto, paleta, inspector, copiar/colar, duplicar, atalhos de teclado.
+   **Misturar mapa e diagrama:** Tab cria um tópico filho em qualquer nó; o menu do nó tem
+   "Adicionar elemento filho…" (o `QuickAdd` cria o elemento escolhido como filho), "Transformar
+   em…" (troca o tipo, inclusive tópico ↔ elemento; uma raiz mantém a caixa no lugar), "Pendurar
+   em…" (desenha uma linha até o novo pai, como uma conexão, e chama `setParent`) e "Soltar do ramo"
+   (vira raiz onde está). Enter num tópico cria um irmão; em outro elemento, edita. As setas navegam
+   pela árvore, mas movem um elemento solto (raiz que não é tópico). Excluir um nó leva a
+   subárvore (uma raiz com filhos pede confirmação).
    Um clique só seleciona. O painel do elemento (inspector, editor rico e ações rápidas da IA) abre
    pelo botãozinho que aparece no canto da caixa selecionada (tópico ou elemento); fica em
    `panelFor` e fecha quando a seleção muda (inclusive pelo clique direito, que só abre o menu).
    Conexões abrem o painel direto ao serem clicadas. O duplo clique é a edição rápida em texto
    simples: Enter salva e Shift+Enter quebra a linha (no bloco de código, Enter quebra e ⌘/Ctrl+Enter
    salva).
-   **Seleção múltipla:** `useBoardUI.multi` guarda os ids (tópicos e elementos, nunca conexões)
+   **Seleção múltipla:** `useBoardUI.multi` guarda os ids (nós, nunca conexões)
    quando há dois ou mais; com um só, vale a seleção simples (`selectMany` decide). Entra pelo
    retângulo (pega o que ele toca; zonas só se ficarem inteiras dentro, pois o retângulo costuma
    começar dentro delas), por Shift/⌘+clique (alterna o item; Shift no retângulo soma) e por ⌘/Ctrl+A.
-   O grupo ganha contorno `.multi-selected` e pode ser arrastado junto (elementos pela posição,
-   tópicos pelo `offset`; zonas levam o que contêm; um tópico cujo ancestral também está no grupo é
+   O grupo ganha contorno `.multi-selected` e pode ser arrastado junto (raízes pela posição, filhos
+   pelo `offset`; zonas levam as raízes que contêm; um nó cujo ancestral também está no grupo é
    ignorado, pois já vai com a subárvore), movido pelas setas, excluído (um passo do histórico;
    confirma se apagar uma árvore inteira), copiado/colado e duplicado, e tem menu de contexto próprio
    (inclusive fixar no contexto da IA, que também recebe o grupo como seleção). Copiar/duplicar gera
-   um `Snapshot` com os elementos, as subárvores dos tópicos e as conexões internas; ao colar
-   (`addElements`, ids novos), cada tópico copiado vira a raiz de uma árvore nova.
+   um `Snapshot` com os nós, suas subárvores e as conexões internas; ao colar (`addElements`, ids
+   novos), cada nó copiado vira uma raiz, no lugar onde estava a sua caixa.
 4. **Modos:** apresentação (somente leitura, controles somem), tela cheia, minimapa. Os toggles
    Componentes (paleta), Grade (snap) e Minimapa sempre começam desligados ao abrir o editor.
 5. **Barra de ferramentas:** busca, desfazer/refazer, renomear, reorganizar, expandir/recolher tudo,
    centralizar, atalhos, imprimir, exportar, IA.
 6. **Expandir/recolher tudo:** `setCollapsedAll` (`store.ts`) muda o `collapsed` de todos os
-   tópicos com filhos, no board inteiro (barra e menu do canvas) ou na subárvore de um tópico (menu
-   do tópico: "Expandir/Recolher ramo inteiro"). Recolher mantém aberto o topo (cada raiz, ou o
+   nós com filhos, no board inteiro (barra e menu do canvas) ou na subárvore de um nó (menu
+   do nó: "Expandir/Recolher ramo inteiro"). Recolher mantém aberto o topo (cada raiz, ou o
    tópico), para que seus filhos diretos continuem visíveis; expandir remove a flag. Depois, a view
    se ajusta ao board (ou à subárvore) assim que o novo layout é medido, e um tópico selecionado que
    ficou oculto passa a seleção ao ramo recolhido que o contém.
@@ -321,11 +365,14 @@ gera os nós com ids novos, alternando os filhos da raiz entre direita e esquerd
 2. `useAI.run` (`lib/ai/client.ts`) envia `POST /api/ai` com o board, as caixas renderizadas, a
    seleção, o contexto fixado (veja "Contexto da IA"), a área visível, o pedido, as imagens e o
    idioma (`AIRequest` em `lib/ai/protocol.ts`).
-3. No servidor, `runBoardAgent` (`lib/ai/agent.ts`) descreve o board em texto (com ids curtos:
-   `t…` tópicos, `s…` elementos, `e…` conexões) e roda um loop de até 8 turnos com o Claude, que
-   altera o board por **ferramentas** (`add_topic`, `add_shape`, `connect`, `update`, `delete`,
-   `rename_board`).
-4. Cada chamada de ferramenta é convertida numa operação (`AIOp`, `lib/ai/ops.ts`) e aplicada pela
+3. No servidor, `runBoardAgent` (`lib/ai/agent.ts`) descreve o board em texto: os nós como
+   árvores (cada raiz com seus filhos indentados), com ids curtos (`t…` tópicos, `s…` outros
+   elementos, `e…` conexões). Depois roda um loop de até 8 turnos com o Claude, que altera o board
+   por **ferramentas** (`add_topic`, `add_shape`, `connect`, `update`, `delete`, `rename_board`).
+   `add_topic` e `add_shape` aceitam como pai qualquer elemento; `update` troca o tipo (inclusive
+   tópico ↔ elemento), move para outro pai ou solta (`parent: null` com `x`/`y`).
+4. Cada chamada de ferramenta é convertida numa operação (`AIOp`, `lib/ai/ops.ts`: `add_node`,
+   `connect`, `update`, `delete`, `rename_board`) e aplicada pela
    mesma função `applyOp` numa cópia do board no servidor. Se falhar, o erro volta ao Claude para
    ele corrigir; se passar, a operação é emitida no stream.
 5. O navegador aplica cada operação recebida com o mesmo `applyOp` sobre uma cópia (`preview`). O
@@ -335,7 +382,7 @@ gera os nós com ids novos, alternando os filhos da raiz entre direita e esquerd
 
 ### Contexto da IA
 
-O usuário pode fixar tópicos e elementos como **contexto da IA** (menu de contexto → "Adicionar ao
+O usuário pode fixar nós como **contexto da IA** (menu de contexto → "Adicionar ao
 contexto da IA"), para usar uma parte do board como ponto de partida ou referência e gastar menos
 tokens.
 
@@ -347,7 +394,7 @@ tokens.
   da IA".
 - **Pedido:** `useAI.run` envia os ids em `AIRequest.context`. Com contexto, `describeBoard`
   (`lib/ai/agent.ts`) descreve só o recorte:
-  - os elementos fixados, com a subárvore de um tópico e o que está dentro de uma zona;
+  - os nós fixados, com a sua subárvore e, numa zona, as árvores que estão dentro dela;
   - os selecionados, sem subárvore;
   - o caminho até a raiz e a área da árvore, para os ramos;
   - as conexões que tocam o recorte, com a outra ponta resumida.
@@ -367,9 +414,9 @@ API vem de `ANTHROPIC_API_KEY` (veja `.env.example`).
   impressão num iframe oculto.
 - **JSON:** o board como está (`*.sinapsi.json`). Se o board tem histórico, o usuário pode marcar
   "Incluir histórico de edição": o arquivo leva um campo `history` (`MapHistory`) ao lado do board.
-- **Importar (`MapList`):** valida com `isMindMap`; `importMap` cria o board com id novo e ids de
-  tópico novos (inclusive os que só existem no histórico), remapeando conexões, `rootId` e o
-  histórico. Se houver histórico válido, o board é salvo primeiro (`saveNow`) e depois o histórico
+- **Importar (`MapList`):** `parseBoard`/`parseHistory` validam e convertem arquivos de versões
+  antigas; `importMap` cria o board com id novo e ids de nó novos (inclusive os que só existem no
+  histórico), remapeando conexões, `rootId` e o histórico. Se houver histórico válido, o board é salvo primeiro (`saveNow`) e depois o histórico
   é gravado (`importHistory`), porque o servidor não guarda histórico de board inexistente. Um
   histórico inválido é ignorado.
 
