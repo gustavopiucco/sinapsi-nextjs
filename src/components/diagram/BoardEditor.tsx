@@ -6,10 +6,10 @@ import { create, useStore } from "zustand";
 import { collapseTargets, getTitle, useEditor, useMaps } from "@/lib/store";
 import { exportJson, exportPng, printDiagram } from "@/lib/export";
 import { computeLayout, navigateTree, treeRoots, type LayoutBox } from "@/lib/layout";
-import { colorOf, DIAGRAM_COLORS, iconOf, isNodeType, shapeDef, ZONE_SIZE, type NodeType } from "@/lib/diagram/catalog";
+import { DIAGRAM_COLORS, isShapeType, nodeTypeOf, shapeDef, ZONE_SIZE, type ShapeType } from "@/lib/diagram/catalog";
 import { adaptInk, BRANCH_COLORS } from "@/lib/colors";
 import { contains, intersects, type Box, type Pt } from "@/lib/diagram/geometry";
-import { attachError, estimateSize, hasSize, isZone, kindOf, rootPosition, topNodes } from "@/lib/nodes";
+import { attachError, estimateSize, isZone, kindOf, rootPosition, topNodes } from "@/lib/nodes";
 import { isTopic, TOPIC, type BoardNode, type DiagramEdge, type MindMap } from "@/lib/types";
 import type { NodeInit } from "@/lib/store";
 import { Link } from "@/i18n/navigation";
@@ -122,7 +122,7 @@ type MenuTarget = { kind: "canvas" } | { kind: "multi" } | { kind: "node" | "edg
 type LinkMode = "connect" | "attach";
 
 /** Quick-create buttons at the top of the canvas menu. */
-const QUICK_CREATE: NodeType[] = [TOPIC, "component", "note", "text", "zone", "code"];
+const QUICK_CREATE: ShapeType[] = ["mindmap", "note", "text", "zone", "code"];
 
 const ROUTING_ICONS = { curved: "M2 13C10 13 14 3 22 3", straight: "M2 13 22 3", orthogonal: "M2 13h10V3h10" } as const;
 
@@ -234,7 +234,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const nodes = useMemo(() => map?.nodes ?? {}, [map?.nodes]);
   const edges = useMemo(() => Object.values(map?.edges ?? {}), [map?.edges]);
   const typeName = useCallback(
-    (type: string) => (type === TOPIC ? tSearch("topic") : isNodeType(type) ? t(`shapes.${type}`) : type),
+    (type: string) => (type === TOPIC ? tSearch("topic") : isShapeType(type) ? t(`shapes.${type}`) : type),
     [t, tSearch],
   );
 
@@ -270,9 +270,10 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     () =>
       Object.values(nodes).map((n) => {
         if (isTopic(n)) return { id: n.id, title: plainText(n.text), typeName: typeName(TOPIC), icon: n.icon ?? "lightbulb", color: n.color };
+        const def = shapeDef(n.type);
         // A description is rich text; a code block's detail is its code.
-        const detail = n.detail && (kindOf(n) === "code" ? n.detail : plainText(n.detail));
-        return { id: n.id, title: plainText(n.text), detail, typeName: typeName(n.type), icon: iconOf(n), color: colorOf(n) };
+        const detail = n.detail && (def.kind === "code" ? n.detail : plainText(n.detail));
+        return { id: n.id, title: plainText(n.text), detail, typeName: typeName(n.type), icon: def.icon, color: n.color ?? def.color };
       }),
     [nodes, typeName],
   );
@@ -503,14 +504,15 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
 
   // ---- Creating elements ----
   /**
-   * Creates a node of `type`: centered on `center`, or as the last child of `parentId`; connected from
-   * `connectFrom` when given.
+   * Creates a node of a palette `type` (the mind map entry makes a topic): centered on `center`, or as the last
+   * child of `parentId`; connected from `connectFrom` when given.
    */
   const addShapeAt = useCallback(
-    (type: NodeType, center: Pt, connectFrom?: string | null, parentId?: string) => {
+    (type: ShapeType, center: Pt, connectFrom?: string | null, parentId?: string) => {
+      const nodeType = nodeTypeOf(type);
       const store = useMaps.getState();
       let id: string | null;
-      if (type === TOPIC) {
+      if (nodeType === TOPIC) {
         id = parentId ? store.addChild(mapId, parentId, newTopic) : store.addTree(mapId, tDefaults("rootTopic"), { x: snap(center.x), y: snap(center.y) });
       } else {
         const kind = shapeDef(type).kind;
@@ -530,7 +532,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
       }
       if (!id) return;
       if (connectFrom) store.addEdge(mapId, connectFrom, id, edgeDefaults);
-      const kind = kindOf({ type });
+      const kind = kindOf({ type: nodeType });
       if (kind === "topic" || kind === "note" || kind === "text") editNode(id);
       else selectNode(id);
     },
@@ -538,9 +540,9 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   );
 
   /** Nearest point to `c` (spiralling out) where an element of `type` doesn't overlap anything but zones. */
-  const freeSpot = (type: NodeType, c: Pt): Pt => {
+  const freeSpot = (type: ShapeType, c: Pt): Pt => {
     if (shapeDef(type).kind === "zone") return c;
-    const size = estimateSize({ type, text: typeName(type) }, 0);
+    const size = estimateSize({ type: nodeTypeOf(type), text: typeName(type) }, 0);
     const zoneIds = new Set(ordered.zones.map((z) => z.id));
     const others = Object.entries(boxes)
       .filter(([id]) => !zoneIds.has(id))
@@ -561,15 +563,16 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     }
     return c;
   };
-  const addFromPalette = (type: NodeType) => addShapeAt(type, freeSpot(type, viewCenter()));
+  const addFromPalette = (type: ShapeType) => addShapeAt(type, freeSpot(type, viewCenter()));
 
   /**
-   * Turns a node into another type, keeping its id, text, icon, children and connections. A root keeps its box
-   * where it is (topics are placed by their center, other nodes by their corner).
+   * Turns a node into another type (the mind map entry makes it a topic), keeping its id, text, children and
+   * connections. A root keeps its box where it is (topics are placed by their center, other nodes by their corner).
    */
   const convertNode = useCallback(
-    (id: string, type: NodeType) => {
+    (id: string, paletteType: ShapeType) => {
       const n = useMaps.getState().maps[mapId]?.nodes[id];
+      const type = nodeTypeOf(paletteType);
       if (!n || type === n.type) return;
       const kind = kindOf({ type });
       const patch: Partial<BoardNode> = { type, color: undefined };
@@ -579,8 +582,8 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
       }
       // A code block's detail is its code: it doesn't carry over to or from other types.
       if ((kind === "code") !== (kindOf(n) === "code")) patch.detail = undefined;
-      // Sizes and backgrounds are the old type's look: a zone gets the default size, the others their natural one.
-      Object.assign(patch, kind === "zone" ? ZONE_SIZE : { w: undefined, h: undefined }, { bg: undefined, iconBg: undefined });
+      if (kind === "zone") Object.assign(patch, { w: n.w ?? ZONE_SIZE.w, h: n.h ?? ZONE_SIZE.h });
+      else Object.assign(patch, { w: undefined, h: undefined });
       const box = boxesRef.current[id];
       if (!n.parentId && box) Object.assign(patch, rootPosition(type, box, estimateSize({ ...n, ...patch } as BoardNode, 0)));
       useMaps.getState().updateNode(mapId, id, patch);
@@ -809,25 +812,20 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     [mapId, snapOn],
   );
 
-  // ---- Resizing zones and components ----
+  // ---- Resizing zones ----
   const onResizeStart = useCallback(
     (id: string, e: React.PointerEvent) => {
       e.preventDefault();
-      e.stopPropagation();
       const s = useMaps.getState().maps[mapId]?.nodes[id];
       if (!s) return;
       selectNode(id);
       const start = { x: e.clientX, y: e.clientY };
-      // A component without a size of its own starts from the box it shows (its height follows its content).
-      const box = boxesRef.current[id];
-      const zone = isZone(s);
-      const size = zone ? { w: s.w ?? ZONE_SIZE.w, h: s.h ?? ZONE_SIZE.h } : { w: box?.w ?? s.w ?? 128, h: box?.h ?? s.h ?? 104 };
-      const min = zone ? { w: 160, h: 96 } : { w: 72, h: 48 };
+      const size = { w: s.w ?? ZONE_SIZE.w, h: s.h ?? ZONE_SIZE.h };
       beginStep(mapId);
       const move = (ev: PointerEvent) => {
         const z = vp.get().zoom;
-        const w = Math.max(min.w, size.w + (ev.clientX - start.x) / z);
-        const h = Math.max(min.h, size.h + (ev.clientY - start.y) / z);
+        const w = Math.max(160, size.w + (ev.clientX - start.x) / z);
+        const h = Math.max(96, size.h + (ev.clientY - start.y) / z);
         useMaps.getState().updateNode(mapId, id, { w: snapOn ? snap(w) : w, h: snapOn ? snap(h) : h });
       };
       const up = () => {
@@ -1281,7 +1279,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
       return [
         topic
           ? { type: "header", label: plainText(node.text) || newTopic }
-          : { type: "header", label: plainText(node.text) || typeName(node.type), icon: <TechIcon name={iconOf(node)} className="h-3.5 w-3.5" style={{ color: colorOf(node) }} /> },
+          : { type: "header", label: plainText(node.text) || typeName(node.type), icon: <TechIcon name={def.icon} className="h-3.5 w-3.5" style={{ color: node.color ?? def.color }} /> },
         topic
           ? colorTiles(BRANCH_COLORS, node.color, (c) => useMaps.getState().setColor(mapId, node.id, c))
           : colorTiles(DIAGRAM_COLORS, node.color, (color) => useMaps.getState().updateNode(mapId, node.id, { color })),
@@ -1385,7 +1383,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
             targeted={connect?.target === s.id}
             editing={editingNode?.id === s.id}
             typeName={typeName(s.type)}
-            onResizeStart={hasSize(s) ? onResizeStart : undefined}
+            onResizeStart={zone ? onResizeStart : undefined}
             {...sharedProps}
           />
           {s.children.length > 0 && collapseToggle(s, b)}
@@ -1436,7 +1434,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
           onDrop={(e) => {
             if (locked) return;
             const type = e.dataTransfer.getData(DRAG_MIME);
-            if (!isNodeType(type)) return;
+            if (!isShapeType(type)) return;
             e.preventDefault();
             addShapeAt(type, toWorld(e.clientX, e.clientY));
           }}
@@ -1531,7 +1529,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
               accept={(() => {
                 // A zone is never a child.
                 const child = quickAdd.parent ?? (quickAdd.retype && map.nodes[quickAdd.retype]?.parentId);
-                return child ? (type: NodeType) => type !== "zone" : undefined;
+                return child ? (type: ShapeType) => shapeDef(type).kind !== "zone" : undefined;
               })()}
               onPick={(type) => {
                 if (quickAdd.retype) convertNode(quickAdd.retype, type);

@@ -361,100 +361,34 @@
     "heading": "Tastenkürzel",
     "close": "Schließen",
     "items": {
-      "search": {
-        "key": "⌘/Ctrl + F oder /",
-        "action": "Im Board suchen"
-      },
-      "undo": {
-        "key": "⌘/Strg + Z",
-        "action": "Änderung rückgängig machen"
-      },
-      "redo": {
-        "key": "⇧⌘Z / Strg + Y",
-        "action": "Änderung wiederholen"
-      },
-      "tab": {
-        "key": "Tab",
-        "action": "Neues Unterthema"
-      },
-      "enter": {
-        "key": "Enter",
-        "action": "Neues Nebenthema / Bearbeitung bestätigen"
-      },
-      "shiftEnter": {
-        "key": "Umschalt + Enter",
-        "action": "Zeilenumbruch beim Bearbeiten"
-      },
-      "f2": {
-        "key": "F2 oder tippen",
-        "action": "Text bearbeiten"
-      },
-      "doubleClick": {
-        "key": "Doppelklick",
-        "action": "Text bearbeiten"
-      },
-      "middleClick": {
-        "key": "Mittelklick",
-        "action": "Panel öffnen"
-      },
-      "delete": {
-        "key": "Entf",
-        "action": "Thema samt Unterthemen löschen"
-      },
-      "space": {
-        "key": "Leertaste",
-        "action": "Ein- / ausklappen"
-      },
-      "arrows": {
-        "key": "Pfeiltasten",
-        "action": "Zwischen Themen wechseln"
-      },
-      "connect": {
-        "key": "Blaue Punkte",
-        "action": "Themen und Komponenten verbinden"
-      },
-      "select": {
-        "key": "Hintergrund ziehen",
-        "action": "Mehrere auswählen (Umschalt: hinzufügen)"
-      },
-      "shiftClick": {
-        "key": "Umschalt + Klick",
-        "action": "Zur Auswahl hinzufügen / entfernen"
-      },
-      "selectAll": {
-        "key": "⌘/Strg + A",
-        "action": "Alles auswählen"
-      },
-      "duplicate": {
-        "key": "⌘/Ctrl + D",
-        "action": "Auswahl duplizieren"
-      },
-      "copyPaste": {
-        "key": "⌘/Strg + C / V",
-        "action": "Auswahl kopieren / einfügen"
-      },
-      "rightClick": {
-        "key": "Rechtsklick",
-        "action": "Schnellmenü (Shift: Browsermenü)"
-      },
-      "esc": {
-        "key": "Esc",
-        "action": "Abbrechen / Auswahl aufheben"
-      },
-      "drag": {
-        "key": "Mittlere Taste + ziehen",
-        "action": "Canvas verschieben"
-      },
-      "zoom": {
-        "key": "Mausrad",
-        "action": "Zoom"
-      }
+      "search": { "key": "⌘/Ctrl + F oder /", "action": "Im Board suchen" },
+      "undo": { "key": "⌘/Strg + Z", "action": "Änderung rückgängig machen" },
+      "redo": { "key": "⇧⌘Z / Strg + Y", "action": "Änderung wiederholen" },
+      "tab": { "key": "Tab", "action": "Neues Unterthema" },
+      "enter": { "key": "Enter", "action": "Neues Nebenthema / Bearbeitung bestätigen" },
+      "shiftEnter": { "key": "Umschalt + Enter", "action": "Zeilenumbruch beim Bearbeiten" },
+      "f2": { "key": "F2 oder tippen", "action": "Text bearbeiten" },
+      "doubleClick": { "key": "Doppelklick", "action": "Text bearbeiten" },
+      "middleClick": { "key": "Mittelklick", "action": "Panel öffnen" },
+      "delete": { "key": "Entf", "action": "Thema samt Unterthemen löschen" },
+      "space": { "key": "Leertaste", "action": "Ein- / ausklappen" },
+      "arrows": { "key": "Pfeiltasten", "action": "Zwischen Themen wechseln" },
+      "connect": { "key": "Blaue Punkte", "action": "Themen und Komponenten verbinden" },
+      "select": { "key": "Hintergrund ziehen", "action": "Mehrere auswählen (Umschalt: hinzufügen)" },
+      "shiftClick": { "key": "Umschalt + Klick", "action": "Zur Auswahl hinzufügen / entfernen" },
+      "selectAll": { "key": "⌘/Strg + A", "action": "Alles auswählen" },
+      "duplicate": { "key": "⌘/Ctrl + D", "action": "Auswahl duplizieren" },
+      "copyPaste": { "key": "⌘/Strg + C / V", "action": "Auswahl kopieren / einfügen" },
+      "rightClick": { "key": "Rechtsklick", "action": "Schnellmenü (Shift: Browsermenü)" },
+      "esc": { "key": "Esc", "action": "Abbrechen / Auswahl aufheben" },
+      "drag": { "key": "Mittlere Taste + ziehen", "action": "Canvas verschieben" },
+      "zoom": { "key": "Mausrad", "action": "Zoom" }
     }
   },
   "diagram": {
     "components": "Komponenten",
     "componentsTitle": "Komponentenpalette ein-/ausblenden",
-    "searchIcons": "Symbol suchen…",
+    "search": "Komponente suchen…",
     "noResults": "Nichts gefunden",
     "quickAdd": "Komponente hinzufügen…",
     "snap": "Raster",
@@ -498,15 +432,8 @@
       "label": "Bezeichnung",
       "description": "Beschreibung",
       "text": "Text",
+      "type": "Typ",
       "color": "Farbe",
-      "icon": "Symbol",
-      "iconColor": "Symbolfarbe",
-      "iconBackground": "Symbolhintergrund",
-      "background": "Hintergrund",
-      "size": "Größe",
-      "width": "B",
-      "height": "H",
-      "customColor": "Eigene Farbe…",
       "auto": "auto",
       "duplicate": "Duplizieren",
       "delete": "Löschen",
@@ -544,6 +471,28 @@
         "apply": "Übernehmen",
         "removeLink": "Entfernen"
       }
+    },
+    "categories": {
+      "mind": "Ideen",
+      "clients": "Clients",
+      "network": "Netzwerk",
+      "compute": "Compute",
+      "data": "Daten",
+      "devops": "DevOps",
+      "software": "Software",
+      "electronics": "Elektronik",
+      "marketing": "Marketing",
+      "finance": "Finanzen",
+      "accounting": "Buchhaltung",
+      "gameEngine": "Spiele: Engine",
+      "gameRendering": "Spiele: Rendering",
+      "gameAssets": "Spiele: 2D/3D-Assets",
+      "gameplay": "Spiele: Gameplay & Simulation",
+      "gameAudio": "Spiele: Audio",
+      "gameNetwork": "Spiele: Netzwerk & Multiplayer",
+      "gameLiveOps": "Spiele: Plattformen & Live Ops",
+      "zones": "Zonen & Gruppen",
+      "annotations": "Anmerkungen"
     },
     "shapes": {
       "user": "Benutzer",
@@ -763,8 +712,7 @@
       "note": "Notiz",
       "code": "Codeblock",
       "text": "Text",
-      "topic": "Mindmap",
-      "component": "Komponente"
+      "mindmap": "Mindmap"
     },
     "words": {
       "cloudProvider": "Cloud-Anbieter",
