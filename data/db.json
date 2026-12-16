@@ -4,7 +4,7 @@
       "id": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d",
       "rootId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "createdAt": 1797263044213,
-      "updatedAt": 1797432469671,
+      "updatedAt": 1797433805683,
       "shapes": {},
       "edges": {},
       "position": 0
@@ -49,7 +49,7 @@
       ],
       "side": "right",
       "icon": "lightbulb",
-      "collapsed": false,
+      "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "e9d1fca5-7fbc-4697-bf7a-6a25a36938cd": {
@@ -656,7 +656,7 @@
       ],
       "side": "right",
       "icon": "scale",
-      "collapsed": true,
+      "collapsed": false,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "73ce9780-3f38-4301-8607-1e463b20275f": {
@@ -834,7 +834,7 @@
       ],
       "side": "right",
       "icon": "coins",
-      "collapsed": true,
+      "collapsed": false,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "0e279fbb-c42a-4820-9536-5ba703a81add": {
@@ -3114,6 +3114,869 @@
                 "x": -264.3671875,
                 "y": -564.33984375,
                 "id": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca"
+              },
+              "after": null
+            }
+          }
+        },
+        {
+          "at": 1797433448263,
+          "nodes": {
+            "4d502bde-cc14-4c26-920b-c4f2a42dc98f": {
+              "before": null,
+              "after": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [],
+                "offset": {
+                  "x": -276,
+                  "y": -480
+                }
+              }
+            }
+          }
+        },
+        {
+          "at": 1797433450801,
+          "nodes": {
+            "4d502bde-cc14-4c26-920b-c4f2a42dc98f": {
+              "before": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [],
+                "offset": {
+                  "x": -276,
+                  "y": -480
+                }
+              },
+              "after": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "3aa78278-1dea-45ea-815c-e8a70496017f"
+                ],
+                "offset": {
+                  "x": -276,
+                  "y": -480
+                },
+                "collapsed": false
+              }
+            },
+            "3aa78278-1dea-45ea-815c-e8a70496017f": {
+              "before": null,
+              "after": {
+                "id": "3aa78278-1dea-45ea-815c-e8a70496017f",
+                "text": "New topic",
+                "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "children": [],
+                "side": "right"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797433454958,
+          "nodes": {
+            "4d502bde-cc14-4c26-920b-c4f2a42dc98f": {
+              "before": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "3aa78278-1dea-45ea-815c-e8a70496017f"
+                ],
+                "offset": {
+                  "x": -276,
+                  "y": -480
+                },
+                "collapsed": false
+              },
+              "after": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "3aa78278-1dea-45ea-815c-e8a70496017f",
+                  "08245b3e-e83d-4a84-b61d-d54f6998c07d"
+                ],
+                "offset": {
+                  "x": -276,
+                  "y": -480
+                },
+                "collapsed": false
+              }
+            },
+            "08245b3e-e83d-4a84-b61d-d54f6998c07d": {
+              "before": null,
+              "after": {
+                "id": "08245b3e-e83d-4a84-b61d-d54f6998c07d",
+                "text": "New topic",
+                "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "children": [],
+                "side": "left"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797433460032,
+          "nodes": {
+            "4d502bde-cc14-4c26-920b-c4f2a42dc98f": {
+              "before": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "3aa78278-1dea-45ea-815c-e8a70496017f",
+                  "08245b3e-e83d-4a84-b61d-d54f6998c07d"
+                ],
+                "offset": {
+                  "x": -276,
+                  "y": -480
+                },
+                "collapsed": false
+              },
+              "after": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "3aa78278-1dea-45ea-815c-e8a70496017f"
+                ],
+                "offset": {
+                  "x": -276,
+                  "y": -480
+                },
+                "collapsed": false
+              }
+            },
+            "08245b3e-e83d-4a84-b61d-d54f6998c07d": {
+              "before": {
+                "id": "08245b3e-e83d-4a84-b61d-d54f6998c07d",
+                "text": "New topic",
+                "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "children": [],
+                "side": "left"
+              },
+              "after": null
+            }
+          }
+        },
+        {
+          "at": 1797433463389,
+          "nodes": {
+            "4d502bde-cc14-4c26-920b-c4f2a42dc98f": {
+              "before": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "3aa78278-1dea-45ea-815c-e8a70496017f"
+                ],
+                "offset": {
+                  "x": -276,
+                  "y": -480
+                },
+                "collapsed": false
+              },
+              "after": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "3aa78278-1dea-45ea-815c-e8a70496017f",
+                  "c8a794f1-dfc8-47fb-ac15-2964a2165972"
+                ],
+                "offset": {
+                  "x": -276,
+                  "y": -480
+                },
+                "collapsed": false
+              }
+            },
+            "c8a794f1-dfc8-47fb-ac15-2964a2165972": {
+              "before": null,
+              "after": {
+                "id": "c8a794f1-dfc8-47fb-ac15-2964a2165972",
+                "text": "New topic",
+                "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "children": [],
+                "side": "left"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797433469212,
+          "nodes": {
+            "4d502bde-cc14-4c26-920b-c4f2a42dc98f": {
+              "before": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "3aa78278-1dea-45ea-815c-e8a70496017f",
+                  "c8a794f1-dfc8-47fb-ac15-2964a2165972"
+                ],
+                "offset": {
+                  "x": -276,
+                  "y": -480
+                },
+                "collapsed": false
+              },
+              "after": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "3aa78278-1dea-45ea-815c-e8a70496017f",
+                  "c8a794f1-dfc8-47fb-ac15-2964a2165972",
+                  "12618c00-c8b2-46b0-96d1-d05275d444e0"
+                ],
+                "offset": {
+                  "x": -276,
+                  "y": -480
+                },
+                "collapsed": false
+              }
+            },
+            "12618c00-c8b2-46b0-96d1-d05275d444e0": {
+              "before": null,
+              "after": {
+                "id": "12618c00-c8b2-46b0-96d1-d05275d444e0",
+                "text": "New topic",
+                "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "children": [],
+                "side": "right"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797433472360,
+          "nodes": {
+            "4d502bde-cc14-4c26-920b-c4f2a42dc98f": {
+              "before": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "3aa78278-1dea-45ea-815c-e8a70496017f",
+                  "c8a794f1-dfc8-47fb-ac15-2964a2165972",
+                  "12618c00-c8b2-46b0-96d1-d05275d444e0"
+                ],
+                "offset": {
+                  "x": -276,
+                  "y": -480
+                },
+                "collapsed": false
+              },
+              "after": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "3aa78278-1dea-45ea-815c-e8a70496017f",
+                  "c8a794f1-dfc8-47fb-ac15-2964a2165972",
+                  "12618c00-c8b2-46b0-96d1-d05275d444e0",
+                  "15736928-1aad-4d0b-b080-7c3526f59fdf"
+                ],
+                "offset": {
+                  "x": -276,
+                  "y": -480
+                },
+                "collapsed": false
+              }
+            },
+            "15736928-1aad-4d0b-b080-7c3526f59fdf": {
+              "before": null,
+              "after": {
+                "id": "15736928-1aad-4d0b-b080-7c3526f59fdf",
+                "text": "New topic",
+                "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "children": [],
+                "side": "left"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797433474241,
+          "nodes": {
+            "4d502bde-cc14-4c26-920b-c4f2a42dc98f": {
+              "before": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "3aa78278-1dea-45ea-815c-e8a70496017f",
+                  "c8a794f1-dfc8-47fb-ac15-2964a2165972",
+                  "12618c00-c8b2-46b0-96d1-d05275d444e0",
+                  "15736928-1aad-4d0b-b080-7c3526f59fdf"
+                ],
+                "offset": {
+                  "x": -276,
+                  "y": -480
+                },
+                "collapsed": false
+              },
+              "after": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "3aa78278-1dea-45ea-815c-e8a70496017f",
+                  "c8a794f1-dfc8-47fb-ac15-2964a2165972",
+                  "12618c00-c8b2-46b0-96d1-d05275d444e0",
+                  "15736928-1aad-4d0b-b080-7c3526f59fdf",
+                  "8f4b5e99-87bb-4b52-8787-5f5839b4d2bb"
+                ],
+                "offset": {
+                  "x": -276,
+                  "y": -480
+                },
+                "collapsed": false
+              }
+            },
+            "8f4b5e99-87bb-4b52-8787-5f5839b4d2bb": {
+              "before": null,
+              "after": {
+                "id": "8f4b5e99-87bb-4b52-8787-5f5839b4d2bb",
+                "text": "New topic",
+                "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "children": [],
+                "side": "right"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797433476051,
+          "nodes": {
+            "4d502bde-cc14-4c26-920b-c4f2a42dc98f": {
+              "before": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "3aa78278-1dea-45ea-815c-e8a70496017f",
+                  "c8a794f1-dfc8-47fb-ac15-2964a2165972",
+                  "12618c00-c8b2-46b0-96d1-d05275d444e0",
+                  "15736928-1aad-4d0b-b080-7c3526f59fdf",
+                  "8f4b5e99-87bb-4b52-8787-5f5839b4d2bb"
+                ],
+                "offset": {
+                  "x": -276,
+                  "y": -480
+                },
+                "collapsed": false
+              },
+              "after": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "3aa78278-1dea-45ea-815c-e8a70496017f",
+                  "c8a794f1-dfc8-47fb-ac15-2964a2165972",
+                  "12618c00-c8b2-46b0-96d1-d05275d444e0",
+                  "15736928-1aad-4d0b-b080-7c3526f59fdf",
+                  "8f4b5e99-87bb-4b52-8787-5f5839b4d2bb",
+                  "736fdec5-5462-407d-af4b-ed9a6d67a605"
+                ],
+                "offset": {
+                  "x": -276,
+                  "y": -480
+                },
+                "collapsed": false
+              }
+            },
+            "736fdec5-5462-407d-af4b-ed9a6d67a605": {
+              "before": null,
+              "after": {
+                "id": "736fdec5-5462-407d-af4b-ed9a6d67a605",
+                "text": "New topic",
+                "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "children": [],
+                "side": "left"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797433481173,
+          "nodes": {
+            "736fdec5-5462-407d-af4b-ed9a6d67a605": {
+              "before": {
+                "id": "736fdec5-5462-407d-af4b-ed9a6d67a605",
+                "text": "New topic",
+                "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "children": [],
+                "side": "left"
+              },
+              "after": {
+                "id": "736fdec5-5462-407d-af4b-ed9a6d67a605",
+                "text": "New topic",
+                "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "children": [],
+                "side": "left",
+                "offset": {
+                  "x": -8.094657266343575,
+                  "y": -2.2151093852660892
+                }
+              }
+            }
+          }
+        },
+        {
+          "at": 1797433482983,
+          "nodes": {
+            "4d502bde-cc14-4c26-920b-c4f2a42dc98f": {
+              "before": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "3aa78278-1dea-45ea-815c-e8a70496017f",
+                  "c8a794f1-dfc8-47fb-ac15-2964a2165972",
+                  "12618c00-c8b2-46b0-96d1-d05275d444e0",
+                  "15736928-1aad-4d0b-b080-7c3526f59fdf",
+                  "8f4b5e99-87bb-4b52-8787-5f5839b4d2bb",
+                  "736fdec5-5462-407d-af4b-ed9a6d67a605"
+                ],
+                "offset": {
+                  "x": -276,
+                  "y": -480
+                },
+                "collapsed": false
+              },
+              "after": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "3aa78278-1dea-45ea-815c-e8a70496017f",
+                  "c8a794f1-dfc8-47fb-ac15-2964a2165972",
+                  "12618c00-c8b2-46b0-96d1-d05275d444e0",
+                  "15736928-1aad-4d0b-b080-7c3526f59fdf",
+                  "8f4b5e99-87bb-4b52-8787-5f5839b4d2bb",
+                  "736fdec5-5462-407d-af4b-ed9a6d67a605"
+                ],
+                "offset": {
+                  "x": -264.4516223000164,
+                  "y": -488.1717492403088
+                },
+                "collapsed": false
+              }
+            }
+          }
+        },
+        {
+          "at": 1797433485021,
+          "nodes": {
+            "4d502bde-cc14-4c26-920b-c4f2a42dc98f": {
+              "before": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "3aa78278-1dea-45ea-815c-e8a70496017f",
+                  "c8a794f1-dfc8-47fb-ac15-2964a2165972",
+                  "12618c00-c8b2-46b0-96d1-d05275d444e0",
+                  "15736928-1aad-4d0b-b080-7c3526f59fdf",
+                  "8f4b5e99-87bb-4b52-8787-5f5839b4d2bb",
+                  "736fdec5-5462-407d-af4b-ed9a6d67a605"
+                ],
+                "offset": {
+                  "x": -264.4516223000164,
+                  "y": -488.1717492403088
+                },
+                "collapsed": false
+              },
+              "after": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "3aa78278-1dea-45ea-815c-e8a70496017f",
+                  "12618c00-c8b2-46b0-96d1-d05275d444e0",
+                  "8f4b5e99-87bb-4b52-8787-5f5839b4d2bb"
+                ],
+                "offset": {
+                  "x": -264.4516223000164,
+                  "y": -488.1717492403088
+                },
+                "collapsed": false
+              }
+            },
+            "c8a794f1-dfc8-47fb-ac15-2964a2165972": {
+              "before": {
+                "id": "c8a794f1-dfc8-47fb-ac15-2964a2165972",
+                "text": "New topic",
+                "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "children": [],
+                "side": "left"
+              },
+              "after": null
+            },
+            "15736928-1aad-4d0b-b080-7c3526f59fdf": {
+              "before": {
+                "id": "15736928-1aad-4d0b-b080-7c3526f59fdf",
+                "text": "New topic",
+                "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "children": [],
+                "side": "left"
+              },
+              "after": null
+            },
+            "736fdec5-5462-407d-af4b-ed9a6d67a605": {
+              "before": {
+                "id": "736fdec5-5462-407d-af4b-ed9a6d67a605",
+                "text": "New topic",
+                "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "children": [],
+                "side": "left",
+                "offset": {
+                  "x": -8.094657266343575,
+                  "y": -2.2151093852660892
+                }
+              },
+              "after": null
+            }
+          }
+        },
+        {
+          "at": 1797433487845,
+          "nodes": {
+            "4d502bde-cc14-4c26-920b-c4f2a42dc98f": {
+              "before": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "3aa78278-1dea-45ea-815c-e8a70496017f",
+                  "12618c00-c8b2-46b0-96d1-d05275d444e0",
+                  "8f4b5e99-87bb-4b52-8787-5f5839b4d2bb"
+                ],
+                "offset": {
+                  "x": -264.4516223000164,
+                  "y": -488.1717492403088
+                },
+                "collapsed": false
+              },
+              "after": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [],
+                "offset": {
+                  "x": -264.4516223000164,
+                  "y": -488.1717492403088
+                },
+                "collapsed": false
+              }
+            },
+            "3aa78278-1dea-45ea-815c-e8a70496017f": {
+              "before": {
+                "id": "3aa78278-1dea-45ea-815c-e8a70496017f",
+                "text": "New topic",
+                "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "children": [],
+                "side": "right"
+              },
+              "after": null
+            },
+            "12618c00-c8b2-46b0-96d1-d05275d444e0": {
+              "before": {
+                "id": "12618c00-c8b2-46b0-96d1-d05275d444e0",
+                "text": "New topic",
+                "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "children": [],
+                "side": "right"
+              },
+              "after": null
+            },
+            "8f4b5e99-87bb-4b52-8787-5f5839b4d2bb": {
+              "before": {
+                "id": "8f4b5e99-87bb-4b52-8787-5f5839b4d2bb",
+                "text": "New topic",
+                "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "children": [],
+                "side": "right"
+              },
+              "after": null
+            }
+          }
+        },
+        {
+          "at": 1797433489083,
+          "nodes": {
+            "4d502bde-cc14-4c26-920b-c4f2a42dc98f": {
+              "before": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [],
+                "offset": {
+                  "x": -264.4516223000164,
+                  "y": -488.1717492403088
+                },
+                "collapsed": false
+              },
+              "after": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "80113107-2310-4b0d-b879-42642a416112"
+                ],
+                "offset": {
+                  "x": -264.4516223000164,
+                  "y": -488.1717492403088
+                },
+                "collapsed": false
+              }
+            },
+            "80113107-2310-4b0d-b879-42642a416112": {
+              "before": null,
+              "after": {
+                "id": "80113107-2310-4b0d-b879-42642a416112",
+                "text": "New topic",
+                "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "children": [],
+                "side": "right"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797433491382,
+          "nodes": {
+            "4d502bde-cc14-4c26-920b-c4f2a42dc98f": {
+              "before": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "80113107-2310-4b0d-b879-42642a416112"
+                ],
+                "offset": {
+                  "x": -264.4516223000164,
+                  "y": -488.1717492403088
+                },
+                "collapsed": false
+              },
+              "after": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "80113107-2310-4b0d-b879-42642a416112",
+                  "2599badb-3616-4867-8d26-668807e6432a"
+                ],
+                "offset": {
+                  "x": -264.4516223000164,
+                  "y": -488.1717492403088
+                },
+                "collapsed": false
+              }
+            },
+            "2599badb-3616-4867-8d26-668807e6432a": {
+              "before": null,
+              "after": {
+                "id": "2599badb-3616-4867-8d26-668807e6432a",
+                "text": "New topic",
+                "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "children": [],
+                "side": "right"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797433493330,
+          "nodes": {
+            "4d502bde-cc14-4c26-920b-c4f2a42dc98f": {
+              "before": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "80113107-2310-4b0d-b879-42642a416112",
+                  "2599badb-3616-4867-8d26-668807e6432a"
+                ],
+                "offset": {
+                  "x": -264.4516223000164,
+                  "y": -488.1717492403088
+                },
+                "collapsed": false
+              },
+              "after": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "80113107-2310-4b0d-b879-42642a416112",
+                  "2599badb-3616-4867-8d26-668807e6432a",
+                  "a795863f-45af-4281-b660-b92f5d9c4643"
+                ],
+                "offset": {
+                  "x": -264.4516223000164,
+                  "y": -488.1717492403088
+                },
+                "collapsed": false
+              }
+            },
+            "a795863f-45af-4281-b660-b92f5d9c4643": {
+              "before": null,
+              "after": {
+                "id": "a795863f-45af-4281-b660-b92f5d9c4643",
+                "text": "New topic",
+                "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "children": [],
+                "side": "right"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797433494523,
+          "nodes": {
+            "4d502bde-cc14-4c26-920b-c4f2a42dc98f": {
+              "before": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "80113107-2310-4b0d-b879-42642a416112",
+                  "2599badb-3616-4867-8d26-668807e6432a",
+                  "a795863f-45af-4281-b660-b92f5d9c4643"
+                ],
+                "offset": {
+                  "x": -264.4516223000164,
+                  "y": -488.1717492403088
+                },
+                "collapsed": false
+              },
+              "after": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "80113107-2310-4b0d-b879-42642a416112",
+                  "2599badb-3616-4867-8d26-668807e6432a",
+                  "a795863f-45af-4281-b660-b92f5d9c4643",
+                  "d5d4a3dd-99f8-463e-91c0-9b5c8b3edf94"
+                ],
+                "offset": {
+                  "x": -264.4516223000164,
+                  "y": -488.1717492403088
+                },
+                "collapsed": false
+              }
+            },
+            "d5d4a3dd-99f8-463e-91c0-9b5c8b3edf94": {
+              "before": null,
+              "after": {
+                "id": "d5d4a3dd-99f8-463e-91c0-9b5c8b3edf94",
+                "text": "New topic",
+                "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "children": [],
+                "side": "right"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797433497317,
+          "nodes": {
+            "4d502bde-cc14-4c26-920b-c4f2a42dc98f": {
+              "before": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [
+                  "80113107-2310-4b0d-b879-42642a416112",
+                  "2599badb-3616-4867-8d26-668807e6432a",
+                  "a795863f-45af-4281-b660-b92f5d9c4643",
+                  "d5d4a3dd-99f8-463e-91c0-9b5c8b3edf94"
+                ],
+                "offset": {
+                  "x": -264.4516223000164,
+                  "y": -488.1717492403088
+                },
+                "collapsed": false
+              },
+              "after": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [],
+                "offset": {
+                  "x": -264.4516223000164,
+                  "y": -488.1717492403088
+                },
+                "collapsed": false
+              }
+            },
+            "80113107-2310-4b0d-b879-42642a416112": {
+              "before": {
+                "id": "80113107-2310-4b0d-b879-42642a416112",
+                "text": "New topic",
+                "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "children": [],
+                "side": "right"
+              },
+              "after": null
+            },
+            "2599badb-3616-4867-8d26-668807e6432a": {
+              "before": {
+                "id": "2599badb-3616-4867-8d26-668807e6432a",
+                "text": "New topic",
+                "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "children": [],
+                "side": "right"
+              },
+              "after": null
+            },
+            "a795863f-45af-4281-b660-b92f5d9c4643": {
+              "before": {
+                "id": "a795863f-45af-4281-b660-b92f5d9c4643",
+                "text": "New topic",
+                "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "children": [],
+                "side": "right"
+              },
+              "after": null
+            },
+            "d5d4a3dd-99f8-463e-91c0-9b5c8b3edf94": {
+              "before": {
+                "id": "d5d4a3dd-99f8-463e-91c0-9b5c8b3edf94",
+                "text": "New topic",
+                "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "children": [],
+                "side": "right"
+              },
+              "after": null
+            }
+          }
+        },
+        {
+          "at": 1797433499606,
+          "nodes": {
+            "4d502bde-cc14-4c26-920b-c4f2a42dc98f": {
+              "before": {
+                "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [],
+                "offset": {
+                  "x": -264.4516223000164,
+                  "y": -488.1717492403088
+                },
+                "collapsed": false
               },
               "after": null
             }
