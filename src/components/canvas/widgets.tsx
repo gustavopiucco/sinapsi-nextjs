@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useId, useLayoutEffect, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { useViewport, useViewportState } from "./viewport";
 
 /** Dotted grid that follows the pan and zoom. */
@@ -29,10 +29,36 @@ const POSITIONS = {
   "bottom-right": "bottom-4 right-4",
 } as const;
 
+/**
+ * Which panel is in front: the one opened or interacted with last. Panels
+ * overlap (e.g. the top-right toolbar's dropdowns and the selection panel
+ * below it), so the last one the user reached for is raised above the rest.
+ */
+let frontPanel: string | null = null;
+const frontListeners = new Set<() => void>();
+function bringToFront(id: string) {
+  if (frontPanel === id) return;
+  frontPanel = id;
+  frontListeners.forEach((l) => l());
+}
+function subscribeFront(l: () => void) {
+  frontListeners.add(l);
+  return () => frontListeners.delete(l);
+}
+
 /** Overlay anchored to a corner/edge of the canvas. */
 export function Panel({ position, style, children }: { position: keyof typeof POSITIONS; style?: CSSProperties; children: ReactNode }) {
+  const id = useId();
+  const front = useSyncExternalStore(
+    subscribeFront,
+    () => frontPanel === id,
+    () => false,
+  );
+  const raise = useCallback(() => bringToFront(id), [id]);
+  // A panel that just opened is the newest window: put it in front.
+  useLayoutEffect(raise, [raise]);
   return (
-    <div className={`absolute z-10 ${POSITIONS[position]}`} style={style}>
+    <div className={`absolute ${front ? "z-[11]" : "z-10"} ${POSITIONS[position]}`} style={style} onPointerDownCapture={raise} onFocusCapture={raise}>
       {children}
     </div>
   );

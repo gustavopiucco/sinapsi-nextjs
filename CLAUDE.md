@@ -17,3 +17,7 @@
 
 - O `data/db.json` é versionado no git. Sempre que ele tiver alterações, commite-o sozinho, em um commit separado com a mensagem exata `DB Updated`, e faça o `git push` automaticamente, sem pedir autorização.
 - Nunca inclua o `data/db.json` nos commits de feature/modificação, e nunca inclua outros arquivos no commit `DB Updated`.
+
+## Testes
+
+- Nunca teste por conta própria (navegador, servidor de dev, screenshots, scripts de teste). Os testes são feitos por mim, ou eu peço explicitamente para você testar.

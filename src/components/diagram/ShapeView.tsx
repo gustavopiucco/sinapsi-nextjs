@@ -182,7 +182,7 @@ function ShapeViewInner(p: ShapeViewProps) {
               <InlineText initial={shape.label} className="text-xs font-semibold" onDone={(t) => done(t === null ? null : { label: t.trim() || p.typeName })} />
             </div>
           ) : (
-            <span className="shrink-0 text-xs font-semibold">{shape.label}</span>
+            <RichTextView value={shape.label} className="shrink-0 whitespace-nowrap text-xs font-semibold" />
           )}
           {shape.detail && !editing && <span className="min-w-0 truncate font-mono text-[10.5px] text-slate-500 dark:text-slate-400">{shape.detail}</span>}
         </div>
@@ -268,7 +268,7 @@ function ShapeViewInner(p: ShapeViewProps) {
           {editing ? (
             <InlineText initial={shape.label} className="text-center text-[13px] font-semibold leading-tight" onDone={(t) => done(t === null ? null : { label: t.trim() || p.typeName })} />
           ) : (
-            <div className="break-words">{shape.label}</div>
+            <RichTextView value={shape.label} />
           )}
         </div>
         {shape.detail && <div className="mt-0.5 w-full break-words text-center font-mono text-[10.5px] leading-tight text-slate-500 dark:text-slate-400">{shape.detail}</div>}

@@ -230,7 +230,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     if (!map) return [];
     const topicName = tSearch("topic");
     return [
-      ...Object.values(map.nodes).map((n) => ({ id: n.id, title: n.text, typeName: topicName, icon: n.icon ?? "lightbulb", color: n.color })),
+      ...Object.values(map.nodes).map((n) => ({ id: n.id, title: plainText(n.text), typeName: topicName, icon: n.icon ?? "lightbulb", color: n.color })),
       ...Object.values(shapes).map((s) => {
         const def = shapeDef(s.type);
         return { id: s.id, title: plainText(s.label), detail: s.detail, typeName: typeName(s.type), icon: def.icon, color: s.color ?? def.color };
@@ -890,7 +890,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const selectedTopic = topicId ? map.nodes[topicId] : undefined;
   /** Selected box (topic or element) that shows the button opening its panel. */
   const panelTarget = selectedTopic?.id ?? selectedShape?.id ?? null;
-  const labelOf = (id: string) => plainText(shapes[id]?.label ?? "") || map.nodes[id]?.text || typeName(shapes[id]?.type ?? "");
+  const labelOf = (id: string) => plainText(shapes[id]?.label ?? "") || plainText(map.nodes[id]?.text ?? "") || typeName(shapes[id]?.type ?? "");
 
   const doExportPng = async () => {
     setExportOpen(false);
@@ -1008,7 +1008,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
       if (!node) return [];
       const wholeTree = !node.parentId && node.children.length > 0;
       return [
-        { type: "header", label: node.text || newTopic },
+        { type: "header", label: plainText(node.text) || newTopic },
         colorTiles(BRANCH_COLORS, node.color, (c) => useMaps.getState().setColor(mapId, node.id, c)),
         {
           type: "item",

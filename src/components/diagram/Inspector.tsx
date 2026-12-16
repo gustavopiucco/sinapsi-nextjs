@@ -21,6 +21,16 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
+/** A field around a rich text editor: a <div>, since a <label> would forward clicks in the text to the toolbar's first button. */
+function RichField({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div>
+      <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">{label}</span>
+      {children}
+    </div>
+  );
+}
+
 function Segmented<T extends string>({ value, options, onChange }: { value: T; options: { value: T; label: ReactNode; title: string }[]; onChange: (v: T) => void }) {
   return (
     <div className="flex rounded-lg bg-slate-100 dark:bg-slate-800 p-0.5">
@@ -126,14 +136,13 @@ export function ShapeInspector({
       ) : (
         <>
           {def.kind === "note" || def.kind === "text" ? (
-            <div>
-              <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">{ti("text")}</span>
+            <RichField label={ti("text")}>
               <RichTextEditor key={shape.id} value={shape.label} placeholder={def.kind === "note" ? t("defaults.note") : undefined} onChange={(label) => onChange({ label })} />
-            </div>
+            </RichField>
           ) : (
-            <Field label={ti("label")}>
-              <input className={input} value={shape.label} onChange={(e) => onChange({ label: e.target.value })} />
-            </Field>
+            <RichField label={ti("label")}>
+              <RichTextEditor key={shape.id} compact value={shape.label} onChange={(label) => onChange({ label })} />
+            </RichField>
           )}
           {(def.kind === "component" || def.kind === "zone") && (
             <Field label={ti("detail")}>
@@ -202,9 +211,9 @@ export function EdgeInspector({
           {sourceLabel} → {targetLabel}
         </div>
       </div>
-      <Field label={ti("label")}>
-        <input className={input} placeholder="HTTPS · gRPC · TCP 5432" value={edge.label ?? ""} onChange={(e) => onChange({ label: e.target.value || undefined })} />
-      </Field>
+      <RichField label={ti("label")}>
+        <RichTextEditor key={edge.id} compact placeholder="HTTPS · gRPC · TCP 5432" value={edge.label ?? ""} onChange={(label) => onChange({ label: label || undefined })} />
+      </RichField>
       <Field label={ti("routing")}>
         <Segmented<EdgeRouting>
           value={edge.routing ?? "curved"}
@@ -295,9 +304,9 @@ export function NodeInspector({
         </span>
         <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">{isRoot ? ti("rootTopic") : ti("topic")}</span>
       </div>
-      <Field label={ti("text")}>
-        <textarea className={`${input} min-h-16 resize-y`} value={node.text} onChange={(e) => onText(e.target.value)} />
-      </Field>
+      <RichField label={ti("text")}>
+        <RichTextEditor key={node.id} value={node.text} onChange={onText} />
+      </RichField>
       <div className="flex gap-2">
         <button type="button" className={`${btn} bg-slate-50 dark:bg-slate-800`} title={te("addChildTitle")} onClick={onAddChild}>
           {te("addChild")}

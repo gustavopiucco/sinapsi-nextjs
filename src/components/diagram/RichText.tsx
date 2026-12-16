@@ -7,9 +7,10 @@ import { fromDom, parse, safeUrl, toHtml, type Inline } from "@/lib/richtext";
 // ---- View ----
 
 const CODE = "rounded bg-slate-900/10 dark:bg-white/10 px-1 py-px font-mono text-[0.85em] font-normal";
-const LINK = "nodrag text-sky-600 dark:text-sky-400 underline underline-offset-2 hover:text-sky-700 dark:hover:text-sky-300";
+const LINK = "nodrag underline underline-offset-2";
+const LINK_COLOR = "text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300";
 
-function renderInline(c: Inline[]): ReactNode[] {
+function renderInline(c: Inline[], linkClass: string): ReactNode[] {
   return c.map((n, i) => {
     switch (n.t) {
       case "text":
@@ -21,11 +22,11 @@ function renderInline(c: Inline[]): ReactNode[] {
           </code>
         );
       case "bold":
-        return <strong key={i}>{renderInline(n.c)}</strong>;
+        return <strong key={i}>{renderInline(n.c, linkClass)}</strong>;
       case "italic":
-        return <em key={i}>{renderInline(n.c)}</em>;
+        return <em key={i}>{renderInline(n.c, linkClass)}</em>;
       case "strike":
-        return <s key={i}>{renderInline(n.c)}</s>;
+        return <s key={i}>{renderInline(n.c, linkClass)}</s>;
       case "link":
         return (
           <a
@@ -33,28 +34,32 @@ function renderInline(c: Inline[]): ReactNode[] {
             href={n.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={LINK}
+            className={linkClass}
             onPointerDown={(e) => e.stopPropagation()}
             onDoubleClick={(e) => e.stopPropagation()}
           >
-            {renderInline(n.c)}
+            {renderInline(n.c, linkClass)}
           </a>
         );
     }
   });
 }
 
-/** Shows a rich text label (see lib/richtext). */
-export function RichTextView({ value }: { value: string }) {
+/**
+ * Shows a rich text label (see lib/richtext). `inheritLinks` keeps links in the text's own color
+ * (for text on colored backgrounds).
+ */
+export function RichTextView({ value, className = "", inheritLinks = false }: { value: string; className?: string; inheritLinks?: boolean }) {
   const lines = parse(value);
+  const linkClass = inheritLinks ? LINK : `${LINK} ${LINK_COLOR}`;
   // Running number of each ordered list level.
   const counters: number[] = [];
   return (
-    <div className="break-words">
+    <div className={`break-words ${className}`}>
       {lines.map((line, i) => {
         if (!line.list) {
           counters.length = 0;
-          return <div key={i}>{line.c.length ? renderInline(line.c) : <br />}</div>;
+          return <div key={i}>{line.c.length ? renderInline(line.c, linkClass) : <br />}</div>;
         }
         counters.length = line.depth + 1;
         const n = line.list === "ol" ? (counters[line.depth] = (counters[line.depth] ?? 0) + 1) : 0;
@@ -62,7 +67,7 @@ export function RichTextView({ value }: { value: string }) {
         return (
           <div key={i} className="flex gap-1.5" style={{ paddingLeft: `${line.depth * 1.1}em` }}>
             <span className="shrink-0 select-none opacity-70">{line.list === "ol" ? `${n}.` : line.depth % 2 ? "◦" : "•"}</span>
-            <span className="min-w-0">{line.c.length ? renderInline(line.c) : <br />}</span>
+            <span className="min-w-0 text-left">{line.c.length ? renderInline(line.c, linkClass) : <br />}</span>
           </div>
         );
       })}
@@ -122,7 +127,18 @@ function ToolButton({ active, title, onClick, children }: { active?: boolean; ti
  * contentEditable editor for a rich text label, with a toolbar (bold, italic, strike, code, link,
  * lists). It reads and writes the Markdown subset of lib/richtext; `onChange` gets it on every edit.
  */
-export function RichTextEditor({ value, onChange, placeholder }: { value: string; onChange: (md: string) => void; placeholder?: string }) {
+export function RichTextEditor({
+  value,
+  onChange,
+  placeholder,
+  compact = false,
+}: {
+  value: string;
+  onChange: (md: string) => void;
+  placeholder?: string;
+  /** Smaller box, for names and short labels. */
+  compact?: boolean;
+}) {
   const t = useTranslations("diagram.inspector.rich");
   const ref = useRef<HTMLDivElement>(null);
   const emitted = useRef<string | null>(null);
@@ -340,7 +356,7 @@ export function RichTextEditor({ value, onChange, placeholder }: { value: string
           role="textbox"
           aria-multiline
           spellCheck={false}
-          className={`max-h-80 min-h-24 overflow-y-auto px-2.5 py-1.5 text-sm leading-snug text-slate-800 dark:text-slate-200 outline-none select-text ${EDITOR_STYLE}`}
+          className={`max-h-80 ${compact ? "min-h-9" : "min-h-24"} overflow-y-auto px-2.5 py-1.5 text-sm leading-snug text-slate-800 dark:text-slate-200 outline-none select-text ${EDITOR_STYLE}`}
           onInput={emit}
           onBlur={emit}
           onPaste={(e) => {

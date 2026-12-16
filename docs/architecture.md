@@ -116,8 +116,9 @@ MindMap {
   `type` do catálogo (`lib/diagram/catalog.ts`). O catálogo define o tipo de desenho de cada um:
   `component`, `zone` (moldura com `w`/`h`), `note`, `code`, `text`; `tree` é só a entrada da
   paleta que cria uma árvore nova. Tipos desconhecidos viram um componente genérico.
-  O `label` de `note` e `text` é **texto rico** num subconjunto de Markdown (veja "Texto rico");
-  nos outros tipos é texto simples.
+  O `label` dos elementos (menos o bloco de código, cujo `label` é o nome do arquivo) é **texto
+  rico** num subconjunto de Markdown (veja "Texto rico"), assim como o `text` dos tópicos e o
+  `label` das conexões.
 - **Conexões (`DiagramEdge`)** ligam dois ids quaisquer (elemento ou tópico), com rótulo,
   roteamento (`curved`/`straight`/`orthogonal`), estilo, setas, animação e cor. O caminho é
   calculado em `lib/diagram/geometry.ts` a partir das caixas renderizadas.
@@ -221,7 +222,7 @@ Canvas genérico, sem conhecimento de boards:
   para zoom, arrastar nós, cliques). Nós são elementos com `data-node-id`.
 - `NodeFrame` + `useMeasuredSizes`: posicionam cada nó em coordenadas do mundo e medem o tamanho
   renderizado com um único `ResizeObserver`.
-- `MiniMap`, `ContextMenu` (navegável por teclado), `widgets` (`Background`, `Controls`, `Panel`).
+- `MiniMap`, `ContextMenu` (navegável por teclado), `widgets` (`Background`, `Controls`, `Panel`). Os `Panel`s se sobrepõem (ex.: dropdowns da barra superior e o painel do item selecionado), então o último aberto ou clicado/focado fica à frente dos demais.
 
 ### `BoardEditor` (`components/diagram/BoardEditor.tsx`)
 
@@ -255,16 +256,18 @@ O componente central. Em resumo:
 
 ### Texto rico
 
-Notas e texto livre guardam o `label` num Markdown leve (`lib/richtext.ts`), então labels antigos
-continuam válidos e a IA, a busca e a exportação seguem lendo texto:
+Todo texto do board (tópicos, notas, texto livre, nomes de componentes e zonas, rótulos de
+conexões; não o bloco de código) é guardado num Markdown leve (`lib/richtext.ts`), então textos
+antigos continuam válidos e a IA e a exportação seguem lendo texto:
 
 - Inline: `**negrito**`, `_itálico_` (ou `*itálico*`), `~~tachado~~`, `` `código` ``,
   `[rótulo](url)` e escapes com `\`. Linhas: `- item` / `1. item`, com 2 espaços por nível; as
   outras linhas são linhas de texto, como nos labels simples.
 - `parse` gera linhas com nós inline; `RichTextView` (`components/diagram/RichText.tsx`) as desenha na
-  caixa (links abrem em nova aba e não selecionam a caixa). `plainText` tira a marcação para busca,
-  títulos e menus.
-- `RichTextEditor` (no inspector) é um `contentEditable` sem bibliotecas: `toHtml` carrega o valor,
+  caixa (links abrem em nova aba e não selecionam a caixa; em fundos coloridos herdam a cor do
+  texto). `plainText` tira a marcação para busca, título do board, menus, chips de contexto da IA e
+  miniaturas.
+- `RichTextEditor` (no inspector de tópicos, elementos e conexões; `compact` para nomes curtos) é um `contentEditable` sem bibliotecas: `toHtml` carrega o valor,
   `document.execCommand` aplica negrito/itálico/tachado/listas/links, e `fromDom` converte o DOM de
   volta em Markdown a cada edição. Código inline e links têm lógica própria; colar entra só como
   texto simples; URLs passam por `safeUrl` (só http(s), mailto, tel e links relativos; domínio sem esquema vira

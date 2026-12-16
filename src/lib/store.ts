@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { create } from "zustand";
 import type { BoardMeta, DiagramEdge, DiagramShape, HistoryEntry, MapHistory, MindMap, MindNode, Side } from "./types";
+import { plainText } from "./richtext";
 
 export { isMindMap } from "./validate";
 
@@ -122,7 +123,7 @@ function pickRootSide(nodes: Record<string, MindNode>, root: MindNode): Side {
 }
 
 export function getTitle(map: MindMap, fallback: string) {
-  return map.title || map.nodes[map.rootId]?.text || fallback;
+  return map.title || plainText(map.nodes[map.rootId]?.text ?? "") || fallback;
 }
 
 export const useMaps = create<MapsState>()(

@@ -6,6 +6,7 @@ import { contextOf, useAI } from "@/lib/ai/client";
 import { useMaps } from "@/lib/store";
 import { Markdown } from "./Markdown";
 import type { AIImage, AIRequest } from "@/lib/ai/protocol";
+import { plainText } from "@/lib/richtext";
 
 /** What the board tells the AI besides the prompt. */
 export type AIContext = () => Pick<AIRequest, "boxes" | "selection" | "view">;
@@ -215,7 +216,7 @@ function ContextChips({ mapId }: { mapId: string }) {
       </span>
       {ids.map((id) => {
         const topic = map.nodes[id];
-        const label = topic ? topic.text : map.shapes?.[id]?.label || map.shapes?.[id]?.type || "";
+        const label = plainText(topic ? topic.text : map.shapes?.[id]?.label ?? "") || map.shapes?.[id]?.type || "";
         return (
           <span key={id} className="inline-flex max-w-48 items-center gap-1 rounded-full border border-violet-200 dark:border-violet-800 bg-white dark:bg-slate-900 py-0.5 pl-2.5 pr-1 text-xs text-slate-700 dark:text-slate-300">
             <span className="truncate">

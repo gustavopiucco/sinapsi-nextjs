@@ -5,6 +5,7 @@ import { memo, useEffect, useRef, useState } from "react";
 import { useEditor, useMaps } from "@/lib/store";
 import type { Side } from "@/lib/types";
 import { TechIcon } from "@/components/diagram/icons";
+import { RichTextView } from "@/components/diagram/RichText";
 
 export type MindNodeProps = {
   id: string;
@@ -122,7 +123,7 @@ function MindNodeViewInner({ id, mapId, text, icon, depth, side, color, childCou
             {editing ? (
               <NodeEditor mapId={mapId} id={id} initial={text} seed={editing.seed} className={textClass} />
             ) : (
-              <div className={`whitespace-pre-wrap break-words ${textClass}`}>{text || " "}</div>
+              <RichTextView value={text || " "} className={textClass} inheritLinks={depth < 2} />
             )}
           </div>
         </div>

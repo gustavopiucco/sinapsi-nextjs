@@ -4,6 +4,7 @@ import { memo, useId } from "react";
 import { edgePath, pendingPath, type Box, type Pt } from "@/lib/diagram/geometry";
 import type { DiagramEdge } from "@/lib/types";
 import { InlineText } from "./ShapeView";
+import { RichTextView } from "./RichText";
 
 export const DEFAULT_EDGE_COLOR = "#64748b";
 
@@ -126,7 +127,7 @@ export const DiagramEdges = memo(function DiagramEdges({
                 <InlineText initial={edge.label ?? ""} className="text-center text-[11px] font-medium" onDone={(t) => onEditDone(edge.id, t)} />
               </div>
             ) : (
-              edge.label
+              <RichTextView value={edge.label ?? ""} />
             )}
           </div>
         );

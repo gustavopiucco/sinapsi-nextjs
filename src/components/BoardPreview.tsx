@@ -7,6 +7,7 @@ import { shapeDef, ZONE_SIZE } from "@/lib/diagram/catalog";
 import { edgePath, type Box } from "@/lib/diagram/geometry";
 import { TechIcon } from "@/components/diagram/icons";
 import type { DiagramShape, MindMap } from "@/lib/types";
+import { plainText } from "@/lib/richtext";
 
 /** Approximate rendered size of a diagram element (the editor measures them; a thumbnail doesn't need to). */
 function shapeSize(s: DiagramShape): { w: number; h: number } {
@@ -18,7 +19,7 @@ function shapeSize(s: DiagramShape): { w: number; h: number } {
     case "code":
       return { w: 340, h: 140 };
     case "text":
-      return { w: Math.min(420, Math.max(64, s.label.length * 12 + 16)), h: 40 };
+      return { w: Math.min(420, Math.max(64, plainText(s.label).length * 12 + 16)), h: 40 };
     default:
       return { w: 128, h: 104 };
   }
@@ -121,7 +122,7 @@ export const BoardScene = memo(function BoardScene({
         return (
           <g key={s.id}>
             <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={18} fill={color} fillOpacity={0.06} stroke={color} strokeOpacity={0.6} strokeWidth={sw(2)} strokeDasharray="10 8" />
-            {label(s.label, b.x + 20, b.y + 4, b.w - 40, 18, "fill-slate-600 dark:fill-slate-300", "start")}
+            {label(plainText(s.label), b.x + 20, b.y + 4, b.w - 40, 18, "fill-slate-600 dark:fill-slate-300", "start")}
           </g>
         );
       })}
@@ -166,7 +167,7 @@ export const BoardScene = memo(function BoardScene({
               <g key={s.id}>
                 <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={6} fill={color} fillOpacity={0.22} />
                 <rect x={b.x} y={b.y} width={b.w} height={5} rx={2} fill={color} fillOpacity={0.8} />
-                {label(s.label.split("\n")[0], b.x + 14, b.y + 28, b.w - 28, 15, "fill-slate-700 dark:fill-slate-200", "start")}
+                {label(plainText(s.label).split("\n")[0], b.x + 14, b.y + 28, b.w - 28, 15, "fill-slate-700 dark:fill-slate-200", "start")}
               </g>
             );
           case "code":
@@ -183,14 +184,14 @@ export const BoardScene = memo(function BoardScene({
               </g>
             );
           case "text":
-            return <g key={s.id}>{label(s.label.split("\n")[0], b.x + 8, b.y + b.h / 2, b.w - 8, 22, "", "start", adaptInk(color))}</g>;
+            return <g key={s.id}>{label(plainText(s.label).split("\n")[0], b.x + 8, b.y + b.h / 2, b.w - 8, 22, "", "start", adaptInk(color))}</g>;
           default:
             return (
               <g key={s.id}>
                 <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={16} style={{ fill: "var(--surface)" }} stroke="#94a3b8" strokeOpacity={0.45} strokeWidth={sw(1.5)} />
                 <rect x={b.x + b.w / 2 - 22} y={b.y + 12} width={44} height={44} rx={12} fill={color} fillOpacity={0.14} />
                 <TechIcon name={def.icon} x={b.x + b.w / 2 - 13} y={b.y + 21} width={26} height={26} style={{ color }} />
-                {label(s.label, b.x + b.w / 2, b.y + 78, b.w - 16, 14, "fill-slate-700 dark:fill-slate-200")}
+                {label(plainText(s.label), b.x + b.w / 2, b.y + 78, b.w - 16, 14, "fill-slate-700 dark:fill-slate-200")}
               </g>
             );
         }
@@ -203,12 +204,12 @@ export const BoardScene = memo(function BoardScene({
         return root ? (
           <g key={n.id}>
             <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={14} style={{ fill: adaptInk(color) }} />
-            {label(n.text, b.x + b.w / 2, b.y + b.h / 2, b.w - 24, 18, color === ROOT_COLOR ? "fill-white dark:fill-slate-900" : "fill-white")}
+            {label(plainText(n.text), b.x + b.w / 2, b.y + b.h / 2, b.w - 24, 18, color === ROOT_COLOR ? "fill-white dark:fill-slate-900" : "fill-white")}
           </g>
         ) : (
           <g key={n.id}>
             <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={10} style={{ fill: "var(--surface)" }} stroke={color} strokeWidth={sw(2.5)} />
-            {label(n.text, b.x + b.w / 2, b.y + b.h / 2, b.w - 20, 14, "fill-slate-700 dark:fill-slate-200")}
+            {label(plainText(n.text), b.x + b.w / 2, b.y + b.h / 2, b.w - 20, 14, "fill-slate-700 dark:fill-slate-200")}
           </g>
         );
       })}
