@@ -4,7 +4,7 @@
       "id": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d",
       "rootId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "createdAt": 1797263044213,
-      "updatedAt": 1797426858437,
+      "updatedAt": 1797427220671,
       "shapes": {},
       "edges": {},
       "position": 0
@@ -1157,6 +1157,10 @@
       "side": "left",
       "icon": "server",
       "color": "#ef4444",
+      "offset": {
+        "x": 12.073790140440224,
+        "y": 13.54797603892905
+      },
       "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
@@ -2265,6 +2269,43 @@
                 "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213"
               },
               "after": null
+            }
+          }
+        },
+        {
+          "at": 1797427187602,
+          "nodes": {
+            "cb099b53-02bc-4823-b073-00369401385d": {
+              "before": {
+                "id": "cb099b53-02bc-4823-b073-00369401385d",
+                "text": "DNS failover to the on-premises server",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "102a2b32-c190-4b7d-b2b7-99fd68526e36",
+                  "c3408f3d-5252-4b65-bed7-daf512b784c6",
+                  "b0528a32-df83-48f6-abb3-6762f9a43e90"
+                ],
+                "side": "left",
+                "icon": "server",
+                "color": "#ef4444"
+              },
+              "after": {
+                "id": "cb099b53-02bc-4823-b073-00369401385d",
+                "text": "DNS failover to the on-premises server",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "102a2b32-c190-4b7d-b2b7-99fd68526e36",
+                  "c3408f3d-5252-4b65-bed7-daf512b784c6",
+                  "b0528a32-df83-48f6-abb3-6762f9a43e90"
+                ],
+                "side": "left",
+                "icon": "server",
+                "color": "#ef4444",
+                "offset": {
+                  "x": 12.073790140440224,
+                  "y": 13.54797603892905
+                }
+              }
             }
           }
         }
