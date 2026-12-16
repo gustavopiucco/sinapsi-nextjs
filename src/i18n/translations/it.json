@@ -129,6 +129,10 @@
     "autoColor": "auto",
     "reorganize": "Riordina",
     "reorganizeTitle": "Rimuove le regolazioni manuali di posizione",
+    "expandAll": "Espandi tutto",
+    "expandAllTitle": "Espande tutti i rami",
+    "collapseAll": "Comprimi tutto",
+    "collapseAllTitle": "Comprime tutti i rami, lasciando visibili quelli principali",
     "center": "Centra",
     "centerTitle": "Centra la mappa",
     "zoomIn": "Aumenta zoom",
@@ -212,6 +216,8 @@
       "codeFile": "esempio.ts"
     },
     "menu": {
+      "expandBranch": "Espandi tutto il ramo",
+      "collapseBranch": "Comprimi tutto il ramo",
       "addComponent": "Aggiungi componente…",
       "doubleClick": "Doppio clic",
       "paste": "Incolla qui",

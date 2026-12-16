@@ -129,6 +129,10 @@
     "autoColor": "auto",
     "reorganize": "Rearrange",
     "reorganizeTitle": "Removes manual position adjustments",
+    "expandAll": "Expand all",
+    "expandAllTitle": "Expand every branch",
+    "collapseAll": "Collapse all",
+    "collapseAllTitle": "Collapse every branch, keeping the main ones visible",
     "center": "Center",
     "centerTitle": "Center map",
     "zoomIn": "Zoom in",
@@ -212,6 +216,8 @@
       "codeFile": "example.ts"
     },
     "menu": {
+      "expandBranch": "Expand whole branch",
+      "collapseBranch": "Collapse whole branch",
       "addComponent": "Add component…",
       "doubleClick": "Double-click",
       "paste": "Paste here",

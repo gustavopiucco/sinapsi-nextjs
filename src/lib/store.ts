@@ -34,6 +34,11 @@ interface MapsState {
   updateText: (mapId: string, nodeId: string, text: string) => void;
   deleteNode: (mapId: string, nodeId: string) => void;
   toggleCollapse: (mapId: string, nodeId: string, value?: boolean) => void;
+  /**
+   * Expands or collapses every branch of the board (or of the subtree under `scopeId`). Collapsing keeps the
+   * top (each tree's root, or `scopeId`) open, so its direct children stay visible.
+   */
+  setCollapsedAll: (mapId: string, collapsed: boolean, scopeId?: string) => void;
   setOffset: (mapId: string, nodeId: string, offset: { x: number; y: number }) => void;
   setColor: (mapId: string, nodeId: string, color: string | undefined) => void;
   setIcon: (mapId: string, nodeId: string, icon: string | undefined) => void;
@@ -80,6 +85,30 @@ function mutateDiagram(
   const edges = { ...map.edges };
   fn(shapes, edges);
   return { maps: { ...state.maps, [mapId]: { ...map, shapes, edges, updatedAt: Date.now() } } };
+}
+
+/** The topics `setCollapsedAll` would change, for expanding and for collapsing (to enable its buttons). */
+export function collapseTargets(map: MindMap | undefined, scopeId?: string): { expand: number; collapse: number } {
+  const out = { expand: 0, collapse: 0 };
+  if (!map) return out;
+  forEachBranch(map.nodes, scopeId, (n, top) => {
+    if (n.collapsed) out.expand++;
+    if (!top && !n.collapsed) out.collapse++;
+  });
+  return out;
+}
+
+/** Calls `fn` for every topic with children in the scope (each tree, or the subtree under `scopeId`); `top` marks its top. */
+function forEachBranch(nodes: Record<string, MindNode>, scopeId: string | undefined, fn: (n: MindNode, top: boolean) => void) {
+  const tops = scopeId ? (nodes[scopeId] ? [scopeId] : []) : Object.values(nodes).filter((n) => !n.parentId).map((n) => n.id);
+  const stack = tops.map((id) => ({ id, top: true }));
+  while (stack.length) {
+    const { id, top } = stack.pop()!;
+    const n = nodes[id];
+    if (!n?.children.length) continue;
+    fn(n, top);
+    for (const c of n.children) stack.push({ id: c, top: false });
+  }
 }
 
 function pickRootSide(nodes: Record<string, MindNode>, root: MindNode): Side {
@@ -313,6 +342,26 @@ export const useMaps = create<MapsState>()(
           if (n && n.children.length) nodes[nodeId] = { ...n, collapsed: value ?? !n.collapsed };
         }),
       ),
+
+    setCollapsedAll: (mapId, collapsed, scopeId) =>
+      set((s) => {
+        const map = s.maps[mapId];
+        if (!map) return {};
+        const changes: Record<string, boolean> = {};
+        forEachBranch(map.nodes, scopeId, (n, top) => {
+          const value = collapsed && !top;
+          if (!!n.collapsed !== value) changes[n.id] = value;
+        });
+        if (!Object.keys(changes).length) return {};
+        return mutate(s, mapId, (nodes) => {
+          for (const [id, value] of Object.entries(changes)) {
+            // Expanded is the default: drop the flag rather than store `false`.
+            const next = { ...nodes[id], collapsed: true };
+            if (!value) delete (next as Partial<MindNode>).collapsed;
+            nodes[id] = next;
+          }
+        });
+      }),
 
     setOffset: (mapId, nodeId, offset) =>
       set((s) =>

@@ -235,8 +235,14 @@ O componente central. Em resumo:
    contexto, paleta, inspector, copiar/colar, duplicar, atalhos de teclado.
 4. **Modos:** apresentação (somente leitura, controles somem), tela cheia, minimapa. Os toggles
    Componentes (paleta), Grade (snap) e Minimapa sempre começam desligados ao abrir o editor.
-5. **Barra de ferramentas:** busca, desfazer/refazer, renomear, reorganizar, centralizar, atalhos,
-   imprimir, exportar, IA.
+5. **Barra de ferramentas:** busca, desfazer/refazer, renomear, reorganizar, expandir/recolher tudo,
+   centralizar, atalhos, imprimir, exportar, IA.
+6. **Expandir/recolher tudo:** `setCollapsedAll` (`store.ts`) muda o `collapsed` de todos os
+   tópicos com filhos, no board inteiro (barra e menu do canvas) ou na subárvore de um tópico (menu
+   do tópico: "Expandir/Recolher ramo inteiro"). Recolher mantém aberto o topo (cada raiz, ou o
+   tópico), para que seus filhos diretos continuem visíveis; expandir remove a flag. Depois, a view
+   se ajusta ao board (ou à subárvore) assim que o novo layout é medido, e um tópico selecionado que
+   ficou oculto passa a seleção ao ramo recolhido que o contém.
 
 ### Busca (`BoardSearch` + `lib/search.ts`)
 

@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { create, useStore } from "zustand";
-import { getTitle, useEditor, useMaps } from "@/lib/store";
+import { collapseTargets, getTitle, useEditor, useMaps } from "@/lib/store";
 import { exportJson, exportPng, printDiagram } from "@/lib/export";
 import { computeLayout, navigateTree, treeRoots } from "@/lib/layout";
 import { DIAGRAM_COLORS, isShapeType, shapeDef, ZONE_SIZE, type ShapeType } from "@/lib/diagram/catalog";
@@ -318,6 +318,44 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     const measured = ordered.others.every((s) => sizes[s.id]) && Object.keys(layout).every((id) => sizes[id]);
     if (measured) fitView();
   }, [vp, paneWidth, ordered, layout, sizes, fitView]);
+
+  // ---- Expand / collapse all ----
+  /** After expanding/collapsing all, what to fit once the new layout is measured: the board, or a subtree's top. */
+  const refit = useRef<{ scope?: string } | null>(null);
+  const collapseAll = useCallback(
+    (collapsed: boolean, scopeId?: string) => {
+      const store = useMaps.getState();
+      store.setCollapsedAll(mapId, collapsed, scopeId);
+      // A selected topic that got hidden hands the selection to the branch now shown in its place.
+      const nodes = store.maps[mapId]?.nodes ?? {};
+      const sel = useEditor.getState().selectedId;
+      if (sel && nodes[sel]) {
+        let shown: string | null = null;
+        for (let p = nodes[sel].parentId; p && nodes[p]; p = nodes[p].parentId) if (nodes[p].collapsed) shown = p;
+        if (shown) selectTopic(shown);
+      }
+      refit.current = { scope: scopeId };
+    },
+    [mapId],
+  );
+  useEffect(() => {
+    const pending = refit.current;
+    if (!pending || !Object.keys(layout).every((id) => sizes[id])) return;
+    refit.current = null;
+    if (!pending.scope) return fitView(300);
+    // A subtree: fit its visible topics (the layout only holds visible ones).
+    const nodes = map?.nodes ?? {};
+    const ids: string[] = [];
+    for (const stack = [pending.scope]; stack.length; ) {
+      const id = stack.pop()!;
+      if (!layout[id]) continue;
+      ids.push(id);
+      stack.push(...(nodes[id]?.children ?? []));
+    }
+    const b = boundsOf(ids.map((id) => boxes[id]));
+    if (b) vp.fitBounds(b, { ...FIT, duration: 300 });
+  }, [layout, sizes, boxes, map?.nodes, fitView, vp]);
+  const collapsible = useMemo(() => collapseTargets(map), [map]);
 
   // ---- Presentation mode ----
   const paneHeight = useStore(vp.store, (s) => s.height);
@@ -932,6 +970,8 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         { type: "item", label: tEditor("redo"), disabled: !canRedo, hint: `⇧${mod}Z`, onSelect: () => stepHistory("redo") },
         { type: "item", label: tEditor("centerTitle"), onSelect: () => fitView(300) },
         { type: "item", label: tEditor("reorganize"), onSelect: () => useMaps.getState().resetLayout(mapId) },
+        { type: "item", label: tEditor("expandAll"), icon: "▸", disabled: !collapsible.expand, onSelect: () => collapseAll(false) },
+        { type: "item", label: tEditor("collapseAll"), icon: "▾", disabled: !collapsible.collapse, onSelect: () => collapseAll(true) },
         { type: "sep" },
         { type: "item", label: tm("askAI"), icon: <span className="text-violet-500 dark:text-violet-400">✦</span>, hint: `${mod}K`, onSelect: () => useAI.getState().openBar() },
         aiChips("board"),
@@ -980,6 +1020,14 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
               },
             ]
           : []),
+        ...(() => {
+          // Whole branch, when it has branches of its own below.
+          const c = collapseTargets(map, node.id);
+          const entries: MenuEntry[] = [];
+          if (c.expand && (c.expand > 1 || !node.collapsed)) entries.push({ type: "item", label: tm("expandBranch"), icon: "▸", onSelect: () => collapseAll(false, node.id) });
+          if (c.collapse) entries.push({ type: "item", label: tm("collapseBranch"), icon: "▾", onSelect: () => collapseAll(true, node.id) });
+          return entries;
+        })(),
         { type: "item", label: tm("connect"), icon: "→", onSelect: () => connectFrom(node.id, screen) },
         { type: "sep" },
         aiChips("topic"),
@@ -1293,6 +1341,16 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
                 <path d="M3 9h18M9 21V9" />
               </ToolIcon>
               <span className={lbl}>{tEditor("reorganize")}</span>
+            </button>
+            <button className={btn} disabled={previewing || !collapsible.expand} title={tEditor("expandAllTitle")} aria-label={tEditor("expandAll")} onClick={() => collapseAll(false)}>
+              <ToolIcon>
+                <path d="m7 15 5 5 5-5M7 9l5-5 5 5" />
+              </ToolIcon>
+            </button>
+            <button className={btn} disabled={previewing || !collapsible.collapse} title={tEditor("collapseAllTitle")} aria-label={tEditor("collapseAll")} onClick={() => collapseAll(true)}>
+              <ToolIcon>
+                <path d="m7 20 5-5 5 5M7 4l5 5 5-5" />
+              </ToolIcon>
             </button>
             <button className={btn} title={tEditor("centerTitle")} aria-label={tEditor("center")} onClick={() => fitView(300)}>
               <ToolIcon>

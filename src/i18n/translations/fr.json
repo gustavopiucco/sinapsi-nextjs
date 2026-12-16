@@ -129,6 +129,10 @@
     "autoColor": "auto",
     "reorganize": "Réorganiser",
     "reorganizeTitle": "Supprime les ajustements manuels de position",
+    "expandAll": "Tout développer",
+    "expandAllTitle": "Développe toutes les branches",
+    "collapseAll": "Tout réduire",
+    "collapseAllTitle": "Réduit toutes les branches en gardant les principales visibles",
     "center": "Centrer",
     "centerTitle": "Centrer la carte",
     "zoomIn": "Zoom avant",
@@ -212,6 +216,8 @@
       "codeFile": "exemple.ts"
     },
     "menu": {
+      "expandBranch": "Développer toute la branche",
+      "collapseBranch": "Réduire toute la branche",
       "addComponent": "Ajouter un composant…",
       "doubleClick": "Double-clic",
       "paste": "Coller ici",

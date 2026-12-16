@@ -129,6 +129,10 @@
     "autoColor": "auto",
     "reorganize": "Neu anordnen",
     "reorganizeTitle": "Entfernt manuelle Positionsanpassungen",
+    "expandAll": "Alle ausklappen",
+    "expandAllTitle": "Klappt alle Zweige aus",
+    "collapseAll": "Alle einklappen",
+    "collapseAllTitle": "Klappt alle Zweige ein, die Hauptzweige bleiben sichtbar",
     "center": "Zentrieren",
     "centerTitle": "Map zentrieren",
     "zoomIn": "Vergrößern",
@@ -212,6 +216,8 @@
       "codeFile": "beispiel.ts"
     },
     "menu": {
+      "expandBranch": "Ganzen Zweig ausklappen",
+      "collapseBranch": "Ganzen Zweig einklappen",
       "addComponent": "Komponente hinzufügen…",
       "doubleClick": "Doppelklick",
       "paste": "Hier einfügen",
