@@ -350,8 +350,8 @@ detalhe e o tipo. Navegar pelos resultados centraliza e contorna (`.search-hit`)
 tópico dentro de ramo recolhido mostra o ramo sem expandi-lo. Enter/clique seleciona o resultado,
 expandindo os ramos acima dele (no preview da IA, só centraliza).
 
-O modal "novo" da página inicial não separa mapa mental de diagrama: tem um único card "Em
-branco" (um board vazio) e uma lista de modelos com abas por categoria (`CHOOSER_CATEGORIES` em
+O modal "novo" da página inicial não separa mapa mental de diagrama: tem os cards "Em
+branco" (um board vazio) e "Criar com IA" (veja abaixo) e uma lista de modelos com abas por categoria (`CHOOSER_CATEGORIES` em
 `MapList.tsx`: "Mapas mentais" e as `TEMPLATE_CATEGORIES` dos diagramas). Templates de diagrama
 (`lib/diagram/templates.ts`) são instanciados com rótulos traduzidos e ids novos; nome e descrição
 ficam em `home.templates.<id>`, e rótulos começando com `@` em
@@ -359,6 +359,14 @@ ficam em `home.templates.<id>`, e rótulos começando com `@` em
 textos ficam em `home.mindTemplates.<id>.topics.<chave>` (a raiz é `root`); `instantiateMindTemplate`
 gera os nós com ids novos, alternando os filhos da raiz entre direita e esquerda, e
 `createMap(título, árvore)` cria o board com essa árvore.
+
+Ao lado de "Em branco" há o card **"Criar com IA"**, que troca o modal por um campo de pedido. Ao
+enviar, o `MapList` cria um board vazio, enfileira o pedido (embrulhado em `home.aiCreatePrompt`,
+que pede para montar do zero e dar um título) com `useAI.queue(mapId, prompt)` e abre o editor. O
+`BoardEditor`, assim que a vista está posicionada (`fitted`), retira o pedido com
+`useAI.takePending(mapId)` e roda `useAI.run` normalmente, então o resultado passa pela mesma
+revisão (aceitar/descartar) dos demais pedidos. A retirada é adiada um tick para que uma montagem
+desfeita na hora (Strict Mode) não perca o pedido.
 
 ## IA
 
@@ -369,6 +377,8 @@ gera os nós com ids novos, alternando os filhos da raiz entre direita e esquerd
 2. `useAI.run` (`lib/ai/client.ts`) envia `POST /api/ai` com o board, as caixas renderizadas, a
    seleção, o contexto fixado (veja "Contexto da IA"), a área visível, o pedido, as imagens e o
    idioma (`AIRequest` em `lib/ai/protocol.ts`).
+   Um board criado com "Criar com IA" no modal "novo" entra aqui com o pedido enfileirado em
+   `useAI.pending` (veja acima).
 3. No servidor, `runBoardAgent` (`lib/ai/agent.ts`) descreve o board em texto: os nós como
    árvores (cada raiz com seus filhos indentados), com ids curtos (`t…` tópicos, `s…` outros
    elementos, `e…` conexões). Depois roda um loop de até 8 turnos com o Claude, que altera o board

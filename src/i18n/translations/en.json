@@ -266,6 +266,14 @@
       }
     },
     "chooserHint": "Start blank or from a template. Everything lives on one board: mind maps, components and connections mix freely.",
+    "aiCreate": "Create with AI",
+    "aiCreateDesc": "Describe what you want and the AI builds the board from scratch.",
+    "aiCreateTitle": "Create with AI",
+    "aiCreateHint": "Describe the board you want: the topic, the kind (mind map, architecture, flow…) and what it should cover. You review the result before accepting it.",
+    "aiCreatePlaceholder": "E.g. architecture of an online store with a Next.js front end, a Node API, Postgres, a payments queue and a CDN",
+    "aiCreateBack": "Back",
+    "aiCreateSubmit": "Create",
+    "aiCreatePrompt": "Build this new board from scratch and give it a fitting title: {prompt}",
     "topicsCount": "{count, plural, one {# topic} other {# topics}}",
     "componentsCount": "{count, plural, one {# component} other {# components}}",
     "connectionsCount": "{count, plural, one {# connection} other {# connections}}",
@@ -353,34 +361,100 @@
     "heading": "Keyboard shortcuts",
     "close": "Close",
     "items": {
-      "search": { "key": "⌘/Ctrl + F or /", "action": "Search the board" },
-      "undo": { "key": "⌘/Ctrl + Z", "action": "Undo change" },
-      "redo": { "key": "⇧⌘Z / Ctrl + Y", "action": "Redo change" },
-      "tab": { "key": "Tab", "action": "New child" },
-      "enter": { "key": "Enter", "action": "New sibling / confirm edit" },
-      "shiftEnter": { "key": "Shift + Enter", "action": "Line break while editing" },
-      "f2": { "key": "F2 or type", "action": "Edit text" },
-      "doubleClick": { "key": "Double click", "action": "Edit text" },
-      "middleClick": { "key": "Middle click", "action": "Open the panel" },
-      "delete": { "key": "Delete", "action": "Delete topic and children" },
-      "space": { "key": "Space", "action": "Collapse / expand" },
-      "arrows": { "key": "Arrows", "action": "Move between topics" },
-      "connect": { "key": "Blue dots", "action": "Connect topics and components" },
-      "select": { "key": "Drag background", "action": "Select several (Shift: add)" },
-      "shiftClick": { "key": "Shift + click", "action": "Add to / remove from selection" },
-      "selectAll": { "key": "⌘/Ctrl + A", "action": "Select all" },
-      "duplicate": { "key": "⌘/Ctrl + D", "action": "Duplicate selection" },
-      "copyPaste": { "key": "⌘/Ctrl + C / V", "action": "Copy / paste selection" },
-      "rightClick": { "key": "Right-click", "action": "Quick menu (Shift: browser menu)" },
-      "esc": { "key": "Esc", "action": "Cancel / deselect" },
-      "drag": { "key": "Middle button + drag", "action": "Pan the canvas" },
-      "zoom": { "key": "Scroll", "action": "Zoom" }
+      "search": {
+        "key": "⌘/Ctrl + F or /",
+        "action": "Search the board"
+      },
+      "undo": {
+        "key": "⌘/Ctrl + Z",
+        "action": "Undo change"
+      },
+      "redo": {
+        "key": "⇧⌘Z / Ctrl + Y",
+        "action": "Redo change"
+      },
+      "tab": {
+        "key": "Tab",
+        "action": "New child"
+      },
+      "enter": {
+        "key": "Enter",
+        "action": "New sibling / confirm edit"
+      },
+      "shiftEnter": {
+        "key": "Shift + Enter",
+        "action": "Line break while editing"
+      },
+      "f2": {
+        "key": "F2 or type",
+        "action": "Edit text"
+      },
+      "doubleClick": {
+        "key": "Double click",
+        "action": "Edit text"
+      },
+      "middleClick": {
+        "key": "Middle click",
+        "action": "Open the panel"
+      },
+      "delete": {
+        "key": "Delete",
+        "action": "Delete topic and children"
+      },
+      "space": {
+        "key": "Space",
+        "action": "Collapse / expand"
+      },
+      "arrows": {
+        "key": "Arrows",
+        "action": "Move between topics"
+      },
+      "connect": {
+        "key": "Blue dots",
+        "action": "Connect topics and components"
+      },
+      "select": {
+        "key": "Drag background",
+        "action": "Select several (Shift: add)"
+      },
+      "shiftClick": {
+        "key": "Shift + click",
+        "action": "Add to / remove from selection"
+      },
+      "selectAll": {
+        "key": "⌘/Ctrl + A",
+        "action": "Select all"
+      },
+      "duplicate": {
+        "key": "⌘/Ctrl + D",
+        "action": "Duplicate selection"
+      },
+      "copyPaste": {
+        "key": "⌘/Ctrl + C / V",
+        "action": "Copy / paste selection"
+      },
+      "rightClick": {
+        "key": "Right-click",
+        "action": "Quick menu (Shift: browser menu)"
+      },
+      "esc": {
+        "key": "Esc",
+        "action": "Cancel / deselect"
+      },
+      "drag": {
+        "key": "Middle button + drag",
+        "action": "Pan the canvas"
+      },
+      "zoom": {
+        "key": "Scroll",
+        "action": "Zoom"
+      }
     }
   },
   "diagram": {
     "components": "Components",
     "componentsTitle": "Show/hide the component palette",
-    "search": "Search components…",
+    "searchIcons": "Search icons…",
     "noResults": "Nothing found",
     "quickAdd": "Add component…",
     "snap": "Grid",
@@ -424,8 +498,15 @@
       "label": "Label",
       "description": "Description",
       "text": "Text",
-      "type": "Type",
       "color": "Color",
+      "icon": "Icon",
+      "iconColor": "Icon color",
+      "iconBackground": "Icon background",
+      "background": "Background",
+      "size": "Size",
+      "width": "W",
+      "height": "H",
+      "customColor": "Custom color…",
       "auto": "auto",
       "duplicate": "Duplicate",
       "delete": "Delete",
@@ -463,28 +544,6 @@
         "apply": "Apply",
         "removeLink": "Remove"
       }
-    },
-    "categories": {
-      "mind": "Ideas",
-      "clients": "Clients",
-      "network": "Network",
-      "compute": "Compute",
-      "data": "Data",
-      "devops": "DevOps",
-      "software": "Software",
-      "electronics": "Electronics",
-      "marketing": "Marketing",
-      "finance": "Finance",
-      "accounting": "Accounting",
-      "gameEngine": "Games: engine",
-      "gameRendering": "Games: rendering",
-      "gameAssets": "Games: 2D/3D assets",
-      "gameplay": "Games: gameplay & simulation",
-      "gameAudio": "Games: audio",
-      "gameNetwork": "Games: networking & multiplayer",
-      "gameLiveOps": "Games: platforms & live ops",
-      "zones": "Zones & groups",
-      "annotations": "Annotations"
     },
     "shapes": {
       "user": "User",
@@ -704,7 +763,8 @@
       "note": "Note",
       "code": "Code block",
       "text": "Text",
-      "mindmap": "Mind map"
+      "topic": "Mind map",
+      "component": "Component"
     },
     "words": {
       "cloudProvider": "Cloud provider",

@@ -266,6 +266,14 @@
       }
     },
     "chooserHint": "Partez de zéro ou d’un modèle. Tout est sur le même tableau : cartes mentales, composants et liaisons se mélangent librement.",
+    "aiCreate": "Créer avec l’IA",
+    "aiCreateDesc": "Décrivez ce que vous voulez et l’IA construit le tableau de zéro.",
+    "aiCreateTitle": "Créer avec l’IA",
+    "aiCreateHint": "Décrivez le tableau que vous voulez : le sujet, le type (carte mentale, architecture, flux…) et ce qu’il doit couvrir. Vous relisez le résultat avant de l’accepter.",
+    "aiCreatePlaceholder": "Ex. : architecture d’une boutique en ligne avec un front en Next.js, une API Node, Postgres, une file pour les paiements et un CDN",
+    "aiCreateBack": "Retour",
+    "aiCreateSubmit": "Créer",
+    "aiCreatePrompt": "Construis ce nouveau tableau de zéro et donne-lui un titre adapté : {prompt}",
     "topicsCount": "{count, plural, one {# sujet} other {# sujets}}",
     "componentsCount": "{count, plural, one {# composant} other {# composants}}",
     "connectionsCount": "{count, plural, one {# liaison} other {# liaisons}}",
@@ -353,34 +361,100 @@
     "heading": "Raccourcis clavier",
     "close": "Fermer",
     "items": {
-      "search": { "key": "⌘/Ctrl + F ou /", "action": "Rechercher dans le tableau" },
-      "undo": { "key": "⌘/Ctrl + Z", "action": "Annuler la modification" },
-      "redo": { "key": "⇧⌘Z / Ctrl + Y", "action": "Rétablir la modification" },
-      "tab": { "key": "Tab", "action": "Nouvel enfant" },
-      "enter": { "key": "Entrée", "action": "Nouveau frère / valider la modification" },
-      "shiftEnter": { "key": "Maj + Entrée", "action": "Saut de ligne pendant l'édition" },
-      "f2": { "key": "F2 ou taper", "action": "Modifier le texte" },
-      "doubleClick": { "key": "Double-clic", "action": "Modifier le texte" },
-      "middleClick": { "key": "Clic molette", "action": "Ouvrir le panneau" },
-      "delete": { "key": "Suppr", "action": "Supprimer le sujet et ses enfants" },
-      "space": { "key": "Espace", "action": "Replier / déplier" },
-      "arrows": { "key": "Flèches", "action": "Naviguer entre les sujets" },
-      "connect": { "key": "Points bleus", "action": "Relier sujets et composants" },
-      "select": { "key": "Glisser le fond", "action": "Sélectionner plusieurs (Maj : ajouter)" },
-      "shiftClick": { "key": "Maj + clic", "action": "Ajouter à / retirer de la sélection" },
-      "selectAll": { "key": "⌘/Ctrl + A", "action": "Tout sélectionner" },
-      "duplicate": { "key": "⌘/Ctrl + D", "action": "Dupliquer la sélection" },
-      "copyPaste": { "key": "⌘/Ctrl + C / V", "action": "Copier / coller la sélection" },
-      "rightClick": { "key": "Clic droit", "action": "Menu rapide (Maj : menu du navigateur)" },
-      "esc": { "key": "Échap", "action": "Annuler / désélectionner" },
-      "drag": { "key": "Bouton du milieu + glisser", "action": "Déplacer le canevas" },
-      "zoom": { "key": "Molette de la souris", "action": "Zoom" }
+      "search": {
+        "key": "⌘/Ctrl + F ou /",
+        "action": "Rechercher dans le tableau"
+      },
+      "undo": {
+        "key": "⌘/Ctrl + Z",
+        "action": "Annuler la modification"
+      },
+      "redo": {
+        "key": "⇧⌘Z / Ctrl + Y",
+        "action": "Rétablir la modification"
+      },
+      "tab": {
+        "key": "Tab",
+        "action": "Nouvel enfant"
+      },
+      "enter": {
+        "key": "Entrée",
+        "action": "Nouveau frère / valider la modification"
+      },
+      "shiftEnter": {
+        "key": "Maj + Entrée",
+        "action": "Saut de ligne pendant l'édition"
+      },
+      "f2": {
+        "key": "F2 ou taper",
+        "action": "Modifier le texte"
+      },
+      "doubleClick": {
+        "key": "Double-clic",
+        "action": "Modifier le texte"
+      },
+      "middleClick": {
+        "key": "Clic molette",
+        "action": "Ouvrir le panneau"
+      },
+      "delete": {
+        "key": "Suppr",
+        "action": "Supprimer le sujet et ses enfants"
+      },
+      "space": {
+        "key": "Espace",
+        "action": "Replier / déplier"
+      },
+      "arrows": {
+        "key": "Flèches",
+        "action": "Naviguer entre les sujets"
+      },
+      "connect": {
+        "key": "Points bleus",
+        "action": "Relier sujets et composants"
+      },
+      "select": {
+        "key": "Glisser le fond",
+        "action": "Sélectionner plusieurs (Maj : ajouter)"
+      },
+      "shiftClick": {
+        "key": "Maj + clic",
+        "action": "Ajouter à / retirer de la sélection"
+      },
+      "selectAll": {
+        "key": "⌘/Ctrl + A",
+        "action": "Tout sélectionner"
+      },
+      "duplicate": {
+        "key": "⌘/Ctrl + D",
+        "action": "Dupliquer la sélection"
+      },
+      "copyPaste": {
+        "key": "⌘/Ctrl + C / V",
+        "action": "Copier / coller la sélection"
+      },
+      "rightClick": {
+        "key": "Clic droit",
+        "action": "Menu rapide (Maj : menu du navigateur)"
+      },
+      "esc": {
+        "key": "Échap",
+        "action": "Annuler / désélectionner"
+      },
+      "drag": {
+        "key": "Bouton du milieu + glisser",
+        "action": "Déplacer le canevas"
+      },
+      "zoom": {
+        "key": "Molette de la souris",
+        "action": "Zoom"
+      }
     }
   },
   "diagram": {
     "components": "Composants",
     "componentsTitle": "Afficher/masquer la palette de composants",
-    "search": "Rechercher un composant…",
+    "searchIcons": "Rechercher une icône…",
     "noResults": "Aucun résultat",
     "quickAdd": "Ajouter un composant…",
     "snap": "Grille",
@@ -424,8 +498,15 @@
       "label": "Libellé",
       "description": "Description",
       "text": "Texte",
-      "type": "Type",
       "color": "Couleur",
+      "icon": "Icône",
+      "iconColor": "Couleur de l’icône",
+      "iconBackground": "Fond de l’icône",
+      "background": "Fond",
+      "size": "Taille",
+      "width": "L",
+      "height": "H",
+      "customColor": "Autre couleur…",
       "auto": "auto",
       "duplicate": "Dupliquer",
       "delete": "Supprimer",
@@ -463,28 +544,6 @@
         "apply": "Appliquer",
         "removeLink": "Supprimer"
       }
-    },
-    "categories": {
-      "mind": "Idées",
-      "clients": "Clients",
-      "network": "Réseau",
-      "compute": "Calcul",
-      "data": "Données",
-      "devops": "DevOps",
-      "software": "Logiciel",
-      "electronics": "Électronique",
-      "marketing": "Marketing",
-      "finance": "Finance",
-      "accounting": "Comptabilité",
-      "gameEngine": "Jeux : moteur",
-      "gameRendering": "Jeux : rendu",
-      "gameAssets": "Jeux : assets 2D/3D",
-      "gameplay": "Jeux : gameplay et simulation",
-      "gameAudio": "Jeux : audio",
-      "gameNetwork": "Jeux : réseau et multijoueur",
-      "gameLiveOps": "Jeux : plateformes et live ops",
-      "zones": "Zones et groupes",
-      "annotations": "Annotations"
     },
     "shapes": {
       "user": "Utilisateur",
@@ -704,7 +763,8 @@
       "note": "Note",
       "code": "Bloc de code",
       "text": "Texte",
-      "mindmap": "Carte mentale"
+      "topic": "Carte mentale",
+      "component": "Composant"
     },
     "words": {
       "cloudProvider": "Fournisseur cloud",

@@ -6,6 +6,7 @@ import { useRouter } from "@/i18n/navigation";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
 import ThemeToggle from "@/components/ThemeToggle";
 import { getTitle, saveNow, useMaps, useMapsStatus } from "@/lib/store";
+import { useAI } from "@/lib/ai/client";
 import { importHistory } from "@/lib/history";
 import { parseBoard, parseHistory } from "@/lib/validate";
 import { isTopic } from "@/lib/types";
@@ -69,6 +70,8 @@ export default function MapList() {
   const [choosing, setChoosing] = useState(false);
   /** Category shown in the new-board chooser: the mind map templates are one of them. */
   const [category, setCategory] = useState<ChooserCategory>("all");
+  /** The chooser's "create with AI" step: what to ask for (null while choosing a template). */
+  const [aiPrompt, setAiPrompt] = useState<string | null>(null);
   const tDiagram = useTranslations("diagram");
   const tWords = useTranslations("diagram.words") as unknown as (key: string) => string;
   const tMind = useTranslations("home.mindTemplates") as unknown as (key: string) => string;
@@ -144,9 +147,13 @@ export default function MapList() {
 
   // With cacheComponents this page is kept (hidden) in an <Activity> while the editor is open,
   // so its state survives navigation: reset the chooser before leaving for a new board.
-  const openNew = (id: string) => {
+  const closeChooser = () => {
     setChoosing(false);
     setCategory("all");
+    setAiPrompt(null);
+  };
+  const openNew = (id: string) => {
+    closeChooser();
     router.push(`/map/${id}`);
   };
 
@@ -174,6 +181,26 @@ export default function MapList() {
     const title = template === "blank" ? t("newBoard") : t(`templates.${template}.name`);
     openNew(useMaps.getState().createDiagram(title, content));
   };
+
+  /** A blank board that the editor fills by running the request as soon as it opens. */
+  const createWithAI = () => {
+    const prompt = aiPrompt?.trim();
+    if (!prompt) return;
+    const id = useMaps.getState().createDiagram(t("newBoard"));
+    useAI.getState().queue(id, t("aiCreatePrompt", { prompt }));
+    openNew(id);
+  };
+
+  const aiCard = (
+    <button
+      onClick={() => setAiPrompt("")}
+      className="flex flex-col items-start rounded-xl border border-violet-200 dark:border-violet-800 bg-violet-50/40 dark:bg-violet-950/20 p-4 text-left transition hover:border-violet-400 hover:bg-violet-50 dark:hover:bg-violet-950/40"
+    >
+      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-violet-600 text-lg text-white">✦</span>
+      <span className="mt-3 font-semibold text-slate-900 dark:text-slate-100">{t("aiCreate")}</span>
+      <span className="mt-0.5 text-sm leading-snug text-slate-500 dark:text-slate-400">{t("aiCreateDesc")}</span>
+    </button>
+  );
 
   const templateCard = (id: TemplateId) => (
     <button
@@ -427,49 +454,107 @@ export default function MapList() {
       {choosing && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 dark:bg-black/60 backdrop-blur-sm"
-          onClick={(e) => e.target === e.currentTarget && setChoosing(false)}
-          onKeyDown={(e) => e.key === "Escape" && setChoosing(false)}
+          onClick={(e) => e.target === e.currentTarget && closeChooser()}
+          onKeyDown={(e) => e.key === "Escape" && closeChooser()}
         >
           <div role="dialog" aria-modal className="max-h-full w-full max-w-3xl overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-2xl">
-            <div className="mb-5 flex items-start justify-between gap-4">
-              <div>
-                <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">{t("chooserTitle")}</h2>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{t("chooserHint")}</p>
-              </div>
-              <button autoFocus className="text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300" aria-label={t("cancel")} onClick={() => setChoosing(false)}>
-                ✕
-              </button>
-            </div>
-
-            <div className="mb-4 flex flex-wrap gap-1.5" role="tablist">
-              {CHOOSER_CATEGORIES.map((c) => (
-                <button
-                  key={c}
-                  role="tab"
-                  aria-selected={category === c}
-                  onClick={() => setCategory(c)}
-                  className={`rounded-full px-3 py-1 text-sm font-medium transition ${
-                    category === c ? "bg-violet-600 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700"
-                  }`}
-                >
-                  {t(`categories.${c}`)}
-                </button>
-              ))}
-            </div>
-
-            {category === "all" && (
-              <div className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{templateCard("blank")}</div>
-            )}
-            {(category === "all" ? CHOOSER_CATEGORIES.slice(1) : [category]).map((c) => (
-              <section key={c} className="mb-5 last:mb-0">
-                {category === "all" && (
-                  <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">{t(`categories.${c}`)}</h4>
-                )}
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {c === "mind" ? MIND_TEMPLATE_IDS.map(mindCard) : templatesIn(c as TemplateCategory).map(templateCard)}
+            {aiPrompt !== null ? (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  createWithAI();
+                }}
+              >
+                <div className="mb-5 flex items-start justify-between gap-4">
+                  <div>
+                    <h2 className="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-slate-100">
+                      <span className="text-violet-500 dark:text-violet-400">✦</span>
+                      {t("aiCreateTitle")}
+                    </h2>
+                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{t("aiCreateHint")}</p>
+                  </div>
+                  <button type="button" className="text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300" aria-label={t("cancel")} onClick={closeChooser}>
+                    ✕
+                  </button>
                 </div>
-              </section>
-            ))}
+                <textarea
+                  autoFocus
+                  rows={5}
+                  value={aiPrompt}
+                  onChange={(e) => setAiPrompt(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                      e.preventDefault();
+                      createWithAI();
+                    }
+                  }}
+                  placeholder={t("aiCreatePlaceholder")}
+                  aria-label={t("aiCreateTitle")}
+                  className="w-full resize-y rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-[15px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-400/20"
+                />
+                <div className="mt-4 flex justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setAiPrompt(null)}
+                    className="rounded-lg px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  >
+                    ← {t("aiCreateBack")}
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={!aiPrompt.trim()}
+                    className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {t("aiCreateSubmit")}
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <>
+                <div className="mb-5 flex items-start justify-between gap-4">
+                  <div>
+                    <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">{t("chooserTitle")}</h2>
+                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{t("chooserHint")}</p>
+                  </div>
+                  <button autoFocus className="text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300" aria-label={t("cancel")} onClick={closeChooser}>
+                    ✕
+                  </button>
+                </div>
+
+                <div className="mb-4 flex flex-wrap gap-1.5" role="tablist">
+                  {CHOOSER_CATEGORIES.map((c) => (
+                    <button
+                      key={c}
+                      role="tab"
+                      aria-selected={category === c}
+                      onClick={() => setCategory(c)}
+                      className={`rounded-full px-3 py-1 text-sm font-medium transition ${
+                        category === c ? "bg-violet-600 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700"
+                      }`}
+                    >
+                      {t(`categories.${c}`)}
+                    </button>
+                  ))}
+                </div>
+
+                {category === "all" && (
+                  <div className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {templateCard("blank")}
+                    {aiCard}
+                  </div>
+                )}
+                {(category === "all" ? CHOOSER_CATEGORIES.slice(1) : [category]).map((c) => (
+                  <section key={c} className="mb-5 last:mb-0">
+                    {category === "all" && (
+                      <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">{t(`categories.${c}`)}</h4>
+                    )}
+                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                      {c === "mind" ? MIND_TEMPLATE_IDS.map(mindCard) : templatesIn(c as TemplateCategory).map(templateCard)}
+                    </div>
+                  </section>
+                ))}
+              </>
+            )}
           </div>
         </div>
       )}

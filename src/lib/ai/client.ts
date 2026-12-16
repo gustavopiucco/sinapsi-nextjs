@@ -65,6 +65,14 @@ interface AIState {
    * (see AIRequest.context). Kept for the session, across requests.
    */
   context: Record<string, string[]>;
+  /**
+   * A request waiting for its board's editor to open: a board created with AI from the new-board
+   * chooser. The editor runs it once its viewport is ready (see takePending).
+   */
+  pending: { mapId: string; prompt: string } | null;
+  queue: (mapId: string, prompt: string) => void;
+  /** The prompt waiting for this board, removed from the queue. */
+  takePending: (mapId: string) => string | null;
   toggleContext: (mapId: string, id: string) => void;
   clearContext: (mapId: string) => void;
   openBar: () => void;
@@ -86,6 +94,15 @@ export const useAI = create<AIState>()((set, get) => ({
   error: null,
   controller: null,
   context: {},
+  pending: null,
+
+  queue: (mapId, prompt) => set({ pending: { mapId, prompt } }),
+  takePending: (mapId) => {
+    const p = get().pending;
+    if (p?.mapId !== mapId) return null;
+    set({ pending: null });
+    return p.prompt;
+  },
 
   toggleContext: (mapId, id) =>
     set((s) => {

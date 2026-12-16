@@ -266,6 +266,14 @@
       }
     },
     "chooserHint": "Starte leer oder mit einer Vorlage. Alles liegt auf einem Board: Mindmaps, Komponenten und Verbindungen lassen sich frei kombinieren.",
+    "aiCreate": "Mit KI erstellen",
+    "aiCreateDesc": "Beschreibe, was du willst, und die KI baut das Board von Grund auf.",
+    "aiCreateTitle": "Mit KI erstellen",
+    "aiCreateHint": "Beschreibe das Board, das du willst: das Thema, die Art (Mindmap, Architektur, Ablauf…) und was es abdecken soll. Du prüfst das Ergebnis, bevor du es übernimmst.",
+    "aiCreatePlaceholder": "Z. B. Architektur eines Onlineshops mit Next.js-Frontend, Node-API, Postgres, einer Zahlungs-Queue und einem CDN",
+    "aiCreateBack": "Zurück",
+    "aiCreateSubmit": "Erstellen",
+    "aiCreatePrompt": "Baue dieses neue Board von Grund auf und gib ihm einen passenden Titel: {prompt}",
     "topicsCount": "{count, plural, one {# Thema} other {# Themen}}",
     "componentsCount": "{count, plural, one {# Komponente} other {# Komponenten}}",
     "connectionsCount": "{count, plural, one {# Verbindung} other {# Verbindungen}}",
@@ -353,34 +361,100 @@
     "heading": "Tastenkürzel",
     "close": "Schließen",
     "items": {
-      "search": { "key": "⌘/Ctrl + F oder /", "action": "Im Board suchen" },
-      "undo": { "key": "⌘/Strg + Z", "action": "Änderung rückgängig machen" },
-      "redo": { "key": "⇧⌘Z / Strg + Y", "action": "Änderung wiederholen" },
-      "tab": { "key": "Tab", "action": "Neues Unterthema" },
-      "enter": { "key": "Enter", "action": "Neues Nebenthema / Bearbeitung bestätigen" },
-      "shiftEnter": { "key": "Umschalt + Enter", "action": "Zeilenumbruch beim Bearbeiten" },
-      "f2": { "key": "F2 oder tippen", "action": "Text bearbeiten" },
-      "doubleClick": { "key": "Doppelklick", "action": "Text bearbeiten" },
-      "middleClick": { "key": "Mittelklick", "action": "Panel öffnen" },
-      "delete": { "key": "Entf", "action": "Thema samt Unterthemen löschen" },
-      "space": { "key": "Leertaste", "action": "Ein- / ausklappen" },
-      "arrows": { "key": "Pfeiltasten", "action": "Zwischen Themen wechseln" },
-      "connect": { "key": "Blaue Punkte", "action": "Themen und Komponenten verbinden" },
-      "select": { "key": "Hintergrund ziehen", "action": "Mehrere auswählen (Umschalt: hinzufügen)" },
-      "shiftClick": { "key": "Umschalt + Klick", "action": "Zur Auswahl hinzufügen / entfernen" },
-      "selectAll": { "key": "⌘/Strg + A", "action": "Alles auswählen" },
-      "duplicate": { "key": "⌘/Ctrl + D", "action": "Auswahl duplizieren" },
-      "copyPaste": { "key": "⌘/Strg + C / V", "action": "Auswahl kopieren / einfügen" },
-      "rightClick": { "key": "Rechtsklick", "action": "Schnellmenü (Shift: Browsermenü)" },
-      "esc": { "key": "Esc", "action": "Abbrechen / Auswahl aufheben" },
-      "drag": { "key": "Mittlere Taste + ziehen", "action": "Canvas verschieben" },
-      "zoom": { "key": "Mausrad", "action": "Zoom" }
+      "search": {
+        "key": "⌘/Ctrl + F oder /",
+        "action": "Im Board suchen"
+      },
+      "undo": {
+        "key": "⌘/Strg + Z",
+        "action": "Änderung rückgängig machen"
+      },
+      "redo": {
+        "key": "⇧⌘Z / Strg + Y",
+        "action": "Änderung wiederholen"
+      },
+      "tab": {
+        "key": "Tab",
+        "action": "Neues Unterthema"
+      },
+      "enter": {
+        "key": "Enter",
+        "action": "Neues Nebenthema / Bearbeitung bestätigen"
+      },
+      "shiftEnter": {
+        "key": "Umschalt + Enter",
+        "action": "Zeilenumbruch beim Bearbeiten"
+      },
+      "f2": {
+        "key": "F2 oder tippen",
+        "action": "Text bearbeiten"
+      },
+      "doubleClick": {
+        "key": "Doppelklick",
+        "action": "Text bearbeiten"
+      },
+      "middleClick": {
+        "key": "Mittelklick",
+        "action": "Panel öffnen"
+      },
+      "delete": {
+        "key": "Entf",
+        "action": "Thema samt Unterthemen löschen"
+      },
+      "space": {
+        "key": "Leertaste",
+        "action": "Ein- / ausklappen"
+      },
+      "arrows": {
+        "key": "Pfeiltasten",
+        "action": "Zwischen Themen wechseln"
+      },
+      "connect": {
+        "key": "Blaue Punkte",
+        "action": "Themen und Komponenten verbinden"
+      },
+      "select": {
+        "key": "Hintergrund ziehen",
+        "action": "Mehrere auswählen (Umschalt: hinzufügen)"
+      },
+      "shiftClick": {
+        "key": "Umschalt + Klick",
+        "action": "Zur Auswahl hinzufügen / entfernen"
+      },
+      "selectAll": {
+        "key": "⌘/Strg + A",
+        "action": "Alles auswählen"
+      },
+      "duplicate": {
+        "key": "⌘/Ctrl + D",
+        "action": "Auswahl duplizieren"
+      },
+      "copyPaste": {
+        "key": "⌘/Strg + C / V",
+        "action": "Auswahl kopieren / einfügen"
+      },
+      "rightClick": {
+        "key": "Rechtsklick",
+        "action": "Schnellmenü (Shift: Browsermenü)"
+      },
+      "esc": {
+        "key": "Esc",
+        "action": "Abbrechen / Auswahl aufheben"
+      },
+      "drag": {
+        "key": "Mittlere Taste + ziehen",
+        "action": "Canvas verschieben"
+      },
+      "zoom": {
+        "key": "Mausrad",
+        "action": "Zoom"
+      }
     }
   },
   "diagram": {
     "components": "Komponenten",
     "componentsTitle": "Komponentenpalette ein-/ausblenden",
-    "search": "Komponente suchen…",
+    "searchIcons": "Symbol suchen…",
     "noResults": "Nichts gefunden",
     "quickAdd": "Komponente hinzufügen…",
     "snap": "Raster",
@@ -424,8 +498,15 @@
       "label": "Bezeichnung",
       "description": "Beschreibung",
       "text": "Text",
-      "type": "Typ",
       "color": "Farbe",
+      "icon": "Symbol",
+      "iconColor": "Symbolfarbe",
+      "iconBackground": "Symbolhintergrund",
+      "background": "Hintergrund",
+      "size": "Größe",
+      "width": "B",
+      "height": "H",
+      "customColor": "Eigene Farbe…",
       "auto": "auto",
       "duplicate": "Duplizieren",
       "delete": "Löschen",
@@ -463,28 +544,6 @@
         "apply": "Übernehmen",
         "removeLink": "Entfernen"
       }
-    },
-    "categories": {
-      "mind": "Ideen",
-      "clients": "Clients",
-      "network": "Netzwerk",
-      "compute": "Compute",
-      "data": "Daten",
-      "devops": "DevOps",
-      "software": "Software",
-      "electronics": "Elektronik",
-      "marketing": "Marketing",
-      "finance": "Finanzen",
-      "accounting": "Buchhaltung",
-      "gameEngine": "Spiele: Engine",
-      "gameRendering": "Spiele: Rendering",
-      "gameAssets": "Spiele: 2D/3D-Assets",
-      "gameplay": "Spiele: Gameplay & Simulation",
-      "gameAudio": "Spiele: Audio",
-      "gameNetwork": "Spiele: Netzwerk & Multiplayer",
-      "gameLiveOps": "Spiele: Plattformen & Live Ops",
-      "zones": "Zonen & Gruppen",
-      "annotations": "Anmerkungen"
     },
     "shapes": {
       "user": "Benutzer",
@@ -704,7 +763,8 @@
       "note": "Notiz",
       "code": "Codeblock",
       "text": "Text",
-      "mindmap": "Mindmap"
+      "topic": "Mindmap",
+      "component": "Komponente"
     },
     "words": {
       "cloudProvider": "Cloud-Anbieter",
