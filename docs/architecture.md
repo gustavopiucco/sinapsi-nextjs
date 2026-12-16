@@ -255,7 +255,8 @@ Canvas genérico, sem conhecimento de boards:
   passo da roda acumula num zoom-alvo, e o viewport se aproxima dele quadro a quadro (em escala
   logarítmica), mantendo fixo o ponto sob o cursor.
 - `PanZoomPane`: aplica a transformação ao conteúdo e trata gestos: o botão do meio do mouse move o
-  canvas (de qualquer ponto, inclusive sobre nós; o autoscroll do navegador é bloqueado); o botão
+  canvas (de qualquer ponto, inclusive sobre nós; o autoscroll do navegador é bloqueado), e um
+  clique do meio sem arrastar sobre um nó chama `onNodeMiddleClick`; o botão
   esquerdo arrastado no fundo desenha o retângulo de seleção (`onMarquee`, em coordenadas do mundo,
   a cada movimento e ao soltar), ou move o canvas quando não há `onMarquee` (apresentação, preview da
   IA); no toque, um dedo no fundo move o canvas. Também: roda/pinça para zoom, arrastar nós e cliques
@@ -289,7 +290,8 @@ O componente central. Em resumo:
    pela árvore, mas movem um elemento solto (raiz que não é tópico). Excluir um nó leva a
    subárvore (uma raiz com filhos pede confirmação).
    Um clique só seleciona. O painel do elemento (inspector, editor rico e ações rápidas da IA) abre
-   pelo botãozinho que aparece no canto da caixa selecionada (tópico ou elemento); fica em
+   pelo botãozinho que aparece no canto da caixa selecionada (tópico ou elemento) ou pelo clique do
+   botão do meio sobre a caixa (seleciona e abre); fica em
    `panelFor` e fecha quando a seleção muda (inclusive pelo clique direito, que só abre o menu).
    Conexões abrem o painel direto ao serem clicadas. O duplo clique é a edição rápida em texto
    simples: Enter salva e Shift+Enter quebra a linha (no bloco de código, Enter quebra e ⌘/Ctrl+Enter

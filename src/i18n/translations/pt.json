@@ -361,6 +361,7 @@
       "shiftEnter": { "key": "Shift + Enter", "action": "Quebra de linha ao editar" },
       "f2": { "key": "F2 ou digitar", "action": "Editar texto" },
       "doubleClick": { "key": "Duplo clique", "action": "Editar texto" },
+      "middleClick": { "key": "Clique do meio", "action": "Abrir o painel" },
       "delete": { "key": "Delete", "action": "Excluir tópico e filhos" },
       "space": { "key": "Espaço", "action": "Recolher / expandir" },
       "arrows": { "key": "Setas", "action": "Navegar entre tópicos" },

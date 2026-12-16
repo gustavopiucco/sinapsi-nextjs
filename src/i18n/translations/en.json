@@ -361,6 +361,7 @@
       "shiftEnter": { "key": "Shift + Enter", "action": "Line break while editing" },
       "f2": { "key": "F2 or type", "action": "Edit text" },
       "doubleClick": { "key": "Double click", "action": "Edit text" },
+      "middleClick": { "key": "Middle click", "action": "Open the panel" },
       "delete": { "key": "Delete", "action": "Delete topic and children" },
       "space": { "key": "Space", "action": "Collapse / expand" },
       "arrows": { "key": "Arrows", "action": "Move between topics" },

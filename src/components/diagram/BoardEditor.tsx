@@ -41,7 +41,7 @@ const GRID = 12;
 const snap = (v: number) => Math.round(v / GRID) * GRID;
 
 
-const SHORTCUTS = ["search", "undo", "redo", "tab", "enter", "shiftEnter", "f2", "doubleClick", "delete", "space", "arrows", "connect", "select", "shiftClick", "selectAll", "duplicate", "copyPaste", "rightClick", "esc", "drag", "zoom"] as const;
+const SHORTCUTS = ["search", "undo", "redo", "tab", "enter", "shiftEnter", "f2", "doubleClick", "middleClick", "delete", "space", "arrows", "connect", "select", "shiftClick", "selectAll", "duplicate", "copyPaste", "rightClick", "esc", "drag", "zoom"] as const;
 
 /** Selected connection. Nodes (of every type) use the `useEditor` store, shared with the topic view. */
 type Selection = { kind: "edge"; id: string } | null;
@@ -924,6 +924,11 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     [mapId],
   );
   const onNodeDoubleClick = useCallback((id: string) => editNode(id), []);
+  /** Middle click selects the node and opens its panel (selecting first, since a selection change closes it). */
+  const onNodeMiddleClick = useCallback((id: string) => {
+    selectNode(id);
+    setPanelFor(id);
+  }, []);
 
   const sharedProps = useMemo<Pick<ShapeViewProps, "placeholders" | "connectTitle" | "onConnectStart" | "onEditDone">>(
     () => ({
@@ -1441,6 +1446,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
             onNodeClick={locked ? undefined : onNodeClick}
             onNodeDragStart={locked ? undefined : onNodeDragStart}
             onNodeDoubleClick={locked ? undefined : onNodeDoubleClick}
+            onNodeMiddleClick={locked ? undefined : onNodeMiddleClick}
             onNodeDrag={locked ? undefined : onNodeDrag}
             onNodeDragEnd={onNodeDragEnd}
             onPaneClick={locked ? undefined : onPaneClick}

@@ -26,6 +26,8 @@ export interface PanZoomPaneProps {
   isNodeDraggable?: (id: string) => boolean;
   onNodeClick?: (id: string, mods: SelectModifiers) => void;
   onNodeDoubleClick?: (id: string) => void;
+  /** Middle button pressed and released on a node without dragging (a drag pans instead). */
+  onNodeMiddleClick?: (id: string) => void;
   onNodeDragStart?: (id: string) => void;
   onNodeDrag?: (id: string, position: Point) => void;
   /** Called once a drag that started (see onNodeDragStart) is over. */
@@ -39,7 +41,7 @@ export interface PanZoomPaneProps {
 }
 
 type Gesture =
-  | { kind: "pan"; start: Point; origin: Point; moved: boolean; silent: boolean }
+  | { kind: "pan"; start: Point; origin: Point; moved: boolean; silent: boolean; node?: string }
   | { kind: "marquee"; start: Point; end: Point; moved: boolean; additive: boolean }
   | { kind: "node"; id: string; start: Point; origin: Point; draggable: boolean; moved: boolean }
   | { kind: "pinch"; distance: number; zoom: number; world: Point };
@@ -171,7 +173,8 @@ export function PanZoomPane(props: PanZoomPaneProps) {
         e.preventDefault();
         pointers.set(e.pointerId, local(e));
         const { x, y } = vp.get();
-        gesture = { kind: "pan", start: local(e), origin: { x, y }, moved: false, silent: true };
+        const node = (e.target as Element).closest(".nodrag") ? undefined : (e.target as Element).closest<HTMLElement>("[data-node-id]")?.dataset.nodeId;
+        gesture = { kind: "pan", start: local(e), origin: { x, y }, moved: false, silent: true, node };
         return;
       }
       if (e.button !== 0 && mouse) return;
@@ -248,7 +251,11 @@ export function PanZoomPane(props: PanZoomPaneProps) {
         reportMarquee(g.start, g.end, g.additive, true);
         return;
       }
-      if (!g || g.moved || e.type === "pointercancel" || (g.kind === "pan" && g.silent)) return;
+      if (!g || g.moved || e.type === "pointercancel") return;
+      if (g.kind === "pan" && g.silent) {
+        if (g.node) propsRef.current.onNodeMiddleClick?.(g.node);
+        return;
+      }
       const mods = { additive: additive(e) };
       if (g.kind === "node") propsRef.current.onNodeClick?.(g.id, mods);
       else propsRef.current.onPaneClick?.(mods);

@@ -361,6 +361,7 @@
       "shiftEnter": { "key": "Maiusc + Invio", "action": "A capo durante la modifica" },
       "f2": { "key": "F2 o digita", "action": "Modifica testo" },
       "doubleClick": { "key": "Doppio clic", "action": "Modifica testo" },
+      "middleClick": { "key": "Clic centrale", "action": "Apri il pannello" },
       "delete": { "key": "Canc", "action": "Elimina argomento e figli" },
       "space": { "key": "Spazio", "action": "Comprimi / espandi" },
       "arrows": { "key": "Frecce", "action": "Spostati tra gli argomenti" },

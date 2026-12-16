@@ -361,6 +361,7 @@
       "shiftEnter": { "key": "Umschalt + Enter", "action": "Zeilenumbruch beim Bearbeiten" },
       "f2": { "key": "F2 oder tippen", "action": "Text bearbeiten" },
       "doubleClick": { "key": "Doppelklick", "action": "Text bearbeiten" },
+      "middleClick": { "key": "Mittelklick", "action": "Panel öffnen" },
       "delete": { "key": "Entf", "action": "Thema samt Unterthemen löschen" },
       "space": { "key": "Leertaste", "action": "Ein- / ausklappen" },
       "arrows": { "key": "Pfeiltasten", "action": "Zwischen Themen wechseln" },
