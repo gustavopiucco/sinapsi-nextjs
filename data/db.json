@@ -111,7 +111,7 @@
         }
       },
       "createdAt": 1797435518914,
-      "updatedAt": 1797435603785
+      "updatedAt": 1797439226671
     }
   },
   "nodes": {
@@ -1846,6 +1846,7 @@
       "text": "PC",
       "parentId": null,
       "children": [],
+      "collapsed": false,
       "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
     },
     "f63b02c1-30b0-4dc7-adb3-01002adb702f": {
@@ -4554,6 +4555,221 @@
                 "text": "Anti-cheat",
                 "parentId": null,
                 "children": []
+              }
+            }
+          }
+        },
+        {
+          "at": 1797439202295,
+          "nodes": {
+            "87b8bb53-a907-4e4c-a353-32245e6efe49": {
+              "before": {
+                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "type": "gamePc",
+                "x": 0,
+                "y": 0,
+                "text": "PC",
+                "parentId": null,
+                "children": []
+              },
+              "after": {
+                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "type": "gamePc",
+                "x": 0,
+                "y": 0,
+                "text": "PC",
+                "parentId": null,
+                "children": [
+                  "d8974aaf-5021-4345-a263-ddf617de8c82"
+                ],
+                "collapsed": false
+              }
+            },
+            "d8974aaf-5021-4345-a263-ddf617de8c82": {
+              "before": null,
+              "after": {
+                "type": "topic",
+                "text": "New topic",
+                "id": "d8974aaf-5021-4345-a263-ddf617de8c82",
+                "parentId": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "children": [],
+                "side": "right"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797439205351,
+          "nodes": {
+            "87b8bb53-a907-4e4c-a353-32245e6efe49": {
+              "before": {
+                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "type": "gamePc",
+                "x": 0,
+                "y": 0,
+                "text": "PC",
+                "parentId": null,
+                "children": [
+                  "d8974aaf-5021-4345-a263-ddf617de8c82"
+                ],
+                "collapsed": false
+              },
+              "after": {
+                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "type": "gamePc",
+                "x": 0,
+                "y": 0,
+                "text": "PC",
+                "parentId": null,
+                "children": [],
+                "collapsed": false
+              }
+            },
+            "d8974aaf-5021-4345-a263-ddf617de8c82": {
+              "before": {
+                "type": "topic",
+                "text": "New topic",
+                "id": "d8974aaf-5021-4345-a263-ddf617de8c82",
+                "parentId": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "children": [],
+                "side": "right"
+              },
+              "after": null
+            }
+          }
+        },
+        {
+          "at": 1797439209888,
+          "nodes": {
+            "87b8bb53-a907-4e4c-a353-32245e6efe49": {
+              "before": {
+                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "type": "gamePc",
+                "x": 0,
+                "y": 0,
+                "text": "PC",
+                "parentId": null,
+                "children": [],
+                "collapsed": false
+              },
+              "after": {
+                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "type": "gamePc",
+                "x": 0,
+                "y": 0,
+                "text": "PC",
+                "parentId": null,
+                "children": [
+                  "ffb9c00d-1a3b-43b6-83a7-b3af7d8d6116"
+                ],
+                "collapsed": false
+              }
+            },
+            "ffb9c00d-1a3b-43b6-83a7-b3af7d8d6116": {
+              "before": null,
+              "after": {
+                "type": "users",
+                "text": "Users",
+                "id": "ffb9c00d-1a3b-43b6-83a7-b3af7d8d6116",
+                "parentId": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "children": [],
+                "side": "right"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797439219607,
+          "nodes": {
+            "87b8bb53-a907-4e4c-a353-32245e6efe49": {
+              "before": {
+                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "type": "gamePc",
+                "x": 0,
+                "y": 0,
+                "text": "PC",
+                "parentId": null,
+                "children": [
+                  "ffb9c00d-1a3b-43b6-83a7-b3af7d8d6116"
+                ],
+                "collapsed": false
+              },
+              "after": {
+                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "type": "gamePc",
+                "x": 0,
+                "y": 0,
+                "text": "PC",
+                "parentId": null,
+                "children": [],
+                "collapsed": false
+              }
+            },
+            "ffb9c00d-1a3b-43b6-83a7-b3af7d8d6116": {
+              "before": {
+                "type": "users",
+                "text": "Users",
+                "id": "ffb9c00d-1a3b-43b6-83a7-b3af7d8d6116",
+                "parentId": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "children": [],
+                "side": "right"
+              },
+              "after": null
+            }
+          }
+        },
+        {
+          "at": 1797439225093,
+          "nodes": {
+            "87b8bb53-a907-4e4c-a353-32245e6efe49": {
+              "before": {
+                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "type": "gamePc",
+                "x": 0,
+                "y": 0,
+                "text": "PC",
+                "parentId": null,
+                "children": [],
+                "collapsed": false
+              },
+              "after": {
+                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "type": "gamePc",
+                "x": 0,
+                "y": 0,
+                "text": "PC",
+                "parentId": null,
+                "children": [],
+                "collapsed": false,
+                "color": "#2563eb"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797439226671,
+          "nodes": {
+            "87b8bb53-a907-4e4c-a353-32245e6efe49": {
+              "before": {
+                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "type": "gamePc",
+                "x": 0,
+                "y": 0,
+                "text": "PC",
+                "parentId": null,
+                "children": [],
+                "collapsed": false,
+                "color": "#2563eb"
+              },
+              "after": {
+                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "type": "gamePc",
+                "x": 0,
+                "y": 0,
+                "text": "PC",
+                "parentId": null,
+                "children": [],
+                "collapsed": false
               }
             }
           }
