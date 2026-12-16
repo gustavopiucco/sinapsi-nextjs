@@ -4,7 +4,7 @@
       "id": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d",
       "rootId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "createdAt": 1797263044213,
-      "updatedAt": 1797426718685,
+      "updatedAt": 1797426858437,
       "shapes": {},
       "edges": {},
       "position": 0
@@ -2191,6 +2191,78 @@
                 "x": -2760,
                 "y": -1500,
                 "id": "e1860dc2-ce41-4b8a-9aa9-953d7f819470"
+              },
+              "after": null
+            }
+          }
+        },
+        {
+          "at": 1797426789279,
+          "shapes": {
+            "a80ee9d7-ce93-49d6-9f0d-c0341ea65213": {
+              "before": null,
+              "after": {
+                "type": "secrets",
+                "label": "Secrets",
+                "x": -408,
+                "y": -492,
+                "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797426796736,
+          "shapes": {
+            "a80ee9d7-ce93-49d6-9f0d-c0341ea65213": {
+              "before": {
+                "type": "secrets",
+                "label": "Secrets",
+                "x": -408,
+                "y": -492,
+                "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213"
+              },
+              "after": {
+                "type": "logs",
+                "label": "Secrets",
+                "x": -408,
+                "y": -492,
+                "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797426803213,
+          "shapes": {
+            "a80ee9d7-ce93-49d6-9f0d-c0341ea65213": {
+              "before": {
+                "type": "logs",
+                "label": "Secrets",
+                "x": -408,
+                "y": -492,
+                "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213"
+              },
+              "after": {
+                "type": "browser",
+                "label": "Secrets",
+                "x": -408,
+                "y": -492,
+                "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797426858437,
+          "shapes": {
+            "a80ee9d7-ce93-49d6-9f0d-c0341ea65213": {
+              "before": {
+                "type": "browser",
+                "label": "Secrets",
+                "x": -408,
+                "y": -492,
+                "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213"
               },
               "after": null
             }
