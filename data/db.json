@@ -4,35 +4,168 @@
       "id": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d",
       "rootId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "createdAt": 1797263044213,
-      "updatedAt": 1797432160449,
+      "updatedAt": 1797432469671,
+      "shapes": {},
+      "edges": {},
+      "position": 0
+    },
+    "8c942e00-c4a0-49d0-bad2-ff4a16a3f2e9": {
+      "id": "8c942e00-c4a0-49d0-bad2-ff4a16a3f2e9",
+      "kind": "diagram",
+      "title": "CI/CD pipeline",
+      "rootId": "",
       "shapes": {
-        "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4": {
-          "type": "gameConsole",
-          "label": "Console",
-          "x": -684.02734375,
-          "y": -589.7578125,
-          "id": "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4"
+        "8c65e700-b59e-4ba4-9302-aa387e1f1b2f": {
+          "id": "8c65e700-b59e-4ba4-9302-aa387e1f1b2f",
+          "type": "zone",
+          "x": 410,
+          "y": 40,
+          "w": 700,
+          "h": 200,
+          "label": "CI pipeline",
+          "color": "#2563eb"
         },
-        "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a": {
-          "type": "tickRate",
-          "label": "Tick rate / simulation asdasd asdasd asdsadsadssdd",
-          "x": -482.60546875,
-          "y": -580.64453125,
-          "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a"
+        "d7e7ae84-2ee2-408c-bc78-ba57ac2bbf99": {
+          "id": "d7e7ae84-2ee2-408c-bc78-ba57ac2bbf99",
+          "type": "user",
+          "x": 0,
+          "y": 90,
+          "label": "Developer"
+        },
+        "a78cd9e1-9ed4-4b4f-83a8-774f192b1845": {
+          "id": "a78cd9e1-9ed4-4b4f-83a8-774f192b1845",
+          "type": "repo",
+          "x": 220,
+          "y": 90,
+          "detail": "main",
+          "label": "Repository"
+        },
+        "75ff142f-ae9f-4d13-9d22-3f82c0936ab5": {
+          "id": "75ff142f-ae9f-4d13-9d22-3f82c0936ab5",
+          "type": "build",
+          "x": 440,
+          "y": 90,
+          "label": "Build"
+        },
+        "394d105a-5576-4b43-9771-7a8ab7c22ce3": {
+          "id": "394d105a-5576-4b43-9771-7a8ab7c22ce3",
+          "type": "test",
+          "x": 660,
+          "y": 90,
+          "detail": "unit · e2e",
+          "label": "Tests"
+        },
+        "04c1591b-2439-4759-97df-b2d39c920215": {
+          "id": "04c1591b-2439-4759-97df-b2d39c920215",
+          "type": "registry",
+          "x": 880,
+          "y": 90,
+          "detail": "docker",
+          "label": "Registry"
+        },
+        "ef7166e8-9fde-4bdb-b583-cdb5421a7059": {
+          "id": "ef7166e8-9fde-4bdb-b583-cdb5421a7059",
+          "type": "deploy",
+          "x": 1160,
+          "y": 90,
+          "label": "Deploy"
+        },
+        "72aba6c6-84b1-49ba-b823-b5197acf48a7": {
+          "id": "72aba6c6-84b1-49ba-b823-b5197acf48a7",
+          "type": "kubernetes",
+          "x": 1380,
+          "y": -20,
+          "label": "Staging"
+        },
+        "9cbd1150-1a21-4889-ace7-08c92395050d": {
+          "id": "9cbd1150-1a21-4889-ace7-08c92395050d",
+          "type": "kubernetes",
+          "x": 1380,
+          "y": 200,
+          "label": "Production"
+        },
+        "7ac396d8-c71b-4f8a-8da0-75cfce1617e5": {
+          "id": "7ac396d8-c71b-4f8a-8da0-75cfce1617e5",
+          "type": "monitoring",
+          "x": 1600,
+          "y": 90,
+          "label": "Monitoring"
+        },
+        "aa88fbab-3dc8-4bb7-b2a1-44213a8bdde2": {
+          "id": "aa88fbab-3dc8-4bb7-b2a1-44213a8bdde2",
+          "type": "alert",
+          "x": 1600,
+          "y": 300,
+          "label": "On-call"
         }
       },
       "edges": {
-        "1d78f525-1f10-4b09-961d-32362f998e50": {
-          "id": "1d78f525-1f10-4b09-961d-32362f998e50",
-          "source": "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4",
-          "target": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
-          "routing": "straight",
-          "style": "dotted",
-          "arrow": "end",
+        "7858c135-0d24-4d80-abc2-fa13c9c970e0": {
+          "id": "7858c135-0d24-4d80-abc2-fa13c9c970e0",
+          "source": "d7e7ae84-2ee2-408c-bc78-ba57ac2bbf99",
+          "target": "a78cd9e1-9ed4-4b4f-83a8-774f192b1845",
+          "animated": true,
+          "label": "git push"
+        },
+        "0ebf3289-2d86-4005-afe6-77a46a211ee1": {
+          "id": "0ebf3289-2d86-4005-afe6-77a46a211ee1",
+          "source": "a78cd9e1-9ed4-4b4f-83a8-774f192b1845",
+          "target": "75ff142f-ae9f-4d13-9d22-3f82c0936ab5",
+          "animated": true,
+          "label": "webhook"
+        },
+        "b9c041c9-b620-408e-85d8-88476a1a1c21": {
+          "id": "b9c041c9-b620-408e-85d8-88476a1a1c21",
+          "source": "75ff142f-ae9f-4d13-9d22-3f82c0936ab5",
+          "target": "394d105a-5576-4b43-9771-7a8ab7c22ce3",
           "animated": true
+        },
+        "95de9b39-17a1-457e-92c3-639dd1c8af5d": {
+          "id": "95de9b39-17a1-457e-92c3-639dd1c8af5d",
+          "source": "394d105a-5576-4b43-9771-7a8ab7c22ce3",
+          "target": "04c1591b-2439-4759-97df-b2d39c920215",
+          "animated": true,
+          "label": "docker push"
+        },
+        "6d27affe-c12c-49d4-a599-2b0504b3718b": {
+          "id": "6d27affe-c12c-49d4-a599-2b0504b3718b",
+          "source": "04c1591b-2439-4759-97df-b2d39c920215",
+          "target": "ef7166e8-9fde-4bdb-b583-cdb5421a7059",
+          "animated": true
+        },
+        "576a5b8f-cd99-4dfc-b45f-746a56f05e15": {
+          "id": "576a5b8f-cd99-4dfc-b45f-746a56f05e15",
+          "source": "ef7166e8-9fde-4bdb-b583-cdb5421a7059",
+          "target": "72aba6c6-84b1-49ba-b823-b5197acf48a7",
+          "label": "auto"
+        },
+        "67f17e98-2367-4916-9e61-0479fe8bab11": {
+          "id": "67f17e98-2367-4916-9e61-0479fe8bab11",
+          "source": "ef7166e8-9fde-4bdb-b583-cdb5421a7059",
+          "target": "9cbd1150-1a21-4889-ace7-08c92395050d",
+          "style": "dashed",
+          "label": "approval"
+        },
+        "81019e42-6a9c-4aea-a958-aafa32a28034": {
+          "id": "81019e42-6a9c-4aea-a958-aafa32a28034",
+          "source": "72aba6c6-84b1-49ba-b823-b5197acf48a7",
+          "target": "7ac396d8-c71b-4f8a-8da0-75cfce1617e5",
+          "style": "dashed"
+        },
+        "e81d802d-7754-42d2-a064-cb5dd76f58bf": {
+          "id": "e81d802d-7754-42d2-a064-cb5dd76f58bf",
+          "source": "9cbd1150-1a21-4889-ace7-08c92395050d",
+          "target": "7ac396d8-c71b-4f8a-8da0-75cfce1617e5",
+          "style": "dashed"
+        },
+        "15da3124-ef41-4655-8886-856e07880113": {
+          "id": "15da3124-ef41-4655-8886-856e07880113",
+          "source": "7ac396d8-c71b-4f8a-8da0-75cfce1617e5",
+          "target": "aa88fbab-3dc8-4bb7-b2a1-44213a8bdde2"
         }
       },
-      "position": 0
+      "createdAt": 1797432474556,
+      "updatedAt": 1797432474556
     }
   },
   "nodes": {
@@ -2717,6 +2850,428 @@
                 "text": "New topic",
                 "parentId": "ded15065-559f-4500-892d-6156af70284b",
                 "children": []
+              },
+              "after": null
+            }
+          }
+        },
+        {
+          "at": 1797432166437,
+          "shapes": {
+            "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a": {
+              "before": {
+                "type": "tickRate",
+                "label": "Tick rate / simulation asdasd asdasd asdsadsadssdd",
+                "x": -482.60546875,
+                "y": -580.64453125,
+                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a"
+              },
+              "after": {
+                "type": "tickRate",
+                "label": "Tick rate / simulation asdasd asdasd asdsadsadssdd",
+                "x": -472.05078125,
+                "y": -616.2421875,
+                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797432174375,
+          "shapes": {
+            "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca": {
+              "before": null,
+              "after": {
+                "type": "text",
+                "label": "Text",
+                "x": -336,
+                "y": -564,
+                "id": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797432174375,
+          "edges": {
+            "1de0a34b-0775-4fec-8269-a6e00495bc4f": {
+              "before": null,
+              "after": {
+                "routing": "straight",
+                "style": "dotted",
+                "arrow": "end",
+                "animated": true,
+                "id": "1de0a34b-0775-4fec-8269-a6e00495bc4f",
+                "source": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
+                "target": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797432178187,
+          "shapes": {
+            "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca": {
+              "before": {
+                "type": "text",
+                "label": "Text",
+                "x": -336,
+                "y": -564,
+                "id": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca"
+              },
+              "after": {
+                "type": "text",
+                "label": "Text",
+                "x": -264.3671875,
+                "y": -564.33984375,
+                "id": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797432187333,
+          "shapes": {
+            "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca": {
+              "before": {
+                "type": "text",
+                "label": "Text",
+                "x": -264.3671875,
+                "y": -564.33984375,
+                "id": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca"
+              },
+              "after": {
+                "type": "text",
+                "label": "Text",
+                "x": -264.3671875,
+                "y": -564.33984375,
+                "id": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca",
+                "color": "#475569"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797432218533,
+          "shapes": {
+            "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a": {
+              "before": {
+                "type": "tickRate",
+                "label": "Tick rate / simulation asdasd asdasd asdsadsadssdd",
+                "x": -472.05078125,
+                "y": -616.2421875,
+                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a"
+              },
+              "after": {
+                "type": "tickRate",
+                "label": "Tick rate / simulation",
+                "x": -472.05078125,
+                "y": -616.2421875,
+                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797432238975,
+          "shapes": {
+            "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a": {
+              "before": {
+                "type": "tickRate",
+                "label": "Tick rate / simulation",
+                "x": -472.05078125,
+                "y": -616.2421875,
+                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a"
+              },
+              "after": {
+                "type": "tickRate",
+                "label": "",
+                "x": -472.05078125,
+                "y": -616.2421875,
+                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797432241228,
+          "shapes": {
+            "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a": {
+              "before": {
+                "type": "tickRate",
+                "label": "",
+                "x": -472.05078125,
+                "y": -616.2421875,
+                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a"
+              },
+              "after": {
+                "type": "tickRate",
+                "label": "Tick rate / simulation",
+                "x": -472.05078125,
+                "y": -616.2421875,
+                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797432303326,
+          "shapes": {
+            "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca": {
+              "before": {
+                "type": "text",
+                "label": "Text",
+                "x": -264.3671875,
+                "y": -564.33984375,
+                "id": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca",
+                "color": "#475569"
+              },
+              "after": {
+                "type": "text",
+                "label": "Text",
+                "x": -264.3671875,
+                "y": -564.33984375,
+                "id": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797432334092,
+          "nodes": {
+            "86b3429b-9f98-4540-b245-0e4623bb27b8": {
+              "before": null,
+              "after": {
+                "id": "86b3429b-9f98-4540-b245-0e4623bb27b8",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [],
+                "offset": {
+                  "x": -204,
+                  "y": -612
+                }
+              }
+            }
+          }
+        },
+        {
+          "at": 1797432335724,
+          "nodes": {
+            "86b3429b-9f98-4540-b245-0e4623bb27b8": {
+              "before": {
+                "id": "86b3429b-9f98-4540-b245-0e4623bb27b8",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [],
+                "offset": {
+                  "x": -204,
+                  "y": -612
+                }
+              },
+              "after": {
+                "id": "86b3429b-9f98-4540-b245-0e4623bb27b8",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [],
+                "offset": {
+                  "x": -107.05910212012947,
+                  "y": -545.5992730391945
+                }
+              }
+            }
+          }
+        },
+        {
+          "at": 1797432338249,
+          "nodes": {
+            "86b3429b-9f98-4540-b245-0e4623bb27b8": {
+              "before": {
+                "id": "86b3429b-9f98-4540-b245-0e4623bb27b8",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [],
+                "offset": {
+                  "x": -107.05910212012947,
+                  "y": -545.5992730391945
+                }
+              },
+              "after": {
+                "id": "86b3429b-9f98-4540-b245-0e4623bb27b8",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [],
+                "offset": {
+                  "x": -68.54688524431666,
+                  "y": -544.6403068945685
+                }
+              }
+            }
+          }
+        },
+        {
+          "at": 1797432339659,
+          "edges": {
+            "1efb2247-e330-4aef-9500-5d65c286f795": {
+              "before": null,
+              "after": {
+                "id": "1efb2247-e330-4aef-9500-5d65c286f795",
+                "source": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca",
+                "target": "86b3429b-9f98-4540-b245-0e4623bb27b8"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797432342233,
+          "nodes": {
+            "86b3429b-9f98-4540-b245-0e4623bb27b8": {
+              "before": {
+                "id": "86b3429b-9f98-4540-b245-0e4623bb27b8",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [],
+                "offset": {
+                  "x": -68.54688524431666,
+                  "y": -544.6403068945685
+                }
+              },
+              "after": {
+                "id": "86b3429b-9f98-4540-b245-0e4623bb27b8",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [],
+                "offset": {
+                  "x": -58.30881252589057,
+                  "y": -551.9707669609617
+                }
+              }
+            }
+          }
+        },
+        {
+          "at": 1797432345817,
+          "nodes": {
+            "86b3429b-9f98-4540-b245-0e4623bb27b8": {
+              "before": {
+                "id": "86b3429b-9f98-4540-b245-0e4623bb27b8",
+                "text": "Central idea",
+                "parentId": null,
+                "children": [],
+                "offset": {
+                  "x": -58.30881252589057,
+                  "y": -551.9707669609617
+                }
+              },
+              "after": null
+            }
+          },
+          "edges": {
+            "1efb2247-e330-4aef-9500-5d65c286f795": {
+              "before": {
+                "id": "1efb2247-e330-4aef-9500-5d65c286f795",
+                "source": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca",
+                "target": "86b3429b-9f98-4540-b245-0e4623bb27b8"
+              },
+              "after": null
+            }
+          }
+        },
+        {
+          "at": 1797432354461,
+          "shapes": {
+            "7c637851-aa84-431e-805c-01dfebb542d6": {
+              "before": null,
+              "after": {
+                "type": "texture",
+                "label": "Texture",
+                "x": -228,
+                "y": -600,
+                "id": "7c637851-aa84-431e-805c-01dfebb542d6"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797432357143,
+          "shapes": {
+            "7c637851-aa84-431e-805c-01dfebb542d6": {
+              "before": {
+                "type": "texture",
+                "label": "Texture",
+                "x": -228,
+                "y": -600,
+                "id": "7c637851-aa84-431e-805c-01dfebb542d6"
+              },
+              "after": null
+            }
+          }
+        },
+        {
+          "at": 1797432468328,
+          "shapes": {
+            "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a": {
+              "before": {
+                "type": "tickRate",
+                "label": "Tick rate / simulation",
+                "x": -472.05078125,
+                "y": -616.2421875,
+                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a"
+              },
+              "after": null
+            }
+          },
+          "edges": {
+            "1d78f525-1f10-4b09-961d-32362f998e50": {
+              "before": {
+                "id": "1d78f525-1f10-4b09-961d-32362f998e50",
+                "source": "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4",
+                "target": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
+                "routing": "straight",
+                "style": "dotted",
+                "arrow": "end",
+                "animated": true
+              },
+              "after": null
+            },
+            "1de0a34b-0775-4fec-8269-a6e00495bc4f": {
+              "before": {
+                "routing": "straight",
+                "style": "dotted",
+                "arrow": "end",
+                "animated": true,
+                "id": "1de0a34b-0775-4fec-8269-a6e00495bc4f",
+                "source": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
+                "target": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca"
+              },
+              "after": null
+            }
+          }
+        },
+        {
+          "at": 1797432469014,
+          "shapes": {
+            "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4": {
+              "before": {
+                "type": "gameConsole",
+                "label": "Console",
+                "x": -684.02734375,
+                "y": -589.7578125,
+                "id": "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4"
+              },
+              "after": null
+            }
+          }
+        },
+        {
+          "at": 1797432469671,
+          "shapes": {
+            "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca": {
+              "before": {
+                "type": "text",
+                "label": "Text",
+                "x": -264.3671875,
+                "y": -564.33984375,
+                "id": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca"
               },
               "after": null
             }
