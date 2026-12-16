@@ -11,6 +11,7 @@
 - Inclua no commit apenas os arquivos relacionados à mudança da sessão; não adicione alterações não relacionadas que já estavam pendentes no working tree.
 - Se eu autorizar o commit, faça o commit e em seguida o `git push` para o branch atual automaticamente, sem pedir uma segunda confirmação.
 - Se eu não autorizar, não commite nem faça push.
+- Depois de cada commit (de feature/modificação ou `DB Updated`), rode `docker compose up --build -d` para recriar o container com as novas alterações.
 
 ## data/db.json
 
