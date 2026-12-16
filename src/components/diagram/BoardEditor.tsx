@@ -159,6 +159,8 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const [quickAdd, setQuickAdd] = useState<{ screen: Pt; world: Pt; source: string | null; retype?: string } | null>(null);
   /** Open context menu: where, and its entries (built when it opens). */
   const [menu, setMenu] = useState<{ screen: Pt; entries: MenuEntry[] } | null>(null);
+  /** Element selected by a right click: its panel stays closed until it is clicked with the left button. */
+  const [menuPick, setMenuPick] = useState<string | null>(null);
   const closeMenu = useCallback(() => setMenu(null), []);
   /** Last pointer position over the board (client px), where ⌘V pastes. */
   const lastPointer = useRef<Pt | null>(null);
@@ -696,9 +698,13 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     },
     [mapId],
   );
-  const selectEdge = useCallback((id: string) => selectElement({ kind: "edge", id }), []);
+  const selectEdge = useCallback((id: string) => {
+    setMenuPick(null);
+    selectElement({ kind: "edge", id });
+  }, []);
   const editEdge = useCallback((id: string) => editElement({ kind: "edge", id }), []);
   const onNodeClick = useCallback((id: string) => {
+    setMenuPick(null);
     if (useMaps.getState().maps[mapId]?.nodes[id]) selectTopic(id);
     else selectElement({ kind: "shape", id });
   }, [mapId]);
@@ -907,6 +913,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     setQuickAdd(null);
     const edgeId = target.closest<HTMLElement>("[data-edge-id]")?.dataset.edgeId;
     const nodeId = target.closest<HTMLElement>("[data-node-id]")?.dataset.nodeId;
+    setMenuPick(edgeId ?? nodeId ?? null);
     let menuTarget: MenuTarget = { kind: "canvas" };
     if (edgeId && map.edges?.[edgeId]) {
       menuTarget = { kind: "edge", id: edgeId };
@@ -1485,7 +1492,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
             </div>
           </Panel>
         ) : (
-          !previewing && (selectedShape || selectedEdge || selectedTopic) && (
+          !previewing && !menu && (selectedShape || selectedEdge || selectedTopic) && menuPick !== (selectedTopic?.id ?? selection?.id) && (
             <Panel position="top-right" style={{ top: 68 }}>
               {selectedTopic ? (
                 <NodeInspector
