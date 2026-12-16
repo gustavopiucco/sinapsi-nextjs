@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { CATEGORIES, DIAGRAM_COLORS, MIND_ICONS } from "../diagram/catalog";
+import { ICON_NAMES } from "../../components/diagram/icons";
+import { DIAGRAM_COLORS, ELEMENT_TYPES } from "../diagram/catalog";
 import { isZone } from "../nodes";
 import { isTopic, TOPIC, type BoardNode, type MindMap } from "../types";
 import { applyOp, OpError, type AIOp, type AIPatch } from "./ops";
@@ -10,13 +11,6 @@ const MAX_TURNS = 8;
 
 const LANGUAGES: Record<string, string> = { pt: "Portuguese (Brazil)", en: "English", de: "German", fr: "French", it: "Italian" };
 
-/** Diagram element types (topics have their own tool; the palette's mind map entry is not a type). */
-const SHAPE_TYPES = Object.entries(CATEGORIES).flatMap(([, items]) => Object.keys(items)).filter((t) => t !== "mindmap");
-
-const CATALOG = Object.entries(CATEGORIES)
-  .filter(([cat]) => cat !== "mind")
-  .map(([cat, items]) => `- ${cat}: ${Object.keys(items).join(", ")}`)
-  .join("\n");
 
 const SYSTEM = `You are the AI assistant inside Sinapsi, a visual board editor. A board holds mind map trees and technical diagram elements on one infinite canvas, and the person asks you, in plain language, to create or change what is on it. You make every change through the tools; the person sees each change appear as a preview and then accepts or discards the whole set.
 
@@ -28,8 +22,8 @@ A topic root's x,y is the center of the topic; any other root's x,y is its top-l
 
 Types:
 - topic: a mind map topic, sized by its text, with an optional icon;
-- components (most types): cards of about 128×104 that show an icon, the label and an optional detail line (technology, version, size…);
-- zones (types in the zones category): frames with an explicit w and h that group what lies inside them; put elements fully inside a zone's box, leaving ~40px padding and ~32px at the top for its header;
+- component: a card (128 wide and about 104 tall by default) that shows an icon, the label and an optional detail line (technology, version, size…). Every kind of thing (a server, a database, a user, a budget, a shader…) is a component: you choose the icon and the color that fit it. A component can also have a background color (bg), an icon tile color (iconBg) and its own size (w = width, h = minimum height), when the look matters;
+- zone: a frame with an explicit w and h that groups what lies inside it (a cloud, a VPC, a subnet, a cluster, a department…), with an icon and a color in its header; put elements fully inside a zone's box, leaving ~40px padding and ~32px at the top for its header;
 - note: a sticky note (~208×100) whose label is its text, good for comments, explanations and longer texts;
 - code: a code block (~340×140) whose label is the file name and detail is the code;
 - text: free text (~160×40).
@@ -38,11 +32,8 @@ Topic texts, element labels and detail lines (except a code block's file name an
 
 **Connections** link any two elements, with an optional label, a routing (curved, straight, orthogonal), a line style (solid, dashed, dotted), arrows (none, end, both), animated dashes for flows, and a color. A parent and its children are already linked by the tree: connections are for other relations.
 
-Diagram types, by category:
-${CATALOG}
-
-Colors: use #rrggbb. The palette the editor offers is ${DIAGRAM_COLORS.join(", ")}; most shape types already have a good default color, so set one only when it means something.
-Topic icons: ${MIND_ICONS.join(", ")}.
+Colors: use #rrggbb. The palette the editor offers is ${DIAGRAM_COLORS.join(", ")}. Give each component and zone an icon and a color that suit it, using the same color for things of the same kind; leave bg and iconBg out unless asked for a particular look.
+Icons (for components, zones and topics): ${ICON_NAMES.join(", ")}.
 
 ## How the board is given to you
 
@@ -88,7 +79,7 @@ const TOOLS: Anthropic.Beta.BetaTool[] = [
         x: num("New trees only: center of the root topic."),
         y: num("New trees only: center of the root topic."),
         color: str("Optional #rrggbb color (inherited by the branch)."),
-        icon: { type: "string", enum: MIND_ICONS, description: "Optional icon." },
+        icon: str("Optional icon name, from the list of icons."),
       },
       required: ["ref", "parent", "text"],
       additionalProperties: false,
@@ -102,15 +93,18 @@ const TOOLS: Anthropic.Beta.BetaTool[] = [
       type: "object",
       properties: {
         ref: str("Id you choose for the new element, unique on the board (e.g. n1)."),
-        type: { type: "string", enum: SHAPE_TYPES },
+        type: { type: "string", enum: ELEMENT_TYPES },
         label: str("Name of the element; the text of a note or of free text; the file name of a code block."),
+        icon: str("Components and zones: icon name, from the list of icons."),
         detail: str("Optional secondary line (technology, version, CIDR…), or the code of a code block."),
         parent: str("Optional id or ref of the parent element: the new element goes in its tree, and x/y are not used."),
         x: num("Free elements: left edge."),
         y: num("Free elements: top edge."),
-        w: num("Zones only: width."),
-        h: num("Zones only: height."),
-        color: str("Optional #rrggbb color; leave out to use the type's color."),
+        w: num("Zones: width. Components: optional width (default 128)."),
+        h: num("Zones: height. Components: optional minimum height."),
+        color: str("#rrggbb: a component's icon, a zone's frame, a note's paper, free text's ink."),
+        bg: str("Components and zones: optional #rrggbb background."),
+        iconBg: str("Components: optional #rrggbb background of the icon tile (default: a light tint of color)."),
       },
       required: ["ref", "type", "label"],
       additionalProperties: false,
@@ -135,20 +129,22 @@ const TOOLS: Anthropic.Beta.BetaTool[] = [
   {
     name: "update",
     description:
-      "Changes an existing element or connection. Only the given fields change. `type` turns an element into another type (topic included), keeping its text, children and connections. `parent` moves an element (with its subtree) under another element; parent null with x and y makes it a free root. x/y move a root (and its tree). color or icon null removes it.",
+      "Changes an existing element or connection. Only the given fields change. `type` turns an element into another type (topic included), keeping its text, children and connections. `parent` moves an element (with its subtree) under another element; parent null with x and y makes it a free root. x/y move a root (and its tree). color, icon, bg or iconBg null resets it.",
     input_schema: {
       type: "object",
       properties: {
         id: str("Id or ref of the element."),
         text: str("New text or label."),
         detail: str("Diagram elements: new detail line or code."),
-        type: { type: "string", enum: [TOPIC, ...SHAPE_TYPES], description: "New type." },
+        type: { type: "string", enum: [TOPIC, ...ELEMENT_TYPES], description: "New type." },
         color: { type: ["string", "null"], description: "#rrggbb, or null for the default." },
-        icon: { type: ["string", "null"], enum: [...MIND_ICONS, null], description: "Topics: icon, or null to remove." },
+        icon: { type: ["string", "null"], description: "Icon name from the list, or null for the default (none on a topic)." },
+        bg: { type: ["string", "null"], description: "Components and zones: #rrggbb background, or null for the default." },
+        iconBg: { type: ["string", "null"], description: "Components: #rrggbb icon tile background, or null for the default." },
         x: num("Roots: a topic's center, another element's left edge."),
         y: num("Roots: a topic's center, another element's top edge."),
-        w: num("Zones: width."),
-        h: num("Zones: height."),
+        w: num("Zones: width. Components: width."),
+        h: num("Zones: height. Components: minimum height."),
         parent: { type: ["string", "null"], description: "Id or ref of the new parent element, or null (with x and y) to make it a free root." },
         ...EDGE_PROPS,
       },
@@ -310,6 +306,8 @@ function describeBoard(req: AIRequest, ids: Ids): string {
       root && (isTopic(n) ? `center=${round(n.x ?? 0)},${round(n.y ?? 0)}` : boxes[n.id] && `box=${fmtBox(boxes[n.id])}`),
       n.color && `color=${n.color}`,
       n.icon && `icon=${n.icon}`,
+      n.bg && `bg=${n.bg}`,
+      n.iconBg && `iconBg=${n.iconBg}`,
       n.collapsed && "collapsed",
       zone && (ids.has(ids.short(zone.id)) ? `in=${ids.short(zone.id)}` : `in zone ${quote(zone.text, 60)}`),
     ];
@@ -445,6 +443,12 @@ const optNum = (v: unknown, name: string) => {
   return v;
 };
 
+const optIcon = (v: unknown) => {
+  const icon = optStr(v, "icon");
+  if (icon !== undefined && !ICON_NAMES.includes(icon)) throw new OpError(`unknown icon "${icon}"`);
+  return icon;
+};
+
 function toOp(name: string, input: Record<string, unknown>, ids: Ids): AIOp {
   switch (name) {
     case "add_topic": {
@@ -456,7 +460,7 @@ function toOp(name: string, input: Record<string, unknown>, ids: Ids): AIOp {
         parentId,
         children: [],
         color: optStr(input.color, "color"),
-        icon: optStr(input.icon, "icon"),
+        icon: optIcon(input.icon),
       };
       if (parentId === null) Object.assign(node, { x: optNum(input.x, "x") ?? 0, y: optNum(input.y, "y") ?? 0 });
       node.id = ids.create(input.ref);
@@ -478,6 +482,9 @@ function toOp(name: string, input: Record<string, unknown>, ids: Ids): AIOp {
         w: optNum(input.w, "w"),
         h: optNum(input.h, "h"),
         color: optStr(input.color, "color"),
+        icon: optIcon(input.icon),
+        bg: optStr(input.bg, "bg"),
+        iconBg: optStr(input.iconBg, "iconBg"),
       };
       node.id = ids.create(input.ref);
       return { op: "add_node", node: clean(node) };
@@ -504,7 +511,9 @@ function toOp(name: string, input: Record<string, unknown>, ids: Ids): AIOp {
       patch.detail = optStr(input.detail, "detail");
       patch.type = optStr(input.type, "type");
       if (input.color !== undefined) patch.color = input.color === null ? null : optStr(input.color, "color");
-      if (input.icon !== undefined) patch.icon = input.icon === null ? null : optStr(input.icon, "icon");
+      if (input.icon !== undefined) patch.icon = input.icon === null ? null : optIcon(input.icon);
+      if (input.bg !== undefined) patch.bg = input.bg === null ? null : optStr(input.bg, "bg");
+      if (input.iconBg !== undefined) patch.iconBg = input.iconBg === null ? null : optStr(input.iconBg, "iconBg");
       for (const k of ["x", "y", "w", "h"] as const) patch[k] = optNum(input[k], k);
       if (input.parent !== undefined) patch.parentId = input.parent === null ? null : ids.real(input.parent);
       patch.routing = optStr(input.routing, "routing") as AIPatch["routing"];

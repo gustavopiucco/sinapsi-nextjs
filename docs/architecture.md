@@ -91,7 +91,7 @@ src/
     search.ts                   busca fuzzy client-side (usada pela busca do editor)
     richtext.ts                 texto rico das notas e do texto livre (Markdown leve ↔ HTML do editor)
     mindTemplates.ts            modelos de mapa mental do modal "novo" (árvores de tópicos traduzidas)
-    diagram/                    catálogo de elementos, templates, geometria das conexões
+    diagram/                    tipos de nó (catalog), presets (tipos antigos), templates, geometria das conexões
     ai/                         protocolo, operações, agente (servidor) e cliente (navegador)
 ```
 
@@ -110,15 +110,19 @@ MindMap {
 }
 
 BoardNode {
-  id, type                   // "topic" (TOPIC) ou um id do catálogo
+  id, type                   // "topic", "component", "zone", "note", "code" ou "text"
   text                       // texto rico; num bloco de código, o nome do arquivo
   detail?                    // linha secundária de componente/zona, ou o código do bloco de código
   parentId, children         // árvore: qualquer nó pode ser pai de qualquer nó (menos zonas como filhas)
   side?                      // lado (esquerda/direita) dos filhos diretos de uma raiz
   x?, y?                     // só raízes: posição no board (centro de um tópico; canto superior esquerdo dos demais)
   offset?                    // só filhos: ajuste manual sobre o layout, aplicado à subárvore
-  w?, h?                     // só zonas
-  color?, icon?, collapsed?
+  w?, h?                     // zonas: tamanho; componentes: largura e altura mínima (opcionais)
+  color?                     // cor principal (ícone do componente, moldura da zona, papel da nota…)
+  icon?                      // ícone (nome de components/diagram/icons); opcional nos tópicos
+  bg?                        // componentes e zonas: fundo
+  iconBg?                    // componentes: fundo do quadrado do ícone
+  collapsed?
 }
 ```
 
@@ -128,10 +132,20 @@ BoardNode {
   mapa mental pode sair de um componente, e um tópico pode ter notas, blocos de código ou
   componentes como filhos. Zonas nunca são filhas (`attachError` em `lib/nodes.ts` também impede
   ciclos). `collapsed` esconde os filhos e é preferência de visualização (não entra no histórico).
-- **Tipos.** `type` é `"topic"` ou um id do catálogo (`lib/diagram/catalog.ts`), que define como o nó
-  é desenhado (`shapeDef(type).kind`): `topic`, `component`, `zone` (moldura com `w`/`h`), `note`,
-  `code`, `text`. A entrada `mindmap` da paleta cria tópicos (`nodeTypeOf`). Tipos desconhecidos
-  viram um componente genérico. Trocar o `type` converte o nó mantendo id, texto, filhos e conexões.
+- **Tipos.** Há só seis tipos (`NODE_TYPES` em `lib/diagram/catalog.ts`), que definem como o nó é
+  desenhado (`shapeDef(type).kind`): `topic`, `component`, `zone` (moldura com `w`/`h`), `note`,
+  `code` e `text`. **Componentes e zonas são genéricos**: não há um tipo por coisa (servidor, banco,
+  usuário…); cada nó escolhe o seu ícone (`icon`, qualquer um de `ICON_NAMES`), as suas cores
+  (`color` para o ícone, `iconBg`, `bg`) e, no componente, o tamanho (`w` = largura, `h` = altura
+  mínima; sem eles o card tem 128 de largura e a altura do conteúdo). Sem valor próprio vale o
+  padrão do tipo (`iconOf`, `colorOf`). Com `bg` próprio, o texto do card fica escuro ou claro
+  conforme a luminância do fundo (`isDark` em `lib/colors.ts`), em qualquer tema. Tipos
+  desconhecidos são desenhados como componente. Trocar o `type` converte o nó mantendo id, texto,
+  ícone, filhos e conexões (tamanho e fundos voltam ao padrão do novo tipo).
+- **Presets (`lib/diagram/presets.ts`).** Os antigos tipos por coisa (`database`, `server`, `vpc`…)
+  viraram presets: ícone, cor, se é zona e um nome traduzido (`diagram.shapes.<id>`). Não são
+  oferecidos como tipos: servem só para converter boards antigos (veja "Formato antigo"), para os
+  templates e como palavras de busca no seletor de ícones ("banco de dados" acha `database`).
 - **Cor.** A cor de um tópico é herdada pelo seu ramo; a de um elemento é só a sua aparência. Os
   filhos diretos de uma raiz recebem as cores de ramo (`BRANCH_COLORS`).
 - O `text` de todos os nós (menos o nome do arquivo de um bloco de código) é **texto rico** num
@@ -150,7 +164,9 @@ ficavam em `nodes` e os elementos de diagrama (`DiagramShape`, com `label` e `x`
 `map.shapes`; havia também `kind` ("mind" | "diagram"). `migrateMap`, `migrateHistory` e
 `migrateNode`/`migrateShape` convertem isso **por entidade**, de forma pura e idempotente: o
 `offset` de uma raiz vira `x`/`y` (o centro continua sendo o centro, sem precisar de medidas), o
-`label` vira `text`, e as shapes entram em `nodes`. O mesmo valor antigo sempre vira o mesmo valor
+`label` vira `text`, e as shapes entram em `nodes`. Um elemento cujo `type` é um preset
+(`isLegacyNode`) vira `component` ou `zone`, com o ícone do preset em `icon` (esses elementos
+sempre mostravam o ícone do tipo) e a cor do preset em `color`, se o nó não tinha uma própria. O mesmo valor antigo sempre vira o mesmo valor
 novo, então um board e os passos de histórico que o tocam continuam batendo. A conversão roda em
 toda entrada de dados: ao carregar o banco, nas rotas `PUT` (`parseBoard`/`parseHistory`), ao ler o
 histórico no navegador e ao importar arquivos.
@@ -280,8 +296,11 @@ O componente central. Em resumo:
 3. **Interação:** seleção (um nó de qualquer tipo fica em `useEditor`, em `store.ts`; conexões e a
    seleção múltipla ficam em `useBoardUI`, local ao editor; nunca juntos), seleção múltipla (veja
    abaixo), arrastar com snap de 12 px (uma raiz move a árvore e, se for zona, as raízes dentro dela;
-   um filho muda o seu `offset`), redimensionar zonas, criar conexões puxando as alças, `QuickAdd`,
-   menu de contexto, paleta, inspector, copiar/colar, duplicar, atalhos de teclado.
+   um filho muda o seu `offset`), redimensionar zonas e componentes (alça no canto inferior direito;
+   um componente sem tamanho parte da caixa medida), criar conexões puxando as alças, `QuickAdd`,
+   menu de contexto, paleta (os seis tipos), inspector, copiar/colar, duplicar, atalhos de teclado.
+   O inspector de componentes e zonas tem o seletor de ícones com busca e as cores (paleta, cor
+   livre pelo seletor nativo e "auto"); o de componentes também tem largura e altura.
    **Misturar mapa e diagrama:** Tab cria um tópico filho em qualquer nó; o menu do nó tem
    "Adicionar elemento filho…" (o `QuickAdd` cria o elemento escolhido como filho), "Transformar
    em…" (troca o tipo, inclusive tópico ↔ elemento; uma raiz mantém a caixa no lugar), "Pendurar
@@ -353,7 +372,9 @@ expandindo os ramos acima dele (no preview da IA, só centraliza).
 O modal "novo" da página inicial não separa mapa mental de diagrama: tem os cards "Em
 branco" (um board vazio) e "Criar com IA" (veja abaixo) e uma lista de modelos com abas por categoria (`CHOOSER_CATEGORIES` em
 `MapList.tsx`: "Mapas mentais" e as `TEMPLATE_CATEGORIES` dos diagramas). Templates de diagrama
-(`lib/diagram/templates.ts`) são instanciados com rótulos traduzidos e ids novos; nome e descrição
+(`lib/diagram/templates.ts`) são escritos com presets (`type: "database"`…), que
+`instantiateTemplate` transforma em componentes e zonas genéricos com o ícone e a cor do preset;
+sem rótulo, o nó recebe o nome traduzido do preset. São instanciados com rótulos traduzidos e ids novos; nome e descrição
 ficam em `home.templates.<id>`, e rótulos começando com `@` em
 `diagram.words`. Modelos de mapa mental (`lib/mindTemplates.ts`) descrevem árvores de tópicos cujos
 textos ficam em `home.mindTemplates.<id>.topics.<chave>` (a raiz é `root`); `instantiateMindTemplate`
@@ -384,7 +405,9 @@ desfeita na hora (Strict Mode) não perca o pedido.
    elementos, `e…` conexões). Depois roda um loop de até 8 turnos com o Claude, que altera o board
    por **ferramentas** (`add_topic`, `add_shape`, `connect`, `update`, `delete`, `rename_board`).
    `add_topic` e `add_shape` aceitam como pai qualquer elemento; `update` troca o tipo (inclusive
-   tópico ↔ elemento), move para outro pai ou solta (`parent: null` com `x`/`y`).
+   tópico ↔ elemento), move para outro pai ou solta (`parent: null` com `x`/`y`). `add_shape` cria
+   um dos tipos genéricos, e a IA escolhe o ícone (a lista de `ICON_NAMES` vai no system prompt; um
+   nome desconhecido volta como erro) e as cores (`color`, `bg`, `iconBg`) e o tamanho.
 4. Cada chamada de ferramenta é convertida numa operação (`AIOp`, `lib/ai/ops.ts`: `add_node`,
    `connect`, `update`, `delete`, `rename_board`) e aplicada pela
    mesma função `applyOp` numa cópia do board no servidor. Se falhar, o erro volta ao Claude para

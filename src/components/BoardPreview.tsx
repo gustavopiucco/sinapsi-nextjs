@@ -1,9 +1,9 @@
 "use client";
 
 import { memo } from "react";
-import { adaptInk, ROOT_COLOR } from "@/lib/colors";
+import { adaptInk, isDark, ROOT_COLOR } from "@/lib/colors";
 import { computeLayout, type LayoutBox } from "@/lib/layout";
-import { shapeDef } from "@/lib/diagram/catalog";
+import { colorOf, iconOf, shapeDef } from "@/lib/diagram/catalog";
 import { edgePath, type Box } from "@/lib/diagram/geometry";
 import { TechIcon } from "@/components/diagram/icons";
 import { isTopic, type MindMap } from "@/lib/types";
@@ -101,10 +101,10 @@ export const BoardScene = memo(function BoardScene({
     <g aria-hidden>
       {zones.map((s) => {
         const b = boxes[s.id];
-        const color = s.color ?? shapeDef(s.type).color;
+        const color = colorOf(s);
         return (
           <g key={s.id}>
-            <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={18} fill={color} fillOpacity={0.06} stroke={color} strokeOpacity={0.6} strokeWidth={sw(2)} strokeDasharray="10 8" />
+            <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={18} fill={s.bg ?? color} fillOpacity={s.bg ? 1 : 0.06} stroke={color} strokeOpacity={0.6} strokeWidth={sw(2)} strokeDasharray="10 8" />
             {label(plainText(s.text), b.x + 20, b.y + 4, b.w - 40, 18, "fill-slate-600 dark:fill-slate-300", "start")}
           </g>
         );
@@ -143,7 +143,7 @@ export const BoardScene = memo(function BoardScene({
       {others.map((s) => {
         const b = boxes[s.id];
         const def = shapeDef(s.type);
-        const color = s.color ?? def.color;
+        const color = colorOf(s);
         switch (def.kind) {
           case "note":
             return (
@@ -171,10 +171,10 @@ export const BoardScene = memo(function BoardScene({
           default:
             return (
               <g key={s.id}>
-                <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={16} style={{ fill: "var(--surface)" }} stroke="#94a3b8" strokeOpacity={0.45} strokeWidth={sw(1.5)} />
-                <rect x={b.x + b.w / 2 - 22} y={b.y + 12} width={44} height={44} rx={12} fill={color} fillOpacity={0.14} />
-                <TechIcon name={def.icon} x={b.x + b.w / 2 - 13} y={b.y + 21} width={26} height={26} style={{ color }} />
-                {label(plainText(s.text), b.x + b.w / 2, b.y + 78, b.w - 16, 14, "fill-slate-700 dark:fill-slate-200")}
+                <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={16} style={{ fill: s.bg ?? "var(--surface)" }} stroke="#94a3b8" strokeOpacity={0.45} strokeWidth={sw(1.5)} />
+                <rect x={b.x + b.w / 2 - 22} y={b.y + 12} width={44} height={44} rx={12} fill={s.iconBg ?? color} fillOpacity={s.iconBg ? 1 : 0.14} />
+                <TechIcon name={iconOf(s)} x={b.x + b.w / 2 - 13} y={b.y + 21} width={26} height={26} style={{ color }} />
+                {label(plainText(s.text), b.x + b.w / 2, b.y + 78, b.w - 16, 14, s.bg ? "" : "fill-slate-700 dark:fill-slate-200", "middle", s.bg ? (isDark(s.bg) ? "#ffffff" : "#1e293b") : undefined)}
               </g>
             );
         }

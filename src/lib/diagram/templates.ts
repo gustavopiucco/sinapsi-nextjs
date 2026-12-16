@@ -1,13 +1,15 @@
 import type { BoardNode, DiagramEdge } from "../types";
-import type { ShapeType } from "./catalog";
+import type { NodeType } from "./catalog";
+import { isPresetId, PRESETS, type PresetId } from "./presets";
 
 /**
  * Starter diagrams. Labels starting with "@" are translated (`diagram.words.<key>`);
- * a missing label means "the translated name of the shape type".
+ * a missing label means "the translated name of the type or preset".
  */
 export interface TemplateShape {
   id: string;
-  type: ShapeType;
+  /** A node type, or a preset (lib/diagram/presets): a component or zone with the preset's icon and color. */
+  type: NodeType | PresetId;
   x: number;
   y: number;
   w?: number;
@@ -732,10 +734,10 @@ export const TEMPLATE_IDS = Object.keys(TEMPLATES) as TemplateId[];
 export const templatesIn = (category: TemplateCategory): TemplateId[] =>
   TEMPLATE_IDS.filter((id) => (TEMPLATES[id] as DiagramTemplate).category === category);
 
-/** Turns a template into fresh shapes and edges, translating labels with `tr`. */
+/** Turns a template into fresh nodes and edges (presets become components and zones), translating labels with `tr`. */
 export function instantiateTemplate(
   id: TemplateId,
-  tr: { shape: (type: ShapeType) => string; word: (key: string) => string },
+  tr: { shape: (type: NodeType | PresetId) => string; word: (key: string) => string },
   uid: () => string,
 ): { nodes: Record<string, BoardNode>; edges: Record<string, DiagramEdge> } {
   const tpl: DiagramTemplate = TEMPLATES[id];
@@ -744,8 +746,10 @@ export function instantiateTemplate(
   const nodes: Record<string, BoardNode> = {};
   for (const s of tpl.shapes) {
     const nid = ids.get(s.id)!;
-    const { label, ...rest } = s;
-    nodes[nid] = { ...rest, id: nid, text: text(label) ?? tr.shape(s.type), detail: text(s.detail), parentId: null, children: [] };
+    const { label, type, ...rest } = s;
+    const preset = isPresetId(type) ? PRESETS[type] : undefined;
+    nodes[nid] = { ...rest, id: nid, type: preset ? (preset.zone ? "zone" : "component") : type, text: text(label) ?? tr.shape(type), detail: text(s.detail), parentId: null, children: [] };
+    if (preset) Object.assign(nodes[nid], { icon: preset.icon, color: s.color ?? preset.color });
     if (nodes[nid].detail === undefined) delete nodes[nid].detail;
   }
   const edges: Record<string, DiagramEdge> = {};

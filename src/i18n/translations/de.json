@@ -388,7 +388,7 @@
   "diagram": {
     "components": "Komponenten",
     "componentsTitle": "Komponentenpalette ein-/ausblenden",
-    "search": "Komponente suchen…",
+    "searchIcons": "Symbol suchen…",
     "noResults": "Nichts gefunden",
     "quickAdd": "Komponente hinzufügen…",
     "snap": "Raster",
@@ -432,8 +432,15 @@
       "label": "Bezeichnung",
       "description": "Beschreibung",
       "text": "Text",
-      "type": "Typ",
       "color": "Farbe",
+      "icon": "Symbol",
+      "iconColor": "Symbolfarbe",
+      "iconBackground": "Symbolhintergrund",
+      "background": "Hintergrund",
+      "size": "Größe",
+      "width": "B",
+      "height": "H",
+      "customColor": "Eigene Farbe…",
       "auto": "auto",
       "duplicate": "Duplizieren",
       "delete": "Löschen",
@@ -471,28 +478,6 @@
         "apply": "Übernehmen",
         "removeLink": "Entfernen"
       }
-    },
-    "categories": {
-      "mind": "Ideen",
-      "clients": "Clients",
-      "network": "Netzwerk",
-      "compute": "Compute",
-      "data": "Daten",
-      "devops": "DevOps",
-      "software": "Software",
-      "electronics": "Elektronik",
-      "marketing": "Marketing",
-      "finance": "Finanzen",
-      "accounting": "Buchhaltung",
-      "gameEngine": "Spiele: Engine",
-      "gameRendering": "Spiele: Rendering",
-      "gameAssets": "Spiele: 2D/3D-Assets",
-      "gameplay": "Spiele: Gameplay & Simulation",
-      "gameAudio": "Spiele: Audio",
-      "gameNetwork": "Spiele: Netzwerk & Multiplayer",
-      "gameLiveOps": "Spiele: Plattformen & Live Ops",
-      "zones": "Zonen & Gruppen",
-      "annotations": "Anmerkungen"
     },
     "shapes": {
       "user": "Benutzer",
@@ -712,7 +697,8 @@
       "note": "Notiz",
       "code": "Codeblock",
       "text": "Text",
-      "mindmap": "Mindmap"
+      "topic": "Mindmap",
+      "component": "Komponente"
     },
     "words": {
       "cloudProvider": "Cloud-Anbieter",

@@ -1,11 +1,12 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import type { ReactNode } from "react";
-import { CATEGORY_IDS, DIAGRAM_COLORS, isShapeType, MIND_ICONS, shapeDef, shapeIdsOf } from "@/lib/diagram/catalog";
+import { useMemo, useState, type ReactNode } from "react";
+import { COMPONENT_MIN, DIAGRAM_COLORS, iconOf, isNodeType, shapeDef, ZONE_MIN } from "@/lib/diagram/catalog";
+import { PRESETS, type PresetId } from "@/lib/diagram/presets";
 import { BRANCH_COLORS } from "@/lib/colors";
 import type { BoardNode, DiagramEdge, EdgeArrow, EdgeRouting, EdgeStyle } from "@/lib/types";
-import { TechIcon } from "./icons";
+import { ICON_NAMES, TechIcon } from "./icons";
 import { RichTextEditor } from "./RichText";
 import { DEFAULT_EDGE_COLOR } from "./DiagramEdges";
 
@@ -64,6 +65,7 @@ function Colors({
   autoLabel: string;
   palette?: string[];
 }) {
+  const customLabel = useTranslations("diagram.inspector")("customColor");
   const current = value ?? auto;
   return (
     <div className="flex flex-wrap items-center gap-1.5">
@@ -76,9 +78,124 @@ function Colors({
           style={{ background: c }}
         />
       ))}
+      <label
+        title={customLabel}
+        className={`relative h-5 w-5 cursor-pointer overflow-hidden rounded-full ${value && !palette.includes(value) ? "ring-2 ring-slate-400 dark:ring-slate-500 ring-offset-1" : ""}`}
+        style={{ background: value && !palette.includes(value) ? value : "conic-gradient(#ef4444, #f59e0b, #22c55e, #06b6d4, #6366f1, #d946ef, #ef4444)" }}
+      >
+        <input
+          type="color"
+          className="absolute inset-0 cursor-pointer opacity-0"
+          value={/^#[0-9a-f]{6}$/i.test(current) ? current : "#888888"}
+          onChange={(e) => onChange(e.target.value)}
+        />
+      </label>
       <button type="button" onClick={() => onChange(undefined)} className={`ml-1 text-xs ${value ? "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200" : "font-semibold text-slate-800 dark:text-slate-200"}`}>
         {autoLabel}
       </button>
+    </div>
+  );
+}
+
+/** Light backgrounds (and two dark ones) offered for cards, icon tiles and zones. */
+const BACKGROUNDS = ["#ffffff", "#f1f5f9", "#dbeafe", "#cffafe", "#dcfce7", "#fef9c3", "#ffedd5", "#fee2e2", "#fce7f3", "#f3e8ff", "#334155", "#0f172a"];
+
+const normalize = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+
+/**
+ * Searchable grid of every icon. Besides its name, an icon is found by the translated names of the
+ * presets that use it (e.g. "banco de dados" finds `database`).
+ */
+function IconPicker({ value, onChange, noneLabel }: { value?: string; onChange: (icon: string | undefined) => void; noneLabel?: string }) {
+  const t = useTranslations("diagram");
+  const [query, setQuery] = useState("");
+  const words = useMemo(() => {
+    const out: Record<string, string> = {};
+    for (const [id, p] of Object.entries(PRESETS)) out[p.icon] = `${out[p.icon] ?? ""} ${t(`shapes.${id as PresetId}`)}`;
+    return Object.fromEntries(ICON_NAMES.map((name) => [name, normalize(`${name} ${out[name] ?? ""}`)]));
+  }, [t]);
+  const q = normalize(query.trim());
+  const icons = q ? ICON_NAMES.filter((name) => q.split(/\s+/).every((w) => words[name].includes(w))) : ICON_NAMES;
+  return (
+    <div>
+      <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("searchIcons")} className={`${input} mb-1.5 py-1 text-xs`} />
+      <div className="grid max-h-40 grid-cols-8 gap-0.5 overflow-y-auto">
+        {icons.map((name) => (
+          <button
+            key={name}
+            type="button"
+            title={name}
+            onClick={() => onChange(name)}
+            className={`flex h-7 w-7 items-center justify-center rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 ${
+              value === name ? "bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300" : ""
+            }`}
+          >
+            <TechIcon name={name} className="h-4 w-4" />
+          </button>
+        ))}
+        {icons.length === 0 && <p className="col-span-8 py-2 text-center text-xs text-slate-400 dark:text-slate-500">{t("noResults")}</p>}
+      </div>
+      {noneLabel && value && (
+        <button type="button" className="mt-1 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200" onClick={() => onChange(undefined)}>
+          {noneLabel}
+        </button>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Width and height of an element, saved when the field is left or Enter is pressed (not on every
+ * keystroke, so "300" never passes through 3 and 30). Empty means automatic; values below `min` are raised to it.
+ */
+function SizeFields({
+  w,
+  h,
+  min,
+  onChange,
+  autoLabel,
+}: {
+  w?: number;
+  h?: number;
+  min: { w: number; h: number };
+  onChange: (patch: { w?: number; h?: number }) => void;
+  autoLabel: string;
+}) {
+  const ti = useTranslations("diagram.inspector");
+  const [draft, setDraft] = useState<{ w?: string; h?: string }>({});
+  const commit = (key: "w" | "h") => {
+    const raw = draft[key];
+    if (raw === undefined) return;
+    setDraft((d) => ({ ...d, [key]: undefined }));
+    const n = Math.round(Number(raw));
+    onChange({ [key]: raw.trim() && Number.isFinite(n) ? Math.max(min[key], n) : undefined });
+  };
+  const field = (key: "w" | "h", label: string, value?: number) => (
+    <label className="flex flex-1 items-center gap-1.5">
+      <span className="text-xs text-slate-500 dark:text-slate-400">{label}</span>
+      <input
+        type="number"
+        min={min[key]}
+        className={`${input} py-1`}
+        placeholder={autoLabel}
+        value={draft[key] ?? value ?? ""}
+        onChange={(e) => setDraft((d) => ({ ...d, [key]: e.target.value }))}
+        onBlur={() => commit(key)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") commit(key);
+          else if (e.key === "Escape") setDraft((d) => ({ ...d, [key]: undefined }));
+        }}
+      />
+    </label>
+  );
+  return (
+    <div className="flex gap-2">
+      {field("w", ti("width"), w)}
+      {field("h", ti("height"), h)}
     </div>
   );
 }
@@ -107,14 +224,16 @@ export function ShapeInspector({
   const t = useTranslations("diagram");
   const ti = useTranslations("diagram.inspector");
   const def = shapeDef(shape.type);
-  const typeName = isShapeType(shape.type) ? t(`shapes.${shape.type}`) : shape.type;
-  const sameKind = CATEGORY_IDS.map((cat) => ({ cat, ids: shapeIdsOf(cat).filter((id) => shapeDef(id).kind === def.kind) })).filter((g) => g.ids.length);
+  const typeName = isNodeType(shape.type) ? t(`shapes.${shape.type}`) : shape.type;
+  const color = shape.color ?? def.color;
+  const component = def.kind === "component";
+  const zone = def.kind === "zone";
 
   return (
     <Card>
       <div className="flex items-center gap-2">
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg" style={{ color: shape.color ?? def.color, background: `color-mix(in srgb, ${shape.color ?? def.color} 13%, white)` }}>
-          <TechIcon name={def.icon} className="h-[18px] w-[18px]" />
+        <span className="flex h-8 w-8 items-center justify-center rounded-lg" style={{ color, background: shape.iconBg ?? `color-mix(in srgb, ${color} 13%, white)` }}>
+          <TechIcon name={iconOf(shape)} className="h-[18px] w-[18px]" />
         </span>
         <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">{typeName}</span>
       </div>
@@ -144,7 +263,7 @@ export function ShapeInspector({
               <RichTextEditor key={shape.id} compact value={shape.text} onChange={(text) => onChange({ text })} />
             </RichField>
           )}
-          {(def.kind === "component" || def.kind === "zone") && (
+          {(component || zone) && (
             <RichField label={ti("description")}>
               <RichTextEditor
                 key={shape.id}
@@ -154,28 +273,41 @@ export function ShapeInspector({
               />
             </RichField>
           )}
-          {(def.kind === "component" || def.kind === "zone") && (
-            <Field label={ti("type")}>
-              <select className={input} value={shape.type} onChange={(e) => onChange({ type: e.target.value })}>
-                {!isShapeType(shape.type) && <option value={shape.type}>{shape.type}</option>}
-                {sameKind.map(({ cat, ids }) => (
-                  <optgroup key={cat} label={t(`categories.${cat}`)}>
-                    {ids.map((id) => (
-                      <option key={id} value={id}>
-                        {t(`shapes.${id}`)}
-                      </option>
-                    ))}
-                  </optgroup>
-                ))}
-              </select>
-            </Field>
-          )}
         </>
       )}
 
-      <Field label={ti("color")}>
+      {(component || zone) && (
+        <RichField label={ti("icon")}>
+          <IconPicker value={iconOf(shape)} onChange={(icon) => onChange({ icon })} />
+        </RichField>
+      )}
+
+      <RichField label={component ? ti("iconColor") : ti("color")}>
         <Colors value={shape.color} auto={def.color} onChange={(color) => onChange({ color })} autoLabel={ti("auto")} />
-      </Field>
+      </RichField>
+      {component && (
+        <RichField label={ti("iconBackground")}>
+          <Colors value={shape.iconBg} auto="" palette={BACKGROUNDS} onChange={(iconBg) => onChange({ iconBg })} autoLabel={ti("auto")} />
+        </RichField>
+      )}
+      {(component || zone) && (
+        <RichField label={ti("background")}>
+          <Colors value={shape.bg} auto="" palette={BACKGROUNDS} onChange={(bg) => onChange({ bg })} autoLabel={ti("auto")} />
+        </RichField>
+      )}
+      {(component || zone) && (
+        <RichField label={ti("size")}>
+          <SizeFields
+            key={shape.id}
+            w={shape.w}
+            h={shape.h}
+            min={zone ? ZONE_MIN : COMPONENT_MIN}
+            autoLabel={ti("auto")}
+            // A zone always has a size: emptying a field keeps the current value.
+            onChange={(patch) => onChange(zone ? { w: patch.w ?? shape.w, h: patch.h ?? shape.h } : patch)}
+          />
+        </RichField>
+      )}
 
       <div className="flex gap-2 border-t border-slate-100 dark:border-slate-800 pt-3">
         <button type="button" onClick={onDuplicate} className="flex-1 rounded-lg px-3 py-1.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" title="⌘/Ctrl + D">
@@ -254,9 +386,9 @@ export function EdgeInspector({
         </span>
         <input type="checkbox" className="h-4 w-4 accent-sky-500" checked={!!edge.animated} onChange={(e) => onChange({ animated: e.target.checked || undefined })} />
       </label>
-      <Field label={ti("color")}>
+      <RichField label={ti("color")}>
         <Colors value={edge.color} auto={DEFAULT_EDGE_COLOR} onChange={(color) => onChange({ color })} autoLabel={ti("auto")} />
-      </Field>
+      </RichField>
       <div className="flex gap-2 border-t border-slate-100 dark:border-slate-800 pt-3">
         <button type="button" onClick={() => onChange({ source: edge.target, target: edge.source })} className="flex-1 rounded-lg px-3 py-1.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
           {ti("reverse")}
@@ -317,31 +449,12 @@ export function NodeInspector({
           </button>
         )}
       </div>
-      <Field label={te("icon")}>
-        <div className="grid grid-cols-9 gap-0.5">
-          {MIND_ICONS.map((name) => (
-            <button
-              key={name}
-              type="button"
-              title={name}
-              onClick={() => onIcon(node.icon === name ? undefined : name)}
-              className={`flex h-7 w-7 items-center justify-center rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 ${
-                node.icon === name ? "bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300" : ""
-              }`}
-            >
-              <TechIcon name={name} className="h-4 w-4" />
-            </button>
-          ))}
-        </div>
-        {node.icon && (
-          <button type="button" className="mt-1 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200" onClick={() => onIcon(undefined)}>
-            {te("noIcon")}
-          </button>
-        )}
-      </Field>
-      <Field label={ti("color")}>
+      <RichField label={te("icon")}>
+        <IconPicker value={node.icon} onChange={onIcon} noneLabel={te("noIcon")} />
+      </RichField>
+      <RichField label={ti("color")}>
         <Colors value={node.color} auto={color} onChange={onColor} autoLabel={ti("auto")} palette={isRoot ? ["#1e293b", ...BRANCH_COLORS] : BRANCH_COLORS} />
-      </Field>
+      </RichField>
       <div className="flex gap-2 border-t border-slate-100 dark:border-slate-800 pt-3">
         {node.children.length > 0 && (
           <button type="button" className={btn} onClick={onToggleCollapse}>

@@ -1,6 +1,6 @@
 export type Side = "left" | "right";
 
-/** Type of the mind map topics; every other node type is an element of the catalog (see lib/diagram/catalog). */
+/** Type of the mind map topics; the element types are in lib/diagram/catalog. */
 export const TOPIC = "topic";
 
 /**
@@ -11,7 +11,7 @@ export const TOPIC = "topic";
  */
 export interface BoardNode {
   id: string;
-  /** TOPIC, or a catalog id (unknown ids are drawn as a generic component). */
+  /** TOPIC, "component", "zone", "note", "code" or "text" (unknown types are drawn as a component). */
   type: string;
   /** Rich text (see lib/richtext): a topic's text, an element's name, a note's text. A code block's file name. */
   text: string;
@@ -21,10 +21,17 @@ export interface BoardNode {
   children: string[];
   /** Only meaningful for direct children of a root: the side of the root they grow on. */
   side?: Side;
-  /** Manual color. On a topic it is inherited by its branch; on an element it is only its own look. */
+  /**
+   * Manual color. On a topic it is inherited by its branch; on an element it is only its own look:
+   * a component's icon, a zone's frame, a note's paper, a code block's top bar, free text's ink.
+   */
   color?: string;
-  /** Topics: optional icon from the tech catalog. */
+  /** Icon (a name from components/diagram/icons): optional on topics; a component's or zone's glyph (default: its type's). */
   icon?: string;
+  /** Components and zones: background color (default: the surface for a card, a light tint of `color` for a zone). */
+  bg?: string;
+  /** Components: background of the icon tile (default: a light tint of `color`). */
+  iconBg?: string;
   /** Children hidden (a view preference, not recorded in the history). */
   collapsed?: boolean;
   /** Roots only: position on the board. The center of a topic; the top-left corner of any other element. */
@@ -32,7 +39,10 @@ export interface BoardNode {
   y?: number;
   /** Children only: manual offset from the auto-layout position, applied to the whole subtree. */
   offset?: { x: number; y: number };
-  /** Zones only (other elements are sized by their content). */
+  /**
+   * Zones: their size. Components: their width and minimum height (default: 128 wide, as tall as
+   * the content). Other nodes are sized by their content.
+   */
   w?: number;
   h?: number;
 }

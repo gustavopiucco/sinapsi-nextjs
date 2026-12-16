@@ -1,4 +1,4 @@
-import { shapeDef, ZONE_SIZE } from "./diagram/catalog";
+import { COMPONENT_WIDTH, shapeDef, ZONE_SIZE } from "./diagram/catalog";
 import { plainText } from "./richtext";
 import { isTopic, type BoardNode, type DiagramEdge, type Side } from "./types";
 
@@ -13,6 +13,8 @@ type Nodes = Record<string, BoardNode>;
 
 export const kindOf = (n: Pick<BoardNode, "type">) => shapeDef(n.type).kind;
 export const isZone = (n: Pick<BoardNode, "type"> | undefined) => !!n && kindOf(n) === "zone";
+/** Whether a node keeps a size of its own (`w`/`h`): zones and components; the others are sized by their content. */
+export const hasSize = (n: Pick<BoardNode, "type">) => kindOf(n) === "zone" || kindOf(n) === "component";
 
 /** Size of a node before it is measured (and the size of a zone, which is never measured). `depth` 0 = a root. */
 export function estimateSize(n: Pick<BoardNode, "type" | "text" | "w" | "h">, depth = 1): Size {
@@ -29,7 +31,7 @@ export function estimateSize(n: Pick<BoardNode, "type" | "text" | "w" | "h">, de
     case "text":
       return { w: Math.min(420, Math.max(64, len * 12 + 16)), h: 40 };
     default:
-      return { w: 128, h: 104 };
+      return { w: n.w ?? COMPONENT_WIDTH, h: Math.max(n.h ?? 0, 104) };
   }
 }
 

@@ -1,6 +1,6 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { migrateHistory, migrateNode, migrateShape } from "./migrate";
+import { isLegacyNode, migrateHistory, migrateNode, migrateShape } from "./migrate";
 import type { BoardNode, MapHistory, MindMap } from "./types";
 
 /**
@@ -41,14 +41,14 @@ async function load(): Promise<Database> {
 }
 
 /**
- * Converts a database written before every element became a node: topics get their type, and the
- * diagram elements kept in each board row (`shapes`) move to the nodes table. Returns whether
- * anything changed.
+ * Converts a database written in an old format (see lib/migrate): topics get their type, elements
+ * with a preset type become generic components and zones, and the diagram elements kept in each
+ * board row (`shapes`) move to the nodes table. Returns whether anything changed.
  */
 function migrate(db: Database): boolean {
   let changed = false;
   for (const [id, row] of Object.entries(db.nodes)) {
-    if (typeof row.type === "string") continue;
+    if (!isLegacyNode(row)) continue;
     db.nodes[id] = { ...migrateNode(row), mapId: row.mapId };
     changed = true;
   }

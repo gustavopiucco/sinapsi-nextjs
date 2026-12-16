@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { adaptInk } from "@/lib/colors";
-import { CATEGORY_IDS, shapeDef, shapeIdsOf, type CategoryId, type ShapeType } from "@/lib/diagram/catalog";
+import { NODE_TYPES, shapeDef, type NodeType } from "@/lib/diagram/catalog";
 import { TechIcon } from "./icons";
 import { tint } from "./ShapeView";
 
@@ -12,22 +12,17 @@ export const DRAG_MIME = "application/x-sinapsi-shape";
 const normalize = (s: string) =>
   s
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
 
-/** Categories and their shapes whose (translated or raw) name matches `query`. */
-function useFiltered(query: string, exclude: CategoryId[] = [], accept?: (type: ShapeType) => boolean) {
+/** The node types whose (translated or raw) name matches `query`. */
+function useFiltered(query: string, accept?: (type: NodeType) => boolean) {
   const t = useTranslations("diagram");
   const q = normalize(query.trim());
-  return CATEGORY_IDS.filter((c) => !exclude.includes(c))
-    .map((cat) => ({
-      cat,
-      items: shapeIdsOf(cat).filter((id) => (!accept || accept(id)) && (!q || normalize(`${t(`shapes.${id}`)} ${id}`).includes(q))),
-    }))
-    .filter((g) => g.items.length);
+  return NODE_TYPES.filter((id) => (!accept || accept(id)) && (!q || normalize(`${t(`shapes.${id}`)} ${id}`).includes(q)));
 }
 
-function Tile({ type, onPick, draggable }: { type: ShapeType; onPick: (t: ShapeType) => void; draggable?: boolean }) {
+function Tile({ type, onPick, draggable }: { type: NodeType; onPick: (t: NodeType) => void; draggable?: boolean }) {
   const t = useTranslations("diagram");
   const def = shapeDef(type);
   return (
@@ -50,34 +45,13 @@ function Tile({ type, onPick, draggable }: { type: ShapeType; onPick: (t: ShapeT
   );
 }
 
-/** Sidebar with every component, grouped by category: click to add at the center, or drag onto the canvas. */
-export function Palette({ onPick }: { onPick: (type: ShapeType) => void }) {
-  const t = useTranslations("diagram");
-  const [query, setQuery] = useState("");
-  const groups = useFiltered(query);
+/** Sidebar with the element types: click to add at the center, or drag onto the canvas. Icons and colors are set in the element's panel. */
+export function Palette({ onPick }: { onPick: (type: NodeType) => void }) {
   return (
-    <div className="flex h-full w-60 flex-col overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 shadow-sm backdrop-blur">
-      <div className="border-b border-slate-100 dark:border-slate-800 p-2">
-        <input
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={t("search")}
-          className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 text-sm outline-none focus:border-sky-400 focus:bg-white dark:focus:bg-slate-900"
-        />
-      </div>
-      <div className="flex-1 overflow-y-auto px-2 pb-3">
-        {groups.length === 0 && <p className="px-2 py-6 text-center text-sm text-slate-400 dark:text-slate-500">{t("noResults")}</p>}
-        {groups.map(({ cat, items }) => (
-          <section key={cat}>
-            <h3 className="sticky top-0 z-[1] bg-white/95 dark:bg-slate-900/95 px-1 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">
-              {t(`categories.${cat}`)}
-            </h3>
-            <div className="grid grid-cols-3 gap-0.5">
-              {items.map((id) => (
-                <Tile key={id} type={id} onPick={onPick} draggable />
-              ))}
-            </div>
-          </section>
+    <div className="w-60 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 p-2 shadow-sm backdrop-blur">
+      <div className="grid grid-cols-3 gap-0.5">
+        {NODE_TYPES.map((id) => (
+          <Tile key={id} type={id} onPick={onPick} draggable />
         ))}
       </div>
     </div>
@@ -97,15 +71,15 @@ export function QuickAdd({
 }: {
   x: number;
   y: number;
-  onPick: (type: ShapeType) => void;
+  onPick: (type: NodeType) => void;
   onClose: () => void;
-  accept?: (type: ShapeType) => boolean;
+  accept?: (type: NodeType) => boolean;
 }) {
   const t = useTranslations("diagram");
   const [query, setQuery] = useState("");
-  const groups = useFiltered(query, [], accept);
+  const items = useFiltered(query, accept);
   const ref = useRef<HTMLDivElement>(null);
-  const first = groups[0]?.items[0];
+  const first = items[0];
 
   useEffect(() => {
     const onDown = (e: PointerEvent) => {
@@ -141,17 +115,12 @@ export function QuickAdd({
         />
       </div>
       <div className="flex-1 overflow-y-auto px-2 pb-2">
-        {groups.length === 0 && <p className="px-2 py-4 text-center text-sm text-slate-400 dark:text-slate-500">{t("noResults")}</p>}
-        {groups.map(({ cat, items }) => (
-          <section key={cat}>
-            <h3 className="px-1 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">{t(`categories.${cat}`)}</h3>
-            <div className="grid grid-cols-4 gap-0.5">
-              {items.map((id) => (
-                <Tile key={id} type={id} onPick={onPick} />
-              ))}
-            </div>
-          </section>
-        ))}
+        {items.length === 0 && <p className="px-2 py-4 text-center text-sm text-slate-400 dark:text-slate-500">{t("noResults")}</p>}
+        <div className="grid grid-cols-3 gap-0.5 pt-2">
+          {items.map((id) => (
+            <Tile key={id} type={id} onPick={onPick} />
+          ))}
+        </div>
       </div>
     </div>
   );

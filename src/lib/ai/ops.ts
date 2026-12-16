@@ -1,5 +1,5 @@
-import { isShapeType, shapeDef, ZONE_SIZE } from "../diagram/catalog";
-import { addNodeIn, attachError, estimateSize, isZone, moveNodeIn, primaryRoot, removeIn, rootCorner, rootPosition } from "../nodes";
+import { isNodeType, ZONE_SIZE } from "../diagram/catalog";
+import { addNodeIn, attachError, estimateSize, hasSize, isZone, moveNodeIn, primaryRoot, removeIn, rootCorner, rootPosition } from "../nodes";
 import { TOPIC, type BoardNode, type DiagramEdge, type EdgeArrow, type EdgeRouting, type EdgeStyle, type MindMap } from "../types";
 
 /**
@@ -21,9 +21,11 @@ export interface AIPatch {
   detail?: string;
   /** Any node type, TOPIC included. */
   type?: string;
-  /** null clears the manual color / icon. */
+  /** null clears the manual color / icon / backgrounds. */
   color?: string | null;
   icon?: string | null;
+  bg?: string | null;
+  iconBg?: string | null;
   /** Roots: new position (a topic's center, another node's top-left corner). Also where a detached node goes. */
   x?: number;
   y?: number;
@@ -57,9 +59,22 @@ function checkColor(c: string | null | undefined) {
 function checkNumber(n: unknown, name: string) {
   if (n !== undefined && (typeof n !== "number" || !Number.isFinite(n))) throw new OpError(`${name} must be a number`);
 }
-/** A node type the board can hold: TOPIC or a catalog element (the palette's mind map entry is not one). */
+/** A node type the board can hold. */
 function checkType(type: string) {
-  if (type !== TOPIC && (!isShapeType(type) || shapeDef(type).kind === "topic")) throw new OpError(`unknown type "${type}"`);
+  if (!isNodeType(type)) throw new OpError(`unknown type "${type}"`);
+}
+
+/** The keys of a node that only some types keep: dropped when the node becomes a type that has no use for them. */
+function fitToType(n: BoardNode) {
+  if (isZone(n)) {
+    n.w ??= ZONE_SIZE.w;
+    n.h ??= ZONE_SIZE.h;
+  } else if (!hasSize(n)) {
+    delete n.w;
+    delete n.h;
+  }
+  if (!hasSize(n)) delete n.bg;
+  if (n.type !== "component") delete n.iconBg;
 }
 
 /** Applies one change to a copy of the board. Throws OpError when it can't be applied. */
@@ -75,15 +90,9 @@ export function applyOp(map: MindMap, op: AIOp): { map: MindMap; touched: Touche
       if (nodes[n.id] || edges[n.id]) throw new OpError(`id ${n.id} already exists`);
       checkType(n.type);
       if (n.type === TOPIC && !n.text.trim()) throw new OpError("text is empty");
-      checkColor(n.color);
+      for (const c of [n.color, n.bg, n.iconBg]) checkColor(c);
       for (const k of ["x", "y", "w", "h"] as const) checkNumber(n[k], k);
-      if (isZone(n)) {
-        n.w ??= ZONE_SIZE.w;
-        n.h ??= ZONE_SIZE.h;
-      } else {
-        delete n.w;
-        delete n.h;
-      }
+      fitToType(n);
       if (n.parentId) {
         if (!nodes[n.parentId]) throw new OpError(`parent ${n.parentId} not found`);
         const err = attachError({ ...nodes, [n.id]: n }, n.id, n.parentId);
@@ -118,9 +127,8 @@ export function applyOp(map: MindMap, op: AIOp): { map: MindMap; touched: Touche
 
     case "update": {
       const p = op.patch;
-      checkColor(p.color);
+      for (const c of [p.color, p.bg, p.iconBg]) checkColor(c);
       for (const k of ["x", "y", "w", "h"] as const) checkNumber(p[k], k);
-      const color = p.color === null ? undefined : p.color;
       if (nodes[op.id]) {
         // Moving first: x/y then apply to the node where it ends up.
         let detached = false;
@@ -146,36 +154,28 @@ export function applyOp(map: MindMap, op: AIOp): { map: MindMap; touched: Touche
             Object.assign(n, rootPosition(p.type, corner, estimateSize(next, 0)));
           }
           n.type = p.type;
-          if (isZone(n)) {
-            n.w ??= ZONE_SIZE.w;
-            n.h ??= ZONE_SIZE.h;
-          } else {
-            delete n.w;
-            delete n.h;
-          }
+          fitToType(n);
         }
         if (p.text !== undefined) n.text = p.text;
         if (p.detail !== undefined) {
           if (p.detail) n.detail = p.detail;
           else delete n.detail;
         }
-        if (p.color !== undefined) {
-          if (color) n.color = color;
-          else delete n.color;
-        }
-        if (p.icon !== undefined) {
-          if (p.icon) n.icon = p.icon;
-          else delete n.icon;
+        for (const k of ["color", "icon", "bg", "iconBg"] as const) {
+          if (p[k] === undefined) continue;
+          if (p[k]) n[k] = p[k];
+          else delete n[k];
         }
         if ((p.x !== undefined || p.y !== undefined) && !detached) {
           if (n.parentId) throw new OpError("x/y only apply to roots: this element is laid out in its tree");
           n.x = p.x ?? n.x ?? 0;
           n.y = p.y ?? n.y ?? 0;
         }
-        if (isZone(n)) {
+        if (hasSize(n)) {
           if (p.w !== undefined) n.w = p.w;
           if (p.h !== undefined) n.h = p.h;
         }
+        fitToType(n);
         nodes[n.id] = n;
       } else if (edges[op.id]) {
         const e = { ...edges[op.id] };
@@ -193,7 +193,7 @@ export function applyOp(map: MindMap, op: AIOp): { map: MindMap; touched: Touche
           e.arrow = p.arrow;
         }
         if (p.animated !== undefined) e.animated = p.animated || undefined;
-        if (p.color !== undefined) e.color = color;
+        if (p.color !== undefined) e.color = p.color ?? undefined;
         edges[e.id] = e;
       } else {
         throw new OpError(`element ${op.id} not found`);

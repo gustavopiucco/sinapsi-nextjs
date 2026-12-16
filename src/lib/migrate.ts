@@ -1,9 +1,12 @@
+import { isPresetId, PRESETS } from "./diagram/presets";
 import { TOPIC, type BoardNode, type HistoryEntry, type MapHistory, type MindMap } from "./types";
 
 /**
  * Reads boards and histories saved before every element became a node (`BoardNode`): mind map
  * topics then had no `type`, and a root topic's position was its `offset` (its center); diagram
- * elements lived apart, in `map.shapes`, with their name in `label`.
+ * elements lived apart, in `map.shapes`, with their name in `label`. Later, components and zones
+ * had one type per kind of thing (`database`, `server`, `vpc`…), each with its own icon and color:
+ * they are now `component` or `zone`, with that icon and color written on the node.
  *
  * Pure, idempotent and per entity: a value already in the current format comes back unchanged, and
  * the same old value always becomes the same new one, so a board and the undo steps that touch it
@@ -13,10 +16,22 @@ import { TOPIC, type BoardNode, type HistoryEntry, type MapHistory, type MindMap
 type Rec = Record<string, unknown>;
 const isRecord = (v: unknown): v is Rec => !!v && typeof v === "object" && !Array.isArray(v);
 
-/** An old topic (no `type`), or a node already in the current format. */
+/** Whether a node value is in an old format: a topic without `type`, or an element with a preset type. */
+export const isLegacyNode = (v: unknown) => isRecord(v) && (typeof v.type !== "string" || isPresetId(v.type));
+
+/** An old topic (no `type`), an element with a preset type, or a node already in the current format. */
 export function migrateNode(raw: unknown): BoardNode {
   const n = { ...(raw as Rec) } as Rec & Partial<BoardNode>;
-  if (typeof n.type === "string") return n as BoardNode;
+  if (typeof n.type === "string") {
+    if (!isPresetId(n.type)) return n as BoardNode;
+    // The preset's icon and default color now live on the node. Such elements always showed their
+    // type's icon (an `icon` left from a topic or set by the AI was not drawn), so it replaces any other.
+    const preset = PRESETS[n.type];
+    n.type = preset.zone ? "zone" : "component";
+    n.icon = preset.icon;
+    if (typeof n.color !== "string") n.color = preset.color;
+    return n as BoardNode;
+  }
   n.type = TOPIC;
   if (typeof n.text !== "string") n.text = "";
   if (!n.parentId) {
@@ -34,13 +49,13 @@ export function migrateShape(raw: unknown): BoardNode {
   const s = { ...(raw as Rec) };
   const label = s.label;
   delete s.label;
-  return { ...s, text: typeof label === "string" ? label : "", parentId: null, children: [] } as unknown as BoardNode;
+  return migrateNode({ ...s, text: typeof label === "string" ? label : "", parentId: null, children: [] });
 }
 
 /** A board in any format, in the current one (non-records are returned as they are, for validation to reject). */
 export function migrateMap(raw: unknown): unknown {
   if (!isRecord(raw)) return raw;
-  const legacy = "shapes" in raw || "kind" in raw || (isRecord(raw.nodes) && Object.values(raw.nodes).some((n) => isRecord(n) && typeof n.type !== "string"));
+  const legacy = "shapes" in raw || "kind" in raw || (isRecord(raw.nodes) && Object.values(raw.nodes).some(isLegacyNode));
   if (!legacy) return raw;
   const map = { ...raw } as Rec;
   const nodes: Record<string, BoardNode> = {};
@@ -68,8 +83,7 @@ function migrateEntry(raw: unknown): unknown {
   return entry as unknown as HistoryEntry;
 }
 
-const legacyChange = (c: unknown) =>
-  isRecord(c) && [c.before, c.after].some((v) => isRecord(v) && typeof v.type !== "string");
+const legacyChange = (c: unknown) => isRecord(c) && [c.before, c.after].some(isLegacyNode);
 
 /** An undo/redo history in any format, in the current one. */
 export function migrateHistory(raw: unknown): unknown {

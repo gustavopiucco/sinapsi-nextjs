@@ -1,8 +1,8 @@
 "use client";
 
 import { memo, useEffect, useRef, useState, type ReactNode } from "react";
-import { adaptInk } from "@/lib/colors";
-import { shapeDef } from "@/lib/diagram/catalog";
+import { adaptInk, isDark } from "@/lib/colors";
+import { COMPONENT_WIDTH, iconOf, shapeDef } from "@/lib/diagram/catalog";
 import type { BoardNode } from "@/lib/types";
 import { TechIcon } from "./icons";
 import { RichTextView } from "./RichText";
@@ -137,6 +137,19 @@ export function Handles({
   );
 }
 
+/** The square in the bottom-right corner of a zone or component: drag it to resize the element. */
+function ResizeHandle({ id, selected, color, onResizeStart }: { id: string; selected: boolean; color: string; onResizeStart: (id: string, e: React.PointerEvent) => void }) {
+  return (
+    <span
+      onPointerDown={(e) => onResizeStart(id, e)}
+      className={`nodrag edit-only pointer-events-auto absolute -bottom-1.5 -right-1.5 z-10 h-4 w-4 cursor-nwse-resize rounded-sm border-2 border-white shadow ${
+        selected ? "opacity-100" : "opacity-0 hover:opacity-100"
+      }`}
+      style={{ background: color }}
+    />
+  );
+}
+
 // ---- Shapes ----
 
 export type ShapeViewProps = {
@@ -157,6 +170,7 @@ function ShapeViewInner(p: ShapeViewProps) {
   const { shape, selected, targeted, editing } = p;
   const def = shapeDef(shape.type);
   const color = adaptInk(shape.color ?? def.color);
+  const icon = iconOf(shape);
   const ring = selected ? "ring-2 ring-sky-500 ring-offset-2" : targeted ? "ring-2 ring-sky-300 ring-offset-2" : "";
   const done = (patch: Partial<BoardNode> | null) => p.onEditDone(shape.id, patch);
 
@@ -165,7 +179,7 @@ function ShapeViewInner(p: ShapeViewProps) {
       <div className="pointer-events-none relative" style={{ width: shape.w, height: shape.h }}>
         <div
           className={`absolute inset-0 rounded-2xl border-2 border-dashed ${ring}`}
-          style={{ borderColor: tint(color, 70), background: tint(color, 5, "transparent") }}
+          style={{ borderColor: tint(color, 70), background: shape.bg ?? tint(color, 5, "transparent") }}
         />
         {/* Only the border strips and the header grab the zone; its inside lets the canvas pan. */}
         <div className="pointer-events-auto absolute inset-x-0 -top-1 h-3" />
@@ -176,7 +190,7 @@ function ShapeViewInner(p: ShapeViewProps) {
           className="pointer-events-auto absolute -top-3.5 left-4 flex max-w-[calc(100%-2rem)] items-center overflow-hidden gap-1.5 rounded-full border bg-white dark:bg-slate-900 px-2.5 py-1 shadow-sm"
           style={{ borderColor: tint(color, 45), color }}
         >
-          <TechIcon name={def.icon} className="h-3.5 w-3.5 shrink-0" />
+          <TechIcon name={icon} className="h-3.5 w-3.5 shrink-0" />
           {editing ? (
             <div className="min-w-24">
               <InlineText initial={shape.text} className="text-xs font-semibold" onDone={(t) => done(t === null ? null : { text: t.trim() || p.typeName })} />
@@ -186,15 +200,7 @@ function ShapeViewInner(p: ShapeViewProps) {
           )}
           {shape.detail && !editing && <RichTextView value={shape.detail} className="min-w-0 truncate whitespace-nowrap text-[10.5px] text-slate-500 dark:text-slate-400 [&>*]:truncate" />}
         </div>
-        {p.onResizeStart && (
-          <span
-            onPointerDown={(e) => p.onResizeStart!(shape.id, e)}
-            className={`nodrag edit-only pointer-events-auto absolute -bottom-1.5 -right-1.5 h-4 w-4 cursor-nwse-resize rounded-sm border-2 border-white shadow ${
-              selected ? "opacity-100" : "opacity-0 hover:opacity-100"
-            }`}
-            style={{ background: color }}
-          />
-        )}
+        {p.onResizeStart && <ResizeHandle id={shape.id} selected={selected} color={color} onResizeStart={p.onResizeStart} />}
       </div>
     );
   }
@@ -258,22 +264,43 @@ function ShapeViewInner(p: ShapeViewProps) {
     );
   }
 
+  // A component: a card with an icon, the label and an optional description. A background of its own sets the
+  // text to dark or light ink, whatever the theme.
+  const bg = shape.bg;
+  const ink = bg === undefined ? null : isDark(bg) ? "light" : "dark";
   return (
     <div className="group relative">
-      <div className={`flex w-32 flex-col items-center rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 pb-2.5 pt-3 shadow-sm transition-shadow hover:shadow-md ${ring}`}>
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl" style={{ background: tint(color, 13), color }}>
-          <TechIcon name={def.icon} className="h-6 w-6" />
+      <div
+        className={`flex flex-col items-center justify-center rounded-2xl border px-2 pb-2.5 pt-3 shadow-sm transition-shadow hover:shadow-md ${
+          ink ? "border-black/10" : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+        } ${ring}`}
+        style={{ width: shape.w ?? COMPONENT_WIDTH, minHeight: shape.h, background: bg }}
+      >
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl" style={{ background: shape.iconBg ?? tint(color, 13), color }}>
+          <TechIcon name={icon} className="h-6 w-6" />
         </div>
-        <div className="mt-2 w-full text-center text-[13px] font-semibold leading-tight text-slate-800 dark:text-slate-200">
+        <div
+          className={`mt-2 w-full text-center text-[13px] font-semibold leading-tight ${
+            ink === "light" ? "text-white" : ink === "dark" ? "text-slate-800" : "text-slate-800 dark:text-slate-200"
+          }`}
+        >
           {editing ? (
             <InlineText initial={shape.text} className="text-center text-[13px] font-semibold leading-tight" onDone={(t) => done(t === null ? null : { text: t.trim() || p.typeName })} />
           ) : (
             <RichTextView value={shape.text} />
           )}
         </div>
-        {shape.detail && <RichTextView value={shape.detail} className="mt-0.5 w-full text-center text-[10.5px] leading-tight text-slate-500 dark:text-slate-400" />}
+        {shape.detail && (
+          <RichTextView
+            value={shape.detail}
+            className={`mt-0.5 w-full text-center text-[10.5px] leading-tight ${
+              ink === "light" ? "text-white/75" : ink === "dark" ? "text-slate-600" : "text-slate-500 dark:text-slate-400"
+            }`}
+          />
+        )}
       </div>
       <Handles id={shape.id} visible={selected} onConnectStart={p.onConnectStart} title={p.connectTitle} />
+      {p.onResizeStart && <ResizeHandle id={shape.id} selected={selected} color={color} onResizeStart={p.onResizeStart} />}
     </div>
   );
 }
