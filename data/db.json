@@ -4,7 +4,7 @@
       "id": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d",
       "rootId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "createdAt": 1797263044213,
-      "updatedAt": 1797427220671,
+      "updatedAt": 1797428995739,
       "shapes": {},
       "edges": {},
       "position": 0
@@ -162,7 +162,6 @@
       ],
       "side": "right",
       "icon": "target",
-      "color": "#10b981",
       "collapsed": true,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
@@ -1464,7 +1463,7 @@
       ],
       "side": "left",
       "icon": "book",
-      "collapsed": true,
+      "collapsed": false,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "09c03123-9f4e-47c9-9cda-332be2422765": {
@@ -2305,6 +2304,44 @@
                   "x": 12.073790140440224,
                   "y": 13.54797603892905
                 }
+              }
+            }
+          }
+        },
+        {
+          "at": 1797428993928,
+          "nodes": {
+            "6ab4afa7-b4f6-48bb-acfb-1abfa76211cf": {
+              "before": {
+                "id": "6ab4afa7-b4f6-48bb-acfb-1abfa76211cf",
+                "text": "Chosen model: 1 Business + 3 Free",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "47bc91bf-c102-4a61-a21f-de826c27aa21",
+                  "718ac7ce-6714-4c60-850f-d56aece55bd1",
+                  "8783f4fb-a15b-4c84-8860-15c01f9dc401",
+                  "f2fc7a3f-142f-419a-b506-89331f201747",
+                  "dfb718f2-4d66-4435-9290-6645ec6a9426"
+                ],
+                "side": "right",
+                "icon": "target",
+                "color": "#10b981",
+                "collapsed": true
+              },
+              "after": {
+                "id": "6ab4afa7-b4f6-48bb-acfb-1abfa76211cf",
+                "text": "Chosen model: 1 Business + 3 Free",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "47bc91bf-c102-4a61-a21f-de826c27aa21",
+                  "718ac7ce-6714-4c60-850f-d56aece55bd1",
+                  "8783f4fb-a15b-4c84-8860-15c01f9dc401",
+                  "f2fc7a3f-142f-419a-b506-89331f201747",
+                  "dfb718f2-4d66-4435-9290-6645ec6a9426"
+                ],
+                "side": "right",
+                "icon": "target",
+                "collapsed": true
               }
             }
           }
