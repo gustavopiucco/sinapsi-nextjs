@@ -36,7 +36,7 @@ export function MiniMap({ content, children }: { content: Rect | null; children:
     const el = svgRef.current!;
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
-      vp.zoomBy(2 ** (-e.deltaY * (e.ctrlKey ? 0.01 : 0.002)));
+      vp.zoomSmooth(2 ** (-e.deltaY * (e.ctrlKey ? 0.01 : 0.002)));
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);

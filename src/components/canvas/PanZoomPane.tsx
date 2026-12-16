@@ -89,7 +89,7 @@ export function PanZoomPane(props: PanZoomPaneProps) {
         vp.set({ y: s.y - dy });
       } else {
         const rect = el.getBoundingClientRect();
-        vp.zoomBy(2 ** (-dy * (pinch ? 0.01 : 0.002)), { x: e.clientX - rect.left, y: e.clientY - rect.top });
+        vp.zoomSmooth(2 ** (-dy * (pinch ? 0.01 : 0.002)), { x: e.clientX - rect.left, y: e.clientY - rect.top });
       }
     };
     el.addEventListener("wheel", onWheel, { passive: false });

@@ -34,6 +34,11 @@ export interface Viewport {
   setSize: (width: number, height: number) => void;
   /** Scales the zoom by `factor`, keeping the screen point `at` (default: center) fixed. */
   zoomBy: (factor: number, at?: Point, duration?: number) => void;
+  /**
+   * Like zoomBy, but for a stream of wheel steps: the factors pile up on a target zoom that the view eases toward
+   * frame by frame, so discrete mouse-wheel notches feel continuous.
+   */
+  zoomSmooth: (factor: number, at?: Point) => void;
   fitBounds: (bounds: Rect, opts?: FitOptions) => void;
   screenToWorld: (p: Point) => Point;
 }
@@ -44,9 +49,16 @@ const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2
 export function createViewport({ minZoom = 0.1, maxZoom = 2.5 } = {}): Viewport {
   const store = createStore<ViewportState>(() => ({ x: 0, y: 0, zoom: 1, width: 0, height: 0, fitted: false }));
   let frame = 0;
+  // Smooth wheel zoom in progress: the zoom it's heading to and the screen point that stays fixed.
+  let smooth: { zoom: number; at: Point; last: number } | null = null;
+
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    smooth = null;
+  };
 
   const animateTo = (target: Pick<ViewportState, "x" | "y" | "zoom">, duration = 0) => {
-    cancelAnimationFrame(frame);
+    stop();
     if (duration <= 0) {
       store.setState(target);
       return;
@@ -73,13 +85,30 @@ export function createViewport({ minZoom = 0.1, maxZoom = 2.5 } = {}): Viewport 
     return { x: at.x - wx * z, y: at.y - wy * z, zoom: z };
   };
 
+  const smoothStep = (now: number) => {
+    if (!smooth) return;
+    const s = store.getState();
+    // Frame-rate independent exponential approach (~90% of the way in 120ms).
+    const k = 1 - Math.exp(-Math.min(64, now - smooth.last) / 52);
+    smooth.last = now;
+    // Interpolate in log space so zooming in and out feel the same.
+    const done = Math.abs(Math.log(smooth.zoom / s.zoom)) < 0.001;
+    const z = done ? smooth.zoom : s.zoom * (smooth.zoom / s.zoom) ** k;
+    const { at } = smooth;
+    const wx = (at.x - s.x) / s.zoom;
+    const wy = (at.y - s.y) / s.zoom;
+    store.setState({ x: at.x - wx * z, y: at.y - wy * z, zoom: z });
+    if (done) smooth = null;
+    else frame = requestAnimationFrame(smoothStep);
+  };
+
   return {
     store,
     minZoom,
     maxZoom,
     get: store.getState,
     set: (next) => {
-      cancelAnimationFrame(frame);
+      stop();
       const s = store.getState();
       store.setState({
         x: next.x ?? s.x,
@@ -91,6 +120,20 @@ export function createViewport({ minZoom = 0.1, maxZoom = 2.5 } = {}): Viewport 
     zoomBy: (factor, at, duration) => {
       const s = store.getState();
       animateTo(zoomTarget(s.zoom * factor, at ?? { x: s.width / 2, y: s.height / 2 }), duration);
+    },
+    zoomSmooth: (factor, at) => {
+      const s = store.getState();
+      const anchor = at ?? { x: s.width / 2, y: s.height / 2 };
+      if (smooth) {
+        smooth.zoom = clamp(smooth.zoom * factor, minZoom, maxZoom);
+        smooth.at = anchor;
+        return;
+      }
+      cancelAnimationFrame(frame);
+      const zoom = clamp(s.zoom * factor, minZoom, maxZoom);
+      if (zoom === s.zoom) return;
+      smooth = { zoom, at: anchor, last: performance.now() };
+      frame = requestAnimationFrame(smoothStep);
     },
     fitBounds: (b, { padding = 0.1, maxZoom: fitMax = maxZoom, duration } = {}) => {
       const { width, height } = store.getState();

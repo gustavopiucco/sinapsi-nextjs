@@ -210,7 +210,9 @@ antes de navegar.
 Canvas genérico, sem conhecimento de boards:
 
 - `viewport.ts`: store do viewport (posição da origem na tela e zoom), animações, `fitBounds`,
-  conversão tela → mundo. Exposto por `ViewportContext`.
+  conversão tela → mundo. Exposto por `ViewportContext`. O zoom pela roda usa `zoomSmooth`: cada
+  passo da roda acumula num zoom-alvo, e o viewport se aproxima dele quadro a quadro (em escala
+  logarítmica), mantendo fixo o ponto sob o cursor.
 - `PanZoomPane`: aplica a transformação ao conteúdo e trata gestos (arrastar o fundo, roda/pinça
   para zoom, arrastar nós, cliques). Nós são elementos com `data-node-id`.
 - `NodeFrame` + `useMeasuredSizes`: posicionam cada nó em coordenadas do mundo e medem o tamanho
