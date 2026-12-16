@@ -4,10 +4,114 @@
       "id": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d",
       "rootId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "createdAt": 1797263044213,
-      "updatedAt": 1797433805683,
-      "shapes": {},
+      "updatedAt": 1797435490750,
       "edges": {},
       "position": 0
+    },
+    "b430ec3d-5921-457f-a45d-1e1ac97c41d7": {
+      "id": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
+      "title": "Multiplayer game backend",
+      "rootId": "",
+      "edges": {
+        "05e610bc-9513-4f2d-9574-931896b226b1": {
+          "id": "05e610bc-9513-4f2d-9574-931896b226b1",
+          "source": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+          "target": "be785d3b-780e-4036-88e5-4def9fee99de"
+        },
+        "d481eb0c-c3ef-41fb-96f3-35663888a0b1": {
+          "id": "d481eb0c-c3ef-41fb-96f3-35663888a0b1",
+          "source": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
+          "target": "be785d3b-780e-4036-88e5-4def9fee99de"
+        },
+        "616ca417-e104-470f-ba4a-30c041bb6b96": {
+          "id": "616ca417-e104-470f-ba4a-30c041bb6b96",
+          "source": "0af69d5f-836d-47ce-bc06-d6e09279df18",
+          "target": "be785d3b-780e-4036-88e5-4def9fee99de"
+        },
+        "387beed9-a63d-4f1f-ae41-4afefb4ff1ad": {
+          "id": "387beed9-a63d-4f1f-ae41-4afefb4ff1ad",
+          "source": "be785d3b-780e-4036-88e5-4def9fee99de",
+          "target": "4c258445-0a9a-4b3c-872a-c871a83f643c",
+          "label": "HTTPS"
+        },
+        "006359cc-0545-450e-8521-600cd2432f06": {
+          "id": "006359cc-0545-450e-8521-600cd2432f06",
+          "source": "4c258445-0a9a-4b3c-872a-c871a83f643c",
+          "target": "3dbef0e9-f693-427b-96ae-5df983c0e348",
+          "label": "ticket"
+        },
+        "85055720-e252-4c61-abed-73be400f6ca8": {
+          "id": "85055720-e252-4c61-abed-73be400f6ca8",
+          "source": "3dbef0e9-f693-427b-96ae-5df983c0e348",
+          "target": "f6d6958b-e491-4931-8a8b-2a48c921318a"
+        },
+        "acc3aea1-435c-4f66-8a9e-bd3817f9bc0e": {
+          "id": "acc3aea1-435c-4f66-8a9e-bd3817f9bc0e",
+          "source": "f6d6958b-e491-4931-8a8b-2a48c921318a",
+          "target": "b7c14dd9-8656-495f-b56a-574a7fa5fcb7",
+          "style": "dashed",
+          "label": "allocate"
+        },
+        "be33e99c-9953-417f-90fb-f21692c816be": {
+          "id": "be33e99c-9953-417f-90fb-f21692c816be",
+          "source": "be785d3b-780e-4036-88e5-4def9fee99de",
+          "target": "b7c14dd9-8656-495f-b56a-574a7fa5fcb7",
+          "arrow": "both",
+          "animated": true,
+          "label": "UDP"
+        },
+        "a17d511e-4bb7-4806-8a91-522ef7971e73": {
+          "id": "a17d511e-4bb7-4806-8a91-522ef7971e73",
+          "source": "be785d3b-780e-4036-88e5-4def9fee99de",
+          "target": "d20583ab-fac9-4867-b388-624d8494cbe6",
+          "style": "dashed"
+        },
+        "23199544-79f8-482f-bf6a-27638d76762a": {
+          "id": "23199544-79f8-482f-bf6a-27638d76762a",
+          "source": "d20583ab-fac9-4867-b388-624d8494cbe6",
+          "target": "b7c14dd9-8656-495f-b56a-574a7fa5fcb7",
+          "style": "dashed"
+        },
+        "0643988c-c40b-4bea-a075-079f1d9849c8": {
+          "id": "0643988c-c40b-4bea-a075-079f1d9849c8",
+          "source": "b7c14dd9-8656-495f-b56a-574a7fa5fcb7",
+          "target": "26c18899-ed6d-4208-8b6e-39d8c02314c8",
+          "style": "dashed",
+          "label": "validation"
+        },
+        "39992534-0508-4dd8-84ec-1abc8283a6ab": {
+          "id": "39992534-0508-4dd8-84ec-1abc8283a6ab",
+          "source": "b7c14dd9-8656-495f-b56a-574a7fa5fcb7",
+          "target": "782711d3-c662-4e7e-972d-e531358f3413",
+          "label": "results"
+        },
+        "9eed692e-4786-477f-bfe7-4b48d4093d7d": {
+          "id": "9eed692e-4786-477f-bfe7-4b48d4093d7d",
+          "source": "782711d3-c662-4e7e-972d-e531358f3413",
+          "target": "afc6de18-ae55-42f9-93ab-6cd0e01e43de"
+        },
+        "0fc89141-53bb-4b71-b7c3-9054de193909": {
+          "id": "0fc89141-53bb-4b71-b7c3-9054de193909",
+          "source": "b7c14dd9-8656-495f-b56a-574a7fa5fcb7",
+          "target": "afc6de18-ae55-42f9-93ab-6cd0e01e43de",
+          "label": "progress"
+        },
+        "5bbbb9ec-b35d-401d-af35-655fbcfcb0a7": {
+          "id": "5bbbb9ec-b35d-401d-af35-655fbcfcb0a7",
+          "source": "b7c14dd9-8656-495f-b56a-574a7fa5fcb7",
+          "target": "d0a54d50-0f88-491e-9381-6b75400e9e0e",
+          "style": "dashed"
+        },
+        "43300238-8695-430c-8c0a-e44651608e08": {
+          "id": "43300238-8695-430c-8c0a-e44651608e08",
+          "source": "229d6e7f-b137-4fad-9de3-6d08759bb794",
+          "target": "f6d6958b-e491-4931-8a8b-2a48c921318a",
+          "style": "dashed",
+          "label": "events"
+        }
+      },
+      "createdAt": 1797435518914,
+      "updatedAt": 1797435603785
     }
   },
   "nodes": {
@@ -29,10 +133,9 @@
       ],
       "collapsed": false,
       "color": "#f97316",
-      "offset": {
-        "x": -200.90234375,
-        "y": -135.7109375
-      },
+      "type": "topic",
+      "x": -200.90234375,
+      "y": -135.7109375,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "ded15065-559f-4500-892d-6156af70284b": {
@@ -50,6 +153,7 @@
       "side": "right",
       "icon": "lightbulb",
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "e9d1fca5-7fbc-4697-bf7a-6a25a36938cd": {
@@ -58,6 +162,7 @@
       "parentId": "ded15065-559f-4500-892d-6156af70284b",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "a18da7a5-865a-4f2a-946c-1bcc5e10a1d5": {
@@ -66,6 +171,7 @@
       "parentId": "ded15065-559f-4500-892d-6156af70284b",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "6f2a1a09-0d27-45c7-999b-24ef9f1c41a0": {
@@ -75,6 +181,7 @@
       "children": [],
       "collapsed": false,
       "icon": "shield",
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "1b3f65c5-e00a-49ca-841a-504a5443d09d": {
@@ -89,6 +196,7 @@
         "045b4e16-0041-4c36-a3e8-1d3a5adb1fa9"
       ],
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "cbce90d9-f544-496c-acde-b5f56e959409": {
@@ -97,6 +205,7 @@
       "parentId": "1b3f65c5-e00a-49ca-841a-504a5443d09d",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "73f6c3f5-d76b-48ee-9982-afe4688b5ac9": {
@@ -105,6 +214,7 @@
       "parentId": "1b3f65c5-e00a-49ca-841a-504a5443d09d",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "f6be7773-1fef-409c-9e1a-0cb5b8f1cf3c": {
@@ -113,6 +223,7 @@
       "parentId": "1b3f65c5-e00a-49ca-841a-504a5443d09d",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "c38e1a80-37dd-47a3-9d4f-017aea4d9f2f": {
@@ -121,6 +232,7 @@
       "parentId": "1b3f65c5-e00a-49ca-841a-504a5443d09d",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "045b4e16-0041-4c36-a3e8-1d3a5adb1fa9": {
@@ -129,6 +241,7 @@
       "parentId": "1b3f65c5-e00a-49ca-841a-504a5443d09d",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "10d7185a-29ff-43a6-b25d-d4a9586688fb": {
@@ -138,6 +251,7 @@
       "children": [],
       "collapsed": false,
       "icon": "firewall",
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "d4efe30f-0220-476f-9b5d-03741e441094": {
@@ -147,6 +261,7 @@
       "children": [],
       "collapsed": false,
       "icon": "calendar",
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "6ab4afa7-b4f6-48bb-acfb-1abfa76211cf": {
@@ -163,6 +278,7 @@
       "side": "right",
       "icon": "target",
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "47bc91bf-c102-4a61-a21f-de826c27aa21": {
@@ -172,6 +288,7 @@
       "children": [],
       "collapsed": false,
       "icon": "dollar",
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "718ac7ce-6714-4c60-850f-d56aece55bd1": {
@@ -184,6 +301,7 @@
       ],
       "icon": "star",
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "8bb7c15c-eb61-4711-9804-cddf3e70016b": {
@@ -192,6 +310,7 @@
       "parentId": "718ac7ce-6714-4c60-850f-d56aece55bd1",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "2d3cf4a7-9ceb-46eb-bc8c-092332198bf0": {
@@ -200,6 +319,7 @@
       "parentId": "718ac7ce-6714-4c60-850f-d56aece55bd1",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "8783f4fb-a15b-4c84-8860-15c01f9dc401": {
@@ -211,6 +331,7 @@
         "5a9a37fd-bcd8-43f9-9a06-ad5244d9f9b3"
       ],
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "4d5ae254-4c53-4bb1-9b00-189b5d19c472": {
@@ -219,6 +340,7 @@
       "parentId": "8783f4fb-a15b-4c84-8860-15c01f9dc401",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "5a9a37fd-bcd8-43f9-9a06-ad5244d9f9b3": {
@@ -227,6 +349,7 @@
       "parentId": "8783f4fb-a15b-4c84-8860-15c01f9dc401",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "f2fc7a3f-142f-419a-b506-89331f201747": {
@@ -241,6 +364,7 @@
       ],
       "icon": "listTree",
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "6bd05cc3-446e-4024-931e-504c38a1df6d": {
@@ -249,6 +373,7 @@
       "parentId": "f2fc7a3f-142f-419a-b506-89331f201747",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "4ad7c069-d4be-4a24-a44b-1c5d0bf39512": {
@@ -257,6 +382,7 @@
       "parentId": "f2fc7a3f-142f-419a-b506-89331f201747",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "6fe5f441-6383-4077-876f-9e8148fc8042": {
@@ -265,6 +391,7 @@
       "parentId": "f2fc7a3f-142f-419a-b506-89331f201747",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "caf8f01c-df41-491c-a116-0aaa1c38e116": {
@@ -273,6 +400,7 @@
       "parentId": "f2fc7a3f-142f-419a-b506-89331f201747",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "dfb718f2-4d66-4435-9290-6645ec6a9426": {
@@ -288,6 +416,7 @@
       "icon": "risk",
       "color": "#ef4444",
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "4c6aac53-3102-475c-ad53-d8dc59541760": {
@@ -296,6 +425,7 @@
       "parentId": "dfb718f2-4d66-4435-9290-6645ec6a9426",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "94852276-72eb-4358-aecd-59ce8d33677e": {
@@ -304,6 +434,7 @@
       "parentId": "dfb718f2-4d66-4435-9290-6645ec6a9426",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "d3e8ab7e-5d54-46f8-8b08-5d2668a1ff8b": {
@@ -312,6 +443,7 @@
       "parentId": "dfb718f2-4d66-4435-9290-6645ec6a9426",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "399a5666-3f42-4753-a939-7eb8a0873f40": {
@@ -322,6 +454,7 @@
         "5b71bbec-d627-43c8-970c-182c81e94629"
       ],
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "5b71bbec-d627-43c8-970c-182c81e94629": {
@@ -330,6 +463,7 @@
       "parentId": "399a5666-3f42-4753-a939-7eb8a0873f40",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "75aa9b0b-d19e-4f5c-a122-a489933bcc2f": {
@@ -348,6 +482,7 @@
       "side": "right",
       "icon": "layers",
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "00a29e1d-0e67-4e00-b5e1-498183e0a35f": {
@@ -363,6 +498,7 @@
       ],
       "icon": "tag",
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "9044a149-4bf3-451f-ba28-b6e0b5029983": {
@@ -371,6 +507,7 @@
       "parentId": "00a29e1d-0e67-4e00-b5e1-498183e0a35f",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "6a283a95-e964-4044-82eb-b27284bc370c": {
@@ -379,6 +516,7 @@
       "parentId": "00a29e1d-0e67-4e00-b5e1-498183e0a35f",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "76a4cbab-b2c0-4e8b-9cf2-6b9baee7dc26": {
@@ -387,6 +525,7 @@
       "parentId": "00a29e1d-0e67-4e00-b5e1-498183e0a35f",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "bcf67224-8945-4cde-a130-97cb41449447": {
@@ -395,6 +534,7 @@
       "parentId": "00a29e1d-0e67-4e00-b5e1-498183e0a35f",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "861f5da8-da7d-47d5-9fc4-98823547dcbc": {
@@ -404,6 +544,7 @@
       "children": [],
       "collapsed": false,
       "icon": "check",
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "ecf69bdc-1c52-44da-a24e-0a46c77b66fe": {
@@ -419,6 +560,7 @@
       ],
       "icon": "tag",
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "8b4ae3d0-acad-4ef6-b97f-bec5d452c883": {
@@ -427,6 +569,7 @@
       "parentId": "ecf69bdc-1c52-44da-a24e-0a46c77b66fe",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "90467f9a-fe68-4cc0-9017-25c9480a192d": {
@@ -435,6 +578,7 @@
       "parentId": "ecf69bdc-1c52-44da-a24e-0a46c77b66fe",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "3f0565c5-7ae8-4f66-a6db-ef1808e9f047": {
@@ -443,6 +587,7 @@
       "parentId": "ecf69bdc-1c52-44da-a24e-0a46c77b66fe",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "d82926b2-2fb3-4617-97e7-4161ffe90627": {
@@ -451,6 +596,7 @@
       "parentId": "ecf69bdc-1c52-44da-a24e-0a46c77b66fe",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "39f2d2e8-faa9-46b4-8d9e-a04a85d75f35": {
@@ -459,6 +605,7 @@
       "parentId": "ecf69bdc-1c52-44da-a24e-0a46c77b66fe",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "9e1cd2ab-e5a8-49a3-a8fc-bc1e22a35801": {
@@ -477,6 +624,7 @@
       ],
       "icon": "tag",
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "c7475305-b619-4fd0-876b-e6d65a55f25d": {
@@ -485,6 +633,7 @@
       "parentId": "9e1cd2ab-e5a8-49a3-a8fc-bc1e22a35801",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "48878a88-d3fd-453a-9568-b99485f1985a": {
@@ -493,6 +642,7 @@
       "parentId": "9e1cd2ab-e5a8-49a3-a8fc-bc1e22a35801",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "c42117bf-2562-4104-809f-6b5400e839af": {
@@ -501,6 +651,7 @@
       "parentId": "9e1cd2ab-e5a8-49a3-a8fc-bc1e22a35801",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "4208cbb4-8069-4e9a-a501-bc2ce21d536f": {
@@ -509,6 +660,7 @@
       "parentId": "9e1cd2ab-e5a8-49a3-a8fc-bc1e22a35801",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "8d8d40f8-02d4-4921-8e75-d41f67f76215": {
@@ -517,6 +669,7 @@
       "parentId": "9e1cd2ab-e5a8-49a3-a8fc-bc1e22a35801",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "5907f00f-19ba-47b6-93b2-2c6909327c5a": {
@@ -525,6 +678,7 @@
       "parentId": "9e1cd2ab-e5a8-49a3-a8fc-bc1e22a35801",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "8bbf5a83-67bf-425e-808a-34a6ca101d59": {
@@ -533,6 +687,7 @@
       "parentId": "9e1cd2ab-e5a8-49a3-a8fc-bc1e22a35801",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "68222a89-7fec-400a-907e-3917b54d7125": {
@@ -541,6 +696,7 @@
       "parentId": "9e1cd2ab-e5a8-49a3-a8fc-bc1e22a35801",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "476fc768-58d2-4e8f-aa4c-ed726da3a621": {
@@ -558,6 +714,7 @@
       ],
       "icon": "building",
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "c17468d7-9bd0-4e56-984e-930e9ae47c0a": {
@@ -566,6 +723,7 @@
       "parentId": "476fc768-58d2-4e8f-aa4c-ed726da3a621",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "96b04f1a-c310-4420-b8e0-a88b55ca19aa": {
@@ -574,6 +732,7 @@
       "parentId": "476fc768-58d2-4e8f-aa4c-ed726da3a621",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "4f9fe8b5-6acd-440e-9b8c-1804a6a9e35b": {
@@ -582,6 +741,7 @@
       "parentId": "476fc768-58d2-4e8f-aa4c-ed726da3a621",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "2a51b283-50a1-4cd8-9ec9-4409510305b2": {
@@ -590,6 +750,7 @@
       "parentId": "476fc768-58d2-4e8f-aa4c-ed726da3a621",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "850fbf20-5741-489b-a91f-23fd7dc66dd3": {
@@ -598,6 +759,7 @@
       "parentId": "476fc768-58d2-4e8f-aa4c-ed726da3a621",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "8b5fd6eb-51d2-40b8-8172-c06e3ba97f20": {
@@ -606,6 +768,7 @@
       "parentId": "476fc768-58d2-4e8f-aa4c-ed726da3a621",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "caacb662-273c-4a57-b5a6-d7501174e078": {
@@ -614,6 +777,7 @@
       "parentId": "476fc768-58d2-4e8f-aa4c-ed726da3a621",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "d51e9012-d90c-4801-a2c6-a5403977820e": {
@@ -623,6 +787,7 @@
       "children": [],
       "collapsed": false,
       "icon": "check",
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "32907119-3c16-44c5-b383-b4173a35fe6a": {
@@ -632,6 +797,7 @@
       "children": [],
       "collapsed": false,
       "icon": "trendUp",
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "b8d1b33f-2110-4e27-ad81-4c4793832c1c": {
@@ -641,6 +807,7 @@
       "children": [],
       "collapsed": false,
       "icon": "risk",
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "6b65f0f7-8037-48b5-845b-931798df2fc2": {
@@ -656,7 +823,8 @@
       ],
       "side": "right",
       "icon": "scale",
-      "collapsed": false,
+      "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "73ce9780-3f38-4301-8607-1e463b20275f": {
@@ -665,6 +833,7 @@
       "parentId": "6b65f0f7-8037-48b5-845b-931798df2fc2",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "fb0457fb-f61f-4eb5-8238-c2065aa6e7fe": {
@@ -679,6 +848,7 @@
         "8a5fb3ac-7747-491e-aa3e-f555402a1596"
       ],
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "22369346-eef2-4b18-95b3-3e5733edd20d": {
@@ -687,6 +857,7 @@
       "parentId": "fb0457fb-f61f-4eb5-8238-c2065aa6e7fe",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "4ae14a73-9d73-4230-9de9-75fd397485d6": {
@@ -695,6 +866,7 @@
       "parentId": "fb0457fb-f61f-4eb5-8238-c2065aa6e7fe",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "dd50e345-b9b6-49ab-bf44-52d235abba3d": {
@@ -703,6 +875,7 @@
       "parentId": "fb0457fb-f61f-4eb5-8238-c2065aa6e7fe",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "a98afbe2-afd0-4e95-aa9c-5926271c18c0": {
@@ -711,6 +884,7 @@
       "parentId": "fb0457fb-f61f-4eb5-8238-c2065aa6e7fe",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "8a5fb3ac-7747-491e-aa3e-f555402a1596": {
@@ -719,6 +893,7 @@
       "parentId": "fb0457fb-f61f-4eb5-8238-c2065aa6e7fe",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "0bbb7e38-8fa3-44b6-aeff-fee2586446fe": {
@@ -737,6 +912,7 @@
       ],
       "icon": "gauge",
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "4673c96d-a998-4f7a-b6fd-f218c499e1d9": {
@@ -745,6 +921,7 @@
       "parentId": "0bbb7e38-8fa3-44b6-aeff-fee2586446fe",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "781338cf-67f2-4c9a-a19c-b4fbae91d101": {
@@ -753,6 +930,7 @@
       "parentId": "0bbb7e38-8fa3-44b6-aeff-fee2586446fe",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "13330f66-b733-4017-9704-5c8ad956bd8c": {
@@ -761,6 +939,7 @@
       "parentId": "0bbb7e38-8fa3-44b6-aeff-fee2586446fe",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "c7aa580f-b9a5-4a29-9aa9-5ce1ce84f1f7": {
@@ -769,6 +948,7 @@
       "parentId": "0bbb7e38-8fa3-44b6-aeff-fee2586446fe",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "57cf4be5-fae7-4019-8093-a0c50ad1f657": {
@@ -777,6 +957,7 @@
       "parentId": "0bbb7e38-8fa3-44b6-aeff-fee2586446fe",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "f405ec07-a858-41e5-971f-fe80a2b52634": {
@@ -785,6 +966,7 @@
       "parentId": "0bbb7e38-8fa3-44b6-aeff-fee2586446fe",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "af1c7856-d04e-40c7-bb36-a74ae20854b2": {
@@ -793,6 +975,7 @@
       "parentId": "0bbb7e38-8fa3-44b6-aeff-fee2586446fe",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "449e7e60-5529-44c4-ac75-1294973f9932": {
@@ -801,6 +984,7 @@
       "parentId": "0bbb7e38-8fa3-44b6-aeff-fee2586446fe",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "1b4f8115-f9fe-48d7-8652-7b6e08432a77": {
@@ -809,6 +993,7 @@
       "parentId": "6b65f0f7-8037-48b5-845b-931798df2fc2",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "d1068bd5-2211-4615-b1c5-f5aa778be30e": {
@@ -818,6 +1003,7 @@
       "children": [],
       "collapsed": false,
       "icon": "check",
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "c5b3fcaf-c413-4d92-b407-4e57c9436e40": {
@@ -834,7 +1020,8 @@
       ],
       "side": "right",
       "icon": "coins",
-      "collapsed": false,
+      "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "0e279fbb-c42a-4820-9536-5ba703a81add": {
@@ -846,6 +1033,7 @@
         "eef62769-0ef3-4e5c-8c21-7e833d654d5e"
       ],
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "553f5f6b-c86f-41f2-8e5a-ab8394fa6d9c": {
@@ -854,6 +1042,7 @@
       "parentId": "0e279fbb-c42a-4820-9536-5ba703a81add",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "eef62769-0ef3-4e5c-8c21-7e833d654d5e": {
@@ -862,6 +1051,7 @@
       "parentId": "0e279fbb-c42a-4820-9536-5ba703a81add",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "55f682c9-b2b2-4c62-94c5-d3f84d23809b": {
@@ -873,6 +1063,7 @@
         "fe5bb4d2-c547-496f-ad3f-8911d152c726"
       ],
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "a48ede6c-5cc0-4899-96e8-4a6d2d068ab4": {
@@ -881,6 +1072,7 @@
       "parentId": "55f682c9-b2b2-4c62-94c5-d3f84d23809b",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "fe5bb4d2-c547-496f-ad3f-8911d152c726": {
@@ -889,6 +1081,7 @@
       "parentId": "55f682c9-b2b2-4c62-94c5-d3f84d23809b",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "efd2635e-1341-4ab9-8bf3-f827168d3529": {
@@ -902,6 +1095,7 @@
       "icon": "star",
       "color": "#10b981",
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "d1f8b556-acab-4227-8788-e8830f9a4d51": {
@@ -910,6 +1104,7 @@
       "parentId": "efd2635e-1341-4ab9-8bf3-f827168d3529",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "54b3f35b-282f-4435-a220-1035c4365c56": {
@@ -918,6 +1113,7 @@
       "parentId": "efd2635e-1341-4ab9-8bf3-f827168d3529",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "e2ea138c-08df-4579-8618-9a677f8eee65": {
@@ -929,6 +1125,7 @@
         "f433d609-2c33-47e1-9f51-3ddc173c115c"
       ],
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "21517e5c-1426-49cc-8be8-9682aac1d50a": {
@@ -937,6 +1134,7 @@
       "parentId": "e2ea138c-08df-4579-8618-9a677f8eee65",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "f433d609-2c33-47e1-9f51-3ddc173c115c": {
@@ -945,6 +1143,7 @@
       "parentId": "e2ea138c-08df-4579-8618-9a677f8eee65",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "a2b72b5c-1f59-47d4-8baa-879eb37f7ad1": {
@@ -956,6 +1155,7 @@
         "f24b9d49-4d0e-44b0-93ef-d92133383805"
       ],
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "efbcec58-b94b-4b72-8a4b-262df0efe260": {
@@ -964,6 +1164,7 @@
       "parentId": "a2b72b5c-1f59-47d4-8baa-879eb37f7ad1",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "f24b9d49-4d0e-44b0-93ef-d92133383805": {
@@ -972,6 +1173,7 @@
       "parentId": "a2b72b5c-1f59-47d4-8baa-879eb37f7ad1",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "c705dbef-93a7-4de2-a7c5-3bd00f4b9f52": {
@@ -986,6 +1188,7 @@
       ],
       "icon": "note",
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "c5d5fff3-262f-40b8-93e8-e61a1e4c4647": {
@@ -994,6 +1197,7 @@
       "parentId": "c705dbef-93a7-4de2-a7c5-3bd00f4b9f52",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "a19c8f94-d7d2-4fc9-9a56-0a2e6dc172c3": {
@@ -1002,6 +1206,7 @@
       "parentId": "c705dbef-93a7-4de2-a7c5-3bd00f4b9f52",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "156200d7-3628-4709-a39a-006562e981c6": {
@@ -1010,6 +1215,7 @@
       "parentId": "c705dbef-93a7-4de2-a7c5-3bd00f4b9f52",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "852dd926-e5f8-4a33-98be-cf58a7abf410": {
@@ -1018,6 +1224,7 @@
       "parentId": "c705dbef-93a7-4de2-a7c5-3bd00f4b9f52",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "bcd43a7c-f195-4fc1-bd8a-137eefd7b934": {
@@ -1036,6 +1243,7 @@
       "side": "left",
       "icon": "dollar",
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "cede8e6e-3e2a-41e8-8960-206cfb346101": {
@@ -1044,6 +1252,7 @@
       "parentId": "bcd43a7c-f195-4fc1-bd8a-137eefd7b934",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "c1422a57-73ff-42cc-90e5-ac2a8ca02f48": {
@@ -1052,6 +1261,7 @@
       "parentId": "bcd43a7c-f195-4fc1-bd8a-137eefd7b934",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "1475b8b9-9fe3-4ec6-9111-8b24ee92d274": {
@@ -1060,6 +1270,7 @@
       "parentId": "bcd43a7c-f195-4fc1-bd8a-137eefd7b934",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "329357b0-3a55-475e-9694-29fada6c0f58": {
@@ -1069,6 +1280,7 @@
       "children": [],
       "collapsed": false,
       "icon": "shield",
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "6c5aa54b-284a-4283-8444-58d6b0ff90d0": {
@@ -1083,6 +1295,7 @@
       ],
       "icon": "plug",
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "5e9ca7b8-56e7-459b-9706-b01c95187c3b": {
@@ -1091,6 +1304,7 @@
       "parentId": "6c5aa54b-284a-4283-8444-58d6b0ff90d0",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "fe6bbcf2-ae33-4970-abe5-842116094f99": {
@@ -1099,6 +1313,7 @@
       "parentId": "6c5aa54b-284a-4283-8444-58d6b0ff90d0",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "be57936a-5f4b-438f-a6d0-eeec6541c422": {
@@ -1107,6 +1322,7 @@
       "parentId": "6c5aa54b-284a-4283-8444-58d6b0ff90d0",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "8b063102-ecc3-4f51-bacf-c7b4d2b9fd21": {
@@ -1115,6 +1331,7 @@
       "parentId": "6c5aa54b-284a-4283-8444-58d6b0ff90d0",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "ed5debd5-d013-4ad6-859f-4e9a2152ec80": {
@@ -1125,6 +1342,7 @@
         "a781f3fa-cef4-4275-9b94-41bf714c2df5"
       ],
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "a781f3fa-cef4-4275-9b94-41bf714c2df5": {
@@ -1133,6 +1351,7 @@
       "parentId": "ed5debd5-d013-4ad6-859f-4e9a2152ec80",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "a0e93f09-9a26-4a77-9e0a-ed76a02c9c9e": {
@@ -1142,6 +1361,7 @@
       "children": [],
       "collapsed": false,
       "icon": "lightbulb",
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "cb099b53-02bc-4823-b073-00369401385d": {
@@ -1161,6 +1381,7 @@
         "y": 13.54797603892905
       },
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "102a2b32-c190-4b7d-b2b7-99fd68526e36": {
@@ -1175,6 +1396,7 @@
       ],
       "icon": "risk",
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "2c85b09e-2310-427b-988c-d028a10a881d": {
@@ -1183,6 +1405,7 @@
       "parentId": "102a2b32-c190-4b7d-b2b7-99fd68526e36",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "659a40d8-2f08-4dae-9545-d4d89da8c1e0": {
@@ -1191,6 +1414,7 @@
       "parentId": "102a2b32-c190-4b7d-b2b7-99fd68526e36",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "602e27b9-6ca9-4b95-b846-ea4ff3ce5457": {
@@ -1199,6 +1423,7 @@
       "parentId": "102a2b32-c190-4b7d-b2b7-99fd68526e36",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "73d78075-9e80-4afa-a798-78d777248d57": {
@@ -1207,6 +1432,7 @@
       "parentId": "102a2b32-c190-4b7d-b2b7-99fd68526e36",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "c3408f3d-5252-4b65-bed7-daf512b784c6": {
@@ -1220,6 +1446,7 @@
       ],
       "icon": "firewall",
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "e9ee12fd-c32a-4bd0-a362-e930d7a17075": {
@@ -1228,6 +1455,7 @@
       "parentId": "c3408f3d-5252-4b65-bed7-daf512b784c6",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "5b09a7bc-4e9f-4c84-a3ea-49778508b8e4": {
@@ -1236,6 +1464,7 @@
       "parentId": "c3408f3d-5252-4b65-bed7-daf512b784c6",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "b473159c-0afa-4b62-af03-9319148704d6": {
@@ -1244,6 +1473,7 @@
       "parentId": "c3408f3d-5252-4b65-bed7-daf512b784c6",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "b0528a32-df83-48f6-abb3-6762f9a43e90": {
@@ -1257,6 +1487,7 @@
       ],
       "icon": "checks",
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "2370c0ad-c5f4-451c-8ab1-50510e997ed8": {
@@ -1265,6 +1496,7 @@
       "parentId": "b0528a32-df83-48f6-abb3-6762f9a43e90",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "90595bba-3406-4ca5-a725-16a613fcfb0a": {
@@ -1273,6 +1505,7 @@
       "parentId": "b0528a32-df83-48f6-abb3-6762f9a43e90",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "292485ae-1745-49f9-b40e-5ad986dc1287": {
@@ -1281,6 +1514,7 @@
       "parentId": "b0528a32-df83-48f6-abb3-6762f9a43e90",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "026d82af-deee-478f-8ce4-30d759a58266": {
@@ -1296,6 +1530,7 @@
       "side": "left",
       "icon": "building",
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "7ea1b611-7fa6-4aae-af4d-e4e12986ea5c": {
@@ -1304,6 +1539,7 @@
       "parentId": "026d82af-deee-478f-8ce4-30d759a58266",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "77dd1b64-885f-4535-a7a4-b53fab2ef20c": {
@@ -1313,6 +1549,7 @@
       "children": [],
       "collapsed": false,
       "icon": "dollar",
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "e9aa976c-1bf2-42c4-abd2-fbef50975f23": {
@@ -1327,6 +1564,7 @@
         "a6e8ca19-2aa8-4003-91d0-40e460dd6843"
       ],
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "e0263264-db27-44a7-9cf6-28a7c4a15eef": {
@@ -1335,6 +1573,7 @@
       "parentId": "e9aa976c-1bf2-42c4-abd2-fbef50975f23",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "59bfcb6f-b126-49be-bd31-3f87e50f24de": {
@@ -1343,6 +1582,7 @@
       "parentId": "e9aa976c-1bf2-42c4-abd2-fbef50975f23",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "ec621584-4ab9-4e70-86ab-daa7dd3e84ee": {
@@ -1351,6 +1591,7 @@
       "parentId": "e9aa976c-1bf2-42c4-abd2-fbef50975f23",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "c9eb83a3-11eb-4be0-8361-e15eca600377": {
@@ -1359,6 +1600,7 @@
       "parentId": "e9aa976c-1bf2-42c4-abd2-fbef50975f23",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "a6e8ca19-2aa8-4003-91d0-40e460dd6843": {
@@ -1367,6 +1609,7 @@
       "parentId": "e9aa976c-1bf2-42c4-abd2-fbef50975f23",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "910897c9-e4e5-42fe-b70e-eb52c766e116": {
@@ -1375,6 +1618,7 @@
       "parentId": "026d82af-deee-478f-8ce4-30d759a58266",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "c25dab93-d5a2-475f-ab97-de4f0e51d509": {
@@ -1392,6 +1636,7 @@
       "side": "left",
       "icon": "checks",
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "382a3246-b75e-4b59-ba66-93854e6af443": {
@@ -1401,6 +1646,7 @@
       "children": [],
       "collapsed": false,
       "icon": "firewall",
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "097054af-04b4-4e47-9aa2-8c49fd2fb786": {
@@ -1409,6 +1655,7 @@
       "parentId": "c25dab93-d5a2-475f-ab97-de4f0e51d509",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "b26a2b60-c500-47a1-a25c-3f4af45128b9": {
@@ -1417,6 +1664,7 @@
       "parentId": "c25dab93-d5a2-475f-ab97-de4f0e51d509",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "eea1ad10-0557-440d-8801-45b3aabb7852": {
@@ -1425,6 +1673,7 @@
       "parentId": "c25dab93-d5a2-475f-ab97-de4f0e51d509",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "349b87a3-5b4b-45aa-a93f-6a678d092d56": {
@@ -1433,6 +1682,7 @@
       "parentId": "c25dab93-d5a2-475f-ab97-de4f0e51d509",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "ecef450b-9458-47ef-bbb0-6c3a48c46df8": {
@@ -1441,6 +1691,7 @@
       "parentId": "c25dab93-d5a2-475f-ab97-de4f0e51d509",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "b9aadd00-a708-4f85-a0e3-cf2e9c2d4d0c": {
@@ -1464,6 +1715,7 @@
       "side": "left",
       "icon": "book",
       "collapsed": true,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "09c03123-9f4e-47c9-9cda-332be2422765": {
@@ -1472,6 +1724,7 @@
       "parentId": "b9aadd00-a708-4f85-a0e3-cf2e9c2d4d0c",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "e2e1f926-c02e-4668-8499-4c9f03f6ad8d": {
@@ -1480,6 +1733,7 @@
       "parentId": "b9aadd00-a708-4f85-a0e3-cf2e9c2d4d0c",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "7ba8a1a8-08d4-41d2-ad5f-b2952dcf4cb1": {
@@ -1488,6 +1742,7 @@
       "parentId": "b9aadd00-a708-4f85-a0e3-cf2e9c2d4d0c",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "81fa8420-fbf9-41c0-9f6c-995bf0ff7e7c": {
@@ -1496,6 +1751,7 @@
       "parentId": "b9aadd00-a708-4f85-a0e3-cf2e9c2d4d0c",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "6945cdca-d54c-4c1a-bb32-9d479316842d": {
@@ -1504,6 +1760,7 @@
       "parentId": "b9aadd00-a708-4f85-a0e3-cf2e9c2d4d0c",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "d0fb6eb4-a6bf-4e41-acef-4f0edbe94427": {
@@ -1512,6 +1769,7 @@
       "parentId": "b9aadd00-a708-4f85-a0e3-cf2e9c2d4d0c",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "dd616924-e179-4d4a-a786-aa1072494b03": {
@@ -1520,6 +1778,7 @@
       "parentId": "b9aadd00-a708-4f85-a0e3-cf2e9c2d4d0c",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "1754b4c3-1e68-4ece-a20c-f13624e94072": {
@@ -1528,6 +1787,7 @@
       "parentId": "b9aadd00-a708-4f85-a0e3-cf2e9c2d4d0c",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "66c6fd3c-6acf-4730-be23-ff17eefcbb32": {
@@ -1536,6 +1796,7 @@
       "parentId": "b9aadd00-a708-4f85-a0e3-cf2e9c2d4d0c",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "1680ad2d-8f38-4ca3-a2ad-dd80b413b9cf": {
@@ -1544,6 +1805,7 @@
       "parentId": "b9aadd00-a708-4f85-a0e3-cf2e9c2d4d0c",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "d95fd285-5410-4f08-89b5-fa95fbcea870": {
@@ -1552,6 +1814,7 @@
       "parentId": "b9aadd00-a708-4f85-a0e3-cf2e9c2d4d0c",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "91e4b2a8-10cb-4e91-a131-feff302febab": {
@@ -1560,7 +1823,165 @@
       "parentId": "b9aadd00-a708-4f85-a0e3-cf2e9c2d4d0c",
       "children": [],
       "collapsed": false,
+      "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "242e3496-436a-4b7f-a174-ce3822e766e2": {
+      "id": "242e3496-436a-4b7f-a174-ce3822e766e2",
+      "type": "cloud",
+      "x": 440,
+      "y": -150,
+      "w": 860,
+      "h": 700,
+      "text": "Game backend",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
+    },
+    "87b8bb53-a907-4e4c-a353-32245e6efe49": {
+      "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+      "type": "gamePc",
+      "x": 0,
+      "y": 0,
+      "text": "PC",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
+    },
+    "f63b02c1-30b0-4dc7-adb3-01002adb702f": {
+      "id": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
+      "type": "gameConsole",
+      "x": 0,
+      "y": 200,
+      "text": "Console",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
+    },
+    "0af69d5f-836d-47ce-bc06-d6e09279df18": {
+      "id": "0af69d5f-836d-47ce-bc06-d6e09279df18",
+      "type": "mobile",
+      "x": 0,
+      "y": 400,
+      "text": "Mobile app",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
+    },
+    "be785d3b-780e-4036-88e5-4def9fee99de": {
+      "id": "be785d3b-780e-4036-88e5-4def9fee99de",
+      "type": "netPipeline",
+      "x": 220,
+      "y": 200,
+      "detail": "prediction · interpolation",
+      "text": "Client netcode",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
+    },
+    "4c258445-0a9a-4b3c-872a-c871a83f643c": {
+      "id": "4c258445-0a9a-4b3c-872a-c871a83f643c",
+      "type": "auth",
+      "x": 480,
+      "y": -100,
+      "text": "Authentication",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
+    },
+    "3dbef0e9-f693-427b-96ae-5df983c0e348": {
+      "id": "3dbef0e9-f693-427b-96ae-5df983c0e348",
+      "type": "matchmaking",
+      "x": 700,
+      "y": -100,
+      "detail": "skill-based",
+      "text": "Matchmaking",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
+    },
+    "f6d6958b-e491-4931-8a8b-2a48c921318a": {
+      "id": "f6d6958b-e491-4931-8a8b-2a48c921318a",
+      "type": "lobby",
+      "x": 920,
+      "y": -100,
+      "text": "Lobby / sessions",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
+    },
+    "229d6e7f-b137-4fad-9de3-6d08759bb794": {
+      "id": "229d6e7f-b137-4fad-9de3-6d08759bb794",
+      "type": "liveOps",
+      "x": 1140,
+      "y": -100,
+      "text": "Live ops / events",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
+    },
+    "b7c14dd9-8656-495f-b56a-574a7fa5fcb7": {
+      "id": "b7c14dd9-8656-495f-b56a-574a7fa5fcb7",
+      "type": "gameServer",
+      "x": 700,
+      "y": 150,
+      "detail": "UDP · 60 Hz",
+      "text": "Dedicated server",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
+    },
+    "26c18899-ed6d-4208-8b6e-39d8c02314c8": {
+      "id": "26c18899-ed6d-4208-8b6e-39d8c02314c8",
+      "type": "antiCheat",
+      "x": 920,
+      "y": 150,
+      "text": "Anti-cheat",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
+    },
+    "d20583ab-fac9-4867-b388-624d8494cbe6": {
+      "id": "d20583ab-fac9-4867-b388-624d8494cbe6",
+      "type": "relayServer",
+      "x": 480,
+      "y": 400,
+      "detail": "NAT fallback",
+      "text": "Relay server",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
+    },
+    "782711d3-c662-4e7e-972d-e531358f3413": {
+      "id": "782711d3-c662-4e7e-972d-e531358f3413",
+      "type": "leaderboard",
+      "x": 700,
+      "y": 400,
+      "text": "Leaderboard",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
+    },
+    "afc6de18-ae55-42f9-93ab-6cd0e01e43de": {
+      "id": "afc6de18-ae55-42f9-93ab-6cd0e01e43de",
+      "type": "database",
+      "x": 920,
+      "y": 400,
+      "detail": "PostgreSQL",
+      "text": "Player data",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
+    },
+    "d0a54d50-0f88-491e-9381-6b75400e9e0e": {
+      "id": "d0a54d50-0f88-491e-9381-6b75400e9e0e",
+      "type": "gameTelemetry",
+      "x": 1140,
+      "y": 400,
+      "text": "Game telemetry",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
     }
   },
   "history": {
@@ -1584,7 +2005,8 @@
                 ],
                 "collapsed": false,
                 "side": "right",
-                "icon": "coins"
+                "icon": "coins",
+                "type": "topic"
               },
               "after": {
                 "id": "c5b3fcaf-c413-4d92-b407-4e57c9436e40",
@@ -1601,7 +2023,8 @@
                 ],
                 "collapsed": false,
                 "side": "right",
-                "icon": "coins"
+                "icon": "coins",
+                "type": "topic"
               }
             },
             "a65dcab0-353f-4340-8075-319cc1bae7c3": {
@@ -1617,7 +2040,8 @@
                   "6e71212e-ffa8-41e9-8137-ee0d44a78ee3"
                 ],
                 "icon": "globe",
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic"
               }
             },
             "6302b168-5b69-4717-a1c5-29cee7d7aac3": {
@@ -1626,7 +2050,8 @@
                 "id": "6302b168-5b69-4717-a1c5-29cee7d7aac3",
                 "text": "teq-automotive.com",
                 "parentId": "a65dcab0-353f-4340-8075-319cc1bae7c3",
-                "children": []
+                "children": [],
+                "type": "topic"
               }
             },
             "c63903a5-91f2-4ed8-9678-7709556faf12": {
@@ -1635,7 +2060,8 @@
                 "id": "c63903a5-91f2-4ed8-9678-7709556faf12",
                 "text": "teq.ch",
                 "parentId": "a65dcab0-353f-4340-8075-319cc1bae7c3",
-                "children": []
+                "children": [],
+                "type": "topic"
               }
             },
             "e523a1e4-3c0a-4d58-954c-81ea34f4078a": {
@@ -1644,7 +2070,8 @@
                 "id": "e523a1e4-3c0a-4d58-954c-81ea34f4078a",
                 "text": "teeqmonitoring.com",
                 "parentId": "a65dcab0-353f-4340-8075-319cc1bae7c3",
-                "children": []
+                "children": [],
+                "type": "topic"
               }
             },
             "6e71212e-ffa8-41e9-8137-ee0d44a78ee3": {
@@ -1653,7 +2080,8 @@
                 "id": "6e71212e-ffa8-41e9-8137-ee0d44a78ee3",
                 "text": "bussapiens.com",
                 "parentId": "a65dcab0-353f-4340-8075-319cc1bae7c3",
-                "children": []
+                "children": [],
+                "type": "topic"
               }
             }
           }
@@ -1677,7 +2105,8 @@
                 ],
                 "collapsed": false,
                 "side": "right",
-                "icon": "coins"
+                "icon": "coins",
+                "type": "topic"
               },
               "after": {
                 "id": "c5b3fcaf-c413-4d92-b407-4e57c9436e40",
@@ -1693,7 +2122,8 @@
                 ],
                 "collapsed": false,
                 "side": "right",
-                "icon": "coins"
+                "icon": "coins",
+                "type": "topic"
               }
             },
             "a65dcab0-353f-4340-8075-319cc1bae7c3": {
@@ -1708,7 +2138,8 @@
                   "6e71212e-ffa8-41e9-8137-ee0d44a78ee3"
                 ],
                 "icon": "globe",
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic"
               },
               "after": null
             },
@@ -1717,7 +2148,8 @@
                 "id": "6302b168-5b69-4717-a1c5-29cee7d7aac3",
                 "text": "teq-automotive.com",
                 "parentId": "a65dcab0-353f-4340-8075-319cc1bae7c3",
-                "children": []
+                "children": [],
+                "type": "topic"
               },
               "after": null
             },
@@ -1726,7 +2158,8 @@
                 "id": "c63903a5-91f2-4ed8-9678-7709556faf12",
                 "text": "teq.ch",
                 "parentId": "a65dcab0-353f-4340-8075-319cc1bae7c3",
-                "children": []
+                "children": [],
+                "type": "topic"
               },
               "after": null
             },
@@ -1735,7 +2168,8 @@
                 "id": "e523a1e4-3c0a-4d58-954c-81ea34f4078a",
                 "text": "teeqmonitoring.com",
                 "parentId": "a65dcab0-353f-4340-8075-319cc1bae7c3",
-                "children": []
+                "children": [],
+                "type": "topic"
               },
               "after": null
             },
@@ -1744,7 +2178,8 @@
                 "id": "6e71212e-ffa8-41e9-8137-ee0d44a78ee3",
                 "text": "bussapiens.com",
                 "parentId": "a65dcab0-353f-4340-8075-319cc1bae7c3",
-                "children": []
+                "children": [],
+                "type": "topic"
               },
               "after": null
             }
@@ -1768,7 +2203,8 @@
                 ],
                 "collapsed": false,
                 "side": "right",
-                "icon": "coins"
+                "icon": "coins",
+                "type": "topic"
               },
               "after": {
                 "id": "c5b3fcaf-c413-4d92-b407-4e57c9436e40",
@@ -1784,7 +2220,8 @@
                 ],
                 "collapsed": false,
                 "side": "right",
-                "icon": "coins"
+                "icon": "coins",
+                "type": "topic"
               }
             }
           }
@@ -1807,7 +2244,8 @@
                 ],
                 "collapsed": false,
                 "side": "right",
-                "icon": "coins"
+                "icon": "coins",
+                "type": "topic"
               },
               "after": {
                 "id": "c5b3fcaf-c413-4d92-b407-4e57c9436e40",
@@ -1823,7 +2261,8 @@
                 ],
                 "collapsed": false,
                 "side": "right",
-                "icon": "coins"
+                "icon": "coins",
+                "type": "topic"
               }
             }
           }
@@ -1846,7 +2285,8 @@
                 ],
                 "collapsed": false,
                 "side": "right",
-                "icon": "coins"
+                "icon": "coins",
+                "type": "topic"
               },
               "after": {
                 "id": "c5b3fcaf-c413-4d92-b407-4e57c9436e40",
@@ -1862,7 +2302,8 @@
                 ],
                 "collapsed": false,
                 "side": "right",
-                "icon": "coins"
+                "icon": "coins",
+                "type": "topic"
               }
             }
           }
@@ -1885,7 +2326,8 @@
                 ],
                 "collapsed": false,
                 "side": "right",
-                "icon": "coins"
+                "icon": "coins",
+                "type": "topic"
               },
               "after": {
                 "id": "c5b3fcaf-c413-4d92-b407-4e57c9436e40",
@@ -1901,7 +2343,8 @@
                 ],
                 "collapsed": false,
                 "side": "right",
-                "icon": "coins"
+                "icon": "coins",
+                "type": "topic"
               }
             }
           }
@@ -1924,7 +2367,8 @@
                 ],
                 "collapsed": false,
                 "side": "right",
-                "icon": "coins"
+                "icon": "coins",
+                "type": "topic"
               },
               "after": {
                 "id": "c5b3fcaf-c413-4d92-b407-4e57c9436e40",
@@ -1940,7 +2384,8 @@
                 ],
                 "collapsed": false,
                 "side": "right",
-                "icon": "coins"
+                "icon": "coins",
+                "type": "topic"
               }
             }
           }
@@ -1963,7 +2408,8 @@
                 ],
                 "collapsed": false,
                 "side": "right",
-                "icon": "coins"
+                "icon": "coins",
+                "type": "topic"
               },
               "after": {
                 "id": "c5b3fcaf-c413-4d92-b407-4e57c9436e40",
@@ -1979,7 +2425,8 @@
                 ],
                 "collapsed": false,
                 "side": "right",
-                "icon": "coins"
+                "icon": "coins",
+                "type": "topic"
               }
             }
           }
@@ -2002,7 +2449,8 @@
                 ],
                 "collapsed": false,
                 "side": "right",
-                "icon": "coins"
+                "icon": "coins",
+                "type": "topic"
               },
               "after": {
                 "id": "c5b3fcaf-c413-4d92-b407-4e57c9436e40",
@@ -2018,7 +2466,8 @@
                 ],
                 "collapsed": false,
                 "side": "right",
-                "icon": "coins"
+                "icon": "coins",
+                "type": "topic"
               }
             }
           }
@@ -2041,7 +2490,8 @@
                 ],
                 "collapsed": false,
                 "side": "right",
-                "icon": "coins"
+                "icon": "coins",
+                "type": "topic"
               },
               "after": {
                 "id": "c5b3fcaf-c413-4d92-b407-4e57c9436e40",
@@ -2057,7 +2507,8 @@
                 ],
                 "collapsed": false,
                 "side": "right",
-                "icon": "coins"
+                "icon": "coins",
+                "type": "topic"
               }
             }
           }
@@ -2080,7 +2531,8 @@
                 ],
                 "collapsed": false,
                 "side": "right",
-                "icon": "coins"
+                "icon": "coins",
+                "type": "topic"
               },
               "after": {
                 "id": "c5b3fcaf-c413-4d92-b407-4e57c9436e40",
@@ -2096,7 +2548,8 @@
                 ],
                 "collapsed": false,
                 "side": "right",
-                "icon": "coins"
+                "icon": "coins",
+                "type": "topic"
               }
             }
           }
@@ -2111,10 +2564,9 @@
                 "text": "Central idea",
                 "parentId": null,
                 "children": [],
-                "offset": {
-                  "x": -168,
-                  "y": -384
-                }
+                "type": "topic",
+                "x": -168,
+                "y": -384
               }
             }
           }
@@ -2128,10 +2580,9 @@
                 "text": "Central idea",
                 "parentId": null,
                 "children": [],
-                "offset": {
-                  "x": -168,
-                  "y": -384
-                }
+                "type": "topic",
+                "x": -168,
+                "y": -384
               },
               "after": null
             }
@@ -2139,31 +2590,35 @@
         },
         {
           "at": 1797426527105,
-          "shapes": {
+          "nodes": {
             "669190f8-81fb-4e2b-8145-3c7f4c725eae": {
               "before": null,
               "after": {
                 "type": "code",
-                "label": "example.ts",
                 "detail": "// your code here",
                 "x": -3420,
                 "y": -1296,
-                "id": "669190f8-81fb-4e2b-8145-3c7f4c725eae"
+                "id": "669190f8-81fb-4e2b-8145-3c7f4c725eae",
+                "text": "example.ts",
+                "parentId": null,
+                "children": []
               }
             }
           }
         },
         {
           "at": 1797426532372,
-          "shapes": {
+          "nodes": {
             "669190f8-81fb-4e2b-8145-3c7f4c725eae": {
               "before": {
                 "type": "code",
-                "label": "example.ts",
                 "detail": "// your code here",
                 "x": -3420,
                 "y": -1296,
-                "id": "669190f8-81fb-4e2b-8145-3c7f4c725eae"
+                "id": "669190f8-81fb-4e2b-8145-3c7f4c725eae",
+                "text": "example.ts",
+                "parentId": null,
+                "children": []
               },
               "after": null
             }
@@ -2171,29 +2626,33 @@
         },
         {
           "at": 1797426547075,
-          "shapes": {
+          "nodes": {
             "e1860dc2-ce41-4b8a-9aa9-953d7f819470": {
               "before": null,
               "after": {
                 "type": "text",
-                "label": "Text",
                 "x": -2760,
                 "y": -1500,
-                "id": "e1860dc2-ce41-4b8a-9aa9-953d7f819470"
+                "id": "e1860dc2-ce41-4b8a-9aa9-953d7f819470",
+                "text": "Text",
+                "parentId": null,
+                "children": []
               }
             }
           }
         },
         {
           "at": 1797426549665,
-          "shapes": {
+          "nodes": {
             "e1860dc2-ce41-4b8a-9aa9-953d7f819470": {
               "before": {
                 "type": "text",
-                "label": "Text",
                 "x": -2760,
                 "y": -1500,
-                "id": "e1860dc2-ce41-4b8a-9aa9-953d7f819470"
+                "id": "e1860dc2-ce41-4b8a-9aa9-953d7f819470",
+                "text": "Text",
+                "parentId": null,
+                "children": []
               },
               "after": null
             }
@@ -2201,71 +2660,83 @@
         },
         {
           "at": 1797426789279,
-          "shapes": {
+          "nodes": {
             "a80ee9d7-ce93-49d6-9f0d-c0341ea65213": {
               "before": null,
               "after": {
                 "type": "secrets",
-                "label": "Secrets",
                 "x": -408,
                 "y": -492,
-                "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213"
+                "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213",
+                "text": "Secrets",
+                "parentId": null,
+                "children": []
               }
             }
           }
         },
         {
           "at": 1797426796736,
-          "shapes": {
+          "nodes": {
             "a80ee9d7-ce93-49d6-9f0d-c0341ea65213": {
               "before": {
                 "type": "secrets",
-                "label": "Secrets",
                 "x": -408,
                 "y": -492,
-                "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213"
+                "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213",
+                "text": "Secrets",
+                "parentId": null,
+                "children": []
               },
               "after": {
                 "type": "logs",
-                "label": "Secrets",
                 "x": -408,
                 "y": -492,
-                "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213"
+                "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213",
+                "text": "Secrets",
+                "parentId": null,
+                "children": []
               }
             }
           }
         },
         {
           "at": 1797426803213,
-          "shapes": {
+          "nodes": {
             "a80ee9d7-ce93-49d6-9f0d-c0341ea65213": {
               "before": {
                 "type": "logs",
-                "label": "Secrets",
                 "x": -408,
                 "y": -492,
-                "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213"
+                "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213",
+                "text": "Secrets",
+                "parentId": null,
+                "children": []
               },
               "after": {
                 "type": "browser",
-                "label": "Secrets",
                 "x": -408,
                 "y": -492,
-                "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213"
+                "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213",
+                "text": "Secrets",
+                "parentId": null,
+                "children": []
               }
             }
           }
         },
         {
           "at": 1797426858437,
-          "shapes": {
+          "nodes": {
             "a80ee9d7-ce93-49d6-9f0d-c0341ea65213": {
               "before": {
                 "type": "browser",
-                "label": "Secrets",
                 "x": -408,
                 "y": -492,
-                "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213"
+                "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213",
+                "text": "Secrets",
+                "parentId": null,
+                "children": []
               },
               "after": null
             }
@@ -2286,7 +2757,8 @@
                 ],
                 "side": "left",
                 "icon": "server",
-                "color": "#ef4444"
+                "color": "#ef4444",
+                "type": "topic"
               },
               "after": {
                 "id": "cb099b53-02bc-4823-b073-00369401385d",
@@ -2303,7 +2775,8 @@
                 "offset": {
                   "x": 12.073790140440224,
                   "y": 13.54797603892905
-                }
+                },
+                "type": "topic"
               }
             }
           }
@@ -2326,7 +2799,8 @@
                 "side": "right",
                 "icon": "target",
                 "color": "#10b981",
-                "collapsed": true
+                "collapsed": true,
+                "type": "topic"
               },
               "after": {
                 "id": "6ab4afa7-b4f6-48bb-acfb-1abfa76211cf",
@@ -2341,79 +2815,92 @@
                 ],
                 "side": "right",
                 "icon": "target",
-                "collapsed": true
+                "collapsed": true,
+                "type": "topic"
               }
             }
           }
         },
         {
           "at": 1797431976789,
-          "shapes": {
+          "nodes": {
             "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4": {
               "before": null,
               "after": {
                 "type": "gameConsole",
-                "label": "Console",
                 "x": -672,
                 "y": -444,
-                "id": "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4"
+                "id": "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4",
+                "text": "Console",
+                "parentId": null,
+                "children": []
               }
             }
           }
         },
         {
           "at": 1797432002551,
-          "shapes": {
+          "nodes": {
             "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a": {
               "before": null,
               "after": {
                 "type": "tickRate",
-                "label": "Tick rate / simulation",
                 "x": -528,
                 "y": -420,
-                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a"
+                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
+                "text": "Tick rate / simulation",
+                "parentId": null,
+                "children": []
               }
             }
           }
         },
         {
           "at": 1797432005039,
-          "shapes": {
+          "nodes": {
             "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a": {
               "before": {
                 "type": "tickRate",
-                "label": "Tick rate / simulation",
                 "x": -528,
                 "y": -420,
-                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a"
+                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
+                "text": "Tick rate / simulation",
+                "parentId": null,
+                "children": []
               },
               "after": {
                 "type": "tickRate",
-                "label": "Tick rate / simulation",
                 "x": -482.60546875,
                 "y": -580.64453125,
-                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a"
+                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
+                "text": "Tick rate / simulation",
+                "parentId": null,
+                "children": []
               }
             }
           }
         },
         {
           "at": 1797432005846,
-          "shapes": {
+          "nodes": {
             "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4": {
               "before": {
                 "type": "gameConsole",
-                "label": "Console",
                 "x": -672,
                 "y": -444,
-                "id": "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4"
+                "id": "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4",
+                "text": "Console",
+                "parentId": null,
+                "children": []
               },
               "after": {
                 "type": "gameConsole",
-                "label": "Console",
                 "x": -684.02734375,
                 "y": -589.7578125,
-                "id": "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4"
+                "id": "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4",
+                "text": "Console",
+                "parentId": null,
+                "children": []
               }
             }
           }
@@ -2580,21 +3067,25 @@
         },
         {
           "at": 1797432074787,
-          "shapes": {
+          "nodes": {
             "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a": {
               "before": {
                 "type": "tickRate",
-                "label": "Tick rate / simulation",
                 "x": -482.60546875,
                 "y": -580.64453125,
-                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a"
+                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
+                "text": "Tick rate / simulation",
+                "parentId": null,
+                "children": []
               },
               "after": {
                 "type": "tickRate",
-                "label": "Tick rate / simulation asdasd asdasd asdsadsadssdd",
                 "x": -482.60546875,
                 "y": -580.64453125,
-                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a"
+                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
+                "text": "Tick rate / simulation asdasd asdasd asdsadsadssdd",
+                "parentId": null,
+                "children": []
               }
             }
           }
@@ -2617,7 +3108,8 @@
                 ],
                 "side": "right",
                 "icon": "lightbulb",
-                "collapsed": true
+                "collapsed": true,
+                "type": "topic"
               },
               "after": {
                 "id": "ded15065-559f-4500-892d-6156af70284b",
@@ -2634,7 +3126,8 @@
                 ],
                 "side": "right",
                 "icon": "lightbulb",
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic"
               }
             },
             "88b6b6ae-1d90-48a4-aa7c-5a3e5c4a7202": {
@@ -2643,7 +3136,8 @@
                 "id": "88b6b6ae-1d90-48a4-aa7c-5a3e5c4a7202",
                 "text": "New topic",
                 "parentId": "ded15065-559f-4500-892d-6156af70284b",
-                "children": []
+                "children": [],
+                "type": "topic"
               }
             }
           }
@@ -2667,7 +3161,8 @@
                 ],
                 "side": "right",
                 "icon": "lightbulb",
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic"
               },
               "after": {
                 "id": "ded15065-559f-4500-892d-6156af70284b",
@@ -2683,7 +3178,8 @@
                 ],
                 "side": "right",
                 "icon": "lightbulb",
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic"
               }
             },
             "88b6b6ae-1d90-48a4-aa7c-5a3e5c4a7202": {
@@ -2691,7 +3187,8 @@
                 "id": "88b6b6ae-1d90-48a4-aa7c-5a3e5c4a7202",
                 "text": "New topic",
                 "parentId": "ded15065-559f-4500-892d-6156af70284b",
-                "children": []
+                "children": [],
+                "type": "topic"
               },
               "after": null
             }
@@ -2699,36 +3196,42 @@
         },
         {
           "at": 1797432166437,
-          "shapes": {
+          "nodes": {
             "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a": {
               "before": {
                 "type": "tickRate",
-                "label": "Tick rate / simulation asdasd asdasd asdsadsadssdd",
                 "x": -482.60546875,
                 "y": -580.64453125,
-                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a"
+                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
+                "text": "Tick rate / simulation asdasd asdasd asdsadsadssdd",
+                "parentId": null,
+                "children": []
               },
               "after": {
                 "type": "tickRate",
-                "label": "Tick rate / simulation asdasd asdasd asdsadsadssdd",
                 "x": -472.05078125,
                 "y": -616.2421875,
-                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a"
+                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
+                "text": "Tick rate / simulation asdasd asdasd asdsadsadssdd",
+                "parentId": null,
+                "children": []
               }
             }
           }
         },
         {
           "at": 1797432174375,
-          "shapes": {
+          "nodes": {
             "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca": {
               "before": null,
               "after": {
                 "type": "text",
-                "label": "Text",
                 "x": -336,
                 "y": -564,
-                "id": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca"
+                "id": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca",
+                "text": "Text",
+                "parentId": null,
+                "children": []
               }
             }
           }
@@ -2752,128 +3255,152 @@
         },
         {
           "at": 1797432178187,
-          "shapes": {
+          "nodes": {
             "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca": {
               "before": {
                 "type": "text",
-                "label": "Text",
                 "x": -336,
                 "y": -564,
-                "id": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca"
+                "id": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca",
+                "text": "Text",
+                "parentId": null,
+                "children": []
               },
               "after": {
                 "type": "text",
-                "label": "Text",
                 "x": -264.3671875,
                 "y": -564.33984375,
-                "id": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca"
+                "id": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca",
+                "text": "Text",
+                "parentId": null,
+                "children": []
               }
             }
           }
         },
         {
           "at": 1797432187333,
-          "shapes": {
+          "nodes": {
             "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca": {
               "before": {
                 "type": "text",
-                "label": "Text",
-                "x": -264.3671875,
-                "y": -564.33984375,
-                "id": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca"
-              },
-              "after": {
-                "type": "text",
-                "label": "Text",
                 "x": -264.3671875,
                 "y": -564.33984375,
                 "id": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca",
-                "color": "#475569"
+                "text": "Text",
+                "parentId": null,
+                "children": []
+              },
+              "after": {
+                "type": "text",
+                "x": -264.3671875,
+                "y": -564.33984375,
+                "id": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca",
+                "color": "#475569",
+                "text": "Text",
+                "parentId": null,
+                "children": []
               }
             }
           }
         },
         {
           "at": 1797432218533,
-          "shapes": {
+          "nodes": {
             "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a": {
               "before": {
                 "type": "tickRate",
-                "label": "Tick rate / simulation asdasd asdasd asdsadsadssdd",
                 "x": -472.05078125,
                 "y": -616.2421875,
-                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a"
+                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
+                "text": "Tick rate / simulation asdasd asdasd asdsadsadssdd",
+                "parentId": null,
+                "children": []
               },
               "after": {
                 "type": "tickRate",
-                "label": "Tick rate / simulation",
                 "x": -472.05078125,
                 "y": -616.2421875,
-                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a"
+                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
+                "text": "Tick rate / simulation",
+                "parentId": null,
+                "children": []
               }
             }
           }
         },
         {
           "at": 1797432238975,
-          "shapes": {
+          "nodes": {
             "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a": {
               "before": {
                 "type": "tickRate",
-                "label": "Tick rate / simulation",
                 "x": -472.05078125,
                 "y": -616.2421875,
-                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a"
+                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
+                "text": "Tick rate / simulation",
+                "parentId": null,
+                "children": []
               },
               "after": {
                 "type": "tickRate",
-                "label": "",
                 "x": -472.05078125,
                 "y": -616.2421875,
-                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a"
+                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
+                "text": "",
+                "parentId": null,
+                "children": []
               }
             }
           }
         },
         {
           "at": 1797432241228,
-          "shapes": {
+          "nodes": {
             "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a": {
               "before": {
                 "type": "tickRate",
-                "label": "",
                 "x": -472.05078125,
                 "y": -616.2421875,
-                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a"
+                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
+                "text": "",
+                "parentId": null,
+                "children": []
               },
               "after": {
                 "type": "tickRate",
-                "label": "Tick rate / simulation",
                 "x": -472.05078125,
                 "y": -616.2421875,
-                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a"
+                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
+                "text": "Tick rate / simulation",
+                "parentId": null,
+                "children": []
               }
             }
           }
         },
         {
           "at": 1797432303326,
-          "shapes": {
+          "nodes": {
             "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca": {
               "before": {
                 "type": "text",
-                "label": "Text",
                 "x": -264.3671875,
                 "y": -564.33984375,
                 "id": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca",
-                "color": "#475569"
+                "color": "#475569",
+                "text": "Text",
+                "parentId": null,
+                "children": []
               },
               "after": {
                 "type": "text",
-                "label": "Text",
                 "x": -264.3671875,
                 "y": -564.33984375,
-                "id": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca"
+                "id": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca",
+                "text": "Text",
+                "parentId": null,
+                "children": []
               }
             }
           }
@@ -2888,10 +3415,9 @@
                 "text": "Central idea",
                 "parentId": null,
                 "children": [],
-                "offset": {
-                  "x": -204,
-                  "y": -612
-                }
+                "type": "topic",
+                "x": -204,
+                "y": -612
               }
             }
           }
@@ -2905,20 +3431,18 @@
                 "text": "Central idea",
                 "parentId": null,
                 "children": [],
-                "offset": {
-                  "x": -204,
-                  "y": -612
-                }
+                "type": "topic",
+                "x": -204,
+                "y": -612
               },
               "after": {
                 "id": "86b3429b-9f98-4540-b245-0e4623bb27b8",
                 "text": "Central idea",
                 "parentId": null,
                 "children": [],
-                "offset": {
-                  "x": -107.05910212012947,
-                  "y": -545.5992730391945
-                }
+                "type": "topic",
+                "x": -107.05910212012947,
+                "y": -545.5992730391945
               }
             }
           }
@@ -2932,20 +3456,18 @@
                 "text": "Central idea",
                 "parentId": null,
                 "children": [],
-                "offset": {
-                  "x": -107.05910212012947,
-                  "y": -545.5992730391945
-                }
+                "type": "topic",
+                "x": -107.05910212012947,
+                "y": -545.5992730391945
               },
               "after": {
                 "id": "86b3429b-9f98-4540-b245-0e4623bb27b8",
                 "text": "Central idea",
                 "parentId": null,
                 "children": [],
-                "offset": {
-                  "x": -68.54688524431666,
-                  "y": -544.6403068945685
-                }
+                "type": "topic",
+                "x": -68.54688524431666,
+                "y": -544.6403068945685
               }
             }
           }
@@ -2972,20 +3494,18 @@
                 "text": "Central idea",
                 "parentId": null,
                 "children": [],
-                "offset": {
-                  "x": -68.54688524431666,
-                  "y": -544.6403068945685
-                }
+                "type": "topic",
+                "x": -68.54688524431666,
+                "y": -544.6403068945685
               },
               "after": {
                 "id": "86b3429b-9f98-4540-b245-0e4623bb27b8",
                 "text": "Central idea",
                 "parentId": null,
                 "children": [],
-                "offset": {
-                  "x": -58.30881252589057,
-                  "y": -551.9707669609617
-                }
+                "type": "topic",
+                "x": -58.30881252589057,
+                "y": -551.9707669609617
               }
             }
           }
@@ -2999,10 +3519,9 @@
                 "text": "Central idea",
                 "parentId": null,
                 "children": [],
-                "offset": {
-                  "x": -58.30881252589057,
-                  "y": -551.9707669609617
-                }
+                "type": "topic",
+                "x": -58.30881252589057,
+                "y": -551.9707669609617
               },
               "after": null
             }
@@ -3020,29 +3539,33 @@
         },
         {
           "at": 1797432354461,
-          "shapes": {
+          "nodes": {
             "7c637851-aa84-431e-805c-01dfebb542d6": {
               "before": null,
               "after": {
                 "type": "texture",
-                "label": "Texture",
                 "x": -228,
                 "y": -600,
-                "id": "7c637851-aa84-431e-805c-01dfebb542d6"
+                "id": "7c637851-aa84-431e-805c-01dfebb542d6",
+                "text": "Texture",
+                "parentId": null,
+                "children": []
               }
             }
           }
         },
         {
           "at": 1797432357143,
-          "shapes": {
+          "nodes": {
             "7c637851-aa84-431e-805c-01dfebb542d6": {
               "before": {
                 "type": "texture",
-                "label": "Texture",
                 "x": -228,
                 "y": -600,
-                "id": "7c637851-aa84-431e-805c-01dfebb542d6"
+                "id": "7c637851-aa84-431e-805c-01dfebb542d6",
+                "text": "Texture",
+                "parentId": null,
+                "children": []
               },
               "after": null
             }
@@ -3050,18 +3573,6 @@
         },
         {
           "at": 1797432468328,
-          "shapes": {
-            "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a": {
-              "before": {
-                "type": "tickRate",
-                "label": "Tick rate / simulation",
-                "x": -472.05078125,
-                "y": -616.2421875,
-                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a"
-              },
-              "after": null
-            }
-          },
           "edges": {
             "1d78f525-1f10-4b09-961d-32362f998e50": {
               "before": {
@@ -3087,18 +3598,34 @@
               },
               "after": null
             }
+          },
+          "nodes": {
+            "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a": {
+              "before": {
+                "type": "tickRate",
+                "x": -472.05078125,
+                "y": -616.2421875,
+                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
+                "text": "Tick rate / simulation",
+                "parentId": null,
+                "children": []
+              },
+              "after": null
+            }
           }
         },
         {
           "at": 1797432469014,
-          "shapes": {
+          "nodes": {
             "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4": {
               "before": {
                 "type": "gameConsole",
-                "label": "Console",
                 "x": -684.02734375,
                 "y": -589.7578125,
-                "id": "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4"
+                "id": "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4",
+                "text": "Console",
+                "parentId": null,
+                "children": []
               },
               "after": null
             }
@@ -3106,14 +3633,16 @@
         },
         {
           "at": 1797432469671,
-          "shapes": {
+          "nodes": {
             "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca": {
               "before": {
                 "type": "text",
-                "label": "Text",
                 "x": -264.3671875,
                 "y": -564.33984375,
-                "id": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca"
+                "id": "b5b103cd-ce2a-4ac8-bb15-1147b1f176ca",
+                "text": "Text",
+                "parentId": null,
+                "children": []
               },
               "after": null
             }
@@ -3129,10 +3658,9 @@
                 "text": "Central idea",
                 "parentId": null,
                 "children": [],
-                "offset": {
-                  "x": -276,
-                  "y": -480
-                }
+                "type": "topic",
+                "x": -276,
+                "y": -480
               }
             }
           }
@@ -3146,10 +3674,9 @@
                 "text": "Central idea",
                 "parentId": null,
                 "children": [],
-                "offset": {
-                  "x": -276,
-                  "y": -480
-                }
+                "type": "topic",
+                "x": -276,
+                "y": -480
               },
               "after": {
                 "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
@@ -3158,11 +3685,10 @@
                 "children": [
                   "3aa78278-1dea-45ea-815c-e8a70496017f"
                 ],
-                "offset": {
-                  "x": -276,
-                  "y": -480
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -276,
+                "y": -480
               }
             },
             "3aa78278-1dea-45ea-815c-e8a70496017f": {
@@ -3172,7 +3698,8 @@
                 "text": "New topic",
                 "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
                 "children": [],
-                "side": "right"
+                "side": "right",
+                "type": "topic"
               }
             }
           }
@@ -3188,11 +3715,10 @@
                 "children": [
                   "3aa78278-1dea-45ea-815c-e8a70496017f"
                 ],
-                "offset": {
-                  "x": -276,
-                  "y": -480
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -276,
+                "y": -480
               },
               "after": {
                 "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
@@ -3202,11 +3728,10 @@
                   "3aa78278-1dea-45ea-815c-e8a70496017f",
                   "08245b3e-e83d-4a84-b61d-d54f6998c07d"
                 ],
-                "offset": {
-                  "x": -276,
-                  "y": -480
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -276,
+                "y": -480
               }
             },
             "08245b3e-e83d-4a84-b61d-d54f6998c07d": {
@@ -3216,7 +3741,8 @@
                 "text": "New topic",
                 "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
                 "children": [],
-                "side": "left"
+                "side": "left",
+                "type": "topic"
               }
             }
           }
@@ -3233,11 +3759,10 @@
                   "3aa78278-1dea-45ea-815c-e8a70496017f",
                   "08245b3e-e83d-4a84-b61d-d54f6998c07d"
                 ],
-                "offset": {
-                  "x": -276,
-                  "y": -480
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -276,
+                "y": -480
               },
               "after": {
                 "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
@@ -3246,11 +3771,10 @@
                 "children": [
                   "3aa78278-1dea-45ea-815c-e8a70496017f"
                 ],
-                "offset": {
-                  "x": -276,
-                  "y": -480
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -276,
+                "y": -480
               }
             },
             "08245b3e-e83d-4a84-b61d-d54f6998c07d": {
@@ -3259,7 +3783,8 @@
                 "text": "New topic",
                 "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
                 "children": [],
-                "side": "left"
+                "side": "left",
+                "type": "topic"
               },
               "after": null
             }
@@ -3276,11 +3801,10 @@
                 "children": [
                   "3aa78278-1dea-45ea-815c-e8a70496017f"
                 ],
-                "offset": {
-                  "x": -276,
-                  "y": -480
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -276,
+                "y": -480
               },
               "after": {
                 "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
@@ -3290,11 +3814,10 @@
                   "3aa78278-1dea-45ea-815c-e8a70496017f",
                   "c8a794f1-dfc8-47fb-ac15-2964a2165972"
                 ],
-                "offset": {
-                  "x": -276,
-                  "y": -480
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -276,
+                "y": -480
               }
             },
             "c8a794f1-dfc8-47fb-ac15-2964a2165972": {
@@ -3304,7 +3827,8 @@
                 "text": "New topic",
                 "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
                 "children": [],
-                "side": "left"
+                "side": "left",
+                "type": "topic"
               }
             }
           }
@@ -3321,11 +3845,10 @@
                   "3aa78278-1dea-45ea-815c-e8a70496017f",
                   "c8a794f1-dfc8-47fb-ac15-2964a2165972"
                 ],
-                "offset": {
-                  "x": -276,
-                  "y": -480
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -276,
+                "y": -480
               },
               "after": {
                 "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
@@ -3336,11 +3859,10 @@
                   "c8a794f1-dfc8-47fb-ac15-2964a2165972",
                   "12618c00-c8b2-46b0-96d1-d05275d444e0"
                 ],
-                "offset": {
-                  "x": -276,
-                  "y": -480
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -276,
+                "y": -480
               }
             },
             "12618c00-c8b2-46b0-96d1-d05275d444e0": {
@@ -3350,7 +3872,8 @@
                 "text": "New topic",
                 "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
                 "children": [],
-                "side": "right"
+                "side": "right",
+                "type": "topic"
               }
             }
           }
@@ -3368,11 +3891,10 @@
                   "c8a794f1-dfc8-47fb-ac15-2964a2165972",
                   "12618c00-c8b2-46b0-96d1-d05275d444e0"
                 ],
-                "offset": {
-                  "x": -276,
-                  "y": -480
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -276,
+                "y": -480
               },
               "after": {
                 "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
@@ -3384,11 +3906,10 @@
                   "12618c00-c8b2-46b0-96d1-d05275d444e0",
                   "15736928-1aad-4d0b-b080-7c3526f59fdf"
                 ],
-                "offset": {
-                  "x": -276,
-                  "y": -480
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -276,
+                "y": -480
               }
             },
             "15736928-1aad-4d0b-b080-7c3526f59fdf": {
@@ -3398,7 +3919,8 @@
                 "text": "New topic",
                 "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
                 "children": [],
-                "side": "left"
+                "side": "left",
+                "type": "topic"
               }
             }
           }
@@ -3417,11 +3939,10 @@
                   "12618c00-c8b2-46b0-96d1-d05275d444e0",
                   "15736928-1aad-4d0b-b080-7c3526f59fdf"
                 ],
-                "offset": {
-                  "x": -276,
-                  "y": -480
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -276,
+                "y": -480
               },
               "after": {
                 "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
@@ -3434,11 +3955,10 @@
                   "15736928-1aad-4d0b-b080-7c3526f59fdf",
                   "8f4b5e99-87bb-4b52-8787-5f5839b4d2bb"
                 ],
-                "offset": {
-                  "x": -276,
-                  "y": -480
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -276,
+                "y": -480
               }
             },
             "8f4b5e99-87bb-4b52-8787-5f5839b4d2bb": {
@@ -3448,7 +3968,8 @@
                 "text": "New topic",
                 "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
                 "children": [],
-                "side": "right"
+                "side": "right",
+                "type": "topic"
               }
             }
           }
@@ -3468,11 +3989,10 @@
                   "15736928-1aad-4d0b-b080-7c3526f59fdf",
                   "8f4b5e99-87bb-4b52-8787-5f5839b4d2bb"
                 ],
-                "offset": {
-                  "x": -276,
-                  "y": -480
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -276,
+                "y": -480
               },
               "after": {
                 "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
@@ -3486,11 +4006,10 @@
                   "8f4b5e99-87bb-4b52-8787-5f5839b4d2bb",
                   "736fdec5-5462-407d-af4b-ed9a6d67a605"
                 ],
-                "offset": {
-                  "x": -276,
-                  "y": -480
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -276,
+                "y": -480
               }
             },
             "736fdec5-5462-407d-af4b-ed9a6d67a605": {
@@ -3500,7 +4019,8 @@
                 "text": "New topic",
                 "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
                 "children": [],
-                "side": "left"
+                "side": "left",
+                "type": "topic"
               }
             }
           }
@@ -3514,7 +4034,8 @@
                 "text": "New topic",
                 "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
                 "children": [],
-                "side": "left"
+                "side": "left",
+                "type": "topic"
               },
               "after": {
                 "id": "736fdec5-5462-407d-af4b-ed9a6d67a605",
@@ -3525,7 +4046,8 @@
                 "offset": {
                   "x": -8.094657266343575,
                   "y": -2.2151093852660892
-                }
+                },
+                "type": "topic"
               }
             }
           }
@@ -3546,11 +4068,10 @@
                   "8f4b5e99-87bb-4b52-8787-5f5839b4d2bb",
                   "736fdec5-5462-407d-af4b-ed9a6d67a605"
                 ],
-                "offset": {
-                  "x": -276,
-                  "y": -480
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -276,
+                "y": -480
               },
               "after": {
                 "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
@@ -3564,11 +4085,10 @@
                   "8f4b5e99-87bb-4b52-8787-5f5839b4d2bb",
                   "736fdec5-5462-407d-af4b-ed9a6d67a605"
                 ],
-                "offset": {
-                  "x": -264.4516223000164,
-                  "y": -488.1717492403088
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -264.4516223000164,
+                "y": -488.1717492403088
               }
             }
           }
@@ -3589,11 +4109,10 @@
                   "8f4b5e99-87bb-4b52-8787-5f5839b4d2bb",
                   "736fdec5-5462-407d-af4b-ed9a6d67a605"
                 ],
-                "offset": {
-                  "x": -264.4516223000164,
-                  "y": -488.1717492403088
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -264.4516223000164,
+                "y": -488.1717492403088
               },
               "after": {
                 "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
@@ -3604,11 +4123,10 @@
                   "12618c00-c8b2-46b0-96d1-d05275d444e0",
                   "8f4b5e99-87bb-4b52-8787-5f5839b4d2bb"
                 ],
-                "offset": {
-                  "x": -264.4516223000164,
-                  "y": -488.1717492403088
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -264.4516223000164,
+                "y": -488.1717492403088
               }
             },
             "c8a794f1-dfc8-47fb-ac15-2964a2165972": {
@@ -3617,7 +4135,8 @@
                 "text": "New topic",
                 "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
                 "children": [],
-                "side": "left"
+                "side": "left",
+                "type": "topic"
               },
               "after": null
             },
@@ -3627,7 +4146,8 @@
                 "text": "New topic",
                 "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
                 "children": [],
-                "side": "left"
+                "side": "left",
+                "type": "topic"
               },
               "after": null
             },
@@ -3641,7 +4161,8 @@
                 "offset": {
                   "x": -8.094657266343575,
                   "y": -2.2151093852660892
-                }
+                },
+                "type": "topic"
               },
               "after": null
             }
@@ -3660,22 +4181,20 @@
                   "12618c00-c8b2-46b0-96d1-d05275d444e0",
                   "8f4b5e99-87bb-4b52-8787-5f5839b4d2bb"
                 ],
-                "offset": {
-                  "x": -264.4516223000164,
-                  "y": -488.1717492403088
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -264.4516223000164,
+                "y": -488.1717492403088
               },
               "after": {
                 "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
                 "text": "Central idea",
                 "parentId": null,
                 "children": [],
-                "offset": {
-                  "x": -264.4516223000164,
-                  "y": -488.1717492403088
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -264.4516223000164,
+                "y": -488.1717492403088
               }
             },
             "3aa78278-1dea-45ea-815c-e8a70496017f": {
@@ -3684,7 +4203,8 @@
                 "text": "New topic",
                 "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
                 "children": [],
-                "side": "right"
+                "side": "right",
+                "type": "topic"
               },
               "after": null
             },
@@ -3694,7 +4214,8 @@
                 "text": "New topic",
                 "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
                 "children": [],
-                "side": "right"
+                "side": "right",
+                "type": "topic"
               },
               "after": null
             },
@@ -3704,7 +4225,8 @@
                 "text": "New topic",
                 "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
                 "children": [],
-                "side": "right"
+                "side": "right",
+                "type": "topic"
               },
               "after": null
             }
@@ -3719,11 +4241,10 @@
                 "text": "Central idea",
                 "parentId": null,
                 "children": [],
-                "offset": {
-                  "x": -264.4516223000164,
-                  "y": -488.1717492403088
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -264.4516223000164,
+                "y": -488.1717492403088
               },
               "after": {
                 "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
@@ -3732,11 +4253,10 @@
                 "children": [
                   "80113107-2310-4b0d-b879-42642a416112"
                 ],
-                "offset": {
-                  "x": -264.4516223000164,
-                  "y": -488.1717492403088
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -264.4516223000164,
+                "y": -488.1717492403088
               }
             },
             "80113107-2310-4b0d-b879-42642a416112": {
@@ -3746,7 +4266,8 @@
                 "text": "New topic",
                 "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
                 "children": [],
-                "side": "right"
+                "side": "right",
+                "type": "topic"
               }
             }
           }
@@ -3762,11 +4283,10 @@
                 "children": [
                   "80113107-2310-4b0d-b879-42642a416112"
                 ],
-                "offset": {
-                  "x": -264.4516223000164,
-                  "y": -488.1717492403088
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -264.4516223000164,
+                "y": -488.1717492403088
               },
               "after": {
                 "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
@@ -3776,11 +4296,10 @@
                   "80113107-2310-4b0d-b879-42642a416112",
                   "2599badb-3616-4867-8d26-668807e6432a"
                 ],
-                "offset": {
-                  "x": -264.4516223000164,
-                  "y": -488.1717492403088
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -264.4516223000164,
+                "y": -488.1717492403088
               }
             },
             "2599badb-3616-4867-8d26-668807e6432a": {
@@ -3790,7 +4309,8 @@
                 "text": "New topic",
                 "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
                 "children": [],
-                "side": "right"
+                "side": "right",
+                "type": "topic"
               }
             }
           }
@@ -3807,11 +4327,10 @@
                   "80113107-2310-4b0d-b879-42642a416112",
                   "2599badb-3616-4867-8d26-668807e6432a"
                 ],
-                "offset": {
-                  "x": -264.4516223000164,
-                  "y": -488.1717492403088
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -264.4516223000164,
+                "y": -488.1717492403088
               },
               "after": {
                 "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
@@ -3822,11 +4341,10 @@
                   "2599badb-3616-4867-8d26-668807e6432a",
                   "a795863f-45af-4281-b660-b92f5d9c4643"
                 ],
-                "offset": {
-                  "x": -264.4516223000164,
-                  "y": -488.1717492403088
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -264.4516223000164,
+                "y": -488.1717492403088
               }
             },
             "a795863f-45af-4281-b660-b92f5d9c4643": {
@@ -3836,7 +4354,8 @@
                 "text": "New topic",
                 "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
                 "children": [],
-                "side": "right"
+                "side": "right",
+                "type": "topic"
               }
             }
           }
@@ -3854,11 +4373,10 @@
                   "2599badb-3616-4867-8d26-668807e6432a",
                   "a795863f-45af-4281-b660-b92f5d9c4643"
                 ],
-                "offset": {
-                  "x": -264.4516223000164,
-                  "y": -488.1717492403088
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -264.4516223000164,
+                "y": -488.1717492403088
               },
               "after": {
                 "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
@@ -3870,11 +4388,10 @@
                   "a795863f-45af-4281-b660-b92f5d9c4643",
                   "d5d4a3dd-99f8-463e-91c0-9b5c8b3edf94"
                 ],
-                "offset": {
-                  "x": -264.4516223000164,
-                  "y": -488.1717492403088
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -264.4516223000164,
+                "y": -488.1717492403088
               }
             },
             "d5d4a3dd-99f8-463e-91c0-9b5c8b3edf94": {
@@ -3884,7 +4401,8 @@
                 "text": "New topic",
                 "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
                 "children": [],
-                "side": "right"
+                "side": "right",
+                "type": "topic"
               }
             }
           }
@@ -3903,22 +4421,20 @@
                   "a795863f-45af-4281-b660-b92f5d9c4643",
                   "d5d4a3dd-99f8-463e-91c0-9b5c8b3edf94"
                 ],
-                "offset": {
-                  "x": -264.4516223000164,
-                  "y": -488.1717492403088
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -264.4516223000164,
+                "y": -488.1717492403088
               },
               "after": {
                 "id": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
                 "text": "Central idea",
                 "parentId": null,
                 "children": [],
-                "offset": {
-                  "x": -264.4516223000164,
-                  "y": -488.1717492403088
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -264.4516223000164,
+                "y": -488.1717492403088
               }
             },
             "80113107-2310-4b0d-b879-42642a416112": {
@@ -3927,7 +4443,8 @@
                 "text": "New topic",
                 "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
                 "children": [],
-                "side": "right"
+                "side": "right",
+                "type": "topic"
               },
               "after": null
             },
@@ -3937,7 +4454,8 @@
                 "text": "New topic",
                 "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
                 "children": [],
-                "side": "right"
+                "side": "right",
+                "type": "topic"
               },
               "after": null
             },
@@ -3947,7 +4465,8 @@
                 "text": "New topic",
                 "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
                 "children": [],
-                "side": "right"
+                "side": "right",
+                "type": "topic"
               },
               "after": null
             },
@@ -3957,7 +4476,8 @@
                 "text": "New topic",
                 "parentId": "4d502bde-cc14-4c26-920b-c4f2a42dc98f",
                 "children": [],
-                "side": "right"
+                "side": "right",
+                "type": "topic"
               },
               "after": null
             }
@@ -3972,13 +4492,69 @@
                 "text": "Central idea",
                 "parentId": null,
                 "children": [],
-                "offset": {
-                  "x": -264.4516223000164,
-                  "y": -488.1717492403088
-                },
-                "collapsed": false
+                "collapsed": false,
+                "type": "topic",
+                "x": -264.4516223000164,
+                "y": -488.1717492403088
               },
               "after": null
+            }
+          }
+        }
+      ],
+      "future": []
+    },
+    "b430ec3d-5921-457f-a45d-1e1ac97c41d7": {
+      "past": [
+        {
+          "at": 1797435600056,
+          "nodes": {
+            "26c18899-ed6d-4208-8b6e-39d8c02314c8": {
+              "before": {
+                "id": "26c18899-ed6d-4208-8b6e-39d8c02314c8",
+                "type": "antiCheat",
+                "x": 920,
+                "y": 150,
+                "text": "Anti-cheat",
+                "parentId": null,
+                "children": []
+              },
+              "after": {
+                "id": "26c18899-ed6d-4208-8b6e-39d8c02314c8",
+                "type": "antiCheat",
+                "x": 920,
+                "y": 150,
+                "text": "Anti-cheat",
+                "parentId": null,
+                "children": [],
+                "detail": "asdasd"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797435603785,
+          "nodes": {
+            "26c18899-ed6d-4208-8b6e-39d8c02314c8": {
+              "before": {
+                "id": "26c18899-ed6d-4208-8b6e-39d8c02314c8",
+                "type": "antiCheat",
+                "x": 920,
+                "y": 150,
+                "text": "Anti-cheat",
+                "parentId": null,
+                "children": [],
+                "detail": "asdasd"
+              },
+              "after": {
+                "id": "26c18899-ed6d-4208-8b6e-39d8c02314c8",
+                "type": "antiCheat",
+                "x": 920,
+                "y": 150,
+                "text": "Anti-cheat",
+                "parentId": null,
+                "children": []
+              }
             }
           }
         }
