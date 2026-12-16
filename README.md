@@ -16,6 +16,17 @@ Open http://localhost:3000.
 
 Boards are stored in a local JSON file, `data/db.json`.
 
+### With Docker
+
+```bash
+cp .env.example .env.local   # optional: ANTHROPIC_API_KEY for the AI
+docker compose up -d --build
+```
+
+Open http://localhost:3000. The host's `data/` folder is mounted at `/app/data` in the container,
+so the boards stay in `data/db.json` here even if the container is removed. Stop with
+`docker compose down`; after code changes, run `docker compose up -d --build` again.
+
 ## Stack
 
 - Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS 4

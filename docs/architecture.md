@@ -55,6 +55,7 @@ O canvas é implementado no próprio projeto (`components/canvas`), sem bibliote
 ```
 data/db.json                    banco de dados local (versionado no git)
 docs/architecture.md            este documento
+Dockerfile, compose.yaml        imagem de produção e execução em container (veja "Docker")
 src/
   proxy.ts                      middleware do next-intl (redireciona para /<locale>)
   global.ts                     tipagem do next-intl (locales e mensagens)
@@ -138,6 +139,21 @@ Um único arquivo, `data/db.json`, com três "tabelas":
 - `saveMap` substitui o board inteiro (linha + todos os tópicos). `deleteMap` remove também o
   histórico. `saveHistory` ignora boards que não existem.
 - O `data/db.json` é versionado no git (veja as regras de commit no `CLAUDE.md`).
+- O caminho é relativo a `process.cwd()`; no container isso é `/app`, então o banco fica em
+  `/app/data/db.json` (veja "Docker").
+
+### Docker
+
+- `next.config.ts` usa `output: "standalone"`: o build gera `.next/standalone/server.js` com só
+  as dependências necessárias.
+- `Dockerfile` (multi-stage, `node:24-alpine`): instala, builda e copia o standalone + `.next/static`
+  + `public` para a imagem final, que roda `node server.js` como usuário `node` na porta 3000.
+- `compose.yaml` monta a **pasta** `./data` do host em `/app/data` (bind mount), então os boards
+  sobrevivem à remoção do container e continuam no `data/db.json` do repositório. Monta-se a pasta,
+  não o arquivo, porque a gravação atômica cria um arquivo temporário e faz `rename` dentro dela.
+- A `ANTHROPIC_API_KEY` vem do `.env.local` (opcional, via `env_file`).
+- `.dockerignore` deixa de fora `data/`, `.env*`, `node_modules` e `.next`: nem o banco nem a
+  chave entram na imagem.
 
 ### API
 

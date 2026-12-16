@@ -1,0 +1,15 @@
+services:
+  sinapsi:
+    build: .
+    image: sinapsi
+    container_name: sinapsi
+    ports:
+      - "3000:3000"
+    env_file:
+      # ANTHROPIC_API_KEY for the board AI (optional).
+      - path: .env.local
+        required: false
+    volumes:
+      # The whole folder, not just db.json: the db is saved through a temp file + rename in it.
+      - ./data:/app/data
+    restart: unless-stopped
