@@ -17,8 +17,7 @@
   "defaults": {
     "rootTopic": "Zentrale Idee",
     "newTopic": "Neues Thema",
-    "untitled": "Ohne Titel",
-    "diagramTitle": "Neues Diagramm"
+    "untitled": "Ohne Titel"
   },
   "home": {
     "tagline": "Mindmaps und technische Diagramme für Ideen, Architektur und Tech-Projekte.",
@@ -32,13 +31,10 @@
     "rename": "Umbenennen",
     "delete": "Löschen",
     "chooserTitle": "Was möchtest du erstellen?",
-    "mindMap": "Mindmap",
-    "mindMapDesc": "Ideen, Anforderungen, Roadmaps und Notizen als Baum – mit Tech-Icons.",
-    "diagram": "Diagramm",
-    "diagramDesc": "Architektur, Cloud, Netzwerke, Elektronik, Marketing, Finanzen, Buchhaltung und Spiele – mit Komponenten, Zonen und freien Verbindungen.",
     "cancel": "Schließen",
     "categories": {
       "all": "Alle",
+      "mind": "Mindmaps",
       "software": "Software",
       "networks": "Netzwerke",
       "electronics": "Elektronik",
@@ -50,7 +46,7 @@
     "templates": {
       "blank": {
         "name": "Leer",
-        "desc": "Starte bei null mit der Komponentenpalette."
+        "desc": "Starte bei null: Mindmaps, Komponenten und Notizen auf einem Board."
       },
       "webApp": {
         "name": "3-Schichten-Webanwendung",
@@ -126,10 +122,6 @@
       }
     },
     "mindTemplates": {
-      "blank": {
-        "name": "Leer",
-        "desc": "Ein zentrales Thema, um bei null zu beginnen."
-      },
       "roadmap": {
         "name": "Produkt-Roadmap",
         "desc": "Quartale, Lieferungen, Ziele und Risiken.",
@@ -273,7 +265,7 @@
         }
       }
     },
-    "chooserHint": "Alles liegt auf einem Board: Mindmaps, Komponenten und Verbindungen lassen sich später frei kombinieren.",
+    "chooserHint": "Starte leer oder mit einer Vorlage. Alles liegt auf einem Board: Mindmaps, Komponenten und Verbindungen lassen sich frei kombinieren.",
     "topicsCount": "{count, plural, one {# Thema} other {# Themen}}",
     "componentsCount": "{count, plural, one {# Komponente} other {# Komponenten}}",
     "connectionsCount": "{count, plural, one {# Verbindung} other {# Verbindungen}}",
@@ -429,7 +421,7 @@
     },
     "inspector": {
       "label": "Bezeichnung",
-      "detail": "Detail",
+      "description": "Beschreibung",
       "text": "Text",
       "type": "Typ",
       "color": "Farbe",

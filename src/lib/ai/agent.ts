@@ -34,7 +34,7 @@ Types:
 - code: a code block (~340×140) whose label is the file name and detail is the code;
 - text: free text (~160×40).
 
-Topic texts, element labels (except a code block's file name and code) and connection labels are rich text in a small Markdown subset: **bold**, _italic_, ~~strike~~, \`code\`, [label](https://url), and lines starting with "- " (bullets) or "1. " (numbered), indented two spaces per level. Use it only when it helps; plain text stays plain.
+Topic texts, element labels and detail lines (except a code block's file name and code) and connection labels are rich text in a small Markdown subset: **bold**, _italic_, ~~strike~~, \`code\`, [label](https://url), and lines starting with "- " (bullets) or "1. " (numbered), indented two spaces per level. Use it only when it helps; plain text stays plain.
 
 **Connections** link any two elements, with an optional label, a routing (curved, straight, orthogonal), a line style (solid, dashed, dotted), arrows (none, end, both), animated dashes for flows, and a color. A parent and its children are already linked by the tree: connections are for other relations.
 

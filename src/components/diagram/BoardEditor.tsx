@@ -270,7 +270,9 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
       Object.values(nodes).map((n) => {
         if (isTopic(n)) return { id: n.id, title: plainText(n.text), typeName: typeName(TOPIC), icon: n.icon ?? "lightbulb", color: n.color };
         const def = shapeDef(n.type);
-        return { id: n.id, title: plainText(n.text), detail: n.detail, typeName: typeName(n.type), icon: def.icon, color: n.color ?? def.color };
+        // A description is rich text; a code block's detail is its code.
+        const detail = n.detail && (def.kind === "code" ? n.detail : plainText(n.detail));
+        return { id: n.id, title: plainText(n.text), detail, typeName: typeName(n.type), icon: def.icon, color: n.color ?? def.color };
       }),
     [nodes, typeName],
   );

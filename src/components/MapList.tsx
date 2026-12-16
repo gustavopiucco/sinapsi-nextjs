@@ -21,6 +21,10 @@ import { instantiateMindTemplate, MIND_TEMPLATES, MIND_TEMPLATE_IDS, type MindTe
 import { TechIcon } from "@/components/diagram/icons";
 import BoardCard, { type BoardView } from "@/components/BoardCard";
 
+/** Categories of the new-board chooser: every template, mind maps and diagrams alike, in one list. */
+const CHOOSER_CATEGORIES = ["all", "mind", ...TEMPLATE_CATEGORIES] as const;
+type ChooserCategory = (typeof CHOOSER_CATEGORIES)[number];
+
 type Sort = "updated" | "created" | "name" | "manual";
 const SORTS: Sort[] = ["updated", "created", "name", "manual"];
 const VIEW_KEY = "sinapsi:boardView";
@@ -63,7 +67,8 @@ export default function MapList() {
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [choosing, setChoosing] = useState(false);
-  const [category, setCategory] = useState<TemplateCategory | "all">("all");
+  /** Category shown in the new-board chooser: the mind map templates are one of them. */
+  const [category, setCategory] = useState<ChooserCategory>("all");
   const tDiagram = useTranslations("diagram");
   const tWords = useTranslations("diagram.words") as unknown as (key: string) => string;
   const tMind = useTranslations("home.mindTemplates") as unknown as (key: string) => string;
@@ -150,14 +155,14 @@ export default function MapList() {
     openNew(useMaps.getState().createMap(tDefaults("rootTopic"), tree));
   };
 
-  const mindCard = (id: MindTemplateId | "blank") => (
+  const mindCard = (id: MindTemplateId) => (
     <button
       key={id}
-      onClick={() => createMap(id === "blank" ? undefined : id)}
+      onClick={() => createMap(id)}
       className="flex flex-col items-start rounded-xl border border-slate-200 dark:border-slate-700 p-4 text-left transition hover:border-sky-400 hover:bg-sky-50/50 dark:hover:bg-sky-950/30"
     >
       <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-400">
-        <TechIcon name={id === "blank" ? "lightbulb" : MIND_TEMPLATES[id].icon} className="h-5 w-5" />
+        <TechIcon name={MIND_TEMPLATES[id].icon} className="h-5 w-5" />
       </span>
       <span className="mt-3 font-semibold text-slate-900 dark:text-slate-100">{t(`mindTemplates.${id}.name`)}</span>
       <span className="mt-0.5 text-sm leading-snug text-slate-500 dark:text-slate-400">{t(`mindTemplates.${id}.desc`)}</span>
@@ -166,7 +171,7 @@ export default function MapList() {
 
   const createDiagram = (template: TemplateId) => {
     const content = instantiateTemplate(template, { shape: (type) => tDiagram(`shapes.${type}`), word: tWords }, () => crypto.randomUUID());
-    const title = template === "blank" ? tDefaults("diagramTitle") : t(`templates.${template}.name`);
+    const title = template === "blank" ? t("newBoard") : t(`templates.${template}.name`);
     openNew(useMaps.getState().createDiagram(title, content));
   };
 
@@ -436,14 +441,8 @@ export default function MapList() {
               </button>
             </div>
 
-            <h3 className="font-semibold text-slate-900 dark:text-slate-100">{t("mindMap")}</h3>
-            <p className="mb-3 text-sm text-slate-500 dark:text-slate-400">{t("mindMapDesc")}</p>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{(["blank", ...MIND_TEMPLATE_IDS] as const).map(mindCard)}</div>
-
-            <h3 className="mt-8 font-semibold text-slate-900 dark:text-slate-100">{t("diagram")}</h3>
-            <p className="mb-3 text-sm text-slate-500 dark:text-slate-400">{t("diagramDesc")}</p>
             <div className="mb-4 flex flex-wrap gap-1.5" role="tablist">
-              {(["all", ...TEMPLATE_CATEGORIES] as const).map((c) => (
+              {CHOOSER_CATEGORIES.map((c) => (
                 <button
                   key={c}
                   role="tab"
@@ -461,12 +460,14 @@ export default function MapList() {
             {category === "all" && (
               <div className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{templateCard("blank")}</div>
             )}
-            {(category === "all" ? TEMPLATE_CATEGORIES : [category]).map((c) => (
+            {(category === "all" ? CHOOSER_CATEGORIES.slice(1) : [category]).map((c) => (
               <section key={c} className="mb-5 last:mb-0">
                 {category === "all" && (
                   <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">{t(`categories.${c}`)}</h4>
                 )}
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{templatesIn(c).map(templateCard)}</div>
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {c === "mind" ? MIND_TEMPLATE_IDS.map(mindCard) : templatesIn(c as TemplateCategory).map(templateCard)}
+                </div>
               </section>
             ))}
           </div>

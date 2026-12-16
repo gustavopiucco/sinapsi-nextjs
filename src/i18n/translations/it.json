@@ -17,8 +17,7 @@
   "defaults": {
     "rootTopic": "Idea centrale",
     "newTopic": "Nuovo argomento",
-    "untitled": "Senza titolo",
-    "diagramTitle": "Nuovo diagramma"
+    "untitled": "Senza titolo"
   },
   "home": {
     "tagline": "Mappe mentali e diagrammi tecnici per organizzare idee, architetture e progetti tech.",
@@ -32,13 +31,10 @@
     "rename": "Rinomina",
     "delete": "Elimina",
     "chooserTitle": "Cosa vuoi creare?",
-    "mindMap": "Mappa mentale",
-    "mindMapDesc": "Organizza idee, requisiti, roadmap e appunti ad albero, con icone tecniche.",
-    "diagram": "Diagramma",
-    "diagramDesc": "Architettura, cloud, reti, elettronica, marketing, finanza, contabilità e videogiochi — con componenti, zone e collegamenti liberi.",
     "cancel": "Chiudi",
     "categories": {
       "all": "Tutti",
+      "mind": "Mappe mentali",
       "software": "Software",
       "networks": "Reti",
       "electronics": "Elettronica",
@@ -50,7 +46,7 @@
     "templates": {
       "blank": {
         "name": "Vuoto",
-        "desc": "Parti da zero con la palette dei componenti."
+        "desc": "Parti da zero: mappe mentali, componenti e note sulla stessa lavagna."
       },
       "webApp": {
         "name": "Web app a tre livelli",
@@ -126,10 +122,6 @@
       }
     },
     "mindTemplates": {
-      "blank": {
-        "name": "Vuota",
-        "desc": "Un argomento centrale per partire da zero."
-      },
       "roadmap": {
         "name": "Roadmap di prodotto",
         "desc": "Trimestri, rilasci, obiettivi e rischi.",
@@ -273,7 +265,7 @@
         }
       }
     },
-    "chooserHint": "Tutto sta sulla stessa lavagna: potrai mescolare mappe mentali, componenti e collegamenti quando vuoi.",
+    "chooserHint": "Parti da zero o da un modello. Tutto sta sulla stessa lavagna: mappe mentali, componenti e collegamenti si mescolano come vuoi.",
     "topicsCount": "{count, plural, one {# argomento} other {# argomenti}}",
     "componentsCount": "{count, plural, one {# componente} other {# componenti}}",
     "connectionsCount": "{count, plural, one {# collegamento} other {# collegamenti}}",
@@ -429,7 +421,7 @@
     },
     "inspector": {
       "label": "Etichetta",
-      "detail": "Dettaglio",
+      "description": "Descrizione",
       "text": "Testo",
       "type": "Tipo",
       "color": "Colore",

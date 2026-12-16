@@ -318,8 +318,8 @@ O componente central. Em resumo:
 
 ### Texto rico
 
-Todo texto do board (tópicos, notas, texto livre, nomes de componentes e zonas, rótulos de
-conexões; não o bloco de código) é guardado num Markdown leve (`lib/richtext.ts`), então textos
+Todo texto do board (tópicos, notas, texto livre, nomes de componentes e zonas, a descrição —
+campo `detail` — de componentes e zonas, rótulos de conexões; não o bloco de código) é guardado num Markdown leve (`lib/richtext.ts`), então textos
 antigos continuam válidos e a IA e a exportação seguem lendo texto:
 
 - Inline: `**negrito**`, `_itálico_` (ou `*itálico*`), `~~tachado~~`, `` `código` ``,
@@ -348,9 +348,11 @@ detalhe e o tipo. Navegar pelos resultados centraliza e contorna (`.search-hit`)
 tópico dentro de ramo recolhido mostra o ramo sem expandi-lo. Enter/clique seleciona o resultado,
 expandindo os ramos acima dele (no preview da IA, só centraliza).
 
-Templates de diagrama (`lib/diagram/templates.ts`) são instanciados na página inicial com
-rótulos traduzidos e ids novos. Cada um pertence a uma categoria (`TEMPLATE_CATEGORIES`, as abas do
-modal "novo"); nome e descrição ficam em `home.templates.<id>`, e rótulos começando com `@` em
+O modal "novo" da página inicial não separa mapa mental de diagrama: tem um único card "Em
+branco" (um board vazio) e uma lista de modelos com abas por categoria (`CHOOSER_CATEGORIES` em
+`MapList.tsx`: "Mapas mentais" e as `TEMPLATE_CATEGORIES` dos diagramas). Templates de diagrama
+(`lib/diagram/templates.ts`) são instanciados com rótulos traduzidos e ids novos; nome e descrição
+ficam em `home.templates.<id>`, e rótulos começando com `@` em
 `diagram.words`. Modelos de mapa mental (`lib/mindTemplates.ts`) descrevem árvores de tópicos cujos
 textos ficam em `home.mindTemplates.<id>.topics.<chave>` (a raiz é `root`); `instantiateMindTemplate`
 gera os nós com ids novos, alternando os filhos da raiz entre direita e esquerda, e

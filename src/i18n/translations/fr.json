@@ -17,8 +17,7 @@
   "defaults": {
     "rootTopic": "Idée centrale",
     "newTopic": "Nouveau sujet",
-    "untitled": "Sans titre",
-    "diagramTitle": "Nouveau diagramme"
+    "untitled": "Sans titre"
   },
   "home": {
     "tagline": "Cartes mentales et diagrammes techniques pour organiser idées, architectures et projets tech.",
@@ -32,13 +31,10 @@
     "rename": "Renommer",
     "delete": "Supprimer",
     "chooserTitle": "Que voulez-vous créer ?",
-    "mindMap": "Carte mentale",
-    "mindMapDesc": "Organisez idées, exigences, roadmaps et notes en arbre, avec des icônes techniques.",
-    "diagram": "Diagramme",
-    "diagramDesc": "Architecture, cloud, réseaux, électronique, marketing, finance, comptabilité et jeux vidéo — avec composants, zones et liaisons libres.",
     "cancel": "Fermer",
     "categories": {
       "all": "Tous",
+      "mind": "Cartes mentales",
       "software": "Logiciel",
       "networks": "Réseaux",
       "electronics": "Électronique",
@@ -50,7 +46,7 @@
     "templates": {
       "blank": {
         "name": "Vierge",
-        "desc": "Partez de zéro avec la palette de composants."
+        "desc": "Partez de zéro : cartes mentales, composants et notes sur le même tableau."
       },
       "webApp": {
         "name": "Application web 3-tiers",
@@ -126,10 +122,6 @@
       }
     },
     "mindTemplates": {
-      "blank": {
-        "name": "Vide",
-        "desc": "Un sujet central pour partir de zéro."
-      },
       "roadmap": {
         "name": "Roadmap produit",
         "desc": "Trimestres, livrables, objectifs et risques.",
@@ -273,7 +265,7 @@
         }
       }
     },
-    "chooserHint": "Tout est sur le même tableau : vous pourrez ensuite mélanger cartes mentales, composants et liaisons librement.",
+    "chooserHint": "Partez de zéro ou d’un modèle. Tout est sur le même tableau : cartes mentales, composants et liaisons se mélangent librement.",
     "topicsCount": "{count, plural, one {# sujet} other {# sujets}}",
     "componentsCount": "{count, plural, one {# composant} other {# composants}}",
     "connectionsCount": "{count, plural, one {# liaison} other {# liaisons}}",
@@ -429,7 +421,7 @@
     },
     "inspector": {
       "label": "Libellé",
-      "detail": "Détail",
+      "description": "Description",
       "text": "Texte",
       "type": "Type",
       "color": "Couleur",

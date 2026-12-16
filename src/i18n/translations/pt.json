@@ -17,8 +17,7 @@
   "defaults": {
     "rootTopic": "Ideia central",
     "newTopic": "Novo tópico",
-    "untitled": "Sem título",
-    "diagramTitle": "Novo diagrama"
+    "untitled": "Sem título"
   },
   "home": {
     "tagline": "Mapas mentais e diagramas técnicos para organizar ideias, arquitetura e projetos de tecnologia.",
@@ -32,13 +31,10 @@
     "rename": "Renomear",
     "delete": "Excluir",
     "chooserTitle": "O que você quer criar?",
-    "mindMap": "Mapa mental",
-    "mindMapDesc": "Organize ideias, requisitos, roadmaps e estudos em árvore, com ícones técnicos.",
-    "diagram": "Diagrama",
-    "diagramDesc": "Arquitetura, cloud, redes, eletrônica, marketing, finanças, contabilidade e jogos — com componentes, zonas e conexões livres.",
     "cancel": "Fechar",
     "categories": {
       "all": "Todos",
+      "mind": "Mapas mentais",
       "software": "Software",
       "networks": "Redes",
       "electronics": "Eletrônica",
@@ -50,7 +46,7 @@
     "templates": {
       "blank": {
         "name": "Em branco",
-        "desc": "Comece do zero com a paleta de componentes."
+        "desc": "Comece do zero: mapas mentais, componentes e notas no mesmo quadro."
       },
       "webApp": {
         "name": "Aplicação web em 3 camadas",
@@ -126,10 +122,6 @@
       }
     },
     "mindTemplates": {
-      "blank": {
-        "name": "Em branco",
-        "desc": "Um tópico central para começar do zero."
-      },
       "roadmap": {
         "name": "Roadmap de produto",
         "desc": "Trimestres, entregas, metas e riscos.",
@@ -273,7 +265,7 @@
         }
       }
     },
-    "chooserHint": "Tudo fica no mesmo quadro: depois você pode misturar mapas mentais, componentes e conexões à vontade.",
+    "chooserHint": "Comece em branco ou de um modelo. Tudo fica no mesmo quadro: mapas mentais, componentes e conexões se misturam à vontade.",
     "topicsCount": "{count, plural, one {# tópico} other {# tópicos}}",
     "componentsCount": "{count, plural, one {# componente} other {# componentes}}",
     "connectionsCount": "{count, plural, one {# conexão} other {# conexões}}",
@@ -429,7 +421,7 @@
     },
     "inspector": {
       "label": "Nome",
-      "detail": "Detalhe",
+      "description": "Descrição",
       "text": "Texto",
       "type": "Tipo",
       "color": "Cor",

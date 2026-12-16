@@ -17,8 +17,7 @@
   "defaults": {
     "rootTopic": "Central idea",
     "newTopic": "New topic",
-    "untitled": "Untitled",
-    "diagramTitle": "New diagram"
+    "untitled": "Untitled"
   },
   "home": {
     "tagline": "Mind maps and technical diagrams to organize ideas, architecture and tech projects.",
@@ -32,13 +31,10 @@
     "rename": "Rename",
     "delete": "Delete",
     "chooserTitle": "What do you want to create?",
-    "mindMap": "Mind map",
-    "mindMapDesc": "Organize ideas, requirements, roadmaps and notes as a tree, with tech icons.",
-    "diagram": "Diagram",
-    "diagramDesc": "Architecture, cloud, networks, electronics, marketing, finance, accounting and games — with components, zones and free connections.",
     "cancel": "Close",
     "categories": {
       "all": "All",
+      "mind": "Mind maps",
       "software": "Software",
       "networks": "Networks",
       "electronics": "Electronics",
@@ -50,7 +46,7 @@
     "templates": {
       "blank": {
         "name": "Blank",
-        "desc": "Start from scratch with the component palette."
+        "desc": "Start from scratch: mind maps, components and notes on one board."
       },
       "webApp": {
         "name": "Three-tier web app",
@@ -126,10 +122,6 @@
       }
     },
     "mindTemplates": {
-      "blank": {
-        "name": "Blank",
-        "desc": "A central topic to start from scratch."
-      },
       "roadmap": {
         "name": "Product roadmap",
         "desc": "Quarters, deliverables, goals and risks.",
@@ -273,7 +265,7 @@
         }
       }
     },
-    "chooserHint": "Everything lives on one board: you can mix mind maps, components and connections freely later.",
+    "chooserHint": "Start blank or from a template. Everything lives on one board: mind maps, components and connections mix freely.",
     "topicsCount": "{count, plural, one {# topic} other {# topics}}",
     "componentsCount": "{count, plural, one {# component} other {# components}}",
     "connectionsCount": "{count, plural, one {# connection} other {# connections}}",
@@ -429,7 +421,7 @@
     },
     "inspector": {
       "label": "Label",
-      "detail": "Detail",
+      "description": "Description",
       "text": "Text",
       "type": "Type",
       "color": "Color",

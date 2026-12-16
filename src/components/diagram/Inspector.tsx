@@ -145,14 +145,15 @@ export function ShapeInspector({
             </RichField>
           )}
           {(def.kind === "component" || def.kind === "zone") && (
-            <Field label={ti("detail")}>
-              <input
-                className={`${input} font-mono text-xs`}
+            <RichField label={ti("description")}>
+              <RichTextEditor
+                key={shape.id}
+                compact
                 placeholder={def.kind === "zone" ? "10.0.0.0/16" : "PostgreSQL 16 · t3.large"}
                 value={shape.detail ?? ""}
-                onChange={(e) => onChange({ detail: e.target.value || undefined })}
+                onChange={(detail) => onChange({ detail: detail || undefined })}
               />
-            </Field>
+            </RichField>
           )}
           {(def.kind === "component" || def.kind === "zone") && (
             <Field label={ti("type")}>

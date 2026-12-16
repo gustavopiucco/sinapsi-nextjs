@@ -184,7 +184,7 @@ function ShapeViewInner(p: ShapeViewProps) {
           ) : (
             <RichTextView value={shape.text} className="shrink-0 whitespace-nowrap text-xs font-semibold" />
           )}
-          {shape.detail && !editing && <span className="min-w-0 truncate font-mono text-[10.5px] text-slate-500 dark:text-slate-400">{shape.detail}</span>}
+          {shape.detail && !editing && <RichTextView value={shape.detail} className="min-w-0 truncate whitespace-nowrap text-[10.5px] text-slate-500 dark:text-slate-400 [&>*]:truncate" />}
         </div>
         {p.onResizeStart && (
           <span
@@ -271,7 +271,7 @@ function ShapeViewInner(p: ShapeViewProps) {
             <RichTextView value={shape.text} />
           )}
         </div>
-        {shape.detail && <div className="mt-0.5 w-full break-words text-center font-mono text-[10.5px] leading-tight text-slate-500 dark:text-slate-400">{shape.detail}</div>}
+        {shape.detail && <RichTextView value={shape.detail} className="mt-0.5 w-full text-center text-[10.5px] leading-tight text-slate-500 dark:text-slate-400" />}
       </div>
       <Handles id={shape.id} visible={selected} onConnectStart={p.onConnectStart} title={p.connectTitle} />
     </div>
