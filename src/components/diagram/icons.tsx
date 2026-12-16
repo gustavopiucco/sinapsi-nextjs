@@ -490,6 +490,482 @@ const ICONS: Record<string, ReactNode> = {
       <path d="M3 9.5h18M8 2.5v4M16 2.5v4M9 15l2 2 4-4" />
     </>
   ),
+
+  // ---- Games: engine ----
+  engine: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="3" />
+      <circle cx="12" cy="12" r="3" />
+      <path d="M12 6v2M12 16v2M6 12h2M16 12h2M7.8 7.8l1.4 1.4M14.8 14.8l1.4 1.4M7.8 16.2l1.4-1.4M14.8 9.2l1.4-1.4" />
+    </>
+  ),
+  loop: <path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3M18 2.5v4.2h-4.2M6 21.5v-4.2h4.2" />,
+  ecs: (
+    <>
+      <rect x="2.5" y="9" width="6" height="6" rx="1" />
+      <rect x="15.5" y="2.5" width="6" height="5" rx="1" />
+      <rect x="15.5" y="9.5" width="6" height="5" rx="1" />
+      <rect x="15.5" y="16.5" width="6" height="5" rx="1" />
+      <path d="M8.5 12h7M12 12V5h3.5M12 12v7h3.5" />
+    </>
+  ),
+  entity: (
+    <>
+      <path d="M12 2.5 21.5 12 12 21.5 2.5 12z" />
+      <circle cx="12" cy="12" r="2.5" />
+    </>
+  ),
+  scene: (
+    <>
+      <rect x="2.5" y="4" width="19" height="16" rx="2" />
+      <path d="m2.5 16 5-5 4 4 3-3 7 7" />
+      <circle cx="16" cy="8.5" r="1.5" />
+    </>
+  ),
+  sceneGraph: (
+    <>
+      <circle cx="12" cy="4.5" r="2" />
+      <circle cx="5" cy="12" r="2" />
+      <circle cx="19" cy="12" r="2" />
+      <circle cx="5" cy="19.5" r="2" />
+      <circle cx="12" cy="19.5" r="2" />
+      <path d="M10.6 5.9 6.4 10.6M13.4 5.9l4.2 4.7M5 14v3.5M6.4 13.4l4.2 4.7" />
+    </>
+  ),
+  prefab: (
+    <>
+      <rect x="8" y="8" width="13" height="13" rx="2" />
+      <path d="M5.5 16h-1A1.5 1.5 0 0 1 3 14.5v-10A1.5 1.5 0 0 1 4.5 3h10A1.5 1.5 0 0 1 16 4.5v1M12 14.5h5M14.5 12v5" />
+    </>
+  ),
+  scroll: (
+    <path d="M5 3h12a2 2 0 0 1 2 2v12M5 3a2 2 0 0 0-2 2v2h4M5 3a2 2 0 0 1 2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2H11v2a2 2 0 0 1-2 2M10 8h5M10 12h5" />
+  ),
+  eventBus: (
+    <>
+      <circle cx="6" cy="4.5" r="1.5" />
+      <circle cx="12" cy="4.5" r="1.5" />
+      <circle cx="6" cy="19.5" r="1.5" />
+      <circle cx="18" cy="19.5" r="1.5" />
+      <path d="M2.5 12h19M6 6v12M12 6v6M18 12v6" />
+    </>
+  ),
+  fsm: (
+    <>
+      <circle cx="5.5" cy="12" r="3" />
+      <circle cx="18.5" cy="5.5" r="3" />
+      <circle cx="18.5" cy="18.5" r="3" />
+      <path d="m8.2 10.6 7.6-3.8M8.2 13.4l7.6 3.8M18.5 8.5v7" />
+    </>
+  ),
+  inputs: (
+    <>
+      <rect x="2" y="9" width="13" height="10" rx="1.5" />
+      <rect x="17" y="10" width="5" height="8" rx="2.5" />
+      <path d="M5 12.5h.01M8.5 12.5h.01M12 12.5h.01M5.5 16h6M19.5 10V6.5c0-1.5-1-2.5-2.5-2.5" />
+    </>
+  ),
+  jobs: <path d="M3 5h12M3 12h16M3 19h9M12 2l3 3-3 3M16 9l3 3-3 3M9 16l3 3-3 3" />,
+  memPool: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M3 9h18M3 15h18M9 3v6M14 9v6M8 15v6" />
+    </>
+  ),
+  save: <path d="M4 3h13l4 4v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM7 3v5h9V3M7 21v-7h10v7" />,
+  profiler: <path d="M2.5 20.5h19M2.5 16h17M4.5 11.5h10M6.5 7h5M8.5 2.5h2" />,
+
+  // ---- Games: rendering ----
+  renderPipe: (
+    <>
+      <rect x="2" y="9" width="5" height="6" rx="1" />
+      <rect x="9.5" y="9" width="5" height="6" rx="1" />
+      <rect x="17" y="9" width="5" height="6" rx="1" />
+      <path d="M7 12h2.5M14.5 12H17M4.5 9V5.5h15V9" />
+    </>
+  ),
+  renderPass: (
+    <>
+      <rect x="2.5" y="4" width="13" height="10" rx="1.5" />
+      <rect x="8.5" y="10" width="13" height="10" rx="1.5" />
+    </>
+  ),
+  cmdBuffer: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M7 7.5h.01M7 12h.01M7 16.5h.01M10.5 7.5H17M10.5 12H17M10.5 16.5h4" />
+    </>
+  ),
+  gfxApi: (
+    <>
+      <rect x="2" y="6" width="20" height="12" rx="1.5" />
+      <circle cx="9" cy="12" r="3" />
+      <path d="M15 10h4M15 14h4M5 18v3M9 18v3M13 18v3" />
+    </>
+  ),
+  shader: (
+    <>
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="M16 5c2 1.6 3.3 4 3.3 7s-1.3 5.4-3.3 7M13 3c1.7 2.4 2.6 5.5 2.6 9s-.9 6.6-2.6 9" />
+    </>
+  ),
+  computeShader: (
+    <>
+      <rect x="5" y="5" width="14" height="14" rx="2" />
+      <path d="M10 9.5 8 12l2 2.5M14 9.5l2 2.5-2 2.5M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" />
+    </>
+  ),
+  material: (
+    <>
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="M7.5 8.5a5 5 0 0 1 4-3M2.5 13c3 2 6 2.5 9.5 2.5s6.5-.5 9.5-2.5" />
+    </>
+  ),
+  camera: (
+    <>
+      <rect x="2" y="7" width="13" height="11" rx="2" />
+      <path d="m15 11 6-3.5v10L15 14" />
+    </>
+  ),
+  light: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+    </>
+  ),
+  shadow: (
+    <>
+      <circle cx="10" cy="9" r="5" />
+      <path d="M8 21c-2.5 0-4-.9-4-2s1.5-2 4-2h8c2.5 0 4 .9 4 2s-1.5 2-4 2zM21 2.5l-3 2" />
+    </>
+  ),
+  gbuffer: (
+    <>
+      <rect x="3" y="3" width="8" height="8" rx="1" />
+      <rect x="13" y="3" width="8" height="8" rx="1" />
+      <rect x="3" y="13" width="8" height="8" rx="1" />
+      <rect x="13" y="13" width="8" height="8" rx="1" />
+      <path d="m5.5 8.5 3-3M15.5 7h3M15.5 18.5l3-3" />
+    </>
+  ),
+  renderTarget: (
+    <>
+      <rect x="5" y="2.5" width="16.5" height="13" rx="1.5" />
+      <path d="M2.5 6v13.5a2 2 0 0 0 2 2H18M5 12l4-4 4 4 3-3 5.5 5.5" />
+    </>
+  ),
+  postFx: <path d="M3 21 15 9l-2-2L1 19zM15 3v3M16.5 4.5h-3M20 2v2M21 3h-2M20 10v3M21.5 11.5h-3" />,
+  rayTrace: (
+    <>
+      <circle cx="5" cy="5" r="2.5" />
+      <path d="M6.6 7 12 21l4-10 5.5 6M2.5 21h19" />
+    </>
+  ),
+  culling: (
+    <>
+      <path d="M3 12 21 4.5v15z" />
+      <circle cx="15" cy="12" r="2" />
+    </>
+  ),
+  lod: (
+    <>
+      <circle cx="5" cy="12" r="3.5" />
+      <path d="m12 8.5 3 1.75v3.5L12 15.5l-3-1.75v-3.5zM19.5 9 22 15h-5z" />
+    </>
+  ),
+  particles: (
+    <>
+      <circle cx="12" cy="12" r="1.5" />
+      <circle cx="5" cy="6" r="1" />
+      <circle cx="19" cy="5" r="1.5" />
+      <circle cx="18" cy="17.5" r="1" />
+      <circle cx="6" cy="18" r="1.5" />
+      <path d="M12 3.5h.01M20.5 11h.01M3.5 12h.01M12 20.5h.01" />
+    </>
+  ),
+  skybox: <path d="M8 3h8v6h5v6h-5v6H8v-6H3V9h5zM8 9h8v6H8z" />,
+  upscale: (
+    <>
+      <rect x="2.5" y="13" width="8.5" height="8.5" rx="1" />
+      <path d="M2.5 9V4A1.5 1.5 0 0 1 4 2.5h16A1.5 1.5 0 0 1 21.5 4v16a1.5 1.5 0 0 1-1.5 1.5h-5M14 10l4.5-4.5M14 5.5h4.5V10" />
+    </>
+  ),
+
+  // ---- Games: assets ----
+  cube: <path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7zM3.5 7l8.5 4.5L20.5 7M12 11.5v10" />,
+  mesh: <path d="m3 5 9-2.5L21 5l-2 14-7 2.5L5 19zM3 5l9 6 9-6M12 2.5V11M5 19l7-8 7 8M12 11v10.5" />,
+  texture: <path d="M3 3h18v12l-6 6H3zM21 15h-6v6M3 9h18M9 3v18M15 3v12M3 15h12" />,
+  sprite: <path d="M8 3h8v3h2v6h-2v3h2v6h-4v-3h-4v3H6v-6h2v-3H6V6h2zM10 8.5h.01M14 8.5h.01" />,
+  atlas: (
+    <>
+      <rect x="2.5" y="2.5" width="19" height="19" rx="1.5" />
+      <path d="M2.5 10h10M12.5 2.5v19M12.5 14h9M7 10v11.5" />
+    </>
+  ),
+  tilemap: (
+    <>
+      <path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18" />
+      <path d="M3.5 15.5h5v5h-5zM9.5 15.5h5v5h-5zM9.5 9.5h5v5h-5zM15.5 3.5h5v5h-5z" fill="currentColor" stroke="none" opacity={0.35} />
+    </>
+  ),
+  skeleton: (
+    <>
+      <circle cx="12" cy="4" r="2" />
+      <circle cx="7" cy="12" r="1" />
+      <circle cx="17" cy="12" r="1" />
+      <path d="M12 6v8M12 9l-4.2 2.5M12 9l4.2 2.5M12 14l-4 7M12 14l4 7" />
+    </>
+  ),
+  animClip: <path d="M2.5 5h19M2.5 19h19M2.5 12h19M6 9l3 3-3 3-3-3zM15 9l3 3-3 3-3-3z" />,
+  font: (
+    <>
+      <path d="M2.5 19 8 5l5.5 14M4.5 14h7M21 13v6" />
+      <circle cx="18" cy="16" r="3" />
+    </>
+  ),
+  level: <path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20" />,
+  terrain: <path d="m2 20 6.5-11 4 6.5 3-4.5L22 20zM6 13l2.5 1.5 2-1" />,
+  assetPipe: <path d="M2.5 7h6l3 5-3 5h-6l3-5zM13 7h6l3 5-3 5h-6l3-5z" />,
+  assetBundle: (
+    <>
+      <rect x="2.5" y="3.5" width="19" height="5" rx="1" />
+      <path d="M4 8.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19V8.5M10 12.5h4" />
+    </>
+  ),
+
+  // ---- Games: gameplay ----
+  physics: (
+    <>
+      <circle cx="12" cy="7" r="4" />
+      <path d="M12 13v6M9 16.5l3 3 3-3M3 21.5h18" />
+    </>
+  ),
+  collision: (
+    <>
+      <rect x="2.5" y="8" width="9" height="9" rx="1" />
+      <circle cx="16" cy="12.5" r="5" />
+      <path d="M12 2.5V5M8 4l1.3 1.8M16 4l-1.3 1.8" />
+    </>
+  ),
+  rigidBody: (
+    <>
+      <rect x="9.5" y="6.5" width="11" height="11" rx="1.5" />
+      <path d="M2.5 9h4.5M3.5 12.5H7M2.5 16H7" />
+    </>
+  ),
+  navmesh: <path d="M2.5 17 7 7l8 2 6.5 8-9 4zM7 7l5.5 14M15 9l-2.5 12" />,
+  path: (
+    <>
+      <circle cx="5" cy="19" r="2.5" />
+      <path d="M19 3.5a3 3 0 0 0-3 3c0 2.2 3 5 3 5s3-2.8 3-5a3 3 0 0 0-3-3z" />
+      <path d="M7.5 19H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h4" strokeDasharray="2 2.5" />
+    </>
+  ),
+  btree: (
+    <>
+      <rect x="9" y="2.5" width="6" height="5" rx="1" />
+      <rect x="2.5" y="16.5" width="6" height="5" rx="1" />
+      <rect x="9" y="16.5" width="6" height="5" rx="1" />
+      <rect x="15.5" y="16.5" width="6" height="5" rx="1" />
+      <path d="M12 7.5V12M5.5 16.5V12h13v4.5M12 12v4.5" />
+    </>
+  ),
+  npc: (
+    <>
+      <rect x="4" y="7" width="16" height="13" rx="3" />
+      <path d="M12 3v4M9 12.5h.01M15 12.5h.01M9 16.5h6M2 12.5v3M22 12.5v3" />
+    </>
+  ),
+  animator: (
+    <>
+      <circle cx="14" cy="4" r="2" />
+      <path d="m6 21 3.5-6 3 2.5V22M5 10l3.5-1.5 3-1 3 2.5 3.5 1M11.5 7.5 9.5 15" />
+    </>
+  ),
+  hud: (
+    <>
+      <rect x="2" y="3.5" width="20" height="17" rx="2" />
+      <circle cx="17.5" cy="15.5" r="2" />
+      <path d="M5 7h6M5 16.5h2M8.5 16.5h2" />
+    </>
+  ),
+  inventory: <path d="M6 8a6 6 0 0 1 12 0v11.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19.5zM9.5 4.7V3h5v1.7M9 14h6v3.5H9z" />,
+  quest: <path d="M5 21.5v-18h13l-2.5 4.5 2.5 4.5H5" />,
+  dialogue: (
+    <path d="M3 4.5h11A1.5 1.5 0 0 1 15.5 6v6a1.5 1.5 0 0 1-1.5 1.5H8l-3.5 3v-3H3A1.5 1.5 0 0 1 1.5 12V6A1.5 1.5 0 0 1 3 4.5zM18 9h2.5A1.5 1.5 0 0 1 22 10.5V17a1.5 1.5 0 0 1-1.5 1.5H20v3l-3.5-3H12a1.5 1.5 0 0 1-1.5-1.5v-1" />
+  ),
+  dice: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="3" />
+      <path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01" />
+    </>
+  ),
+
+  // ---- Games: audio ----
+  speaker: <path d="M3 9.5v5h4l5 4.5v-14L7 9.5zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" />,
+  mixer: (
+    <>
+      <rect x="3" y="9" width="4" height="4" rx="1" />
+      <rect x="10" y="15" width="4" height="4" rx="1" />
+      <rect x="17" y="6" width="4" height="4" rx="1" />
+      <path d="M5 3v6M5 13v8M12 3v12M12 19v2M19 3v3M19 10v11" />
+    </>
+  ),
+  spatial: (
+    <>
+      <circle cx="12" cy="12" r="2.5" />
+      <ellipse cx="12" cy="12" rx="9.5" ry="4" />
+      <path d="M12 2.5v3M12 18.5v3" />
+    </>
+  ),
+  music: (
+    <>
+      <circle cx="6.5" cy="18" r="2.5" />
+      <circle cx="17.5" cy="16" r="2.5" />
+      <path d="M9 18V5l11-2v13" />
+    </>
+  ),
+  waveform: <path d="M2.5 12H4M6 8v8M9.5 4v16M13 9v6M16.5 6v12M20 10v4M21.5 12h.01" />,
+
+  // ---- Games: network ----
+  netcode: (
+    <>
+      <rect x="2" y="8" width="5" height="8" rx="1" />
+      <rect x="17" y="8" width="5" height="8" rx="1" />
+      <path d="M7 10.5h10M14.5 8l2.5 2.5M17 13.5H7M9.5 16 7 13.5" />
+    </>
+  ),
+  gameServer: (
+    <>
+      <rect x="3" y="3" width="18" height="8" rx="1.5" />
+      <rect x="3" y="13" width="18" height="8" rx="1.5" />
+      <path d="M6.5 7h.01M6.5 17h.01M14 5l3 2-3 2zM14 15l3 2-3 2z" />
+    </>
+  ),
+  matchmaking: (
+    <>
+      <circle cx="6" cy="7" r="3" />
+      <circle cx="18" cy="7" r="3" />
+      <path d="M1.5 19c0-3 2-5 4.5-5s4.5 2 4.5 5M13.5 19c0-3 2-5 4.5-5s4.5 2 4.5 5M10 9.5h4M12.5 8l1.5 1.5-1.5 1.5" />
+    </>
+  ),
+  lobby: (
+    <>
+      <circle cx="9" cy="12" r="1.8" />
+      <circle cx="15" cy="12" r="1.8" />
+      <path d="M3 21V5l9-2.5L21 5v16M2 21h20M6.5 18c0-1.5 1.1-2.5 2.5-2.5s2.5 1 2.5 2.5M12.5 18c0-1.5 1.1-2.5 2.5-2.5s2.5 1 2.5 2.5" />
+    </>
+  ),
+  relayNode: (
+    <>
+      <circle cx="4" cy="12" r="2" />
+      <circle cx="20" cy="12" r="2" />
+      <rect x="9" y="7.5" width="6" height="9" rx="1" />
+      <path d="M6 12h3M15 12h3M11 10.5h2" />
+    </>
+  ),
+  p2p: (
+    <>
+      <circle cx="5" cy="5" r="2.5" />
+      <circle cx="19" cy="5" r="2.5" />
+      <circle cx="5" cy="19" r="2.5" />
+      <circle cx="19" cy="19" r="2.5" />
+      <path d="M7.5 5h9M7.5 19h9M5 7.5v9M19 7.5v9M6.8 6.8l10.4 10.4M17.2 6.8 6.8 17.2" />
+    </>
+  ),
+  replication: (
+    <>
+      <rect x="2.5" y="3" width="8" height="8" rx="1.5" />
+      <rect x="13.5" y="13" width="8" height="8" rx="1.5" />
+      <path d="M14 4.5h3.5A2.5 2.5 0 0 1 20 7v3M18 8l2 2 2-2M10 19.5H6.5A2.5 2.5 0 0 1 4 17v-3M6 16l-2-2-2 2" />
+    </>
+  ),
+  prediction: (
+    <>
+      <circle cx="7" cy="12" r="3.5" />
+      <circle cx="17.5" cy="12" r="3.5" strokeDasharray="2 2" />
+      <path d="M10.5 12H14" />
+    </>
+  ),
+  lagComp: <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2" />,
+  rollback: <path d="M11 6 3 12l8 6zM21 6l-8 6 8 6z" />,
+  tick: <path d="M2.5 12h19M4 9v6M8 9v6M12 7.5v9M16 9v6M20 9v6" />,
+  snapshot: (
+    <>
+      <circle cx="12" cy="12" r="3.5" />
+      <path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3" />
+    </>
+  ),
+  rpc: (
+    <>
+      <rect x="2.5" y="4" width="7" height="16" rx="1.5" />
+      <rect x="14.5" y="4" width="7" height="16" rx="1.5" />
+      <path d="M9.5 9h5M12.5 7l2 2-2 2M14.5 15h-5M11.5 13l-2 2 2 2" />
+    </>
+  ),
+  packet: (
+    <>
+      <rect x="2.5" y="6" width="19" height="12" rx="2" />
+      <path d="M6.5 9.5v5M10 9.5h2.5v5H10zM16 9.5v5M18.5 9.5v5" />
+    </>
+  ),
+  antiCheat: <path d="M12 2.5 20 5.5v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6zM9 9l6 6M15 9l-6 6" />,
+  mic: (
+    <>
+      <rect x="9" y="2.5" width="6" height="11" rx="3" />
+      <path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7" />
+    </>
+  ),
+
+  // ---- Games: platforms & live ops ----
+  console: (
+    <>
+      <rect x="7" y="2.5" width="10" height="18" rx="2" />
+      <path d="M10 6.5h4M12 16.5h.01M9.5 20.5v1.5M14.5 20.5v1.5" />
+    </>
+  ),
+  handheld: (
+    <>
+      <rect x="2" y="6" width="20" height="12" rx="3" />
+      <rect x="7" y="8.5" width="10" height="7" rx=".5" />
+      <path d="M3.5 12h2M4.5 11v2M19 11h.01M20 13h.01" />
+    </>
+  ),
+  vr: <path d="M4 7h16a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-4l-2-2.5h-4L8 17H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z" />,
+  gamepad: (
+    <path d="M6.5 7h11a4.5 4.5 0 0 1 4.3 3.2l1 4.3a2.8 2.8 0 0 1-4.8 2.5L16 15H8l-2 2a2.8 2.8 0 0 1-4.8-2.5l1-4.3A4.5 4.5 0 0 1 6.5 7zM7.5 10v3M6 11.5h3M15.5 11h.01M18 12.5h.01" />
+  ),
+  store: (
+    <path d="M3 9 4.5 3.5h15L21 9M3 9v11.5h18V9M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3M9.5 20.5v-5h5v5" />
+  ),
+  iap: (
+    <>
+      <circle cx="12" cy="14" r="2.5" />
+      <path d="M5 7.5h14l-1 14H6zM9 7.5V6a3 3 0 0 1 6 0v1.5" />
+    </>
+  ),
+  leaderboard: <path d="M8.5 21.5V9h7v12.5M2.5 21.5V14h6M15.5 16h6v5.5M2 21.5h20M12 3.5v2" />,
+  liveOps: (
+    <>
+      <circle cx="12" cy="10" r="2" />
+      <path d="M8.5 6.5a5 5 0 0 0 0 7M15.5 6.5a5 5 0 0 1 0 7M5.6 3.6a9 9 0 0 0 0 12.8M18.4 3.6a9 9 0 0 1 0 12.8M12 12v9.5" />
+    </>
+  ),
+  patch: (
+    <>
+      <rect x="1.8" y="8" width="20.4" height="8" rx="4" transform="rotate(-45 12 12)" />
+      <path d="M10 12h.01M12 10h.01M14 12h.01M12 14h.01" />
+    </>
+  ),
+  crash: (
+    <>
+      <rect x="2.5" y="3.5" width="19" height="17" rx="2" />
+      <path d="M2.5 8h19M13 10.5l-3 4h4l-3 4" />
+    </>
+  ),
+  puzzle: (
+    <path d="M4 7h3.5a2 2 0 1 1 4 0H15v3.5a2 2 0 1 1 0 4V18h-3.5a2 2 0 1 0-4 0H4v-3.5a2 2 0 1 0 0-4z" />
+  ),
 };
 
 export const ICON_NAMES = Object.keys(ICONS);
