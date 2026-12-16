@@ -36,7 +36,6 @@ const FIT = { padding: 0.25, maxZoom: 1 };
 const GRID = 12;
 const snap = (v: number) => Math.round(v / GRID) * GRID;
 
-const MINIMAP_KEY = "sinapsi:minimap";
 
 const SHORTCUTS = ["undo", "redo", "tab", "enter", "shiftEnter", "f2", "doubleClick", "delete", "space", "arrows", "connect", "duplicate", "copyPaste", "rightClick", "esc", "drag", "zoom"] as const;
 
@@ -118,8 +117,8 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const [vp] = useState(() => createViewport({ minZoom: 0.1, maxZoom: 2.5 }));
   const viewportRef = useRef<HTMLDivElement>(null);
   const surfaceRef = useRef<HTMLDivElement>(null);
-  const [paletteOpen, setPaletteOpen] = useState(true);
-  const [snapOn, setSnapOn] = useState(true);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [snapOn, setSnapOn] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   /** Whether the JSON export carries the board's edit (undo/redo) history. */
   const [exportHistory, setExportHistory] = useState(false);
@@ -141,7 +140,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   // The history belongs to the saved board, not to an AI preview.
   const hasHistory = useHistory((s) => !!(s.boards[mapId]?.past.length || s.boards[mapId]?.future.length)) && !previewing;
   const [showHelp, setShowHelp] = useState(false);
-  const [showMiniMap, setShowMiniMap] = useState(() => typeof window === "undefined" || localStorage.getItem(MINIMAP_KEY) !== "0");
+  const [showMiniMap, setShowMiniMap] = useState(false);
   /** Presentation mode: only the board is shown, read-only. */
   const [presenting, setPresenting] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
@@ -1204,12 +1203,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
               className={toggle(showMiniMap)}
               title={t("minimapTitle")}
               aria-label={t("minimap")}
-              onClick={() =>
-                setShowMiniMap((v) => {
-                  localStorage.setItem(MINIMAP_KEY, v ? "0" : "1");
-                  return !v;
-                })
-              }
+              onClick={() => setShowMiniMap((v) => !v)}
             >
               <ToolIcon>
                 <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z" />

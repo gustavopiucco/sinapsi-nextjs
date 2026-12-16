@@ -232,8 +232,8 @@ O componente central. Em resumo:
    `useBoardUI`, local ao editor; os dois nunca ficam selecionados ao mesmo tempo), arrastar com
    snap de 12 px, redimensionar zonas, criar conexões puxando as alças, `QuickAdd`, menu de
    contexto, paleta, inspector, copiar/colar, duplicar, atalhos de teclado.
-4. **Modos:** apresentação (somente leitura, controles somem), tela cheia, minimapa (preferência no
-   `localStorage`).
+4. **Modos:** apresentação (somente leitura, controles somem), tela cheia, minimapa. Os toggles
+   Componentes (paleta), Grade (snap) e Minimapa sempre começam desligados ao abrir o editor.
 5. **Barra de ferramentas:** desfazer/refazer, renomear, reorganizar, centralizar, atalhos,
    imprimir, exportar, IA.
 
