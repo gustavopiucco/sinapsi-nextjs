@@ -182,7 +182,7 @@ sem mudanças. As requisições são encadeadas para chegar na ordem; falhas sã
 esconder ou fechar a aba, a fila é enviada na hora (`keepalive`). `saveNow()` força o envio e
 resolve quando o servidor recebeu.
 
-As ações da store (`addChild`, `addShape`, `moveBoard`, `deleteElements`, `replaceMap`,
+As ações da store (`addChild`, `addShape`, `addElements`, `moveBoard`, `deleteElements`, `replaceMap`,
 `importMap`…) são funções puras sobre cópias: cada mudança gera um novo objeto de board, o que
 alimenta tanto a sincronização quanto o histórico.
 
@@ -219,8 +219,13 @@ Canvas genérico, sem conhecimento de boards:
   conversão tela → mundo. Exposto por `ViewportContext`. O zoom pela roda usa `zoomSmooth`: cada
   passo da roda acumula num zoom-alvo, e o viewport se aproxima dele quadro a quadro (em escala
   logarítmica), mantendo fixo o ponto sob o cursor.
-- `PanZoomPane`: aplica a transformação ao conteúdo e trata gestos (arrastar o fundo, roda/pinça
-  para zoom, arrastar nós, cliques). Nós são elementos com `data-node-id`.
+- `PanZoomPane`: aplica a transformação ao conteúdo e trata gestos: o botão do meio do mouse move o
+  canvas (de qualquer ponto, inclusive sobre nós; o autoscroll do navegador é bloqueado); o botão
+  esquerdo arrastado no fundo desenha o retângulo de seleção (`onMarquee`, em coordenadas do mundo,
+  a cada movimento e ao soltar), ou move o canvas quando não há `onMarquee` (apresentação, preview da
+  IA); no toque, um dedo no fundo move o canvas. Também: roda/pinça para zoom, arrastar nós e cliques
+  (com `additive` para Shift/⌘, e Ctrl fora do macOS, onde Ctrl+clique é clique direito; um menu de
+  contexto aberto no meio do gesto o encerra). Nós são elementos com `data-node-id`.
 - `NodeFrame` + `useMeasuredSizes`: posicionam cada nó em coordenadas do mundo e medem o tamanho
   renderizado com um único `ResizeObserver`.
 - `MiniMap`, `ContextMenu` (navegável por teclado), `widgets` (`Background`, `Controls`, `Panel`). Os `Panel`s se sobrepõem (ex.: dropdowns da barra superior e o painel do item selecionado), então o último aberto ou clicado/focado fica à frente dos demais.
@@ -235,7 +240,8 @@ O componente central. Em resumo:
 2. **Renderização:** zonas atrás (maiores primeiro), depois conexões, ligações das árvores,
    elementos e tópicos (`ShapeView`, `MindNodeView`, `DiagramEdges`, `MindEdges`).
 3. **Interação:** seleção (tópicos usam `useEditor` em `store.ts`; elementos e conexões usam
-   `useBoardUI`, local ao editor; os dois nunca ficam selecionados ao mesmo tempo), arrastar com
+   `useBoardUI`, local ao editor; os dois nunca ficam selecionados ao mesmo tempo), seleção múltipla
+   (veja abaixo), arrastar com
    snap de 12 px, redimensionar zonas, criar conexões puxando as alças, `QuickAdd`, menu de
    contexto, paleta, inspector, copiar/colar, duplicar, atalhos de teclado.
    Um clique só seleciona. O painel do elemento (inspector, editor rico e ações rápidas da IA) abre
@@ -244,6 +250,17 @@ O componente central. Em resumo:
    Conexões abrem o painel direto ao serem clicadas. O duplo clique é a edição rápida em texto
    simples: Enter salva e Shift+Enter quebra a linha (no bloco de código, Enter quebra e ⌘/Ctrl+Enter
    salva).
+   **Seleção múltipla:** `useBoardUI.multi` guarda os ids (tópicos e elementos, nunca conexões)
+   quando há dois ou mais; com um só, vale a seleção simples (`selectMany` decide). Entra pelo
+   retângulo (pega o que ele toca; zonas só se ficarem inteiras dentro, pois o retângulo costuma
+   começar dentro delas), por Shift/⌘+clique (alterna o item; Shift no retângulo soma) e por ⌘/Ctrl+A.
+   O grupo ganha contorno `.multi-selected` e pode ser arrastado junto (elementos pela posição,
+   tópicos pelo `offset`; zonas levam o que contêm; um tópico cujo ancestral também está no grupo é
+   ignorado, pois já vai com a subárvore), movido pelas setas, excluído (um passo do histórico;
+   confirma se apagar uma árvore inteira), copiado/colado e duplicado, e tem menu de contexto próprio
+   (inclusive fixar no contexto da IA, que também recebe o grupo como seleção). Copiar/duplicar gera
+   um `Snapshot` com os elementos, as subárvores dos tópicos e as conexões internas; ao colar
+   (`addElements`, ids novos), cada tópico copiado vira a raiz de uma árvore nova.
 4. **Modos:** apresentação (somente leitura, controles somem), tela cheia, minimapa. Os toggles
    Componentes (paleta), Grade (snap) e Minimapa sempre começam desligados ao abrir o editor.
 5. **Barra de ferramentas:** busca, desfazer/refazer, renomear, reorganizar, expandir/recolher tudo,

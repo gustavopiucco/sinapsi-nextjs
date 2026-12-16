@@ -373,11 +373,14 @@
       "space": { "key": "Leertaste", "action": "Ein- / ausklappen" },
       "arrows": { "key": "Pfeiltasten", "action": "Zwischen Themen wechseln" },
       "connect": { "key": "Blaue Punkte", "action": "Themen und Komponenten verbinden" },
-      "duplicate": { "key": "⌘/Ctrl + D", "action": "Komponente duplizieren" },
-      "copyPaste": { "key": "⌘/Strg + C / V", "action": "Komponente kopieren / einfügen" },
+      "select": { "key": "Hintergrund ziehen", "action": "Mehrere auswählen (Umschalt: hinzufügen)" },
+      "shiftClick": { "key": "Umschalt + Klick", "action": "Zur Auswahl hinzufügen / entfernen" },
+      "selectAll": { "key": "⌘/Strg + A", "action": "Alles auswählen" },
+      "duplicate": { "key": "⌘/Ctrl + D", "action": "Auswahl duplizieren" },
+      "copyPaste": { "key": "⌘/Strg + C / V", "action": "Auswahl kopieren / einfügen" },
       "rightClick": { "key": "Rechtsklick", "action": "Schnellmenü (Shift: Browsermenü)" },
       "esc": { "key": "Esc", "action": "Abbrechen / Auswahl aufheben" },
-      "drag": { "key": "Hintergrund ziehen", "action": "Canvas verschieben" },
+      "drag": { "key": "Mittlere Taste + ziehen", "action": "Canvas verschieben" },
       "zoom": { "key": "Mausrad", "action": "Zoom" }
     }
   },
@@ -418,7 +421,8 @@
       "askAI": "KI fragen…",
       "pinAI": "Zum KI-Kontext hinzufügen",
       "unpinAI": "Aus dem KI-Kontext entfernen",
-      "clearAIContext": "KI-Kontext leeren ({count})"
+      "clearAIContext": "KI-Kontext leeren ({count})",
+      "selected": "{count} ausgewählt"
     },
     "inspector": {
       "label": "Bezeichnung",

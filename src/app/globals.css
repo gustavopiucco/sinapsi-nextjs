@@ -128,3 +128,17 @@ body {
   border-radius: 14px;
   box-shadow: 0 0 0 8px rgba(14, 165, 233, 0.18);
 }
+
+/* Several elements selected together (selection rectangle, Shift + click). */
+.multi-selected > * {
+  outline: 2px solid #0ea5e9;
+  outline-offset: 4px;
+  border-radius: 14px;
+}
+
+/* Selection rectangle drawn by dragging the canvas background. */
+.marquee {
+  border: 1px solid #0ea5e9;
+  background: rgba(14, 165, 233, 0.08);
+  border-radius: 2px;
+}

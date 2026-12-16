@@ -373,11 +373,14 @@
       "space": { "key": "Espace", "action": "Replier / déplier" },
       "arrows": { "key": "Flèches", "action": "Naviguer entre les sujets" },
       "connect": { "key": "Points bleus", "action": "Relier sujets et composants" },
-      "duplicate": { "key": "⌘/Ctrl + D", "action": "Dupliquer le composant" },
-      "copyPaste": { "key": "⌘/Ctrl + C / V", "action": "Copier / coller un composant" },
+      "select": { "key": "Glisser le fond", "action": "Sélectionner plusieurs (Maj : ajouter)" },
+      "shiftClick": { "key": "Maj + clic", "action": "Ajouter à / retirer de la sélection" },
+      "selectAll": { "key": "⌘/Ctrl + A", "action": "Tout sélectionner" },
+      "duplicate": { "key": "⌘/Ctrl + D", "action": "Dupliquer la sélection" },
+      "copyPaste": { "key": "⌘/Ctrl + C / V", "action": "Copier / coller la sélection" },
       "rightClick": { "key": "Clic droit", "action": "Menu rapide (Maj : menu du navigateur)" },
       "esc": { "key": "Échap", "action": "Annuler / désélectionner" },
-      "drag": { "key": "Glisser le fond", "action": "Déplacer le canevas" },
+      "drag": { "key": "Bouton du milieu + glisser", "action": "Déplacer le canevas" },
       "zoom": { "key": "Molette de la souris", "action": "Zoom" }
     }
   },
@@ -418,7 +421,8 @@
       "askAI": "Demander à l'IA…",
       "pinAI": "Ajouter au contexte de l'IA",
       "unpinAI": "Retirer du contexte de l'IA",
-      "clearAIContext": "Vider le contexte de l'IA ({count})"
+      "clearAIContext": "Vider le contexte de l'IA ({count})",
+      "selected": "{count} sélectionnés"
     },
     "inspector": {
       "label": "Libellé",

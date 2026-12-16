@@ -56,6 +56,11 @@ interface MapsState {
     shapes: Record<string, { x: number; y: number }>,
     rootOffsets: Record<string, { x: number; y: number }>,
   ) => void;
+  /**
+   * Adds topics (whole trees, already linked by their own ids), shapes and connections in one change, e.g. when
+   * pasting or duplicating a selection. Ids must be new; connections to missing ends are dropped.
+   */
+  addElements: (mapId: string, content: { nodes?: MindNode[]; shapes?: DiagramShape[]; edges?: DiagramEdge[] }) => void;
   /** Removes shapes (with every connection touching them) and connections. */
   deleteElements: (mapId: string, shapeIds: string[], edgeIds?: string[]) => void;
   addEdge: (mapId: string, source: string, target: string, init?: Partial<Omit<DiagramEdge, "id" | "source" | "target">>) => string | null;
@@ -426,6 +431,22 @@ export const useMaps = create<MapsState>()(
           if (nodes[id]) nodes[id] = { ...nodes[id], offset: p };
         }
         return { maps: { ...s.maps, [mapId]: { ...map, shapes, nodes, updatedAt: Date.now() } } };
+      }),
+
+    addElements: (mapId, content) =>
+      set((s) => {
+        const map = s.maps[mapId];
+        if (!map) return {};
+        const nodes = { ...map.nodes };
+        const shapes = { ...map.shapes };
+        const edges = { ...map.edges };
+        for (const n of content.nodes ?? []) nodes[n.id] = n;
+        for (const sh of content.shapes ?? []) shapes[sh.id] = sh;
+        for (const e of content.edges ?? []) {
+          if ((nodes[e.source] || shapes[e.source]) && (nodes[e.target] || shapes[e.target])) edges[e.id] = e;
+        }
+        const rootId = nodes[map.rootId] ? map.rootId : (Object.values(nodes).find((n) => !n.parentId)?.id ?? "");
+        return { maps: { ...s.maps, [mapId]: { ...map, nodes, shapes, edges, rootId, updatedAt: Date.now() } } };
       }),
 
     deleteElements: (mapId, shapeIds, edgeIds = []) =>

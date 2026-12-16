@@ -3,6 +3,15 @@
 import { useEffect, useRef, type ReactNode, type RefObject } from "react";
 import { useViewport, type Point } from "./viewport";
 
+// On macOS Ctrl + click is a right click (it opens the context menu), so only Shift and ⌘ add there.
+const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
+const additive = (e: MouseEvent) => e.shiftKey || e.metaKey || (e.ctrlKey && !isMac);
+
+/** Click/drag modifiers that extend a selection instead of replacing it. */
+export type SelectModifiers = { additive: boolean };
+/** Selection rectangle, in world units. */
+export type WorldRect = { x: number; y: number; w: number; h: number };
+
 /** Movement (in screen px) below which a press counts as a click instead of a drag. */
 const DRAG_THRESHOLD = 3;
 
@@ -15,29 +24,38 @@ export interface PanZoomPaneProps {
   /** World position of a node, used as the drag origin. Nodes are elements with `data-node-id`. */
   getNodePosition: (id: string) => Point | undefined;
   isNodeDraggable?: (id: string) => boolean;
-  onNodeClick?: (id: string) => void;
+  onNodeClick?: (id: string, mods: SelectModifiers) => void;
   onNodeDoubleClick?: (id: string) => void;
   onNodeDragStart?: (id: string) => void;
   onNodeDrag?: (id: string, position: Point) => void;
   /** Called once a drag that started (see onNodeDragStart) is over. */
   onNodeDragEnd?: (id: string) => void;
-  onPaneClick?: () => void;
+  onPaneClick?: (mods: SelectModifiers) => void;
+  /**
+   * Selection rectangle drawn by dragging the background with the left mouse button (world units), reported on every
+   * move and once more with `done` on release. Without it, the left button pans the background like the middle one.
+   */
+  onMarquee?: (rect: WorldRect, mods: SelectModifiers & { done: boolean }) => void;
 }
 
 type Gesture =
-  | { kind: "pan"; start: Point; origin: Point; moved: boolean }
+  | { kind: "pan"; start: Point; origin: Point; moved: boolean; silent: boolean }
+  | { kind: "marquee"; start: Point; end: Point; moved: boolean; additive: boolean }
   | { kind: "node"; id: string; start: Point; origin: Point; draggable: boolean; moved: boolean }
   | { kind: "pinch"; distance: number; zoom: number; world: Point };
 
 /**
- * Infinite canvas surface: drag the background to pan, scroll (or pinch) to zoom, Ctrl/⌘ + scroll to pan vertically,
- * Shift + scroll to pan horizontally,
- * and drag nodes. Elements inside nodes marked with `.nodrag` don't start a drag, `.nowheel` keep native scrolling.
+ * Infinite canvas surface: drag with the middle mouse button (anywhere) to pan, drag the background with the left
+ * button to draw a selection rectangle (see onMarquee; one finger on touch pans), scroll (or pinch) to zoom, Ctrl/⌘ +
+ * scroll to pan vertically, Shift + scroll to pan horizontally, and drag nodes. Elements inside nodes marked with
+ * `.nodrag` don't start a drag, `.nowheel` keep native scrolling.
  */
 export function PanZoomPane(props: PanZoomPaneProps) {
   const vp = useViewport();
   const paneRef = useRef<HTMLDivElement>(null);
   const ownInnerRef = useRef<HTMLDivElement>(null);
+  /** The selection rectangle, drawn in screen space (outside the transformed content). */
+  const marqueeRef = useRef<HTMLDivElement>(null);
   const innerRef = props.viewportRef ?? ownInnerRef;
   // Latest props, read by the native listeners below without re-subscribing them.
   const propsRef = useRef(props);
@@ -127,8 +145,36 @@ export function PanZoomPane(props: PanZoomPaneProps) {
       gesture = { kind: "pinch", distance: Math.hypot(a.x - b.x, a.y - b.y), zoom: vp.get().zoom, world: vp.screenToWorld(mid) };
     };
 
+    const showMarquee = (a: Point, b: Point | null) => {
+      const box = marqueeRef.current;
+      if (!box) return;
+      box.style.display = b ? "block" : "none";
+      if (!b) return;
+      Object.assign(box.style, {
+        left: `${Math.min(a.x, b.x)}px`,
+        top: `${Math.min(a.y, b.y)}px`,
+        width: `${Math.abs(a.x - b.x)}px`,
+        height: `${Math.abs(a.y - b.y)}px`,
+      });
+    };
+    const reportMarquee = (a: Point, b: Point, additive: boolean, done: boolean) => {
+      const p = vp.screenToWorld({ x: Math.min(a.x, b.x), y: Math.min(a.y, b.y) });
+      const q = vp.screenToWorld({ x: Math.max(a.x, b.x), y: Math.max(a.y, b.y) });
+      propsRef.current.onMarquee?.({ x: p.x, y: p.y, w: q.x - p.x, h: q.y - p.y }, { additive, done });
+    };
+
     const onDown = (e: PointerEvent) => {
-      if (e.button !== 0 && e.pointerType === "mouse") return;
+      const mouse = e.pointerType === "mouse";
+      // The middle button pans from anywhere, nodes included.
+      if (mouse && e.button === 1) {
+        if (gesture || (e.target as Element).closest("input, textarea, select, [contenteditable='true']")) return;
+        e.preventDefault();
+        pointers.set(e.pointerId, local(e));
+        const { x, y } = vp.get();
+        gesture = { kind: "pan", start: local(e), origin: { x, y }, moved: false, silent: true };
+        return;
+      }
+      if (e.button !== 0 && mouse) return;
       const target = e.target as Element;
       if (target.closest(".nodrag")) return;
       const p = local(e);
@@ -146,9 +192,11 @@ export function PanZoomPane(props: PanZoomPaneProps) {
         const pos = getNodePosition(id);
         if (!pos) return;
         gesture = { kind: "node", id, start: p, origin: pos, draggable: isNodeDraggable?.(id) ?? true, moved: false };
+      } else if (mouse && propsRef.current.onMarquee) {
+        gesture = { kind: "marquee", start: p, end: p, moved: false, additive: additive(e) };
       } else {
         const { x, y } = vp.get();
-        gesture = { kind: "pan", start: p, origin: { x, y }, moved: false };
+        gesture = { kind: "pan", start: p, origin: { x, y }, moved: false, silent: false };
       }
     };
 
@@ -175,6 +223,10 @@ export function PanZoomPane(props: PanZoomPaneProps) {
       }
       if (gesture.kind === "pan") {
         vp.set({ x: gesture.origin.x + dx, y: gesture.origin.y + dy });
+      } else if (gesture.kind === "marquee") {
+        gesture.end = p;
+        showMarquee(gesture.start, p);
+        reportMarquee(gesture.start, p, gesture.additive, false);
       } else if (gesture.draggable) {
         const zoom = vp.get().zoom;
         propsRef.current.onNodeDrag?.(gesture.id, { x: gesture.origin.x + dx / zoom, y: gesture.origin.y + dy / zoom });
@@ -191,17 +243,44 @@ export function PanZoomPane(props: PanZoomPaneProps) {
       }
       gesture = null;
       endDrag(g);
-      if (!g || g.moved || e.type === "pointercancel") return;
-      if (g.kind === "node") propsRef.current.onNodeClick?.(g.id);
-      else propsRef.current.onPaneClick?.();
+      if (g?.kind === "marquee" && g.moved) {
+        showMarquee(g.start, null);
+        reportMarquee(g.start, g.end, g.additive, true);
+        return;
+      }
+      if (!g || g.moved || e.type === "pointercancel" || (g.kind === "pan" && g.silent)) return;
+      const mods = { additive: additive(e) };
+      if (g.kind === "node") propsRef.current.onNodeClick?.(g.id, mods);
+      else propsRef.current.onPaneClick?.(mods);
+    };
+    // Keeps the browser from starting its middle-click autoscroll (or pasting, on Linux).
+    const onMouseDown = (e: MouseEvent) => {
+      if (e.button === 1) e.preventDefault();
+    };
+    const onAuxClick = (e: MouseEvent) => {
+      if (e.button === 1) e.preventDefault();
+    };
+    // A context menu opening mid-press (e.g. Ctrl + click on macOS) ends the gesture: the release isn't a click.
+    const onContextMenu = () => {
+      const g = gesture;
+      if (!g || g.kind === "pinch") return;
+      gesture = null;
+      endDrag(g);
+      if (g.kind === "marquee") showMarquee(g.start, null);
     };
 
     el.addEventListener("pointerdown", onDown);
+    el.addEventListener("mousedown", onMouseDown);
+    el.addEventListener("auxclick", onAuxClick);
+    el.addEventListener("contextmenu", onContextMenu);
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", onUp);
     window.addEventListener("pointercancel", onUp);
     return () => {
       el.removeEventListener("pointerdown", onDown);
+      el.removeEventListener("mousedown", onMouseDown);
+      el.removeEventListener("auxclick", onAuxClick);
+      el.removeEventListener("contextmenu", onContextMenu);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onUp);
@@ -226,6 +305,7 @@ export function PanZoomPane(props: PanZoomPaneProps) {
       >
         {props.children}
       </div>
+      <div ref={marqueeRef} className="marquee pointer-events-none absolute hidden" />
     </div>
   );
 }

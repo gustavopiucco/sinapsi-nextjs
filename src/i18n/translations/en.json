@@ -373,11 +373,14 @@
       "space": { "key": "Space", "action": "Collapse / expand" },
       "arrows": { "key": "Arrows", "action": "Move between topics" },
       "connect": { "key": "Blue dots", "action": "Connect topics and components" },
-      "duplicate": { "key": "⌘/Ctrl + D", "action": "Duplicate component" },
-      "copyPaste": { "key": "⌘/Ctrl + C / V", "action": "Copy / paste component" },
+      "select": { "key": "Drag background", "action": "Select several (Shift: add)" },
+      "shiftClick": { "key": "Shift + click", "action": "Add to / remove from selection" },
+      "selectAll": { "key": "⌘/Ctrl + A", "action": "Select all" },
+      "duplicate": { "key": "⌘/Ctrl + D", "action": "Duplicate selection" },
+      "copyPaste": { "key": "⌘/Ctrl + C / V", "action": "Copy / paste selection" },
       "rightClick": { "key": "Right-click", "action": "Quick menu (Shift: browser menu)" },
       "esc": { "key": "Esc", "action": "Cancel / deselect" },
-      "drag": { "key": "Drag background", "action": "Pan the canvas" },
+      "drag": { "key": "Middle button + drag", "action": "Pan the canvas" },
       "zoom": { "key": "Scroll", "action": "Zoom" }
     }
   },
@@ -418,7 +421,8 @@
       "askAI": "Ask AI…",
       "pinAI": "Add to AI context",
       "unpinAI": "Remove from AI context",
-      "clearAIContext": "Clear AI context ({count})"
+      "clearAIContext": "Clear AI context ({count})",
+      "selected": "{count} selected"
     },
     "inspector": {
       "label": "Label",

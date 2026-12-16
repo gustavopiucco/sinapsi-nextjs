@@ -8,12 +8,12 @@ import { exportJson, exportPng, printDiagram } from "@/lib/export";
 import { computeLayout, navigateTree, treeRoots } from "@/lib/layout";
 import { DIAGRAM_COLORS, isShapeType, shapeDef, ZONE_SIZE, type ShapeType } from "@/lib/diagram/catalog";
 import { BRANCH_COLORS } from "@/lib/colors";
-import { contains, type Box, type Pt } from "@/lib/diagram/geometry";
-import type { DiagramEdge, DiagramShape } from "@/lib/types";
+import { contains, intersects, type Box, type Pt } from "@/lib/diagram/geometry";
+import type { DiagramEdge, DiagramShape, MindMap, MindNode } from "@/lib/types";
 import { Link } from "@/i18n/navigation";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
 import ThemeToggle from "@/components/ThemeToggle";
-import { PanZoomPane } from "@/components/canvas/PanZoomPane";
+import { PanZoomPane, type SelectModifiers, type WorldRect } from "@/components/canvas/PanZoomPane";
 import { MiniMap } from "@/components/canvas/MiniMap";
 import { BoardScene } from "@/components/BoardPreview";
 import { ContextMenu, type MenuEntry } from "@/components/canvas/ContextMenu";
@@ -39,7 +39,7 @@ const GRID = 12;
 const snap = (v: number) => Math.round(v / GRID) * GRID;
 
 
-const SHORTCUTS = ["search", "undo", "redo", "tab", "enter", "shiftEnter", "f2", "doubleClick", "delete", "space", "arrows", "connect", "duplicate", "copyPaste", "rightClick", "esc", "drag", "zoom"] as const;
+const SHORTCUTS = ["search", "undo", "redo", "tab", "enter", "shiftEnter", "f2", "doubleClick", "delete", "space", "arrows", "connect", "select", "shiftClick", "selectAll", "duplicate", "copyPaste", "rightClick", "esc", "drag", "zoom"] as const;
 
 /** Size used before an element has been measured. */
 function estimate(type: string, shape?: Pick<DiagramShape, "w" | "h">): { w: number; h: number } {
@@ -66,18 +66,22 @@ type Selection = { kind: "shape" | "edge"; id: string } | null;
 const useBoardUI = create<{
   selection: Selection;
   editing: Selection;
+  /** Several topics and elements selected together (two or more; one is a regular selection). */
+  multi: string[];
   select: (s: Selection) => void;
   edit: (s: Selection) => void;
 }>()((set) => ({
   selection: null,
   editing: null,
-  select: (selection) => set({ selection }),
-  edit: (editing) => set(editing ? { editing, selection: editing } : { editing: null }),
+  multi: [],
+  select: (selection) => set({ selection, multi: [] }),
+  edit: (editing) => set(editing ? { editing, selection: editing, multi: [] } : { editing: null }),
 }));
 
-// Topics and diagram elements are never selected at the same time.
+// A single topic and a single diagram element are never selected at the same time; a multiple selection
+// (`multi`) replaces both.
 const selectTopic = (id: string | null) => {
-  useBoardUI.setState({ selection: null, editing: null });
+  useBoardUI.setState({ selection: null, editing: null, multi: [] });
   useEditor.getState().select(id);
 };
 const selectElement = (sel: Selection) => {
@@ -90,11 +94,47 @@ const editElement = (sel: Selection) => {
 };
 const clearSelection = () => selectElement(null);
 
-/** Element copied with ⌘C / the context menu (shared by every board, kept for the session). */
-let clipboard: Omit<DiagramShape, "id"> | null = null;
+/** Selects topics and elements together; one falls back to the single selection, none clears it. */
+const selectMany = (ids: string[], isTopic: (id: string) => boolean) => {
+  if (ids.length <= 1) {
+    const id = ids[0];
+    if (!id) return clearSelection();
+    return isTopic(id) ? selectTopic(id) : selectElement({ kind: "shape", id });
+  }
+  useEditor.setState({ selectedId: null, editing: null });
+  useBoardUI.setState({ selection: null, editing: null, multi: ids });
+};
+
+/** The selected topics and elements (not connections). */
+const selectedIds = (): string[] => {
+  const ui = useBoardUI.getState();
+  if (ui.multi.length) return ui.multi;
+  const topic = useEditor.getState().selectedId;
+  if (topic) return [topic];
+  return ui.selection?.kind === "shape" ? [ui.selection.id] : [];
+};
+
+const sameIds = (a: string[], b: string[]) => a.length === b.length && a.every((id, i) => id === b[i]);
+
+/**
+ * Topics and elements copied with ⌘C / the context menu (shared by every board, kept for the session). Each copied
+ * topic carries its subtree and becomes a tree of its own when pasted (`tops`, with its center as the root offset).
+ */
+type Snapshot = { nodes: MindNode[]; tops: string[]; shapes: DiagramShape[]; edges: DiagramEdge[]; bounds: Box };
+let clipboard: Snapshot | null = null;
+
+/** The selected topics that no other selected topic contains (an ancestor already carries its subtree). */
+function topTopics(map: MindMap, ids: string[]): string[] {
+  const set = new Set(ids);
+  return ids.filter((id) => {
+    if (!map.nodes[id]) return false;
+    for (let p = map.nodes[id].parentId; p && map.nodes[p]; p = map.nodes[p].parentId) if (set.has(p)) return false;
+    return true;
+  });
+}
 
 /** What a right click landed on. */
-type MenuTarget = { kind: "canvas" } | { kind: "shape" | "topic" | "edge"; id: string };
+type MenuTarget = { kind: "canvas" } | { kind: "multi" } | { kind: "shape" | "topic" | "edge"; id: string };
 
 /** Quick-create buttons at the top of the canvas menu. */
 const QUICK_CREATE: ShapeType[] = ["mindmap", "note", "text", "zone", "code"];
@@ -117,6 +157,8 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const map = aiPreview ?? savedMap;
   const selection = useBoardUI((s) => s.selection);
   const editing = useBoardUI((s) => s.editing);
+  const multi = useBoardUI((s) => s.multi);
+  const multiSet = useMemo(() => new Set(multi), [multi]);
   const topicId = useEditor((s) => s.selectedId);
   const editingTopic = useEditor((s) => s.editing);
   const { sizes, observer } = useMeasuredSizes();
@@ -175,9 +217,14 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     };
     const offEditor = useEditor.subscribe(check);
     const offBoard = useBoardUI.subscribe(check);
+    // Selecting or editing a single topic (from anywhere) ends a multiple selection.
+    const offMulti = useEditor.subscribe((s) => {
+      if (s.selectedId && useBoardUI.getState().multi.length) useBoardUI.setState({ multi: [] });
+    });
     return () => {
       offEditor();
       offBoard();
+      offMulti();
     };
   }, []);
   const closeMenu = useCallback(() => setMenu(null), []);
@@ -305,7 +352,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   );
 
   useEffect(() => {
-    useBoardUI.setState({ selection: null, editing: null });
+    useBoardUI.setState({ selection: null, editing: null, multi: [] });
     useEditor.getState().reset();
     void loadHistory(mapId);
     return () => {
@@ -455,7 +502,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         const id = store.addTree(mapId, tDefaults("rootTopic"), { x: snap(center.x), y: snap(center.y) });
         if (!id) return;
         if (connectFrom) store.addEdge(mapId, connectFrom, id, edgeDefaults);
-        useBoardUI.setState({ selection: null, editing: null });
+        useBoardUI.setState({ selection: null, editing: null, multi: [] });
         useEditor.getState().startEdit(id);
         return;
       }
@@ -502,38 +549,94 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   };
   const addFromPalette = (type: ShapeType) => addShapeAt(type, freeSpot(type, viewCenter()));
 
+  /** Copies topics (with their subtrees) and elements, plus the connections between them. */
+  const snapshot = useCallback(
+    (ids: string[]): Snapshot | null => {
+      const current = useMaps.getState().maps[mapId];
+      if (!current) return null;
+      const boxes = boxesRef.current;
+      const layout = layoutRef.current;
+      const shapes = ids.map((id) => current.shapes?.[id]).filter((s): s is DiagramShape => !!s).map((s) => ({ ...s }));
+      const tops = topTopics(current, ids);
+      const nodes: MindNode[] = [];
+      const shown: Box[] = shapes.map((s) => boxes[s.id]).filter(Boolean);
+      for (const top of tops) {
+        const box = layout[top];
+        const side = box?.side;
+        for (const stack = [top]; stack.length; ) {
+          const id = stack.pop()!;
+          const n = current.nodes[id];
+          if (!n) continue;
+          stack.push(...n.children);
+          if (boxes[id]) shown.push(boxes[id]);
+          const copy: MindNode = { ...n, children: [...n.children] };
+          if (id === top) {
+            // The top becomes a root: its offset is its position (center) on the board.
+            copy.parentId = null;
+            delete copy.side;
+            copy.offset = box ? { x: box.x + box.w / 2, y: box.y + box.h / 2 } : { x: 0, y: 0 };
+          } else if (n.parentId === top && current.nodes[top].parentId && (side === "left" || side === "right")) {
+            // A branch keeps the side it grew on.
+            copy.side = side;
+          }
+          nodes.push(copy);
+        }
+      }
+      const inside = new Set([...nodes.map((n) => n.id), ...shapes.map((s) => s.id)]);
+      const edges = Object.values(current.edges ?? {}).filter((e) => inside.has(e.source) && inside.has(e.target)).map((e) => ({ ...e }));
+      const bounds = boundsOf(shown);
+      if (!bounds || (!shapes.length && !nodes.length)) return null;
+      return { nodes, tops, shapes, edges, bounds };
+    },
+    [mapId],
+  );
+  /** Adds a copy (new ids) of a snapshot, moved by `delta`, and selects it. */
+  const insertSnapshot = useCallback(
+    (snap: Snapshot, delta: Pt) => {
+      const ids = new Map<string, string>();
+      const fresh = (id: string) => {
+        if (!ids.has(id)) ids.set(id, crypto.randomUUID());
+        return ids.get(id)!;
+      };
+      const tops = new Set(snap.tops);
+      const nodes = snap.nodes.map((n) => ({
+        ...n,
+        id: fresh(n.id),
+        parentId: n.parentId && !tops.has(n.id) ? fresh(n.parentId) : null,
+        children: n.children.map(fresh),
+        ...(tops.has(n.id) && n.offset ? { offset: { x: n.offset.x + delta.x, y: n.offset.y + delta.y } } : {}),
+      }));
+      const shapes = snap.shapes.map((s) => ({ ...s, id: fresh(s.id), x: s.x + delta.x, y: s.y + delta.y }));
+      const edges = snap.edges.map((e) => ({ ...e, id: crypto.randomUUID(), source: fresh(e.source), target: fresh(e.target) }));
+      useMaps.getState().addElements(mapId, { nodes, shapes, edges });
+      const added = [...snap.tops.map(fresh), ...shapes.map((s) => s.id)];
+      selectMany(added, (id) => nodes.some((n) => n.id === id));
+    },
+    [mapId],
+  );
   const duplicate = useCallback(
-    (id: string) => {
-      const s = useMaps.getState().maps[mapId]?.shapes?.[id];
-      if (!s) return;
-      const copy: Partial<DiagramShape> = { ...s, x: s.x + 24, y: s.y + 24 };
-      delete copy.id;
-      const nid = useMaps.getState().addShape(mapId, copy as Omit<DiagramShape, "id">);
-      if (nid) selectElement({ kind: "shape", id: nid });
+    (ids: string[]) => {
+      const snap = snapshot(ids);
+      if (snap) insertSnapshot(snap, { x: 24, y: 24 });
     },
-    [mapId],
+    [snapshot, insertSnapshot],
   );
-
-  const copyShape = useCallback(
-    (id: string) => {
-      const s = useMaps.getState().maps[mapId]?.shapes?.[id];
-      if (!s) return;
-      const copy: Partial<DiagramShape> = { ...s };
-      delete copy.id;
-      clipboard = copy as Omit<DiagramShape, "id">;
+  const copyItems = useCallback(
+    (ids: string[]) => {
+      const snap = snapshot(ids);
+      if (snap) clipboard = snap;
     },
-    [mapId],
+    [snapshot],
   );
-  /** Pastes the copied element centered on `at` (world), or next to where it was copied from. */
-  const pasteShape = useCallback(
+  /** Pastes the copied items centered on `at` (world), or next to where they were copied from. */
+  const paste = useCallback(
     (at?: Pt) => {
       if (!clipboard) return;
-      const size = estimate(clipboard.type, clipboard);
-      const pos = at ? { x: snap(at.x - size.w / 2), y: snap(at.y - size.h / 2) } : { x: clipboard.x + 24, y: clipboard.y + 24 };
-      const nid = useMaps.getState().addShape(mapId, { ...clipboard, ...pos });
-      if (nid) selectElement({ kind: "shape", id: nid });
+      const b = clipboard.bounds;
+      const delta = at ? { x: snap(at.x - (b.x + b.w / 2)), y: snap(at.y - (b.y + b.h / 2)) } : { x: 24, y: 24 };
+      insertSnapshot(clipboard, delta);
     },
-    [mapId],
+    [insertSnapshot],
   );
 
   /** Deletes a topic (a root takes its whole tree, after confirmation if it has topics). */
@@ -552,7 +655,25 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     [mapId, t],
   );
 
+  /** Deletes several topics (with their subtrees) and elements, as one undo step. */
+  const deleteMany = useCallback(
+    (ids: string[]) => {
+      const current = useMaps.getState().maps[mapId];
+      if (!current) return;
+      const tops = topTopics(current, ids);
+      if (tops.some((id) => !current.nodes[id].parentId && current.nodes[id].children.length) && !window.confirm(t("confirmDeleteTree"))) return;
+      beginStep(mapId);
+      useMaps.getState().deleteElements(mapId, ids.filter((id) => current.shapes?.[id]));
+      for (const id of tops) useMaps.getState().deleteNode(mapId, id);
+      endStep(mapId);
+      clearSelection();
+    },
+    [mapId, t],
+  );
+
   const deleteSelection = useCallback(() => {
+    const multi = useBoardUI.getState().multi;
+    if (multi.length) return deleteMany(multi);
     const topic = useEditor.getState().selectedId;
     if (topic) return deleteTopic(topic, true);
     const sel = useBoardUI.getState().selection;
@@ -560,7 +681,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     if (sel.kind === "shape") useMaps.getState().deleteElements(mapId, [sel.id]);
     else useMaps.getState().deleteElements(mapId, [], [sel.id]);
     selectElement(null);
-  }, [mapId, deleteTopic]);
+  }, [mapId, deleteTopic, deleteMany]);
 
   // ---- Undo / redo ----
   const canUndo = useCanUndo(mapId);
@@ -574,12 +695,41 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
       if (topic && !current?.nodes[topic]) selectTopic(null);
       const sel = useBoardUI.getState().selection;
       if (sel && !(sel.kind === "shape" ? current?.shapes?.[sel.id] : current?.edges?.[sel.id])) selectElement(null);
+      const multi = useBoardUI.getState().multi;
+      const kept = multi.filter((id) => current?.nodes[id] || current?.shapes?.[id]);
+      if (kept.length !== multi.length) selectMany(kept, (id) => !!current?.nodes[id]);
     },
     [mapId],
   );
 
-  // ---- Dragging (zones carry the shapes and trees inside them; a root carries its tree) ----
-  const dragGroup = useRef<{ id: string; origin: Pt; shapes: Record<string, Pt>; roots: Record<string, Pt> } | null>(null);
+  // ---- Dragging (zones carry the shapes and trees inside them; a root carries its tree; a multiple selection moves together) ----
+  /** What a drag moves: shapes (by position) and topics (by offset), from where they were when it started. */
+  const dragGroup = useRef<{ id: string; origin: Pt; shapes: Record<string, Pt>; offsets: Record<string, Pt> } | null>(null);
+  /** The shapes and topic offsets that move with `ids`: zones carry what's inside them, a topic its subtree. */
+  const collectGroup = useCallback(
+    (ids: string[]) => {
+      const current = useMaps.getState().maps[mapId];
+      const shapes: Record<string, Pt> = {};
+      const topics = new Set<string>();
+      if (!current) return { shapes, offsets: {} as Record<string, Pt> };
+      const boxes = boxesRef.current;
+      for (const id of ids) {
+        if (current.nodes[id]) topics.add(id);
+        const self = current.shapes?.[id];
+        if (!self) continue;
+        shapes[id] = { x: self.x, y: self.y };
+        if (shapeDef(self.type).kind !== "zone" || !boxes[id]) continue;
+        for (const s of Object.values(current.shapes ?? {})) {
+          if (s.id !== id && boxes[s.id] && contains(boxes[id], boxes[s.id])) shapes[s.id] = { x: s.x, y: s.y };
+        }
+        for (const r of treeRoots(current)) if (boxes[r] && contains(boxes[id], boxes[r])) topics.add(r);
+      }
+      const offsets: Record<string, Pt> = {};
+      for (const id of topTopics(current, [...topics])) offsets[id] = current.nodes[id].offset ?? { x: 0, y: 0 };
+      return { shapes, offsets };
+    },
+    [mapId],
+  );
   const getNodePosition = useCallback(
     (id: string) => useMaps.getState().maps[mapId]?.shapes?.[id] ?? layoutRef.current[id],
     [mapId],
@@ -591,6 +741,13 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
       if (!current) return;
       // The whole drag is one undo step.
       beginStep(mapId);
+      // Dragging one of several selected items moves them all.
+      const multi = useBoardUI.getState().multi;
+      if (multi.includes(id)) {
+        const origin = getNodePosition(id);
+        if (origin) dragGroup.current = { id, origin: { x: origin.x, y: origin.y }, ...collectGroup(multi) };
+        return;
+      }
       if (current.nodes[id]) {
         selectTopic(id);
         return;
@@ -598,40 +755,29 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
       selectElement({ kind: "shape", id });
       const self = current.shapes?.[id];
       if (!self) return;
-      const group = { id, origin: { x: self.x, y: self.y }, shapes: {} as Record<string, Pt>, roots: {} as Record<string, Pt> };
-      if (shapeDef(self.type).kind === "zone") {
-        const zb = boxesRef.current[id];
-        for (const s of Object.values(current.shapes ?? {})) {
-          if (s.id !== id && boxesRef.current[s.id] && contains(zb, boxesRef.current[s.id])) group.shapes[s.id] = { x: s.x, y: s.y };
-        }
-        for (const r of treeRoots(current)) {
-          if (boxesRef.current[r] && contains(zb, boxesRef.current[r])) group.roots[r] = current.nodes[r].offset ?? { x: 0, y: 0 };
-        }
-      }
-      dragGroup.current = group;
+      dragGroup.current = { id, origin: { x: self.x, y: self.y }, ...collectGroup([id]) };
     },
-    [mapId],
+    [mapId, getNodePosition, collectGroup],
   );
   const onNodeDragEnd = useCallback(() => endStep(mapId), [mapId]);
   const onNodeDrag = useCallback(
     (id: string, pos: Pt) => {
       const store = useMaps.getState();
-      if (store.maps[mapId]?.nodes[id]) {
+      const g = dragGroup.current;
+      if (!g || g.id !== id) {
+        // A single topic: its offset follows the pointer.
         const box = layoutRef.current[id];
-        if (box) store.setOffset(mapId, id, { x: pos.x - box.baseX, y: pos.y - box.baseY });
+        if (box && store.maps[mapId]?.nodes[id]) store.setOffset(mapId, id, { x: pos.x - box.baseX, y: pos.y - box.baseY });
         return;
       }
-      const g = dragGroup.current;
       const p = snapOn ? { x: snap(pos.x), y: snap(pos.y) } : pos;
-      const positions: Record<string, Pt> = { [id]: p };
-      const roots: Record<string, Pt> = {};
-      if (g && g.id === id) {
-        const dx = p.x - g.origin.x;
-        const dy = p.y - g.origin.y;
-        for (const [sid, o] of Object.entries(g.shapes)) positions[sid] = { x: o.x + dx, y: o.y + dy };
-        for (const [rid, o] of Object.entries(g.roots)) roots[rid] = { x: o.x + dx, y: o.y + dy };
-      }
-      store.moveBoard(mapId, positions, roots);
+      const dx = p.x - g.origin.x;
+      const dy = p.y - g.origin.y;
+      const positions: Record<string, Pt> = {};
+      const offsets: Record<string, Pt> = {};
+      for (const [sid, o] of Object.entries(g.shapes)) positions[sid] = { x: o.x + dx, y: o.y + dy };
+      for (const [nid, o] of Object.entries(g.offsets)) offsets[nid] = { x: o.x + dx, y: o.y + dy };
+      store.moveBoard(mapId, positions, offsets);
     },
     [mapId, snapOn],
   );
@@ -719,13 +865,44 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   );
   const selectEdge = useCallback((id: string) => selectElement({ kind: "edge", id }), []);
   const editEdge = useCallback((id: string) => editElement({ kind: "edge", id }), []);
-  const onNodeClick = useCallback((id: string) => {
-    if (useMaps.getState().maps[mapId]?.nodes[id]) selectTopic(id);
-    else selectElement({ kind: "shape", id });
-  }, [mapId]);
+  const isTopic = useCallback((id: string) => !!useMaps.getState().maps[mapId]?.nodes[id], [mapId]);
+  const onNodeClick = useCallback(
+    (id: string, mods: SelectModifiers) => {
+      // Shift/⌘ + click adds the item to the selection, or takes it out.
+      if (mods.additive) {
+        const ids = selectedIds();
+        return selectMany(ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id], isTopic);
+      }
+      if (isTopic(id)) selectTopic(id);
+      else selectElement({ kind: "shape", id });
+    },
+    [isTopic],
+  );
+  const onPaneClick = useCallback((mods: SelectModifiers) => {
+    if (!mods.additive) clearSelection();
+  }, []);
+  /** Selection when the rectangle started (kept with Shift/⌘), reset once it's released. */
+  const marqueeBase = useRef<string[] | null>(null);
+  const onMarquee = useCallback(
+    (r: WorldRect, { additive, done }: SelectModifiers & { done: boolean }) => {
+      marqueeBase.current ??= additive ? selectedIds() : [];
+      const base = marqueeBase.current;
+      if (done) marqueeBase.current = null;
+      const shapes = useMaps.getState().maps[mapId]?.shapes ?? {};
+      const hit = new Set(base);
+      for (const [id, b] of Object.entries(boxesRef.current)) {
+        // A zone only when fully inside: its body is where rectangles start.
+        const zone = shapes[id] && shapeDef(shapes[id].type).kind === "zone";
+        if (zone ? contains(r, b) : intersects(r, b)) hit.add(id);
+      }
+      const ids = [...hit];
+      if (!sameIds(ids, selectedIds())) selectMany(ids, isTopic);
+    },
+    [mapId, isTopic],
+  );
   const onNodeDoubleClick = useCallback((id: string) => {
     if (useMaps.getState().maps[mapId]?.nodes[id]) {
-      useBoardUI.setState({ selection: null, editing: null });
+      useBoardUI.setState({ selection: null, editing: null, multi: [] });
       useEditor.getState().startEdit(id);
     } else editElement({ kind: "shape", id });
   }, [mapId]);
@@ -787,12 +964,23 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
       if (mod && e.key.toLowerCase() === "v" && clipboard) {
         e.preventDefault();
         const p = lastPointer.current;
-        pasteShape(p ? toWorld(p.x, p.y) : undefined);
+        paste(p ? toWorld(p.x, p.y) : undefined);
         return;
       }
-      if (mod && e.key.toLowerCase() === "c" && ui.selection?.kind === "shape" && !window.getSelection()?.toString()) {
+      const chosen = selectedIds();
+      if (mod && e.key.toLowerCase() === "c" && chosen.length && !window.getSelection()?.toString()) {
         e.preventDefault();
-        copyShape(ui.selection.id);
+        copyItems(chosen);
+        return;
+      }
+      if (mod && e.key.toLowerCase() === "d" && chosen.length) {
+        e.preventDefault();
+        duplicate(chosen);
+        return;
+      }
+      if (mod && e.key.toLowerCase() === "a" && !e.shiftKey && !e.altKey) {
+        e.preventDefault();
+        selectMany([...Object.keys(current.shapes ?? {}), ...Object.keys(layoutRef.current)], (id) => !!current.nodes[id]);
         return;
       }
       if (e.key === "?") {
@@ -802,6 +990,23 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
       if (e.key === "Escape") {
         clearSelection();
         setQuickAdd(null);
+        return;
+      }
+
+      // Several items selected: delete or nudge them together.
+      if (ui.multi.length) {
+        if (e.key === "Delete" || e.key === "Backspace") {
+          e.preventDefault();
+          deleteSelection();
+        } else if (e.key.startsWith("Arrow")) {
+          e.preventDefault();
+          const step = e.shiftKey ? GRID * 2 : 1;
+          const dx = e.key === "ArrowLeft" ? -step : e.key === "ArrowRight" ? step : 0;
+          const dy = e.key === "ArrowUp" ? -step : e.key === "ArrowDown" ? step : 0;
+          const g = collectGroup(ui.multi);
+          const move = (r: Record<string, Pt>) => Object.fromEntries(Object.entries(r).map(([id, p]) => [id, { x: p.x + dx, y: p.y + dy }]));
+          store.moveBoard(mapId, move(g.shapes), move(g.offsets));
+        }
         return;
       }
 
@@ -855,9 +1060,6 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
       } else if (e.key === "Enter" || e.key === "F2") {
         e.preventDefault();
         ui.edit(sel);
-      } else if (mod && e.key.toLowerCase() === "d" && sel.kind === "shape") {
-        e.preventDefault();
-        duplicate(sel.id);
       } else if (e.key.startsWith("Arrow") && sel.kind === "shape") {
         e.preventDefault();
         const s = current.shapes?.[sel.id];
@@ -870,7 +1072,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [mapId, newTopic, deleteSelection, deleteTopic, duplicate, copyShape, pasteShape, toWorld, stopPresenting, toggleFullscreen, stepHistory]);
+  }, [mapId, newTopic, deleteSelection, deleteTopic, duplicate, copyItems, paste, collectGroup, toWorld, stopPresenting, toggleFullscreen, stepHistory]);
 
   if (!map) return null;
   const title = getTitle(map, tDefaults("untitled"));
@@ -881,8 +1083,9 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     const { width, height } = vp.get();
     const a = vp.screenToWorld({ x: leftInset, y: 0 });
     const b = vp.screenToWorld({ x: width, y: height });
+    const multi = useBoardUI.getState().multi;
     const sel = useEditor.getState().selectedId ?? useBoardUI.getState().selection?.id;
-    return { boxes: boxesRef.current, selection: sel ? [sel] : [], view: { x: a.x, y: a.y, w: b.x - a.x, h: b.y - a.y } };
+    return { boxes: boxesRef.current, selection: multi.length ? multi : sel ? [sel] : [], view: { x: a.x, y: a.y, w: b.x - a.x, h: b.y - a.y } };
   };
 
   const selectedShape = selection?.kind === "shape" ? shapes[selection.id] : undefined;
@@ -931,7 +1134,10 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     const edgeId = target.closest<HTMLElement>("[data-edge-id]")?.dataset.edgeId;
     const nodeId = target.closest<HTMLElement>("[data-node-id]")?.dataset.nodeId;
     let menuTarget: MenuTarget = { kind: "canvas" };
-    if (edgeId && map.edges?.[edgeId]) {
+    if (nodeId && !edgeId && multiSet.has(nodeId)) {
+      // On one of several selected items: a menu for all of them, keeping the selection.
+      menuTarget = { kind: "multi" };
+    } else if (edgeId && map.edges?.[edgeId]) {
       menuTarget = { kind: "edge", id: edgeId };
       selectElement({ kind: "edge", id: edgeId });
     } else if (nodeId && map.nodes[nodeId]) {
@@ -990,7 +1196,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
           }),
         },
         { type: "item", label: tm("addComponent"), icon: "+", hint: tm("doubleClick"), onSelect: () => setQuickAdd({ screen, world, source: null }) },
-        { type: "item", label: tm("paste"), disabled: !clipboard, hint: `${mod}V`, onSelect: () => pasteShape(world) },
+        { type: "item", label: tm("paste"), disabled: !clipboard, hint: `${mod}V`, onSelect: () => paste(world) },
         { type: "sep" },
         { type: "item", label: tEditor("undo"), disabled: !canUndo, hint: `${mod}Z`, onSelect: () => stepHistory("undo") },
         { type: "item", label: tEditor("redo"), disabled: !canRedo, hint: `⇧${mod}Z`, onSelect: () => stepHistory("redo") },
@@ -1001,6 +1207,26 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         { type: "sep" },
         { type: "item", label: tm("askAI"), icon: <span className="text-violet-500 dark:text-violet-400">✦</span>, hint: `${mod}K`, onSelect: () => useAI.getState().openBar() },
         ...(pinned.size ? [{ type: "item" as const, label: tm("clearAIContext", { count: pinned.size }), icon: "⊖", onSelect: () => useAI.getState().clearContext(mapId) }] : []),
+      ];
+    }
+    if (target.kind === "multi") {
+      const ids = multi;
+      const allPinned = ids.every((id) => pinned.has(id));
+      return [
+        { type: "header", label: tm("selected", { count: ids.length }) },
+        { type: "item", label: ti("duplicate"), icon: "⧉", hint: `${mod}D`, onSelect: () => duplicate(ids) },
+        { type: "item", label: tm("copy"), hint: `${mod}C`, onSelect: () => copyItems(ids) },
+        { type: "sep" },
+        {
+          type: "item",
+          label: allPinned ? tm("unpinAI") : tm("pinAI"),
+          icon: <span className="text-violet-500 dark:text-violet-400">{allPinned ? "⊖" : "⊕"}</span>,
+          onSelect: () => {
+            for (const id of ids) if (pinned.has(id) === allPinned) useAI.getState().toggleContext(mapId, id);
+          },
+        },
+        { type: "sep" },
+        { type: "item", label: tEditor("delete"), danger: true, hint: "Del", onSelect: deleteSelection },
       ];
     }
     if (target.kind === "topic") {
@@ -1073,8 +1299,8 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         ...(def.kind === "component" || def.kind === "zone"
           ? [{ type: "item" as const, label: tm("changeType"), icon: "⇄", onSelect: () => setQuickAdd({ screen, world, source: null, retype: s.id }) }]
           : []),
-        { type: "item", label: ti("duplicate"), icon: "⧉", hint: `${mod}D`, onSelect: () => duplicate(s.id) },
-        { type: "item", label: tm("copy"), hint: `${mod}C`, onSelect: () => copyShape(s.id) },
+        { type: "item", label: ti("duplicate"), icon: "⧉", hint: `${mod}D`, onSelect: () => duplicate([s.id]) },
+        { type: "item", label: tm("copy"), hint: `${mod}C`, onSelect: () => copyItems([s.id]) },
         { type: "sep" },
         pinItem(s.id),
         { type: "sep" },
@@ -1116,7 +1342,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   };
 
   const ghost = (id: string) =>
-    `${previewing && aiDiff.added.has(id) ? "ai-added" : previewing && aiDiff.changed.has(id) ? "ai-changed" : pinned.has(id) ? "ai-pinned" : ""}${searchOpen && searchActive === id ? " search-hit" : ""}`;
+    `${previewing && aiDiff.added.has(id) ? "ai-added" : previewing && aiDiff.changed.has(id) ? "ai-changed" : pinned.has(id) ? "ai-pinned" : ""}${searchOpen && searchActive === id ? " search-hit" : ""}${multiSet.has(id) ? " multi-selected" : ""}`;
 
   const renderShape = (s: DiagramShape) => {
     const zone = shapeDef(s.type).kind === "zone";
@@ -1139,7 +1365,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const lbl = "hidden 2xl:inline";
   const toggle = (on: boolean) => `${btn} ${on ? "bg-slate-100 dark:bg-slate-800 font-medium text-slate-900 dark:text-slate-100" : ""}`;
   const empty = Object.keys(shapes).length === 0 && Object.keys(map.nodes).length === 0;
-  const anySelected = !!(selection || selectedTopic);
+  const anySelected = !!(selection || selectedTopic || multi.length);
   const panelButtonBox = panelTarget && !locked && !previewing && !connect && !editing && !editingTopic ? boxes[panelTarget] : undefined;
 
   return (
@@ -1186,7 +1412,8 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
             onNodeDoubleClick={locked ? undefined : onNodeDoubleClick}
             onNodeDrag={locked ? undefined : onNodeDrag}
             onNodeDragEnd={onNodeDragEnd}
-            onPaneClick={locked ? undefined : clearSelection}
+            onPaneClick={locked ? undefined : onPaneClick}
+            onMarquee={locked ? undefined : onMarquee}
           >
             {ordered.zones.map(renderShape)}
             <MindEdges map={map} layout={layout} />
@@ -1554,7 +1781,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
                   key={selectedShape.id}
                   shape={selectedShape}
                   onChange={(patch) => useMaps.getState().updateShape(mapId, selectedShape.id, patch)}
-                  onDuplicate={() => duplicate(selectedShape.id)}
+                  onDuplicate={() => duplicate([selectedShape.id])}
                   onDelete={deleteSelection}
                 />
               ) : (

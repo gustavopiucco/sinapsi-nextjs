@@ -59,6 +59,8 @@ database and sync, undo/redo, the editor and canvas, the AI flow, export/import,
 | ⌘/Ctrl + C / V | Copy / paste component |
 | Right-click | Quick menu (Shift: browser menu) |
 | Esc | Cancel / deselect |
-| Drag background | Pan the canvas |
+| Middle button + drag | Pan the canvas |
+| Drag background | Select several items (Shift: add) |
+| Shift/⌘ + click | Add to / remove from the selection |
 | Scroll | Zoom |
 | ? | Show shortcuts |
