@@ -4,7 +4,7 @@
       "id": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d",
       "rootId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "createdAt": 1797263044213,
-      "updatedAt": 1797435490750,
+      "updatedAt": 1797440840811,
       "edges": {},
       "position": 0
     },
@@ -117,6 +117,195 @@
     }
   },
   "nodes": {
+    "242e3496-436a-4b7f-a174-ce3822e766e2": {
+      "id": "242e3496-436a-4b7f-a174-ce3822e766e2",
+      "type": "zone",
+      "x": 440,
+      "y": -150,
+      "w": 860,
+      "h": 700,
+      "text": "Game backend",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
+      "icon": "cloud",
+      "color": "#0284c7"
+    },
+    "87b8bb53-a907-4e4c-a353-32245e6efe49": {
+      "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+      "type": "component",
+      "text": "PC",
+      "parentId": null,
+      "children": [],
+      "collapsed": false,
+      "x": 50.30105330157687,
+      "y": -25.72966286136665,
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
+      "icon": "desktop",
+      "color": "#0ea5e9"
+    },
+    "f63b02c1-30b0-4dc7-adb3-01002adb702f": {
+      "id": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
+      "type": "component",
+      "x": 0,
+      "y": 200,
+      "text": "Console",
+      "parentId": null,
+      "children": [],
+      "collapsed": false,
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
+      "icon": "console",
+      "color": "#1e293b"
+    },
+    "0af69d5f-836d-47ce-bc06-d6e09279df18": {
+      "id": "0af69d5f-836d-47ce-bc06-d6e09279df18",
+      "type": "component",
+      "x": 0,
+      "y": 400,
+      "text": "Mobile app",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
+      "icon": "mobile",
+      "color": "#0ea5e9"
+    },
+    "be785d3b-780e-4036-88e5-4def9fee99de": {
+      "id": "be785d3b-780e-4036-88e5-4def9fee99de",
+      "type": "component",
+      "x": 220,
+      "y": 200,
+      "detail": "prediction · interpolation",
+      "text": "Client netcode",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
+      "icon": "netcode",
+      "color": "#6366f1"
+    },
+    "4c258445-0a9a-4b3c-872a-c871a83f643c": {
+      "id": "4c258445-0a9a-4b3c-872a-c871a83f643c",
+      "type": "component",
+      "x": 480,
+      "y": -100,
+      "text": "Authentication",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
+      "icon": "shield",
+      "color": "#0f766e"
+    },
+    "3dbef0e9-f693-427b-96ae-5df983c0e348": {
+      "id": "3dbef0e9-f693-427b-96ae-5df983c0e348",
+      "type": "component",
+      "x": 700,
+      "y": -100,
+      "detail": "skill-based",
+      "text": "Matchmaking",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
+      "icon": "matchmaking",
+      "color": "#db2777"
+    },
+    "f6d6958b-e491-4931-8a8b-2a48c921318a": {
+      "id": "f6d6958b-e491-4931-8a8b-2a48c921318a",
+      "type": "component",
+      "x": 920,
+      "y": -100,
+      "text": "Lobby / sessions",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
+      "icon": "lobby",
+      "color": "#0891b2"
+    },
+    "229d6e7f-b137-4fad-9de3-6d08759bb794": {
+      "id": "229d6e7f-b137-4fad-9de3-6d08759bb794",
+      "type": "component",
+      "x": 1140,
+      "y": -100,
+      "text": "Live ops / events",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
+      "icon": "liveOps",
+      "color": "#e11d48"
+    },
+    "b7c14dd9-8656-495f-b56a-574a7fa5fcb7": {
+      "id": "b7c14dd9-8656-495f-b56a-574a7fa5fcb7",
+      "type": "component",
+      "x": 700,
+      "y": 150,
+      "detail": "UDP · 60 Hz",
+      "text": "Dedicated server",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
+      "icon": "gameServer",
+      "color": "#ea580c"
+    },
+    "26c18899-ed6d-4208-8b6e-39d8c02314c8": {
+      "id": "26c18899-ed6d-4208-8b6e-39d8c02314c8",
+      "type": "component",
+      "x": 920,
+      "y": 150,
+      "text": "Anti-cheat",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
+      "icon": "antiCheat",
+      "color": "#b91c1c"
+    },
+    "d20583ab-fac9-4867-b388-624d8494cbe6": {
+      "id": "d20583ab-fac9-4867-b388-624d8494cbe6",
+      "type": "component",
+      "x": 480,
+      "y": 400,
+      "detail": "NAT fallback",
+      "text": "Relay server",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
+      "icon": "relayNode",
+      "color": "#8b5cf6"
+    },
+    "782711d3-c662-4e7e-972d-e531358f3413": {
+      "id": "782711d3-c662-4e7e-972d-e531358f3413",
+      "type": "component",
+      "x": 700,
+      "y": 400,
+      "text": "Leaderboard",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
+      "icon": "leaderboard",
+      "color": "#ca8a04"
+    },
+    "afc6de18-ae55-42f9-93ab-6cd0e01e43de": {
+      "id": "afc6de18-ae55-42f9-93ab-6cd0e01e43de",
+      "type": "component",
+      "x": 920,
+      "y": 400,
+      "detail": "PostgreSQL",
+      "text": "Player data",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
+      "icon": "database",
+      "color": "#2563eb"
+    },
+    "d0a54d50-0f88-491e-9381-6b75400e9e0e": {
+      "id": "d0a54d50-0f88-491e-9381-6b75400e9e0e",
+      "type": "component",
+      "x": 1140,
+      "y": 400,
+      "text": "Game telemetry",
+      "parentId": null,
+      "children": [],
+      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
+      "icon": "chart",
+      "color": "#0891b2"
+    },
     "31a3a80a-8f0a-4e32-bfc9-0023251e519c": {
       "id": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "text": "CloudFlare CDN + Firewall",
@@ -1243,9 +1432,9 @@
         "a0e93f09-9a26-4a77-9e0a-ed76a02c9c9e"
       ],
       "side": "left",
-      "icon": "dollar",
       "collapsed": true,
       "type": "topic",
+      "icon": "dollar",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "cede8e6e-3e2a-41e8-8960-206cfb346101": {
@@ -1827,165 +2016,6 @@
       "collapsed": false,
       "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "242e3496-436a-4b7f-a174-ce3822e766e2": {
-      "id": "242e3496-436a-4b7f-a174-ce3822e766e2",
-      "type": "cloud",
-      "x": 440,
-      "y": -150,
-      "w": 860,
-      "h": 700,
-      "text": "Game backend",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
-    },
-    "87b8bb53-a907-4e4c-a353-32245e6efe49": {
-      "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-      "type": "gamePc",
-      "text": "PC",
-      "parentId": null,
-      "children": [],
-      "collapsed": false,
-      "x": 50.30105330157687,
-      "y": -25.72966286136665,
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
-    },
-    "f63b02c1-30b0-4dc7-adb3-01002adb702f": {
-      "id": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
-      "type": "gameConsole",
-      "x": 0,
-      "y": 200,
-      "text": "Console",
-      "parentId": null,
-      "children": [],
-      "collapsed": false,
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
-    },
-    "0af69d5f-836d-47ce-bc06-d6e09279df18": {
-      "id": "0af69d5f-836d-47ce-bc06-d6e09279df18",
-      "type": "mobile",
-      "x": 0,
-      "y": 400,
-      "text": "Mobile app",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
-    },
-    "be785d3b-780e-4036-88e5-4def9fee99de": {
-      "id": "be785d3b-780e-4036-88e5-4def9fee99de",
-      "type": "netPipeline",
-      "x": 220,
-      "y": 200,
-      "detail": "prediction · interpolation",
-      "text": "Client netcode",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
-    },
-    "4c258445-0a9a-4b3c-872a-c871a83f643c": {
-      "id": "4c258445-0a9a-4b3c-872a-c871a83f643c",
-      "type": "auth",
-      "x": 480,
-      "y": -100,
-      "text": "Authentication",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
-    },
-    "3dbef0e9-f693-427b-96ae-5df983c0e348": {
-      "id": "3dbef0e9-f693-427b-96ae-5df983c0e348",
-      "type": "matchmaking",
-      "x": 700,
-      "y": -100,
-      "detail": "skill-based",
-      "text": "Matchmaking",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
-    },
-    "f6d6958b-e491-4931-8a8b-2a48c921318a": {
-      "id": "f6d6958b-e491-4931-8a8b-2a48c921318a",
-      "type": "lobby",
-      "x": 920,
-      "y": -100,
-      "text": "Lobby / sessions",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
-    },
-    "229d6e7f-b137-4fad-9de3-6d08759bb794": {
-      "id": "229d6e7f-b137-4fad-9de3-6d08759bb794",
-      "type": "liveOps",
-      "x": 1140,
-      "y": -100,
-      "text": "Live ops / events",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
-    },
-    "b7c14dd9-8656-495f-b56a-574a7fa5fcb7": {
-      "id": "b7c14dd9-8656-495f-b56a-574a7fa5fcb7",
-      "type": "gameServer",
-      "x": 700,
-      "y": 150,
-      "detail": "UDP · 60 Hz",
-      "text": "Dedicated server",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
-    },
-    "26c18899-ed6d-4208-8b6e-39d8c02314c8": {
-      "id": "26c18899-ed6d-4208-8b6e-39d8c02314c8",
-      "type": "antiCheat",
-      "x": 920,
-      "y": 150,
-      "text": "Anti-cheat",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
-    },
-    "d20583ab-fac9-4867-b388-624d8494cbe6": {
-      "id": "d20583ab-fac9-4867-b388-624d8494cbe6",
-      "type": "relayServer",
-      "x": 480,
-      "y": 400,
-      "detail": "NAT fallback",
-      "text": "Relay server",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
-    },
-    "782711d3-c662-4e7e-972d-e531358f3413": {
-      "id": "782711d3-c662-4e7e-972d-e531358f3413",
-      "type": "leaderboard",
-      "x": 700,
-      "y": 400,
-      "text": "Leaderboard",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
-    },
-    "afc6de18-ae55-42f9-93ab-6cd0e01e43de": {
-      "id": "afc6de18-ae55-42f9-93ab-6cd0e01e43de",
-      "type": "database",
-      "x": 920,
-      "y": 400,
-      "detail": "PostgreSQL",
-      "text": "Player data",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
-    },
-    "d0a54d50-0f88-491e-9381-6b75400e9e0e": {
-      "id": "d0a54d50-0f88-491e-9381-6b75400e9e0e",
-      "type": "gameTelemetry",
-      "x": 1140,
-      "y": 400,
-      "text": "Game telemetry",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7"
     }
   },
   "history": {
@@ -2668,13 +2698,15 @@
             "a80ee9d7-ce93-49d6-9f0d-c0341ea65213": {
               "before": null,
               "after": {
-                "type": "secrets",
+                "type": "component",
                 "x": -408,
                 "y": -492,
                 "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213",
                 "text": "Secrets",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "key",
+                "color": "#ca8a04"
               }
             }
           }
@@ -2684,22 +2716,26 @@
           "nodes": {
             "a80ee9d7-ce93-49d6-9f0d-c0341ea65213": {
               "before": {
-                "type": "secrets",
+                "type": "component",
                 "x": -408,
                 "y": -492,
                 "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213",
                 "text": "Secrets",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "key",
+                "color": "#ca8a04"
               },
               "after": {
-                "type": "logs",
+                "type": "component",
                 "x": -408,
                 "y": -492,
                 "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213",
                 "text": "Secrets",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "logs",
+                "color": "#64748b"
               }
             }
           }
@@ -2709,22 +2745,26 @@
           "nodes": {
             "a80ee9d7-ce93-49d6-9f0d-c0341ea65213": {
               "before": {
-                "type": "logs",
+                "type": "component",
                 "x": -408,
                 "y": -492,
                 "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213",
                 "text": "Secrets",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "logs",
+                "color": "#64748b"
               },
               "after": {
-                "type": "browser",
+                "type": "component",
                 "x": -408,
                 "y": -492,
                 "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213",
                 "text": "Secrets",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "browser",
+                "color": "#0ea5e9"
               }
             }
           }
@@ -2734,13 +2774,15 @@
           "nodes": {
             "a80ee9d7-ce93-49d6-9f0d-c0341ea65213": {
               "before": {
-                "type": "browser",
+                "type": "component",
                 "x": -408,
                 "y": -492,
                 "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213",
                 "text": "Secrets",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "browser",
+                "color": "#0ea5e9"
               },
               "after": null
             }
@@ -2831,13 +2873,15 @@
             "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4": {
               "before": null,
               "after": {
-                "type": "gameConsole",
+                "type": "component",
                 "x": -672,
                 "y": -444,
                 "id": "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4",
                 "text": "Console",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "console",
+                "color": "#1e293b"
               }
             }
           }
@@ -2848,13 +2892,15 @@
             "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a": {
               "before": null,
               "after": {
-                "type": "tickRate",
+                "type": "component",
                 "x": -528,
                 "y": -420,
                 "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
                 "text": "Tick rate / simulation",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "tick",
+                "color": "#475569"
               }
             }
           }
@@ -2864,22 +2910,26 @@
           "nodes": {
             "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a": {
               "before": {
-                "type": "tickRate",
+                "type": "component",
                 "x": -528,
                 "y": -420,
                 "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
                 "text": "Tick rate / simulation",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "tick",
+                "color": "#475569"
               },
               "after": {
-                "type": "tickRate",
+                "type": "component",
                 "x": -482.60546875,
                 "y": -580.64453125,
                 "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
                 "text": "Tick rate / simulation",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "tick",
+                "color": "#475569"
               }
             }
           }
@@ -2889,22 +2939,26 @@
           "nodes": {
             "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4": {
               "before": {
-                "type": "gameConsole",
+                "type": "component",
                 "x": -672,
                 "y": -444,
                 "id": "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4",
                 "text": "Console",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "console",
+                "color": "#1e293b"
               },
               "after": {
-                "type": "gameConsole",
+                "type": "component",
                 "x": -684.02734375,
                 "y": -589.7578125,
                 "id": "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4",
                 "text": "Console",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "console",
+                "color": "#1e293b"
               }
             }
           }
@@ -3074,22 +3128,26 @@
           "nodes": {
             "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a": {
               "before": {
-                "type": "tickRate",
+                "type": "component",
                 "x": -482.60546875,
                 "y": -580.64453125,
                 "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
                 "text": "Tick rate / simulation",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "tick",
+                "color": "#475569"
               },
               "after": {
-                "type": "tickRate",
+                "type": "component",
                 "x": -482.60546875,
                 "y": -580.64453125,
                 "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
                 "text": "Tick rate / simulation asdasd asdasd asdsadsadssdd",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "tick",
+                "color": "#475569"
               }
             }
           }
@@ -3203,22 +3261,26 @@
           "nodes": {
             "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a": {
               "before": {
-                "type": "tickRate",
+                "type": "component",
                 "x": -482.60546875,
                 "y": -580.64453125,
                 "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
                 "text": "Tick rate / simulation asdasd asdasd asdsadsadssdd",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "tick",
+                "color": "#475569"
               },
               "after": {
-                "type": "tickRate",
+                "type": "component",
                 "x": -472.05078125,
                 "y": -616.2421875,
                 "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
                 "text": "Tick rate / simulation asdasd asdasd asdsadsadssdd",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "tick",
+                "color": "#475569"
               }
             }
           }
@@ -3313,22 +3375,26 @@
           "nodes": {
             "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a": {
               "before": {
-                "type": "tickRate",
+                "type": "component",
                 "x": -472.05078125,
                 "y": -616.2421875,
                 "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
                 "text": "Tick rate / simulation asdasd asdasd asdsadsadssdd",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "tick",
+                "color": "#475569"
               },
               "after": {
-                "type": "tickRate",
+                "type": "component",
                 "x": -472.05078125,
                 "y": -616.2421875,
                 "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
                 "text": "Tick rate / simulation",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "tick",
+                "color": "#475569"
               }
             }
           }
@@ -3338,22 +3404,26 @@
           "nodes": {
             "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a": {
               "before": {
-                "type": "tickRate",
+                "type": "component",
                 "x": -472.05078125,
                 "y": -616.2421875,
                 "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
                 "text": "Tick rate / simulation",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "tick",
+                "color": "#475569"
               },
               "after": {
-                "type": "tickRate",
+                "type": "component",
                 "x": -472.05078125,
                 "y": -616.2421875,
                 "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
                 "text": "",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "tick",
+                "color": "#475569"
               }
             }
           }
@@ -3363,22 +3433,26 @@
           "nodes": {
             "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a": {
               "before": {
-                "type": "tickRate",
+                "type": "component",
                 "x": -472.05078125,
                 "y": -616.2421875,
                 "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
                 "text": "",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "tick",
+                "color": "#475569"
               },
               "after": {
-                "type": "tickRate",
+                "type": "component",
                 "x": -472.05078125,
                 "y": -616.2421875,
                 "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
                 "text": "Tick rate / simulation",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "tick",
+                "color": "#475569"
               }
             }
           }
@@ -3547,13 +3621,15 @@
             "7c637851-aa84-431e-805c-01dfebb542d6": {
               "before": null,
               "after": {
-                "type": "texture",
+                "type": "component",
                 "x": -228,
                 "y": -600,
                 "id": "7c637851-aa84-431e-805c-01dfebb542d6",
                 "text": "Texture",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "texture",
+                "color": "#db2777"
               }
             }
           }
@@ -3563,13 +3639,15 @@
           "nodes": {
             "7c637851-aa84-431e-805c-01dfebb542d6": {
               "before": {
-                "type": "texture",
+                "type": "component",
                 "x": -228,
                 "y": -600,
                 "id": "7c637851-aa84-431e-805c-01dfebb542d6",
                 "text": "Texture",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "texture",
+                "color": "#db2777"
               },
               "after": null
             }
@@ -3606,13 +3684,15 @@
           "nodes": {
             "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a": {
               "before": {
-                "type": "tickRate",
+                "type": "component",
                 "x": -472.05078125,
                 "y": -616.2421875,
                 "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
                 "text": "Tick rate / simulation",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "tick",
+                "color": "#475569"
               },
               "after": null
             }
@@ -3623,13 +3703,15 @@
           "nodes": {
             "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4": {
               "before": {
-                "type": "gameConsole",
+                "type": "component",
                 "x": -684.02734375,
                 "y": -589.7578125,
                 "id": "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4",
                 "text": "Console",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "console",
+                "color": "#1e293b"
               },
               "after": null
             }
@@ -4504,6 +4586,496 @@
               "after": null
             }
           }
+        },
+        {
+          "at": 1797440614902,
+          "nodes": {
+            "bcd43a7c-f195-4fc1-bd8a-137eefd7b934": {
+              "before": {
+                "id": "bcd43a7c-f195-4fc1-bd8a-137eefd7b934",
+                "text": "How Cloudflare charges",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "cede8e6e-3e2a-41e8-8960-206cfb346101",
+                  "c1422a57-73ff-42cc-90e5-ac2a8ca02f48",
+                  "1475b8b9-9fe3-4ec6-9111-8b24ee92d274",
+                  "329357b0-3a55-475e-9694-29fada6c0f58",
+                  "6c5aa54b-284a-4283-8444-58d6b0ff90d0",
+                  "ed5debd5-d013-4ad6-859f-4e9a2152ec80",
+                  "a0e93f09-9a26-4a77-9e0a-ed76a02c9c9e"
+                ],
+                "side": "left",
+                "icon": "dollar",
+                "collapsed": true,
+                "type": "topic"
+              },
+              "after": {
+                "id": "bcd43a7c-f195-4fc1-bd8a-137eefd7b934",
+                "text": "How Cloudflare charges",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "cede8e6e-3e2a-41e8-8960-206cfb346101",
+                  "c1422a57-73ff-42cc-90e5-ac2a8ca02f48",
+                  "1475b8b9-9fe3-4ec6-9111-8b24ee92d274",
+                  "329357b0-3a55-475e-9694-29fada6c0f58",
+                  "6c5aa54b-284a-4283-8444-58d6b0ff90d0",
+                  "ed5debd5-d013-4ad6-859f-4e9a2152ec80",
+                  "a0e93f09-9a26-4a77-9e0a-ed76a02c9c9e",
+                  "513a890b-a6b3-4d73-aa66-7fde69c022c1"
+                ],
+                "side": "left",
+                "icon": "dollar",
+                "collapsed": false,
+                "type": "topic"
+              }
+            },
+            "513a890b-a6b3-4d73-aa66-7fde69c022c1": {
+              "before": null,
+              "after": {
+                "type": "topic",
+                "text": "New topic",
+                "id": "513a890b-a6b3-4d73-aa66-7fde69c022c1",
+                "parentId": "bcd43a7c-f195-4fc1-bd8a-137eefd7b934",
+                "children": []
+              }
+            }
+          }
+        },
+        {
+          "at": 1797440619385,
+          "nodes": {
+            "bcd43a7c-f195-4fc1-bd8a-137eefd7b934": {
+              "before": {
+                "id": "bcd43a7c-f195-4fc1-bd8a-137eefd7b934",
+                "text": "How Cloudflare charges",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "cede8e6e-3e2a-41e8-8960-206cfb346101",
+                  "c1422a57-73ff-42cc-90e5-ac2a8ca02f48",
+                  "1475b8b9-9fe3-4ec6-9111-8b24ee92d274",
+                  "329357b0-3a55-475e-9694-29fada6c0f58",
+                  "6c5aa54b-284a-4283-8444-58d6b0ff90d0",
+                  "ed5debd5-d013-4ad6-859f-4e9a2152ec80",
+                  "a0e93f09-9a26-4a77-9e0a-ed76a02c9c9e",
+                  "513a890b-a6b3-4d73-aa66-7fde69c022c1"
+                ],
+                "side": "left",
+                "icon": "dollar",
+                "collapsed": false,
+                "type": "topic"
+              },
+              "after": {
+                "id": "bcd43a7c-f195-4fc1-bd8a-137eefd7b934",
+                "text": "How Cloudflare charges",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "cede8e6e-3e2a-41e8-8960-206cfb346101",
+                  "c1422a57-73ff-42cc-90e5-ac2a8ca02f48",
+                  "1475b8b9-9fe3-4ec6-9111-8b24ee92d274",
+                  "329357b0-3a55-475e-9694-29fada6c0f58",
+                  "6c5aa54b-284a-4283-8444-58d6b0ff90d0",
+                  "ed5debd5-d013-4ad6-859f-4e9a2152ec80",
+                  "a0e93f09-9a26-4a77-9e0a-ed76a02c9c9e"
+                ],
+                "side": "left",
+                "icon": "dollar",
+                "collapsed": false,
+                "type": "topic"
+              }
+            },
+            "513a890b-a6b3-4d73-aa66-7fde69c022c1": {
+              "before": {
+                "type": "topic",
+                "text": "New topic",
+                "id": "513a890b-a6b3-4d73-aa66-7fde69c022c1",
+                "parentId": "bcd43a7c-f195-4fc1-bd8a-137eefd7b934",
+                "children": []
+              },
+              "after": null
+            }
+          }
+        },
+        {
+          "at": 1797440654385,
+          "nodes": {
+            "fe643662-a911-4a4c-b4a9-b5ad03aa2d87": {
+              "before": null,
+              "after": {
+                "type": "zone",
+                "text": "Group",
+                "w": 480,
+                "h": 320,
+                "x": -1044,
+                "y": -612,
+                "id": "fe643662-a911-4a4c-b4a9-b5ad03aa2d87",
+                "parentId": null,
+                "children": []
+              }
+            }
+          }
+        },
+        {
+          "at": 1797440662770,
+          "nodes": {
+            "fe643662-a911-4a4c-b4a9-b5ad03aa2d87": {
+              "before": {
+                "type": "zone",
+                "text": "Group",
+                "w": 480,
+                "h": 320,
+                "x": -1044,
+                "y": -612,
+                "id": "fe643662-a911-4a4c-b4a9-b5ad03aa2d87",
+                "parentId": null,
+                "children": []
+              },
+              "after": null
+            }
+          }
+        },
+        {
+          "at": 1797440678706,
+          "nodes": {
+            "bcd43a7c-f195-4fc1-bd8a-137eefd7b934": {
+              "before": {
+                "id": "bcd43a7c-f195-4fc1-bd8a-137eefd7b934",
+                "text": "How Cloudflare charges",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "cede8e6e-3e2a-41e8-8960-206cfb346101",
+                  "c1422a57-73ff-42cc-90e5-ac2a8ca02f48",
+                  "1475b8b9-9fe3-4ec6-9111-8b24ee92d274",
+                  "329357b0-3a55-475e-9694-29fada6c0f58",
+                  "6c5aa54b-284a-4283-8444-58d6b0ff90d0",
+                  "ed5debd5-d013-4ad6-859f-4e9a2152ec80",
+                  "a0e93f09-9a26-4a77-9e0a-ed76a02c9c9e"
+                ],
+                "side": "left",
+                "icon": "dollar",
+                "collapsed": true,
+                "type": "topic"
+              },
+              "after": {
+                "id": "bcd43a7c-f195-4fc1-bd8a-137eefd7b934",
+                "text": "How Cloudflare charges",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "cede8e6e-3e2a-41e8-8960-206cfb346101",
+                  "c1422a57-73ff-42cc-90e5-ac2a8ca02f48",
+                  "1475b8b9-9fe3-4ec6-9111-8b24ee92d274",
+                  "329357b0-3a55-475e-9694-29fada6c0f58",
+                  "6c5aa54b-284a-4283-8444-58d6b0ff90d0",
+                  "ed5debd5-d013-4ad6-859f-4e9a2152ec80",
+                  "a0e93f09-9a26-4a77-9e0a-ed76a02c9c9e"
+                ],
+                "side": "left",
+                "collapsed": true,
+                "type": "topic"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797440688585,
+          "nodes": {
+            "bcd43a7c-f195-4fc1-bd8a-137eefd7b934": {
+              "before": {
+                "id": "bcd43a7c-f195-4fc1-bd8a-137eefd7b934",
+                "text": "How Cloudflare charges",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "cede8e6e-3e2a-41e8-8960-206cfb346101",
+                  "c1422a57-73ff-42cc-90e5-ac2a8ca02f48",
+                  "1475b8b9-9fe3-4ec6-9111-8b24ee92d274",
+                  "329357b0-3a55-475e-9694-29fada6c0f58",
+                  "6c5aa54b-284a-4283-8444-58d6b0ff90d0",
+                  "ed5debd5-d013-4ad6-859f-4e9a2152ec80",
+                  "a0e93f09-9a26-4a77-9e0a-ed76a02c9c9e"
+                ],
+                "side": "left",
+                "collapsed": true,
+                "type": "topic"
+              },
+              "after": {
+                "id": "bcd43a7c-f195-4fc1-bd8a-137eefd7b934",
+                "text": "How Cloudflare charges",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "cede8e6e-3e2a-41e8-8960-206cfb346101",
+                  "c1422a57-73ff-42cc-90e5-ac2a8ca02f48",
+                  "1475b8b9-9fe3-4ec6-9111-8b24ee92d274",
+                  "329357b0-3a55-475e-9694-29fada6c0f58",
+                  "6c5aa54b-284a-4283-8444-58d6b0ff90d0",
+                  "ed5debd5-d013-4ad6-859f-4e9a2152ec80",
+                  "a0e93f09-9a26-4a77-9e0a-ed76a02c9c9e"
+                ],
+                "side": "left",
+                "collapsed": true,
+                "type": "topic",
+                "icon": "dollar"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797440697086,
+          "nodes": {
+            "bcd43a7c-f195-4fc1-bd8a-137eefd7b934": {
+              "before": {
+                "id": "bcd43a7c-f195-4fc1-bd8a-137eefd7b934",
+                "text": "How Cloudflare charges",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "cede8e6e-3e2a-41e8-8960-206cfb346101",
+                  "c1422a57-73ff-42cc-90e5-ac2a8ca02f48",
+                  "1475b8b9-9fe3-4ec6-9111-8b24ee92d274",
+                  "329357b0-3a55-475e-9694-29fada6c0f58",
+                  "6c5aa54b-284a-4283-8444-58d6b0ff90d0",
+                  "ed5debd5-d013-4ad6-859f-4e9a2152ec80",
+                  "a0e93f09-9a26-4a77-9e0a-ed76a02c9c9e"
+                ],
+                "side": "left",
+                "collapsed": true,
+                "type": "topic",
+                "icon": "dollar"
+              },
+              "after": {
+                "id": "bcd43a7c-f195-4fc1-bd8a-137eefd7b934",
+                "text": "How Cloudflare charges",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "cede8e6e-3e2a-41e8-8960-206cfb346101",
+                  "c1422a57-73ff-42cc-90e5-ac2a8ca02f48",
+                  "1475b8b9-9fe3-4ec6-9111-8b24ee92d274",
+                  "329357b0-3a55-475e-9694-29fada6c0f58",
+                  "6c5aa54b-284a-4283-8444-58d6b0ff90d0",
+                  "ed5debd5-d013-4ad6-859f-4e9a2152ec80",
+                  "a0e93f09-9a26-4a77-9e0a-ed76a02c9c9e"
+                ],
+                "side": "left",
+                "collapsed": true,
+                "type": "topic",
+                "icon": "dollar",
+                "color": "#ef4444"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797440698380,
+          "nodes": {
+            "bcd43a7c-f195-4fc1-bd8a-137eefd7b934": {
+              "before": {
+                "id": "bcd43a7c-f195-4fc1-bd8a-137eefd7b934",
+                "text": "How Cloudflare charges",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "cede8e6e-3e2a-41e8-8960-206cfb346101",
+                  "c1422a57-73ff-42cc-90e5-ac2a8ca02f48",
+                  "1475b8b9-9fe3-4ec6-9111-8b24ee92d274",
+                  "329357b0-3a55-475e-9694-29fada6c0f58",
+                  "6c5aa54b-284a-4283-8444-58d6b0ff90d0",
+                  "ed5debd5-d013-4ad6-859f-4e9a2152ec80",
+                  "a0e93f09-9a26-4a77-9e0a-ed76a02c9c9e"
+                ],
+                "side": "left",
+                "collapsed": true,
+                "type": "topic",
+                "icon": "dollar",
+                "color": "#ef4444"
+              },
+              "after": {
+                "id": "bcd43a7c-f195-4fc1-bd8a-137eefd7b934",
+                "text": "How Cloudflare charges",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "cede8e6e-3e2a-41e8-8960-206cfb346101",
+                  "c1422a57-73ff-42cc-90e5-ac2a8ca02f48",
+                  "1475b8b9-9fe3-4ec6-9111-8b24ee92d274",
+                  "329357b0-3a55-475e-9694-29fada6c0f58",
+                  "6c5aa54b-284a-4283-8444-58d6b0ff90d0",
+                  "ed5debd5-d013-4ad6-859f-4e9a2152ec80",
+                  "a0e93f09-9a26-4a77-9e0a-ed76a02c9c9e"
+                ],
+                "side": "left",
+                "collapsed": true,
+                "type": "topic",
+                "icon": "dollar"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797440720180,
+          "nodes": {
+            "bcd43a7c-f195-4fc1-bd8a-137eefd7b934": {
+              "before": {
+                "id": "bcd43a7c-f195-4fc1-bd8a-137eefd7b934",
+                "text": "How Cloudflare charges",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "cede8e6e-3e2a-41e8-8960-206cfb346101",
+                  "c1422a57-73ff-42cc-90e5-ac2a8ca02f48",
+                  "1475b8b9-9fe3-4ec6-9111-8b24ee92d274",
+                  "329357b0-3a55-475e-9694-29fada6c0f58",
+                  "6c5aa54b-284a-4283-8444-58d6b0ff90d0",
+                  "ed5debd5-d013-4ad6-859f-4e9a2152ec80",
+                  "a0e93f09-9a26-4a77-9e0a-ed76a02c9c9e"
+                ],
+                "side": "left",
+                "collapsed": true,
+                "type": "topic",
+                "icon": "dollar"
+              },
+              "after": {
+                "id": "bcd43a7c-f195-4fc1-bd8a-137eefd7b934",
+                "text": "- How Cloudflare charges",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "cede8e6e-3e2a-41e8-8960-206cfb346101",
+                  "c1422a57-73ff-42cc-90e5-ac2a8ca02f48",
+                  "1475b8b9-9fe3-4ec6-9111-8b24ee92d274",
+                  "329357b0-3a55-475e-9694-29fada6c0f58",
+                  "6c5aa54b-284a-4283-8444-58d6b0ff90d0",
+                  "ed5debd5-d013-4ad6-859f-4e9a2152ec80",
+                  "a0e93f09-9a26-4a77-9e0a-ed76a02c9c9e"
+                ],
+                "side": "left",
+                "collapsed": true,
+                "type": "topic",
+                "icon": "dollar"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797440722652,
+          "nodes": {
+            "bcd43a7c-f195-4fc1-bd8a-137eefd7b934": {
+              "before": {
+                "id": "bcd43a7c-f195-4fc1-bd8a-137eefd7b934",
+                "text": "- How Cloudflare charges",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "cede8e6e-3e2a-41e8-8960-206cfb346101",
+                  "c1422a57-73ff-42cc-90e5-ac2a8ca02f48",
+                  "1475b8b9-9fe3-4ec6-9111-8b24ee92d274",
+                  "329357b0-3a55-475e-9694-29fada6c0f58",
+                  "6c5aa54b-284a-4283-8444-58d6b0ff90d0",
+                  "ed5debd5-d013-4ad6-859f-4e9a2152ec80",
+                  "a0e93f09-9a26-4a77-9e0a-ed76a02c9c9e"
+                ],
+                "side": "left",
+                "collapsed": true,
+                "type": "topic",
+                "icon": "dollar"
+              },
+              "after": {
+                "id": "bcd43a7c-f195-4fc1-bd8a-137eefd7b934",
+                "text": "How Cloudflare charges",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "cede8e6e-3e2a-41e8-8960-206cfb346101",
+                  "c1422a57-73ff-42cc-90e5-ac2a8ca02f48",
+                  "1475b8b9-9fe3-4ec6-9111-8b24ee92d274",
+                  "329357b0-3a55-475e-9694-29fada6c0f58",
+                  "6c5aa54b-284a-4283-8444-58d6b0ff90d0",
+                  "ed5debd5-d013-4ad6-859f-4e9a2152ec80",
+                  "a0e93f09-9a26-4a77-9e0a-ed76a02c9c9e"
+                ],
+                "side": "left",
+                "collapsed": true,
+                "type": "topic",
+                "icon": "dollar"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797440724854,
+          "nodes": {
+            "bcd43a7c-f195-4fc1-bd8a-137eefd7b934": {
+              "before": {
+                "id": "bcd43a7c-f195-4fc1-bd8a-137eefd7b934",
+                "text": "How Cloudflare charges",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "cede8e6e-3e2a-41e8-8960-206cfb346101",
+                  "c1422a57-73ff-42cc-90e5-ac2a8ca02f48",
+                  "1475b8b9-9fe3-4ec6-9111-8b24ee92d274",
+                  "329357b0-3a55-475e-9694-29fada6c0f58",
+                  "6c5aa54b-284a-4283-8444-58d6b0ff90d0",
+                  "ed5debd5-d013-4ad6-859f-4e9a2152ec80",
+                  "a0e93f09-9a26-4a77-9e0a-ed76a02c9c9e"
+                ],
+                "side": "left",
+                "collapsed": true,
+                "type": "topic",
+                "icon": "dollar"
+              },
+              "after": {
+                "id": "bcd43a7c-f195-4fc1-bd8a-137eefd7b934",
+                "text": "`How Cloudflare charges`",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "cede8e6e-3e2a-41e8-8960-206cfb346101",
+                  "c1422a57-73ff-42cc-90e5-ac2a8ca02f48",
+                  "1475b8b9-9fe3-4ec6-9111-8b24ee92d274",
+                  "329357b0-3a55-475e-9694-29fada6c0f58",
+                  "6c5aa54b-284a-4283-8444-58d6b0ff90d0",
+                  "ed5debd5-d013-4ad6-859f-4e9a2152ec80",
+                  "a0e93f09-9a26-4a77-9e0a-ed76a02c9c9e"
+                ],
+                "side": "left",
+                "collapsed": true,
+                "type": "topic",
+                "icon": "dollar"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797440731167,
+          "nodes": {
+            "bcd43a7c-f195-4fc1-bd8a-137eefd7b934": {
+              "before": {
+                "id": "bcd43a7c-f195-4fc1-bd8a-137eefd7b934",
+                "text": "`How Cloudflare charges`",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "cede8e6e-3e2a-41e8-8960-206cfb346101",
+                  "c1422a57-73ff-42cc-90e5-ac2a8ca02f48",
+                  "1475b8b9-9fe3-4ec6-9111-8b24ee92d274",
+                  "329357b0-3a55-475e-9694-29fada6c0f58",
+                  "6c5aa54b-284a-4283-8444-58d6b0ff90d0",
+                  "ed5debd5-d013-4ad6-859f-4e9a2152ec80",
+                  "a0e93f09-9a26-4a77-9e0a-ed76a02c9c9e"
+                ],
+                "side": "left",
+                "collapsed": true,
+                "type": "topic",
+                "icon": "dollar"
+              },
+              "after": {
+                "id": "bcd43a7c-f195-4fc1-bd8a-137eefd7b934",
+                "text": "How Cloudflare charges",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "cede8e6e-3e2a-41e8-8960-206cfb346101",
+                  "c1422a57-73ff-42cc-90e5-ac2a8ca02f48",
+                  "1475b8b9-9fe3-4ec6-9111-8b24ee92d274",
+                  "329357b0-3a55-475e-9694-29fada6c0f58",
+                  "6c5aa54b-284a-4283-8444-58d6b0ff90d0",
+                  "ed5debd5-d013-4ad6-859f-4e9a2152ec80",
+                  "a0e93f09-9a26-4a77-9e0a-ed76a02c9c9e"
+                ],
+                "side": "left",
+                "collapsed": true,
+                "type": "topic",
+                "icon": "dollar"
+              }
+            }
+          }
         }
       ],
       "future": []
@@ -4516,22 +5088,26 @@
             "26c18899-ed6d-4208-8b6e-39d8c02314c8": {
               "before": {
                 "id": "26c18899-ed6d-4208-8b6e-39d8c02314c8",
-                "type": "antiCheat",
-                "x": 920,
-                "y": 150,
-                "text": "Anti-cheat",
-                "parentId": null,
-                "children": []
-              },
-              "after": {
-                "id": "26c18899-ed6d-4208-8b6e-39d8c02314c8",
-                "type": "antiCheat",
+                "type": "component",
                 "x": 920,
                 "y": 150,
                 "text": "Anti-cheat",
                 "parentId": null,
                 "children": [],
-                "detail": "asdasd"
+                "icon": "antiCheat",
+                "color": "#b91c1c"
+              },
+              "after": {
+                "id": "26c18899-ed6d-4208-8b6e-39d8c02314c8",
+                "type": "component",
+                "x": 920,
+                "y": 150,
+                "text": "Anti-cheat",
+                "parentId": null,
+                "children": [],
+                "detail": "asdasd",
+                "icon": "antiCheat",
+                "color": "#b91c1c"
               }
             }
           }
@@ -4542,22 +5118,26 @@
             "26c18899-ed6d-4208-8b6e-39d8c02314c8": {
               "before": {
                 "id": "26c18899-ed6d-4208-8b6e-39d8c02314c8",
-                "type": "antiCheat",
+                "type": "component",
                 "x": 920,
                 "y": 150,
                 "text": "Anti-cheat",
                 "parentId": null,
                 "children": [],
-                "detail": "asdasd"
+                "detail": "asdasd",
+                "icon": "antiCheat",
+                "color": "#b91c1c"
               },
               "after": {
                 "id": "26c18899-ed6d-4208-8b6e-39d8c02314c8",
-                "type": "antiCheat",
+                "type": "component",
                 "x": 920,
                 "y": 150,
                 "text": "Anti-cheat",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "antiCheat",
+                "color": "#b91c1c"
               }
             }
           }
@@ -4568,16 +5148,18 @@
             "87b8bb53-a907-4e4c-a353-32245e6efe49": {
               "before": {
                 "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "gamePc",
+                "type": "component",
                 "x": 0,
                 "y": 0,
                 "text": "PC",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "desktop",
+                "color": "#0ea5e9"
               },
               "after": {
                 "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "gamePc",
+                "type": "component",
                 "x": 0,
                 "y": 0,
                 "text": "PC",
@@ -4585,7 +5167,9 @@
                 "children": [
                   "d8974aaf-5021-4345-a263-ddf617de8c82"
                 ],
-                "collapsed": false
+                "collapsed": false,
+                "icon": "desktop",
+                "color": "#0ea5e9"
               }
             },
             "d8974aaf-5021-4345-a263-ddf617de8c82": {
@@ -4607,7 +5191,7 @@
             "87b8bb53-a907-4e4c-a353-32245e6efe49": {
               "before": {
                 "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "gamePc",
+                "type": "component",
                 "x": 0,
                 "y": 0,
                 "text": "PC",
@@ -4615,17 +5199,21 @@
                 "children": [
                   "d8974aaf-5021-4345-a263-ddf617de8c82"
                 ],
-                "collapsed": false
+                "collapsed": false,
+                "icon": "desktop",
+                "color": "#0ea5e9"
               },
               "after": {
                 "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "gamePc",
+                "type": "component",
                 "x": 0,
                 "y": 0,
                 "text": "PC",
                 "parentId": null,
                 "children": [],
-                "collapsed": false
+                "collapsed": false,
+                "icon": "desktop",
+                "color": "#0ea5e9"
               }
             },
             "d8974aaf-5021-4345-a263-ddf617de8c82": {
@@ -4647,17 +5235,19 @@
             "87b8bb53-a907-4e4c-a353-32245e6efe49": {
               "before": {
                 "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "gamePc",
+                "type": "component",
                 "x": 0,
                 "y": 0,
                 "text": "PC",
                 "parentId": null,
                 "children": [],
-                "collapsed": false
+                "collapsed": false,
+                "icon": "desktop",
+                "color": "#0ea5e9"
               },
               "after": {
                 "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "gamePc",
+                "type": "component",
                 "x": 0,
                 "y": 0,
                 "text": "PC",
@@ -4665,18 +5255,22 @@
                 "children": [
                   "ffb9c00d-1a3b-43b6-83a7-b3af7d8d6116"
                 ],
-                "collapsed": false
+                "collapsed": false,
+                "icon": "desktop",
+                "color": "#0ea5e9"
               }
             },
             "ffb9c00d-1a3b-43b6-83a7-b3af7d8d6116": {
               "before": null,
               "after": {
-                "type": "users",
+                "type": "component",
                 "text": "Users",
                 "id": "ffb9c00d-1a3b-43b6-83a7-b3af7d8d6116",
                 "parentId": "87b8bb53-a907-4e4c-a353-32245e6efe49",
                 "children": [],
-                "side": "right"
+                "side": "right",
+                "icon": "users",
+                "color": "#475569"
               }
             }
           }
@@ -4687,7 +5281,7 @@
             "87b8bb53-a907-4e4c-a353-32245e6efe49": {
               "before": {
                 "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "gamePc",
+                "type": "component",
                 "x": 0,
                 "y": 0,
                 "text": "PC",
@@ -4695,27 +5289,33 @@
                 "children": [
                   "ffb9c00d-1a3b-43b6-83a7-b3af7d8d6116"
                 ],
-                "collapsed": false
+                "collapsed": false,
+                "icon": "desktop",
+                "color": "#0ea5e9"
               },
               "after": {
                 "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "gamePc",
+                "type": "component",
                 "x": 0,
                 "y": 0,
                 "text": "PC",
                 "parentId": null,
                 "children": [],
-                "collapsed": false
+                "collapsed": false,
+                "icon": "desktop",
+                "color": "#0ea5e9"
               }
             },
             "ffb9c00d-1a3b-43b6-83a7-b3af7d8d6116": {
               "before": {
-                "type": "users",
+                "type": "component",
                 "text": "Users",
                 "id": "ffb9c00d-1a3b-43b6-83a7-b3af7d8d6116",
                 "parentId": "87b8bb53-a907-4e4c-a353-32245e6efe49",
                 "children": [],
-                "side": "right"
+                "side": "right",
+                "icon": "users",
+                "color": "#475569"
               },
               "after": null
             }
@@ -4727,24 +5327,27 @@
             "87b8bb53-a907-4e4c-a353-32245e6efe49": {
               "before": {
                 "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "gamePc",
-                "x": 0,
-                "y": 0,
-                "text": "PC",
-                "parentId": null,
-                "children": [],
-                "collapsed": false
-              },
-              "after": {
-                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "gamePc",
+                "type": "component",
                 "x": 0,
                 "y": 0,
                 "text": "PC",
                 "parentId": null,
                 "children": [],
                 "collapsed": false,
-                "color": "#2563eb"
+                "icon": "desktop",
+                "color": "#0ea5e9"
+              },
+              "after": {
+                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "type": "component",
+                "x": 0,
+                "y": 0,
+                "text": "PC",
+                "parentId": null,
+                "children": [],
+                "collapsed": false,
+                "color": "#2563eb",
+                "icon": "desktop"
               }
             }
           }
@@ -4755,24 +5358,27 @@
             "87b8bb53-a907-4e4c-a353-32245e6efe49": {
               "before": {
                 "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "gamePc",
+                "type": "component",
                 "x": 0,
                 "y": 0,
                 "text": "PC",
                 "parentId": null,
                 "children": [],
                 "collapsed": false,
-                "color": "#2563eb"
+                "color": "#2563eb",
+                "icon": "desktop"
               },
               "after": {
                 "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "gamePc",
+                "type": "component",
                 "x": 0,
                 "y": 0,
                 "text": "PC",
                 "parentId": null,
                 "children": [],
-                "collapsed": false
+                "collapsed": false,
+                "icon": "desktop",
+                "color": "#0ea5e9"
               }
             }
           }
@@ -4783,37 +5389,43 @@
             "87b8bb53-a907-4e4c-a353-32245e6efe49": {
               "before": {
                 "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "gamePc",
+                "type": "component",
                 "x": 0,
                 "y": 0,
                 "text": "PC",
                 "parentId": null,
                 "children": [],
-                "collapsed": false
+                "collapsed": false,
+                "icon": "desktop",
+                "color": "#0ea5e9"
               },
               "after": {
                 "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "gamePc",
+                "type": "component",
                 "text": "PC",
                 "parentId": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
                 "children": [],
                 "collapsed": false,
-                "side": "right"
+                "side": "right",
+                "icon": "desktop",
+                "color": "#0ea5e9"
               }
             },
             "f63b02c1-30b0-4dc7-adb3-01002adb702f": {
               "before": {
                 "id": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
-                "type": "gameConsole",
+                "type": "component",
                 "x": 0,
                 "y": 200,
                 "text": "Console",
                 "parentId": null,
-                "children": []
+                "children": [],
+                "icon": "console",
+                "color": "#1e293b"
               },
               "after": {
                 "id": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
-                "type": "gameConsole",
+                "type": "component",
                 "x": 0,
                 "y": 200,
                 "text": "Console",
@@ -4821,7 +5433,9 @@
                 "children": [
                   "87b8bb53-a907-4e4c-a353-32245e6efe49"
                 ],
-                "collapsed": false
+                "collapsed": false,
+                "icon": "console",
+                "color": "#1e293b"
               }
             }
           }
@@ -4832,16 +5446,18 @@
             "87b8bb53-a907-4e4c-a353-32245e6efe49": {
               "before": {
                 "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "gamePc",
+                "type": "component",
                 "text": "PC",
                 "parentId": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
                 "children": [],
                 "collapsed": false,
-                "side": "right"
+                "side": "right",
+                "icon": "desktop",
+                "color": "#0ea5e9"
               },
               "after": {
                 "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "gamePc",
+                "type": "component",
                 "text": "PC",
                 "parentId": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
                 "children": [],
@@ -4850,7 +5466,9 @@
                 "offset": {
                   "x": -165.18535438567676,
                   "y": -214.4786619168857
-                }
+                },
+                "icon": "desktop",
+                "color": "#0ea5e9"
               }
             }
           }
@@ -4861,7 +5479,7 @@
             "87b8bb53-a907-4e4c-a353-32245e6efe49": {
               "before": {
                 "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "gamePc",
+                "type": "component",
                 "text": "PC",
                 "parentId": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
                 "children": [],
@@ -4870,11 +5488,13 @@
                 "offset": {
                   "x": -165.18535438567676,
                   "y": -214.4786619168857
-                }
+                },
+                "icon": "desktop",
+                "color": "#0ea5e9"
               },
               "after": {
                 "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "gamePc",
+                "type": "component",
                 "text": "PC",
                 "parentId": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
                 "children": [],
@@ -4883,7 +5503,9 @@
                 "offset": {
                   "x": -149.69894669842313,
                   "y": -225.72966286136665
-                }
+                },
+                "icon": "desktop",
+                "color": "#0ea5e9"
               }
             }
           }
@@ -4907,7 +5529,7 @@
             "87b8bb53-a907-4e4c-a353-32245e6efe49": {
               "before": {
                 "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "gamePc",
+                "type": "component",
                 "text": "PC",
                 "parentId": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
                 "children": [],
@@ -4916,23 +5538,27 @@
                 "offset": {
                   "x": -149.69894669842313,
                   "y": -225.72966286136665
-                }
+                },
+                "icon": "desktop",
+                "color": "#0ea5e9"
               },
               "after": {
                 "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "gamePc",
+                "type": "component",
                 "text": "PC",
                 "parentId": null,
                 "children": [],
                 "collapsed": false,
                 "x": 50.30105330157687,
-                "y": -25.72966286136665
+                "y": -25.72966286136665,
+                "icon": "desktop",
+                "color": "#0ea5e9"
               }
             },
             "f63b02c1-30b0-4dc7-adb3-01002adb702f": {
               "before": {
                 "id": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
-                "type": "gameConsole",
+                "type": "component",
                 "x": 0,
                 "y": 200,
                 "text": "Console",
@@ -4940,17 +5566,21 @@
                 "children": [
                   "87b8bb53-a907-4e4c-a353-32245e6efe49"
                 ],
-                "collapsed": false
+                "collapsed": false,
+                "icon": "console",
+                "color": "#1e293b"
               },
               "after": {
                 "id": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
-                "type": "gameConsole",
+                "type": "component",
                 "x": 0,
                 "y": 200,
                 "text": "Console",
                 "parentId": null,
                 "children": [],
-                "collapsed": false
+                "collapsed": false,
+                "icon": "console",
+                "color": "#1e293b"
               }
             }
           }
