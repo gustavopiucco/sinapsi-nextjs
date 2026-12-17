@@ -74,7 +74,10 @@ export function PanZoomPane(props: PanZoomPaneProps) {
   useEffect(() => {
     const apply = () => {
       const { x, y, zoom } = vp.get();
-      if (innerRef.current) innerRef.current.style.transform = `translate(${x}px, ${y}px) scale(${zoom})`;
+      if (!innerRef.current) return;
+      innerRef.current.style.transform = `translate(${x}px, ${y}px) scale(${zoom})`;
+      // Lets elements inside keep a constant size on screen (e.g. resize handles): calc(10px / var(--zoom)).
+      innerRef.current.style.setProperty("--zoom", String(zoom));
     };
     apply();
     return vp.store.subscribe(apply);

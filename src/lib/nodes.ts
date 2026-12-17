@@ -1,4 +1,4 @@
-import { COMPONENT_WIDTH, shapeDef, ZONE_SIZE } from "./diagram/catalog";
+import { CODE_WIDTH, COMPONENT_WIDTH, NOTE_WIDTH, shapeDef, ZONE_SIZE } from "./diagram/catalog";
 import { plainText } from "./richtext";
 import { isTopic, type BoardNode, type DiagramEdge, type Side } from "./types";
 
@@ -13,25 +13,27 @@ type Nodes = Record<string, BoardNode>;
 
 export const kindOf = (n: Pick<BoardNode, "type">) => shapeDef(n.type).kind;
 export const isZone = (n: Pick<BoardNode, "type"> | undefined) => !!n && kindOf(n) === "zone";
-/** Whether a node keeps a size of its own (`w`/`h`): zones and components; the others are sized by their content. */
-export const hasSize = (n: Pick<BoardNode, "type">) => kindOf(n) === "zone" || kindOf(n) === "component";
+/** Whether a node can have a background of its own (`bg`): zones and components. */
+export const hasBackground = (n: Pick<BoardNode, "type">) => kindOf(n) === "zone" || kindOf(n) === "component";
 
 /** Size of a node before it is measured (and the size of a zone, which is never measured). `depth` 0 = a root. */
 export function estimateSize(n: Pick<BoardNode, "type" | "text" | "w" | "h">, depth = 1): Size {
   const len = plainText(n.text).length;
+  // A zone's w/h is its size; any other node's own w is its width and its own h a minimum height.
+  const own = (s: Size): Size => ({ w: n.w ?? s.w, h: Math.max(n.h ?? 0, s.h) });
   switch (kindOf(n)) {
     case "topic":
-      return depth === 0 ? { w: Math.min(320, Math.max(60, len * 11 + 32)), h: 52 } : { w: Math.min(280, Math.max(60, len * 8 + 32)), h: 38 };
+      return own(depth === 0 ? { w: Math.min(320, Math.max(60, len * 11 + 32)), h: 52 } : { w: Math.min(280, Math.max(60, len * 8 + 32)), h: 38 });
     case "zone":
       return { w: n.w ?? ZONE_SIZE.w, h: n.h ?? ZONE_SIZE.h };
     case "note":
-      return { w: 208, h: 100 };
+      return own({ w: NOTE_WIDTH, h: 100 });
     case "code":
-      return { w: 340, h: 140 };
+      return own({ w: CODE_WIDTH, h: 140 });
     case "text":
-      return { w: Math.min(420, Math.max(64, len * 12 + 16)), h: 40 };
+      return own({ w: Math.min(420, Math.max(64, len * 12 + 16)), h: 40 });
     default:
-      return { w: n.w ?? COMPONENT_WIDTH, h: Math.max(n.h ?? 0, 104) };
+      return own({ w: COMPONENT_WIDTH, h: 104 });
   }
 }
 

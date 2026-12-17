@@ -51,9 +51,19 @@ export const ZONE_SIZE = { w: 480, h: 320 };
 /** Default width of a component card (its height follows its content). */
 export const COMPONENT_WIDTH = 128;
 
-/** Smallest sizes a zone and a component can be given (by the resize handle or the inspector). */
-export const ZONE_MIN = { w: 160, h: 96 };
-export const COMPONENT_MIN = { w: 72, h: 48 };
+/** Default widths of a sticky note and a code block (their height follows their content). */
+export const NOTE_WIDTH = 208;
+export const CODE_WIDTH = 340;
+
+/** Smallest size each kind of node can be given (by the resize handles or the inspector). */
+export const MIN_SIZE: Record<ShapeKind, { w: number; h: number }> = {
+  topic: { w: 48, h: 28 },
+  component: { w: 72, h: 48 },
+  zone: { w: 160, h: 96 },
+  note: { w: 96, h: 48 },
+  code: { w: 160, h: 64 },
+  text: { w: 32, h: 24 },
+};
 
 /** Colors offered for diagram elements and connections. */
 export const DIAGRAM_COLORS = [

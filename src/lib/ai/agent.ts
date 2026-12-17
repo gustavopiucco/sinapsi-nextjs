@@ -27,6 +27,7 @@ Types:
 - note: a sticky note (~208×100) whose label is its text, good for comments, explanations and longer texts;
 - code: a code block (~340×140) whose label is the file name and detail is the code;
 - text: free text (~160×40).
+Any element or topic can also have its own size (w = width, h = minimum height; a zone's w and h are its exact size); without one it takes its type's default size and grows with its content.
 
 Topic texts, element labels and detail lines (except a code block's file name and code) and connection labels are rich text in a small Markdown subset: **bold**, _italic_, ~~strike~~, \`code\`, [label](https://url), and lines starting with "- " (bullets) or "1. " (numbered), indented two spaces per level. Use it only when it helps; plain text stays plain.
 
@@ -100,8 +101,8 @@ const TOOLS: Anthropic.Beta.BetaTool[] = [
         parent: str("Optional id or ref of the parent element: the new element goes in its tree, and x/y are not used."),
         x: num("Free elements: left edge."),
         y: num("Free elements: top edge."),
-        w: num("Zones: width. Components: optional width (default 128)."),
-        h: num("Zones: height. Components: optional minimum height."),
+        w: num("Zones: width. Other elements: optional width (default: the type's)."),
+        h: num("Zones: height. Other elements: optional minimum height."),
         color: str("#rrggbb: a component's icon, a zone's frame, a note's paper, free text's ink."),
         bg: str("Components and zones: optional #rrggbb background."),
         iconBg: str("Components: optional #rrggbb background of the icon tile (default: a light tint of color)."),
@@ -143,8 +144,8 @@ const TOOLS: Anthropic.Beta.BetaTool[] = [
         iconBg: { type: ["string", "null"], description: "Components: #rrggbb icon tile background, or null for the default." },
         x: num("Roots: a topic's center, another element's left edge."),
         y: num("Roots: a topic's center, another element's top edge."),
-        w: num("Zones: width. Components: width."),
-        h: num("Zones: height. Components: minimum height."),
+        w: num("Zones: width. Other elements and topics: width."),
+        h: num("Zones: height. Other elements and topics: minimum height."),
         parent: { type: ["string", "null"], description: "Id or ref of the new parent element, or null (with x and y) to make it a free root." },
         ...EDGE_PROPS,
       },

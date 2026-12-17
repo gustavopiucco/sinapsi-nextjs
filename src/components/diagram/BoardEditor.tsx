@@ -6,10 +6,10 @@ import { create, useStore } from "zustand";
 import { collapseTargets, getTitle, useEditor, useMaps } from "@/lib/store";
 import { exportJson, exportPng, printDiagram } from "@/lib/export";
 import { computeLayout, navigateTree, treeRoots, type LayoutBox } from "@/lib/layout";
-import { colorOf, COMPONENT_MIN, DIAGRAM_COLORS, iconOf, isNodeType, shapeDef, ZONE_MIN, ZONE_SIZE, type NodeType } from "@/lib/diagram/catalog";
+import { colorOf, DIAGRAM_COLORS, iconOf, isNodeType, MIN_SIZE, shapeDef, ZONE_SIZE, type NodeType } from "@/lib/diagram/catalog";
 import { adaptInk, BRANCH_COLORS } from "@/lib/colors";
 import { contains, intersects, type Box, type Pt } from "@/lib/diagram/geometry";
-import { attachError, estimateSize, hasSize, isZone, kindOf, rootPosition, topNodes } from "@/lib/nodes";
+import { attachError, estimateSize, isZone, kindOf, rootPosition, topNodes } from "@/lib/nodes";
 import { isTopic, TOPIC, type BoardNode, type DiagramEdge, type MindMap } from "@/lib/types";
 import type { NodeInit } from "@/lib/store";
 import { Link } from "@/i18n/navigation";
@@ -21,6 +21,7 @@ import { BoardScene } from "@/components/BoardPreview";
 import { ContextMenu, type MenuEntry } from "@/components/canvas/ContextMenu";
 import { Background, Controls, Panel } from "@/components/canvas/widgets";
 import { NodeFrame, useMeasuredSizes } from "@/components/canvas/NodeFrame";
+import { RESIZE_CURSOR, ResizeHandles, type ResizeDir } from "@/components/canvas/ResizeHandles";
 import { boundsOf, createViewport, ViewportContext } from "@/components/canvas/viewport";
 import { MindNodeView } from "@/components/editor/MindNodeView";
 import { MindEdges } from "@/components/editor/MindEdges";
@@ -255,10 +256,12 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   }, [layout]);
   const boxesRef = useRef(boxes);
   const layoutRef = useRef(layout);
+  const sizesRef = useRef(sizes);
   useEffect(() => {
     boxesRef.current = boxes;
     layoutRef.current = layout;
-  }, [boxes, layout]);
+    sizesRef.current = sizes;
+  }, [boxes, layout, sizes]);
   /** Whether a shown node has its rendered size (zones have their own size and are never measured). */
   const measured = useCallback((id: string) => !!sizes[id] || isZone(nodes[id]), [sizes, nodes]);
 
@@ -835,31 +838,62 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     [mapId, snapOn],
   );
 
-  // ---- Resizing zones and components ----
+  // ---- Resizing any node by its eight handles: the edges dragged move, the opposite ones stay put ----
   const onResizeStart = useCallback(
-    (id: string, e: React.PointerEvent) => {
+    (id: string, dir: ResizeDir, e: React.PointerEvent) => {
       e.preventDefault();
       e.stopPropagation();
-      const s = useMaps.getState().maps[mapId]?.nodes[id];
-      if (!s) return;
+      const n = useMaps.getState().maps[mapId]?.nodes[id];
+      const b = boxesRef.current[id];
+      if (!n || !b) return;
       selectNode(id);
       const start = { x: e.clientX, y: e.clientY };
-      // A component without a size of its own starts from the box it shows (its height follows its content).
-      const box = boxesRef.current[id];
-      const zone = isZone(s);
-      const size = zone ? { w: s.w ?? ZONE_SIZE.w, h: s.h ?? ZONE_SIZE.h } : { w: box?.w ?? s.w ?? 128, h: box?.h ?? s.h ?? 104 };
-      const min = zone ? ZONE_MIN : COMPONENT_MIN;
+      const min = MIN_SIZE[kindOf(n)];
+      const horiz = dir.includes("e") ? "e" : dir.includes("w") ? "w" : null;
+      const vert = dir.includes("s") ? "s" : dir.includes("n") ? "n" : null;
+      const cursor = document.body.style.cursor;
+      document.body.style.cursor = RESIZE_CURSOR[dir];
       beginStep(mapId);
       const move = (ev: PointerEvent) => {
+        const map = useMaps.getState().maps[mapId];
+        const node = map?.nodes[id];
+        if (!map || !node) return;
         const z = vp.get().zoom;
-        const w = Math.max(min.w, size.w + (ev.clientX - start.x) / z);
-        const h = Math.max(min.h, size.h + (ev.clientY - start.y) / z);
-        useMaps.getState().updateNode(mapId, id, { w: snapOn ? snap(w) : w, h: snapOn ? snap(h) : h });
+        const dx = (ev.clientX - start.x) / z;
+        const dy = (ev.clientY - start.y) / z;
+        const at = (v: number) => (snapOn ? snap(v) : v);
+        // The new box: only the dragged edges move (snapped to the grid), down to the type's minimum size.
+        let { x, y, w, h } = b;
+        if (horiz) {
+          w = Math.round(Math.max(min.w, horiz === "e" ? at(b.x + b.w + dx) - b.x : b.x + b.w - at(b.x + dx)));
+          if (horiz === "w") x = b.x + b.w - w;
+        }
+        if (vert) {
+          h = Math.round(Math.max(min.h, vert === "s" ? at(b.y + b.h + dy) - b.y : b.y + b.h - at(b.y + dy)));
+          if (vert === "n") y = b.y + b.h - h;
+        }
+        // Only the dimensions dragged become the node's own: a height left alone keeps following the content.
+        const patch: Partial<BoardNode> = {};
+        if (horiz) patch.w = w;
+        if (vert) patch.h = h;
+        if (!node.parentId || !map.nodes[node.parentId]) {
+          // A root: its position (a topic's center, another node's corner) puts the box where it was dragged.
+          Object.assign(patch, rootPosition(node.type, { x, y }, { w, h }));
+        } else {
+          // A child is placed by its tree, which depends on its size: correct its offset by where the layout puts it.
+          const next = computeLayout({ ...map, nodes: { ...map.nodes, [id]: { ...node, ...patch } } }, { ...sizesRef.current, [id]: { w, h } })[id];
+          if (next && (Math.abs(next.x - x) > 0.01 || Math.abs(next.y - y) > 0.01)) {
+            const off = node.offset ?? { x: 0, y: 0 };
+            patch.offset = { x: off.x + x - next.x, y: off.y + y - next.y };
+          }
+        }
+        useMaps.getState().updateNode(mapId, id, patch);
       };
       const up = () => {
         window.removeEventListener("pointermove", move);
         window.removeEventListener("pointerup", up);
         window.removeEventListener("pointercancel", up);
+        document.body.style.cursor = cursor;
         endStep(mapId);
       };
       window.addEventListener("pointermove", move);
@@ -1436,6 +1470,9 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const ghost = (id: string) =>
     `${previewing && aiDiff.added.has(id) ? "ai-added" : previewing && aiDiff.changed.has(id) ? "ai-changed" : pinned.has(id) ? "ai-pinned" : ""}${searchOpen && searchActive === id ? " search-hit" : ""}${multiSet.has(id) ? " multi-selected" : ""}`;
 
+  /** Whether a node shows its resize handles: the one selected, while the board can be edited. */
+  const resizable = (id: string) => selectedId === id && !multi.length && !locked;
+
   /** A diagram element (anything but a topic), at its box. */
   const renderShape = (s: BoardNode) => {
     const b = layout[s.id];
@@ -1450,10 +1487,10 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
             targeted={connect?.target === s.id}
             editing={editingNode?.id === s.id}
             typeName={typeName(s.type)}
-            onResizeStart={hasSize(s) ? onResizeStart : undefined}
             {...sharedProps}
           />
           {s.children.length > 0 && collapseToggle(s, b)}
+          {resizable(s.id) && <ResizeHandles onResizeStart={(dir, e) => onResizeStart(s.id, dir, e)} />}
         </div>
       </NodeFrame>
     );
@@ -1562,8 +1599,11 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
                       color={b.color}
                       childCount={n.children.length}
                       collapsed={!!n.collapsed}
+                      w={n.w}
+                      h={n.h}
                     />
                     <Handles id={n.id} visible={selectedId === n.id} onConnectStart={onConnectStart} title={t("connectTitle")} sides={["top", "bottom"]} />
+                    {resizable(n.id) && <ResizeHandles onResizeStart={(dir, e) => onResizeStart(n.id, dir, e)} />}
                   </div>
                 </NodeFrame>
               );
@@ -1880,6 +1920,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
                   onText={(text) => useMaps.getState().updateText(mapId, selectedTopic.id, text)}
                   onIcon={(icon) => useMaps.getState().setIcon(mapId, selectedTopic.id, icon)}
                   onColor={(color) => useMaps.getState().setColor(mapId, selectedTopic.id, color)}
+                  onSize={(patch) => useMaps.getState().updateNode(mapId, selectedTopic.id, patch)}
                   onAddChild={() => {
                     const id = useMaps.getState().addChild(mapId, selectedTopic.id, newTopic);
                     if (id) editNode(id);

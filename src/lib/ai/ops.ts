@@ -1,5 +1,5 @@
 import { isNodeType, ZONE_SIZE } from "../diagram/catalog";
-import { addNodeIn, attachError, estimateSize, hasSize, isZone, moveNodeIn, primaryRoot, removeIn, rootCorner, rootPosition } from "../nodes";
+import { addNodeIn, attachError, estimateSize, hasBackground, isZone, moveNodeIn, primaryRoot, removeIn, rootCorner, rootPosition } from "../nodes";
 import { TOPIC, type BoardNode, type DiagramEdge, type EdgeArrow, type EdgeRouting, type EdgeStyle, type MindMap } from "../types";
 
 /**
@@ -69,11 +69,8 @@ function fitToType(n: BoardNode) {
   if (isZone(n)) {
     n.w ??= ZONE_SIZE.w;
     n.h ??= ZONE_SIZE.h;
-  } else if (!hasSize(n)) {
-    delete n.w;
-    delete n.h;
   }
-  if (!hasSize(n)) delete n.bg;
+  if (!hasBackground(n)) delete n.bg;
   if (n.type !== "component") delete n.iconBg;
 }
 
@@ -171,10 +168,8 @@ export function applyOp(map: MindMap, op: AIOp): { map: MindMap; touched: Touche
           n.x = p.x ?? n.x ?? 0;
           n.y = p.y ?? n.y ?? 0;
         }
-        if (hasSize(n)) {
-          if (p.w !== undefined) n.w = p.w;
-          if (p.h !== undefined) n.h = p.h;
-        }
+        if (p.w !== undefined) n.w = p.w;
+        if (p.h !== undefined) n.h = p.h;
         fitToType(n);
         nodes[n.id] = n;
       } else if (edges[op.id]) {

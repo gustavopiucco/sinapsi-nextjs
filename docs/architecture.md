@@ -74,7 +74,7 @@ src/
     BoardCard.tsx, BoardPreview.tsx   cartão e miniatura (SVG) de cada board
     editor/                     Editor (carga), MindNodeView (tópico), MindEdges (ligações da árvore)
     diagram/                    BoardEditor (o editor), ShapeView, DiagramEdges, Palette, Inspector, RichText, BoardSearch, icons
-    canvas/                     canvas genérico: viewport, pan/zoom, NodeFrame, MiniMap, ContextMenu, widgets
+    canvas/                     canvas genérico: viewport, pan/zoom, NodeFrame, ResizeHandles, MiniMap, ContextMenu, widgets
     ai/                         CommandBar (caixa da IA, ações rápidas do painel, barra de revisão), Markdown
     LocaleSwitcher, ThemeToggle, Flag, Loading
   lib/
@@ -118,7 +118,7 @@ BoardNode {
   side?                      // lado (esquerda/direita) dos filhos diretos de uma raiz
   x?, y?                     // só raízes: posição no board (centro de um tópico; canto superior esquerdo dos demais)
   offset?                    // só filhos: ajuste manual sobre o layout, aplicado à subárvore
-  w?, h?                     // zonas: tamanho; componentes: largura e altura mínima (opcionais)
+  w?, h?                     // zonas: tamanho; demais nós (inclusive tópicos): largura e altura mínima (opcionais)
   color?                     // cor principal (ícone do componente, moldura da zona, papel da nota…)
   icon?                      // ícone (nome de components/diagram/icons); opcional nos tópicos
   bg?                        // componentes e zonas: fundo
@@ -137,12 +137,17 @@ BoardNode {
   desenhado (`shapeDef(type).kind`): `topic`, `component`, `zone` (moldura com `w`/`h`), `note`,
   `code` e `text`. **Componentes e zonas são genéricos**: não há um tipo por coisa (servidor, banco,
   usuário…); cada nó escolhe o seu ícone (`icon`, qualquer um de `ICON_NAMES`), as suas cores
-  (`color` para o ícone, `iconBg`, `bg`) e, no componente, o tamanho (`w` = largura, `h` = altura
-  mínima; sem eles o card tem 128 de largura e a altura do conteúdo). Sem valor próprio vale o
+  (`color` para o ícone, `iconBg`, `bg`). Sem valor próprio vale o
   padrão do tipo (`iconOf`, `colorOf`). Com `bg` próprio, o texto do card fica escuro ou claro
   conforme a luminância do fundo (`isDark` em `lib/colors.ts`), em qualquer tema. Tipos
   desconhecidos são desenhados como componente. Trocar o `type` converte o nó mantendo id, texto,
   ícone, filhos e conexões (tamanho e fundos voltam ao padrão do novo tipo).
+- **Tamanho.** Todo nó pode ter tamanho próprio. Numa zona, `w`/`h` são o tamanho exato (sempre
+  presentes). Nos demais tipos (tópico, componente, nota, código, texto) ambos são opcionais: `w` é a
+  largura e `h` a altura mínima, e o conteúdo ainda pode crescer além dela; sem eles vale o tamanho
+  padrão do tipo (componente 128 de largura, nota 208, código 340, tópico e texto pelo texto) e a
+  altura do conteúdo. `estimateSize` (`lib/nodes.ts`) já considera `w`/`h`, e `MIN_SIZE`
+  (`lib/diagram/catalog.ts`) dá o menor tamanho de cada tipo.
 - **Presets (`lib/diagram/presets.ts`).** Os antigos tipos por coisa (`database`, `server`, `vpc`…)
   viraram presets: ícone, cor, se é zona e um nome traduzido (`diagram.shapes.<id>`). Não são
   oferecidos como tipos: servem só para converter boards antigos (veja "Formato antigo"), para os
@@ -281,6 +286,8 @@ Canvas genérico, sem conhecimento de boards:
   contexto aberto no meio do gesto o encerra). Nós são elementos com `data-node-id`.
 - `NodeFrame` + `useMeasuredSizes`: posicionam cada nó em coordenadas do mundo e medem o tamanho
   renderizado com um único `ResizeObserver`.
+- `PanZoomPane` também define a variável CSS `--zoom` no conteúdo, para elementos que mantêm o tamanho
+  na tela em qualquer zoom (`calc(10px / var(--zoom))`, como as alças de `ResizeHandles`).
 - `MiniMap`, `ContextMenu` (navegável por teclado), `widgets` (`Background`, `Controls`, `Panel`). Os `Panel`s se sobrepõem (ex.: dropdowns da barra superior e o painel do item selecionado), então o último aberto ou clicado/focado fica à frente dos demais.
 
 ### `BoardEditor` (`components/diagram/BoardEditor.tsx`)
@@ -297,11 +304,18 @@ O componente central. Em resumo:
 3. **Interação:** seleção (um nó de qualquer tipo fica em `useEditor`, em `store.ts`; conexões e a
    seleção múltipla ficam em `useBoardUI`, local ao editor; nunca juntos), seleção múltipla (veja
    abaixo), arrastar com snap de 12 px (uma raiz move a árvore e, se for zona, as raízes dentro dela;
-   um filho muda o seu `offset`), redimensionar zonas e componentes (alça no canto inferior direito;
-   um componente sem tamanho parte da caixa medida), criar conexões puxando as alças, `QuickAdd`,
+   um filho muda o seu `offset`), redimensionar qualquer nó, criar conexões puxando as alças, `QuickAdd`,
    menu de contexto, paleta (os seis tipos), inspector, copiar/colar, duplicar, atalhos de teclado.
    O inspector de componentes e zonas tem o seletor de ícones com busca e as cores (paleta, cor
-   livre pelo seletor nativo e "auto"); o de componentes também tem largura e altura.
+   livre pelo seletor nativo e "auto"); o de todos os nós (inclusive tópicos) tem largura e altura
+   (vazio = automático; numa zona, vazio mantém o valor).
+   **Redimensionar:** o nó selecionado (só com seleção simples e fora da apresentação/preview) mostra
+   8 alças (`ResizeHandles`, `components/canvas`): os cantos mudam largura e altura, os lados (faixas
+   ao longo de cada borda, acesas no hover; as bolinhas de conexão no meio ficam por cima) só uma
+   delas. As bordas arrastadas se movem (com snap na grade) e as opostas ficam paradas: uma raiz
+   recebe o novo `x`/`y` (`rootPosition`), um filho tem o `offset` corrigido pela posição que o
+   layout calcula com o novo tamanho. Só a dimensão arrastada vira própria (`w` ou `h`): arrastar um
+   lado deixa a outra seguindo o conteúdo. O arraste inteiro é um passo do histórico.
    **Misturar mapa e diagrama:** Tab cria um tópico filho em qualquer nó; o menu do nó tem
    "Adicionar elemento filho…" (o `QuickAdd` cria o elemento escolhido como filho), "Transformar
    em…" (troca o tipo, inclusive tópico ↔ elemento; uma raiz mantém a caixa no lugar), "Pendurar

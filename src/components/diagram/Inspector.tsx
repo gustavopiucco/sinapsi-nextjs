@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useMemo, useState, type ReactNode } from "react";
-import { COMPONENT_MIN, DIAGRAM_COLORS, iconOf, isNodeType, shapeDef, ZONE_MIN } from "@/lib/diagram/catalog";
+import { DIAGRAM_COLORS, iconOf, isNodeType, MIN_SIZE, shapeDef } from "@/lib/diagram/catalog";
 import { PRESETS, type PresetId } from "@/lib/diagram/presets";
 import { BRANCH_COLORS } from "@/lib/colors";
 import type { BoardNode, DiagramEdge, EdgeArrow, EdgeRouting, EdgeStyle } from "@/lib/types";
@@ -295,19 +295,17 @@ export function ShapeInspector({
           <Colors value={shape.bg} auto="" palette={BACKGROUNDS} onChange={(bg) => onChange({ bg })} autoLabel={ti("auto")} />
         </RichField>
       )}
-      {(component || zone) && (
-        <RichField label={ti("size")}>
-          <SizeFields
-            key={shape.id}
-            w={shape.w}
-            h={shape.h}
-            min={zone ? ZONE_MIN : COMPONENT_MIN}
-            autoLabel={ti("auto")}
-            // A zone always has a size: emptying a field keeps the current value.
-            onChange={(patch) => onChange(zone ? { w: patch.w ?? shape.w, h: patch.h ?? shape.h } : patch)}
-          />
-        </RichField>
-      )}
+      <RichField label={ti("size")}>
+        <SizeFields
+          key={shape.id}
+          w={shape.w}
+          h={shape.h}
+          min={MIN_SIZE[def.kind]}
+          autoLabel={ti("auto")}
+          // A zone always has a size: emptying a field keeps the current value.
+          onChange={(patch) => onChange(zone ? { w: patch.w ?? shape.w, h: patch.h ?? shape.h } : patch)}
+        />
+      </RichField>
 
       <div className="flex gap-2 border-t border-slate-100 dark:border-slate-800 pt-3">
         <button type="button" onClick={onDuplicate} className="flex-1 rounded-lg px-3 py-1.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" title="⌘/Ctrl + D">
@@ -408,6 +406,7 @@ export function NodeInspector({
   onText,
   onIcon,
   onColor,
+  onSize,
   onAddChild,
   onAddSibling,
   onToggleCollapse,
@@ -419,6 +418,7 @@ export function NodeInspector({
   onText: (text: string) => void;
   onIcon: (icon: string | undefined) => void;
   onColor: (color: string | undefined) => void;
+  onSize: (patch: { w?: number; h?: number }) => void;
   onAddChild: () => void;
   onAddSibling: () => void;
   onToggleCollapse: () => void;
@@ -454,6 +454,9 @@ export function NodeInspector({
       </RichField>
       <RichField label={ti("color")}>
         <Colors value={node.color} auto={color} onChange={onColor} autoLabel={ti("auto")} palette={isRoot ? ["#1e293b", ...BRANCH_COLORS] : BRANCH_COLORS} />
+      </RichField>
+      <RichField label={ti("size")}>
+        <SizeFields key={node.id} w={node.w} h={node.h} min={MIN_SIZE.topic} autoLabel={ti("auto")} onChange={onSize} />
       </RichField>
       <div className="flex gap-2 border-t border-slate-100 dark:border-slate-800 pt-3">
         {node.children.length > 0 && (

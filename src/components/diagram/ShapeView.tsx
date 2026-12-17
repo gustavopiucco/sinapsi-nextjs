@@ -2,7 +2,7 @@
 
 import { memo, useEffect, useRef, useState, type ReactNode } from "react";
 import { adaptInk, isDark } from "@/lib/colors";
-import { COMPONENT_WIDTH, iconOf, shapeDef } from "@/lib/diagram/catalog";
+import { CODE_WIDTH, COMPONENT_WIDTH, iconOf, NOTE_WIDTH, shapeDef } from "@/lib/diagram/catalog";
 import type { BoardNode } from "@/lib/types";
 import { TechIcon } from "./icons";
 import { RichTextView } from "./RichText";
@@ -137,19 +137,6 @@ export function Handles({
   );
 }
 
-/** The square in the bottom-right corner of a zone or component: drag it to resize the element. */
-function ResizeHandle({ id, selected, color, onResizeStart }: { id: string; selected: boolean; color: string; onResizeStart: (id: string, e: React.PointerEvent) => void }) {
-  return (
-    <span
-      onPointerDown={(e) => onResizeStart(id, e)}
-      className={`nodrag edit-only pointer-events-auto absolute -bottom-1.5 -right-1.5 z-10 h-4 w-4 cursor-nwse-resize rounded-sm border-2 border-white shadow ${
-        selected ? "opacity-100" : "opacity-0 hover:opacity-100"
-      }`}
-      style={{ background: color }}
-    />
-  );
-}
-
 // ---- Shapes ----
 
 export type ShapeViewProps = {
@@ -163,7 +150,6 @@ export type ShapeViewProps = {
   connectTitle: string;
   onConnectStart: ConnectStart;
   onEditDone: (id: string, patch: Partial<BoardNode> | null) => void;
-  onResizeStart?: (id: string, e: React.PointerEvent) => void;
 };
 
 function ShapeViewInner(p: ShapeViewProps) {
@@ -200,7 +186,6 @@ function ShapeViewInner(p: ShapeViewProps) {
           )}
           {shape.detail && !editing && <RichTextView value={shape.detail} className="min-w-0 truncate whitespace-nowrap text-[10.5px] text-slate-500 dark:text-slate-400 [&>*]:truncate" />}
         </div>
-        {p.onResizeStart && <ResizeHandle id={shape.id} selected={selected} color={color} onResizeStart={p.onResizeStart} />}
       </div>
     );
   }
@@ -209,8 +194,8 @@ function ShapeViewInner(p: ShapeViewProps) {
     return (
       <div className="group relative">
         <div
-          className={`w-52 min-h-24 rounded-md p-3 text-sm leading-snug text-slate-800 dark:text-slate-200 shadow-md ${ring}`}
-          style={{ background: tint(color, 28), borderTop: `4px solid ${tint(color, 80)}` }}
+          className={`min-h-24 rounded-md p-3 text-sm leading-snug text-slate-800 dark:text-slate-200 shadow-md ${ring}`}
+          style={{ width: shape.w ?? NOTE_WIDTH, minHeight: shape.h, background: tint(color, 28), borderTop: `4px solid ${tint(color, 80)}` }}
         >
           {editing ? (
             <InlineText initial={shape.text} placeholder={p.placeholders.note} className="text-sm leading-snug" onDone={(t) => done(t === null ? null : { text: t })} />
@@ -229,14 +214,17 @@ function ShapeViewInner(p: ShapeViewProps) {
     const code = shape.detail ?? "";
     return (
       <div className="group relative">
-        <div className={`w-[340px] overflow-hidden rounded-xl bg-slate-900 shadow-lg ${ring}`} style={{ borderTop: `3px solid ${shape.color ?? "#38bdf8"}` }}>
+        <div
+          className={`flex flex-col overflow-hidden rounded-xl bg-slate-900 shadow-lg ${ring}`}
+          style={{ width: shape.w ?? CODE_WIDTH, minHeight: shape.h, borderTop: `3px solid ${shape.color ?? "#38bdf8"}` }}
+        >
           <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2">
             <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
             <span className="ml-2 truncate font-mono text-[11px] text-slate-400">{shape.text}</span>
           </div>
-          <div className="px-3 py-2.5 font-mono text-[12px] leading-relaxed text-slate-100">
+          <div className="flex-1 px-3 py-2.5 font-mono text-[12px] leading-relaxed text-slate-100">
             {editing ? (
               <InlineText initial={code} multiline placeholder={p.placeholders.code} className="font-mono text-[12px] leading-relaxed text-slate-100" onDone={(t) => done(t === null ? null : { detail: t })} />
             ) : (
@@ -252,7 +240,10 @@ function ShapeViewInner(p: ShapeViewProps) {
   if (def.kind === "text") {
     return (
       <div className="group relative">
-        <div className={`min-w-16 max-w-[420px] rounded-md px-2 py-1 text-xl font-bold leading-snug ${ring}`} style={{ color }}>
+        <div
+          className={`rounded-md px-2 py-1 text-xl font-bold leading-snug ${shape.w === undefined ? "min-w-16 max-w-[420px]" : ""} ${ring}`}
+          style={{ color, width: shape.w, minHeight: shape.h }}
+        >
           {editing ? (
             <InlineText initial={shape.text} className="text-xl font-bold leading-snug" onDone={(t) => done(t === null ? null : { text: t.trim() || p.typeName })} />
           ) : (
@@ -300,7 +291,6 @@ function ShapeViewInner(p: ShapeViewProps) {
         )}
       </div>
       <Handles id={shape.id} visible={selected} onConnectStart={p.onConnectStart} title={p.connectTitle} />
-      {p.onResizeStart && <ResizeHandle id={shape.id} selected={selected} color={color} onResizeStart={p.onResizeStart} />}
     </div>
   );
 }
