@@ -1,7 +1,8 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { ICON_NAMES } from "../../components/diagram/icons";
 import { DIAGRAM_COLORS, ELEMENT_TYPES } from "../diagram/catalog";
-import { isZone } from "../nodes";
+import { computeLayout, type LayoutBox } from "../layout";
+import { isZone, type Size } from "../nodes";
 import { isTopic, TOPIC, type BoardNode, type MindMap } from "../types";
 import { applyOp, OpError, type AIOp, type AIPatch } from "./ops";
 import type { AIEvent, AIRequest, Box } from "./protocol";
@@ -50,6 +51,7 @@ Sometimes the person pins part of the board as the context of the request. The s
 - When the person refers to "this", "these" or "the selection", they mean the selected elements.
 - Write labels and topics in the language the person writes in, or the language of the board if they ask in another one.
 - If a tool returns an error, fix the call and go on.
+- Creating or updating an element returns its estimated box (x,y wxh) after the change and, for an element in a tree, the box its whole tree now occupies. Boxes are estimates (the real size depends on the rendered text), and a later call in the same batch can still shift a tree's children. Use them to place what you create next clear of what is already there.
 - When asked to review or critique, place notes next to the elements concerned (connected to them with a dashed connection when that helps) instead of only describing the problems.
 - To change what an element is (a topic into a note or a component, a component into a topic…), update its type: it keeps its id, text, children and connections. Rebuilding a whole mind map as a laid-out diagram means creating the new elements and then deleting the old ones, unless the person asks to keep them.
 - To hang an element under another one, give it a parent (add_shape's parent, or update's parent); update with parent null and x,y makes it a free root again.
@@ -542,6 +544,41 @@ function clean(node: BoardNode): BoardNode {
   return out;
 }
 
+// ---- Tool results ----
+
+/** The tree members of a root that the layout placed (collapsed branches are left out). */
+function treeBox(board: MindMap, layout: Record<string, LayoutBox>, rootId: string): Box | null {
+  const members: Box[] = [];
+  const visit = (id: string) => {
+    const b = layout[id];
+    if (!b || members.length > Object.keys(board.nodes).length) return;
+    members.push(b);
+    for (const c of board.nodes[id]?.children ?? []) visit(c);
+  };
+  visit(rootId);
+  return union(members);
+}
+
+/**
+ * What a created or updated element tells the AI: its estimated box and, in a tree, the tree's
+ * box, so it can place what comes next without the browser having measured anything yet.
+ */
+function placedResult(board: MindMap, sizes: Record<string, Size>, id: string): string {
+  const layout = computeLayout(board, sizes);
+  const box = layout[id];
+  if (!box) return "ok (not shown: a parent is collapsed)";
+  let root = id;
+  for (let i = 0; board.nodes[root]?.parentId && board.nodes[board.nodes[root].parentId!] && i < 10000; i++) {
+    root = board.nodes[root].parentId!;
+  }
+  const out = `ok, box ${fmtBox(box)}`;
+  const tree = root !== id || board.nodes[id].children.length ? treeBox(board, layout, root) : null;
+  return tree ? `${out}; its tree now occupies ${fmtBox(tree)}` : out;
+}
+
+/** Changes after which a measured size no longer holds (text, look, size or depth in its tree). */
+const RESIZING: (keyof AIPatch)[] = ["text", "detail", "type", "icon", "w", "h", "parentId"];
+
 // ---- The loop ----
 
 /**
@@ -552,6 +589,10 @@ export async function runBoardAgent(req: AIRequest, emit: (e: AIEvent) => void, 
   const client = new Anthropic();
   const ids = new Ids();
   let board = req.map;
+  // Measured sizes of what the browser rendered; new elements, and those whose size a change makes
+  // stale, fall back to their estimate.
+  const sizes: Record<string, Size> = {};
+  for (const [id, b] of Object.entries(req.boxes)) sizes[id] = { w: b.w, h: b.h };
 
   const content: Anthropic.Beta.BetaContentBlockParam[] = req.images.map((img) => ({
     type: "image",
@@ -588,11 +629,14 @@ export async function runBoardAgent(req: AIRequest, emit: (e: AIEvent) => void, 
         const op = toOp(block.name, input, ids);
         board = applyOp(board, op).map;
         emit({ type: "op", op });
-        results.set(block.id, {
-          type: "tool_result",
-          tool_use_id: block.id,
-          content: op.op === "connect" ? `ok, connection ${ids.alias(op.edge.id, "e")}` : "ok",
-        });
+        let content = "ok";
+        if (op.op === "connect") content = `ok, connection ${ids.alias(op.edge.id, "e")}`;
+        else if (op.op === "add_node") content = placedResult(board, sizes, op.node.id);
+        else if (op.op === "update" && board.nodes[op.id]) {
+          if (RESIZING.some((k) => k in op.patch)) delete sizes[op.id];
+          content = placedResult(board, sizes, op.id);
+        }
+        results.set(block.id, { type: "tool_result", tool_use_id: block.id, content });
       } catch (err) {
         // A ref taken by a change that failed stays free for the retry.
         if (ref && refWasFree) ids.forget(ref);

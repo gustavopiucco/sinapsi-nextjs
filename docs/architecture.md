@@ -442,6 +442,11 @@ desfeita na hora (Strict Mode) não perca o pedido.
    `connect`, `update`, `delete`, `rename_board`) e aplicada pela
    mesma função `applyOp` numa cópia do board no servidor. Se falhar, o erro volta ao Claude para
    ele corrigir; se passar, a operação é emitida no stream.
+   O resultado de `add_topic`/`add_shape`/`update` de um nó traz a caixa estimada dele depois da
+   mudança e, se ele estiver numa árvore, a caixa da árvore inteira (`placedResult`): o servidor roda
+   `computeLayout` sobre a cópia com os tamanhos medidos que vieram no pedido (`boxes`) e, para os
+   nós novos ou cujo tamanho a mudança invalidou (texto, tipo, ícone, `w`/`h`, pai), `estimateSize`.
+   Assim a IA posiciona o que cria em seguida sem sobrepor o que acabou de criar.
 5. O navegador aplica cada operação recebida com o mesmo `applyOp` sobre uma cópia (`preview`). O
    editor mostra a cópia em modo somente leitura, destacando o que foi adicionado ou alterado.
 6. Ao final, a `ReviewBar` permite **aceitar** (`replaceMap(preview)`, que vira um passo do
