@@ -4,7 +4,7 @@
       "id": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d",
       "rootId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "createdAt": 1797263044213,
-      "updatedAt": 1797502943038,
+      "updatedAt": 1797508297520,
       "edges": {
         "5b7bf260-6e72-4905-a631-e866b2c3876c": {
           "source": "524cacf1-d414-4648-a756-ee7c13eb675a",
@@ -1818,8 +1818,8 @@
       "detail": "Public internet",
       "parentId": null,
       "children": [],
-      "x": -1027.4795665426168,
-      "y": 438.27995498948223,
+      "x": -1075.3201019340381,
+      "y": 384.65539297396526,
       "color": "#475569",
       "icon": "users",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
@@ -1830,8 +1830,8 @@
       "text": "Cloudflare Network",
       "parentId": null,
       "children": [],
-      "x": -846.9478876420391,
-      "y": 289.1513176320957,
+      "x": -892.9117979410537,
+      "y": 228.70388295918633,
       "w": 291,
       "h": 450,
       "color": "#ea580c",
@@ -1845,8 +1845,8 @@
       "detail": "Static assets",
       "parentId": null,
       "children": [],
-      "x": -763.8190095847901,
-      "y": 313.4428916385125,
+      "x": -811.6595449762114,
+      "y": 259.8183296229955,
       "color": "#ea580c",
       "icon": "globe",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
@@ -1858,8 +1858,8 @@
       "detail": "Filtering, rate limit, bots",
       "parentId": null,
       "children": [],
-      "x": -763.4795665426168,
-      "y": 450.27995498948223,
+      "x": -811.320101934038,
+      "y": 396.65539297396526,
       "color": "#ea580c",
       "icon": "firewall",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
@@ -1871,8 +1871,8 @@
       "detail": "Zero Trust, mTLS",
       "parentId": null,
       "children": [],
-      "x": -763.4795665426168,
-      "y": 582.2799549894822,
+      "x": -811.320101934038,
+      "y": 528.6553929739653,
       "color": "#ea580c",
       "icon": "vpn",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
@@ -2056,154 +2056,14 @@
       "text": "Origin has no public IP. Firewall only accepts the tunnel; direct access is denied. Only Cloudflare reaches the origin.",
       "parentId": null,
       "children": [],
-      "x": -818.7459045279038,
-      "y": 781.535930507525,
+      "x": -866.586439919325,
+      "y": 727.911368492008,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     }
   },
   "history": {
     "e0e77d4a-6924-42d9-87e9-4dc00c7c967d": {
       "past": [
-        {
-          "at": 1797335710186,
-          "nodes": {
-            "c5b3fcaf-c413-4d92-b407-4e57c9436e40": {
-              "before": {
-                "id": "c5b3fcaf-c413-4d92-b407-4e57c9436e40",
-                "text": "Cost scenarios (4 domains)",
-                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
-                "children": [
-                  "0e279fbb-c42a-4820-9536-5ba703a81add",
-                  "55f682c9-b2b2-4c62-94c5-d3f84d23809b",
-                  "efd2635e-1341-4ab9-8bf3-f827168d3529",
-                  "e2ea138c-08df-4579-8618-9a677f8eee65",
-                  "a2b72b5c-1f59-47d4-8baa-879eb37f7ad1",
-                  "c705dbef-93a7-4de2-a7c5-3bd00f4b9f52",
-                  "a65dcab0-353f-4340-8075-319cc1bae7c3"
-                ],
-                "collapsed": false,
-                "side": "right",
-                "icon": "coins",
-                "type": "topic"
-              },
-              "after": {
-                "id": "c5b3fcaf-c413-4d92-b407-4e57c9436e40",
-                "text": "Cost scenarios (4 domains: teq-automotive.com, teq.ch, teeqmonitoring.com, bussapiens.com)",
-                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
-                "children": [
-                  "0e279fbb-c42a-4820-9536-5ba703a81add",
-                  "55f682c9-b2b2-4c62-94c5-d3f84d23809b",
-                  "efd2635e-1341-4ab9-8bf3-f827168d3529",
-                  "e2ea138c-08df-4579-8618-9a677f8eee65",
-                  "a2b72b5c-1f59-47d4-8baa-879eb37f7ad1",
-                  "c705dbef-93a7-4de2-a7c5-3bd00f4b9f52"
-                ],
-                "collapsed": false,
-                "side": "right",
-                "icon": "coins",
-                "type": "topic"
-              }
-            },
-            "a65dcab0-353f-4340-8075-319cc1bae7c3": {
-              "before": {
-                "id": "a65dcab0-353f-4340-8075-319cc1bae7c3",
-                "text": "Domains (4)",
-                "parentId": "c5b3fcaf-c413-4d92-b407-4e57c9436e40",
-                "children": [
-                  "6302b168-5b69-4717-a1c5-29cee7d7aac3",
-                  "c63903a5-91f2-4ed8-9678-7709556faf12",
-                  "e523a1e4-3c0a-4d58-954c-81ea34f4078a",
-                  "6e71212e-ffa8-41e9-8137-ee0d44a78ee3"
-                ],
-                "icon": "globe",
-                "collapsed": false,
-                "type": "topic"
-              },
-              "after": null
-            },
-            "6302b168-5b69-4717-a1c5-29cee7d7aac3": {
-              "before": {
-                "id": "6302b168-5b69-4717-a1c5-29cee7d7aac3",
-                "text": "teq-automotive.com",
-                "parentId": "a65dcab0-353f-4340-8075-319cc1bae7c3",
-                "children": [],
-                "type": "topic"
-              },
-              "after": null
-            },
-            "c63903a5-91f2-4ed8-9678-7709556faf12": {
-              "before": {
-                "id": "c63903a5-91f2-4ed8-9678-7709556faf12",
-                "text": "teq.ch",
-                "parentId": "a65dcab0-353f-4340-8075-319cc1bae7c3",
-                "children": [],
-                "type": "topic"
-              },
-              "after": null
-            },
-            "e523a1e4-3c0a-4d58-954c-81ea34f4078a": {
-              "before": {
-                "id": "e523a1e4-3c0a-4d58-954c-81ea34f4078a",
-                "text": "teeqmonitoring.com",
-                "parentId": "a65dcab0-353f-4340-8075-319cc1bae7c3",
-                "children": [],
-                "type": "topic"
-              },
-              "after": null
-            },
-            "6e71212e-ffa8-41e9-8137-ee0d44a78ee3": {
-              "before": {
-                "id": "6e71212e-ffa8-41e9-8137-ee0d44a78ee3",
-                "text": "bussapiens.com",
-                "parentId": "a65dcab0-353f-4340-8075-319cc1bae7c3",
-                "children": [],
-                "type": "topic"
-              },
-              "after": null
-            }
-          }
-        },
-        {
-          "at": 1797335722248,
-          "nodes": {
-            "c5b3fcaf-c413-4d92-b407-4e57c9436e40": {
-              "before": {
-                "id": "c5b3fcaf-c413-4d92-b407-4e57c9436e40",
-                "text": "Cost scenarios (4 domains: teq-automotive.com, teq.ch, teeqmonitoring.com, bussapiens.com)",
-                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
-                "children": [
-                  "0e279fbb-c42a-4820-9536-5ba703a81add",
-                  "55f682c9-b2b2-4c62-94c5-d3f84d23809b",
-                  "efd2635e-1341-4ab9-8bf3-f827168d3529",
-                  "e2ea138c-08df-4579-8618-9a677f8eee65",
-                  "a2b72b5c-1f59-47d4-8baa-879eb37f7ad1",
-                  "c705dbef-93a7-4de2-a7c5-3bd00f4b9f52"
-                ],
-                "collapsed": false,
-                "side": "right",
-                "icon": "coins",
-                "type": "topic"
-              },
-              "after": {
-                "id": "c5b3fcaf-c413-4d92-b407-4e57c9436e40",
-                "text": "Cost scenarios (4 domains) teq-automotive.com, teq.ch, teeqmonitoring.com, bussapiens.com)",
-                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
-                "children": [
-                  "0e279fbb-c42a-4820-9536-5ba703a81add",
-                  "55f682c9-b2b2-4c62-94c5-d3f84d23809b",
-                  "efd2635e-1341-4ab9-8bf3-f827168d3529",
-                  "e2ea138c-08df-4579-8618-9a677f8eee65",
-                  "a2b72b5c-1f59-47d4-8baa-879eb37f7ad1",
-                  "c705dbef-93a7-4de2-a7c5-3bd00f4b9f52"
-                ],
-                "collapsed": false,
-                "side": "right",
-                "icon": "coins",
-                "type": "topic"
-              }
-            }
-          }
-        },
         {
           "at": 1797335723903,
           "nodes": {
@@ -7338,6 +7198,292 @@
                 "h": 686,
                 "color": "#2563eb",
                 "icon": "network"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797508290437,
+          "nodes": {
+            "524cacf1-d414-4648-a756-ee7c13eb675a": {
+              "before": {
+                "id": "524cacf1-d414-4648-a756-ee7c13eb675a",
+                "type": "component",
+                "text": "Users",
+                "detail": "Public internet",
+                "parentId": null,
+                "children": [],
+                "x": -1027.4795665426168,
+                "y": 438.27995498948223,
+                "color": "#475569",
+                "icon": "users"
+              },
+              "after": {
+                "id": "524cacf1-d414-4648-a756-ee7c13eb675a",
+                "type": "component",
+                "text": "Users",
+                "detail": "Public internet",
+                "parentId": null,
+                "children": [],
+                "x": -1029.3561916350234,
+                "y": 445.10282764687463,
+                "color": "#475569",
+                "icon": "users"
+              }
+            },
+            "0140e2a2-b704-4d10-9416-94583d931d9e": {
+              "before": {
+                "id": "0140e2a2-b704-4d10-9416-94583d931d9e",
+                "type": "component",
+                "text": "CDN & Cache",
+                "detail": "Static assets",
+                "parentId": null,
+                "children": [],
+                "x": -763.8190095847901,
+                "y": 313.4428916385125,
+                "color": "#ea580c",
+                "icon": "globe"
+              },
+              "after": {
+                "id": "0140e2a2-b704-4d10-9416-94583d931d9e",
+                "type": "component",
+                "text": "CDN & Cache",
+                "detail": "Static assets",
+                "parentId": null,
+                "children": [],
+                "x": -765.6956346771967,
+                "y": 320.2657642959049,
+                "color": "#ea580c",
+                "icon": "globe"
+              }
+            },
+            "6ae1b3e7-8955-42e0-9218-0369e9282daf": {
+              "before": {
+                "id": "6ae1b3e7-8955-42e0-9218-0369e9282daf",
+                "type": "component",
+                "text": "WAF / DDoS",
+                "detail": "Filtering, rate limit, bots",
+                "parentId": null,
+                "children": [],
+                "x": -763.4795665426168,
+                "y": 450.27995498948223,
+                "color": "#ea580c",
+                "icon": "firewall"
+              },
+              "after": {
+                "id": "6ae1b3e7-8955-42e0-9218-0369e9282daf",
+                "type": "component",
+                "text": "WAF / DDoS",
+                "detail": "Filtering, rate limit, bots",
+                "parentId": null,
+                "children": [],
+                "x": -765.3561916350234,
+                "y": 457.10282764687463,
+                "color": "#ea580c",
+                "icon": "firewall"
+              }
+            },
+            "957d59b5-7800-4458-9959-25f8268285c7": {
+              "before": {
+                "id": "957d59b5-7800-4458-9959-25f8268285c7",
+                "type": "component",
+                "text": "Tunnel / Access",
+                "detail": "Zero Trust, mTLS",
+                "parentId": null,
+                "children": [],
+                "x": -763.4795665426168,
+                "y": 582.2799549894822,
+                "color": "#ea580c",
+                "icon": "vpn"
+              },
+              "after": {
+                "id": "957d59b5-7800-4458-9959-25f8268285c7",
+                "type": "component",
+                "text": "Tunnel / Access",
+                "detail": "Zero Trust, mTLS",
+                "parentId": null,
+                "children": [],
+                "x": -765.3561916350234,
+                "y": 589.1028276468746,
+                "color": "#ea580c",
+                "icon": "vpn"
+              }
+            },
+            "41a0f174-1ca6-4552-b262-84cc243c3c34": {
+              "before": {
+                "id": "41a0f174-1ca6-4552-b262-84cc243c3c34",
+                "type": "note",
+                "text": "Origin has no public IP. Firewall only accepts the tunnel; direct access is denied. Only Cloudflare reaches the origin.",
+                "parentId": null,
+                "children": [],
+                "x": -818.7459045279038,
+                "y": 781.535930507525
+              },
+              "after": {
+                "id": "41a0f174-1ca6-4552-b262-84cc243c3c34",
+                "type": "note",
+                "text": "Origin has no public IP. Firewall only accepts the tunnel; direct access is denied. Only Cloudflare reaches the origin.",
+                "parentId": null,
+                "children": [],
+                "x": -820.6225296203104,
+                "y": 788.3588031649174
+              }
+            }
+          }
+        },
+        {
+          "at": 1797508297521,
+          "nodes": {
+            "524cacf1-d414-4648-a756-ee7c13eb675a": {
+              "before": {
+                "id": "524cacf1-d414-4648-a756-ee7c13eb675a",
+                "type": "component",
+                "text": "Users",
+                "detail": "Public internet",
+                "parentId": null,
+                "children": [],
+                "x": -1029.3561916350234,
+                "y": 445.10282764687463,
+                "color": "#475569",
+                "icon": "users"
+              },
+              "after": {
+                "id": "524cacf1-d414-4648-a756-ee7c13eb675a",
+                "type": "component",
+                "text": "Users",
+                "detail": "Public internet",
+                "parentId": null,
+                "children": [],
+                "x": -1075.3201019340381,
+                "y": 384.65539297396526,
+                "color": "#475569",
+                "icon": "users"
+              }
+            },
+            "cbc22afc-7648-4eea-be60-13d38969f810": {
+              "before": {
+                "id": "cbc22afc-7648-4eea-be60-13d38969f810",
+                "type": "zone",
+                "text": "Cloudflare Network",
+                "parentId": null,
+                "children": [],
+                "x": -846.9478876420391,
+                "y": 289.1513176320957,
+                "w": 291,
+                "h": 450,
+                "color": "#ea580c",
+                "icon": "cloud"
+              },
+              "after": {
+                "id": "cbc22afc-7648-4eea-be60-13d38969f810",
+                "type": "zone",
+                "text": "Cloudflare Network",
+                "parentId": null,
+                "children": [],
+                "x": -892.9117979410537,
+                "y": 228.70388295918633,
+                "w": 291,
+                "h": 450,
+                "color": "#ea580c",
+                "icon": "cloud"
+              }
+            },
+            "0140e2a2-b704-4d10-9416-94583d931d9e": {
+              "before": {
+                "id": "0140e2a2-b704-4d10-9416-94583d931d9e",
+                "type": "component",
+                "text": "CDN & Cache",
+                "detail": "Static assets",
+                "parentId": null,
+                "children": [],
+                "x": -765.6956346771967,
+                "y": 320.2657642959049,
+                "color": "#ea580c",
+                "icon": "globe"
+              },
+              "after": {
+                "id": "0140e2a2-b704-4d10-9416-94583d931d9e",
+                "type": "component",
+                "text": "CDN & Cache",
+                "detail": "Static assets",
+                "parentId": null,
+                "children": [],
+                "x": -811.6595449762114,
+                "y": 259.8183296229955,
+                "color": "#ea580c",
+                "icon": "globe"
+              }
+            },
+            "6ae1b3e7-8955-42e0-9218-0369e9282daf": {
+              "before": {
+                "id": "6ae1b3e7-8955-42e0-9218-0369e9282daf",
+                "type": "component",
+                "text": "WAF / DDoS",
+                "detail": "Filtering, rate limit, bots",
+                "parentId": null,
+                "children": [],
+                "x": -765.3561916350234,
+                "y": 457.10282764687463,
+                "color": "#ea580c",
+                "icon": "firewall"
+              },
+              "after": {
+                "id": "6ae1b3e7-8955-42e0-9218-0369e9282daf",
+                "type": "component",
+                "text": "WAF / DDoS",
+                "detail": "Filtering, rate limit, bots",
+                "parentId": null,
+                "children": [],
+                "x": -811.320101934038,
+                "y": 396.65539297396526,
+                "color": "#ea580c",
+                "icon": "firewall"
+              }
+            },
+            "957d59b5-7800-4458-9959-25f8268285c7": {
+              "before": {
+                "id": "957d59b5-7800-4458-9959-25f8268285c7",
+                "type": "component",
+                "text": "Tunnel / Access",
+                "detail": "Zero Trust, mTLS",
+                "parentId": null,
+                "children": [],
+                "x": -765.3561916350234,
+                "y": 589.1028276468746,
+                "color": "#ea580c",
+                "icon": "vpn"
+              },
+              "after": {
+                "id": "957d59b5-7800-4458-9959-25f8268285c7",
+                "type": "component",
+                "text": "Tunnel / Access",
+                "detail": "Zero Trust, mTLS",
+                "parentId": null,
+                "children": [],
+                "x": -811.320101934038,
+                "y": 528.6553929739653,
+                "color": "#ea580c",
+                "icon": "vpn"
+              }
+            },
+            "41a0f174-1ca6-4552-b262-84cc243c3c34": {
+              "before": {
+                "id": "41a0f174-1ca6-4552-b262-84cc243c3c34",
+                "type": "note",
+                "text": "Origin has no public IP. Firewall only accepts the tunnel; direct access is denied. Only Cloudflare reaches the origin.",
+                "parentId": null,
+                "children": [],
+                "x": -820.6225296203104,
+                "y": 788.3588031649174
+              },
+              "after": {
+                "id": "41a0f174-1ca6-4552-b262-84cc243c3c34",
+                "type": "note",
+                "text": "Origin has no public IP. Firewall only accepts the tunnel; direct access is denied. Only Cloudflare reaches the origin.",
+                "parentId": null,
+                "children": [],
+                "x": -866.586439919325,
+                "y": 727.911368492008
               }
             }
           }
