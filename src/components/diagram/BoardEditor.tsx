@@ -1204,8 +1204,9 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     const edgeId = target.closest<HTMLElement>("[data-edge-id]")?.dataset.edgeId;
     const nodeId = target.closest<HTMLElement>("[data-node-id]")?.dataset.nodeId;
     let menuTarget: MenuTarget = { kind: "canvas" };
-    if (nodeId && !edgeId && multiSet.has(nodeId)) {
-      // On one of several selected items: a menu for all of them, keeping the selection.
+    if ((nodeId && !edgeId && multiSet.has(nodeId)) || (!nodeId && !edgeId && multiSet.size)) {
+      // On one of several selected items, or on the background around them: a menu for all of them,
+      // keeping the selection (to copy it, for example).
       menuTarget = { kind: "multi" };
     } else if (edgeId && map.edges?.[edgeId]) {
       menuTarget = { kind: "edge", id: edgeId };

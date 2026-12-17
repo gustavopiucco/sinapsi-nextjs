@@ -323,8 +323,8 @@ O componente central. Em resumo:
    O grupo ganha contorno `.multi-selected` e pode ser arrastado junto (raízes pela posição, filhos
    pelo `offset`; zonas levam as raízes que contêm; um nó cujo ancestral também está no grupo é
    ignorado, pois já vai com a subárvore), movido pelas setas, excluído (um passo do histórico;
-   confirma se apagar uma árvore inteira), copiado/colado e duplicado, e tem menu de contexto próprio
-   (inclusive fixar no contexto da IA, que também recebe o grupo como seleção). Copiar/duplicar gera
+   confirma se apagar uma árvore inteira), copiado/colado e duplicado, e tem menu de contexto próprio,
+   aberto pelo clique direito num item do grupo ou no fundo (que mantém a seleção) (inclusive fixar no contexto da IA, que também recebe o grupo como seleção). Copiar/duplicar gera
    um `BoardClip` com os nós, suas subárvores e as conexões internas; ao colar (`addElements`, ids
    novos), cada nó copiado vira uma raiz, no lugar onde estava a sua caixa (o grupo centrado no
    ponteiro ou no clique do menu), com todos os campos idênticos (texto rico, ícones, cores, tamanhos).
