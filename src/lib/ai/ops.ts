@@ -1,6 +1,6 @@
 import { isNodeType, ZONE_SIZE } from "../diagram/catalog";
-import { addNodeIn, attachError, estimateSize, hasBackground, isZone, moveNodeIn, primaryRoot, removeIn, rootCorner, rootPosition } from "../nodes";
-import { TOPIC, type BoardNode, type DiagramEdge, type EdgeArrow, type EdgeRouting, type EdgeStyle, type MindMap } from "../types";
+import { addNodeIn, attachError, estimateSize, hasBackground, isZone, moveNodeIn, primaryRoot, removeIn, rootCorner, rootPosition, topNodes } from "../nodes";
+import { TOPIC, type BoardNode, type DiagramEdge, type EdgeArrow, type EdgeRouting, type EdgeStyle, type MindMap, type Side } from "../types";
 
 /**
  * Board changes made by the AI, with real element ids. The server checks each one against its
@@ -13,6 +13,8 @@ export type AIOp =
   | { op: "connect"; edge: DiagramEdge }
   | { op: "update"; id: string; patch: AIPatch }
   | { op: "delete"; ids: string[] }
+  /** Shifts roots (each with its tree) by dx/dy. */
+  | { op: "move"; ids: string[]; dx: number; dy: number }
   | { op: "rename_board"; title: string };
 
 export interface AIPatch {
@@ -33,6 +35,10 @@ export interface AIPatch {
   h?: number;
   /** Moves the node (with its subtree) under another node; null makes it a root at x/y. */
   parentId?: string | null;
+  /** Direct children of a root: the side of the root they hang on. */
+  side?: Side;
+  /** Children: position among the siblings (on the same side, under a root), 0 = first. */
+  index?: number;
   routing?: EdgeRouting;
   style?: EdgeStyle;
   arrow?: EdgeArrow;
@@ -72,6 +78,42 @@ function fitToType(n: BoardNode) {
   }
   if (!hasBackground(n)) delete n.bg;
   if (n.type !== "component") delete n.iconBg;
+}
+
+/** The side a direct child of a root is laid out on (as `computeLayout` decides it). */
+function sideIn(nodes: Record<string, BoardNode>, root: BoardNode, id: string): Side {
+  return nodes[id]?.side ?? (root.children.indexOf(id) % 2 === 0 ? "right" : "left");
+}
+
+/**
+ * Applies an update's `side` and `index` to `n` (a copy, saved by the caller) and to its parent's
+ * children: the side of a root it hangs on, and its place among the siblings on that side.
+ */
+function placeAmongSiblings(nodes: Record<string, BoardNode>, n: BoardNode, p: AIPatch) {
+  const parent = n.parentId ? nodes[n.parentId] : undefined;
+  if (!parent) throw new OpError("side and index only apply to an element with a parent");
+  const underRoot = !parent.parentId || !nodes[parent.parentId];
+  if (p.side !== undefined) {
+    if (!underRoot) throw new OpError("side only applies to the direct children of a root; deeper elements follow their branch");
+    if (p.side !== "left" && p.side !== "right") throw new OpError('side must be "left" or "right"');
+    n.side = p.side;
+  }
+  const side = underRoot ? (n.side ?? sideIn(nodes, parent, n.id)) : undefined;
+  // Pinned, so reordering can't flip a side that came from the position.
+  if (side) n.side = side;
+  const others = parent.children.filter((c) => c !== n.id);
+  let at = others.length;
+  if (p.index !== undefined) {
+    checkNumber(p.index, "index");
+    const siblings = others.filter((c) => !underRoot || sideIn(nodes, parent, c) === side);
+    const i = Math.max(0, Math.round(p.index));
+    if (i < siblings.length) at = others.indexOf(siblings[i]);
+  } else {
+    // Only the side changes: keep its place in the order.
+    at = Math.min(parent.children.indexOf(n.id), others.length);
+  }
+  others.splice(at, 0, n.id);
+  nodes[parent.id] = { ...parent, children: others };
 }
 
 /** Applies one change to a copy of the board. Throws OpError when it can't be applied. */
@@ -141,6 +183,7 @@ export function applyOp(map: MindMap, op: AIOp): { map: MindMap; touched: Touche
           }
         }
         const n = { ...nodes[op.id] };
+        if (p.side !== undefined || p.index !== undefined) placeAmongSiblings(nodes, n, p);
         if (p.type !== undefined && p.type !== n.type) {
           checkType(p.type);
           const next = { ...n, type: p.type };
@@ -201,6 +244,21 @@ export function applyOp(map: MindMap, op: AIOp): { map: MindMap; touched: Touche
       for (const id of op.ids) if (!nodes[id] && !edges[id] && !map.nodes[id] && !map.edges?.[id]) throw new OpError(`element ${id} not found`);
       const gone = removeIn(nodes, edges, op.ids.filter((id) => nodes[id]), op.ids.filter((id) => edges[id]));
       touched.removed.push(...gone);
+      break;
+    }
+
+    case "move": {
+      checkNumber(op.dx, "dx");
+      checkNumber(op.dy, "dy");
+      for (const id of op.ids) if (!nodes[id]) throw new OpError(`element ${id} not found`);
+      for (const id of topNodes(nodes, op.ids)) {
+        const n = nodes[id];
+        if (n.parentId && nodes[n.parentId]) {
+          throw new OpError("an element in a tree is laid out by it: move its root, or change its parent, side or index");
+        }
+        nodes[id] = { ...n, x: (n.x ?? 0) + op.dx, y: (n.y ?? 0) + op.dy };
+        touched.changed.push(id);
+      }
       break;
     }
 

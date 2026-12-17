@@ -433,13 +433,18 @@ desfeita na hora (Strict Mode) não perca o pedido.
 3. No servidor, `runBoardAgent` (`lib/ai/agent.ts`) descreve o board em texto: os nós como
    árvores (cada raiz com seus filhos indentados), com ids curtos (`t…` tópicos, `s…` outros
    elementos, `e…` conexões). Depois roda um loop de até 8 turnos com o Claude, que altera o board
-   por **ferramentas** (`add_topic`, `add_shape`, `connect`, `update`, `delete`, `rename_board`).
+   por **ferramentas** (`add_topic`, `add_shape`, `connect`, `update`, `move`, `delete`, `rename_board`).
    `add_topic` e `add_shape` aceitam como pai qualquer elemento; `update` troca o tipo (inclusive
-   tópico ↔ elemento), move para outro pai ou solta (`parent: null` com `x`/`y`). `add_shape` cria
+   tópico ↔ elemento), move para outro pai ou solta (`parent: null` com `x`/`y`), e posiciona o nó
+   na árvore: `side` (lado da raiz, para filhos diretos) e `index` (ordem entre os irmãos do mesmo
+   lado). `move` desloca várias raízes (com suas árvores) por `dx`/`dy`. O system prompt manda
+   **alterar o que já existe em vez de recriar**: reorganizar é editar, trocar tipo, pai, lado, ordem
+   e posição, mantendo ids e conexões; só cria o que falta e só apaga o que o pedido remove. A
+   descrição do board mostra o `side` dos filhos diretos de uma raiz. `add_shape` cria
    um dos tipos genéricos, e a IA escolhe o ícone (a lista de `ICON_NAMES` vai no system prompt; um
    nome desconhecido volta como erro) e as cores (`color`, `bg`, `iconBg`) e o tamanho.
 4. Cada chamada de ferramenta é convertida numa operação (`AIOp`, `lib/ai/ops.ts`: `add_node`,
-   `connect`, `update`, `delete`, `rename_board`) e aplicada pela
+   `connect`, `update`, `move`, `delete`, `rename_board`) e aplicada pela
    mesma função `applyOp` numa cópia do board no servidor. Se falhar, o erro volta ao Claude para
    ele corrigir; se passar, a operação é emitida no stream.
    O resultado de `add_topic`/`add_shape`/`update` de um nó traz a caixa estimada dele depois da

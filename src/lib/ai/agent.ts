@@ -53,8 +53,10 @@ Sometimes the person pins part of the board as the context of the request. The s
 - If a tool returns an error, fix the call and go on.
 - Creating or updating an element returns its estimated box (x,y wxh) after the change and, for an element in a tree, the box its whole tree now occupies. Boxes are estimates (the real size depends on the rendered text), and a later call in the same batch can still shift a tree's children. Use them to place what you create next clear of what is already there.
 - When asked to review or critique, place notes next to the elements concerned (connected to them with a dashed connection when that helps) instead of only describing the problems.
-- To change what an element is (a topic into a note or a component, a component into a topic…), update its type: it keeps its id, text, children and connections. Rebuilding a whole mind map as a laid-out diagram means creating the new elements and then deleting the old ones, unless the person asks to keep them.
-- To hang an element under another one, give it a parent (add_shape's parent, or update's parent); update with parent null and x,y makes it a free root again.
+- **Change what is there instead of rebuilding it.** When the person asks to reorganize, rearrange, tidy, fix, improve, extend or convert what is on the board, keep the existing elements, with their ids, children and connections, and change them in place: edit their text, update their type, regroup them under another parent, move them to the other side or to another place among their siblings, and move the roots. Delete only what the request removes or what is truly redundant, and add only what is missing. Recreate elements only when the person asks for something new or explicitly asks to start over.
+- To change what an element is (a topic into a note or a component, a component into a topic…), update its type: it keeps its id, text, children and connections. Turning a mind map into a laid-out diagram means retyping its elements and making the ones that need a place of their own free roots (parent null with x,y), not recreating them.
+- To hang an element under another one, give it a parent (add_shape's parent, or update's parent); update with parent null and x,y makes it a free root again. In a tree you never position elements: you choose their parent, the side of a root they hang on (side, for its direct children) and their order among their siblings (index).
+- To move roots, use update's x,y for one, or move to shift several at once by the same amount (moving a zone doesn't move what lies inside it: include those roots too).
 
 When you are done, reply with one or two short sentences saying what you changed, or what you found, in {LANGUAGE}. Don't list every element.`;
 
@@ -132,7 +134,7 @@ const TOOLS: Anthropic.Beta.BetaTool[] = [
   {
     name: "update",
     description:
-      "Changes an existing element or connection. Only the given fields change. `type` turns an element into another type (topic included), keeping its text, children and connections. `parent` moves an element (with its subtree) under another element; parent null with x and y makes it a free root. x/y move a root (and its tree). color, icon, bg or iconBg null resets it.",
+      "Changes an existing element or connection. Only the given fields change. `type` turns an element into another type (topic included), keeping its text, children and connections. `parent` moves an element (with its subtree) under another element; parent null with x and y makes it a free root. x/y move a root (and its tree). `side` and `index` place an element in its tree. color, icon, bg or iconBg null resets it.",
     input_schema: {
       type: "object",
       properties: {
@@ -149,6 +151,8 @@ const TOOLS: Anthropic.Beta.BetaTool[] = [
         w: num("Zones: width. Other elements and topics: width."),
         h: num("Zones: height. Other elements and topics: minimum height."),
         parent: { type: ["string", "null"], description: "Id or ref of the new parent element, or null (with x and y) to make it a free root." },
+        side: { type: "string", enum: ["left", "right"], description: "Direct children of a root: the side of the root it hangs on." },
+        index: { type: "integer", description: "Elements with a parent: position among the siblings (on the same side, under a root), 0 = first." },
         ...EDGE_PROPS,
       },
       required: ["id"],
@@ -162,6 +166,20 @@ const TOOLS: Anthropic.Beta.BetaTool[] = [
       type: "object",
       properties: { ids: { type: "array", items: { type: "string" }, description: "Ids or refs." } },
       required: ["ids"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "move",
+    description: "Shifts roots (each with its whole tree) by the same amount, to rearrange the board without recreating anything. Elements in a tree are placed by their parent, side and index instead.",
+    input_schema: {
+      type: "object",
+      properties: {
+        ids: { type: "array", items: { type: "string" }, description: "Ids or refs of roots." },
+        dx: num("Horizontal shift in pixels (positive = right)."),
+        dy: num("Vertical shift in pixels (positive = down)."),
+      },
+      required: ["ids", "dx", "dy"],
       additionalProperties: false,
     },
   },
@@ -311,6 +329,7 @@ function describeBoard(req: AIRequest, ids: Ids): string {
       n.icon && `icon=${n.icon}`,
       n.bg && `bg=${n.bg}`,
       n.iconBg && `iconBg=${n.iconBg}`,
+      !root && n.side && !map.nodes[n.parentId!]?.parentId && `side=${n.side}`,
       n.collapsed && "collapsed",
       zone && (ids.has(ids.short(zone.id)) ? `in=${ids.short(zone.id)}` : `in zone ${quote(zone.text, 60)}`),
     ];
@@ -519,6 +538,8 @@ function toOp(name: string, input: Record<string, unknown>, ids: Ids): AIOp {
       if (input.iconBg !== undefined) patch.iconBg = input.iconBg === null ? null : optStr(input.iconBg, "iconBg");
       for (const k of ["x", "y", "w", "h"] as const) patch[k] = optNum(input[k], k);
       if (input.parent !== undefined) patch.parentId = input.parent === null ? null : ids.real(input.parent);
+      patch.side = optStr(input.side, "side") as AIPatch["side"];
+      patch.index = optNum(input.index, "index");
       patch.routing = optStr(input.routing, "routing") as AIPatch["routing"];
       patch.style = optStr(input.style, "style") as AIPatch["style"];
       patch.arrow = optStr(input.arrow, "arrow") as AIPatch["arrow"];
@@ -529,6 +550,10 @@ function toOp(name: string, input: Record<string, unknown>, ids: Ids): AIOp {
     case "delete": {
       if (!Array.isArray(input.ids) || !input.ids.length) throw new OpError("ids must be a non-empty array");
       return { op: "delete", ids: input.ids.map((r) => ids.real(r)) };
+    }
+    case "move": {
+      if (!Array.isArray(input.ids) || !input.ids.length) throw new OpError("ids must be a non-empty array");
+      return { op: "move", ids: input.ids.map((r) => ids.real(r)), dx: optNum(input.dx, "dx") ?? 0, dy: optNum(input.dy, "dy") ?? 0 };
     }
     case "rename_board":
       return { op: "rename_board", title: optStr(input.title, "title") ?? "" };
@@ -635,6 +660,8 @@ export async function runBoardAgent(req: AIRequest, emit: (e: AIEvent) => void, 
         else if (op.op === "update" && board.nodes[op.id]) {
           if (RESIZING.some((k) => k in op.patch)) delete sizes[op.id];
           content = placedResult(board, sizes, op.id);
+        } else if (op.op === "move") {
+          content = op.ids.map((id) => `${ids.short(id)}: ${placedResult(board, sizes, id)}`).join("\n");
         }
         results.set(block.id, { type: "tool_result", tool_use_id: block.id, content });
       } catch (err) {
