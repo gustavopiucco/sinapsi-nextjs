@@ -4,7 +4,7 @@
       "id": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d",
       "rootId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "createdAt": 1797263044213,
-      "updatedAt": 1797440840811,
+      "updatedAt": 1797501523986,
       "edges": {},
       "position": 0
     },
@@ -104,7 +104,7 @@
         }
       },
       "createdAt": 1797498519157,
-      "updatedAt": 1797498653824
+      "updatedAt": 1797501538322
     }
   },
   "nodes": {
@@ -1853,8 +1853,8 @@
       "detail": "Static assets",
       "parentId": null,
       "children": [],
-      "x": -456,
-      "y": -180,
+      "x": -456.33944304217334,
+      "y": -184.83706335096977,
       "color": "#ea580c",
       "icon": "globe",
       "mapId": "026586d4-d3f7-4730-b70c-8b2da2da083f"
@@ -5129,7 +5129,430 @@
           }
         }
       ],
-      "future": []
+      "future": [
+        {
+          "at": 1797501520023,
+          "nodes": {
+            "ba67756f-f57a-4c9d-991a-ac6e4f77a931": {
+              "before": null,
+              "after": {
+                "id": "ba67756f-f57a-4c9d-991a-ac6e4f77a931",
+                "type": "component",
+                "text": "Users",
+                "detail": "Public internet",
+                "parentId": null,
+                "children": [],
+                "x": -972,
+                "y": -72,
+                "color": "#475569",
+                "icon": "users"
+              }
+            },
+            "4864b010-c40d-4f51-87e3-5fdc761d07e8": {
+              "before": null,
+              "after": {
+                "id": "4864b010-c40d-4f51-87e3-5fdc761d07e8",
+                "type": "zone",
+                "text": "Cloudflare Network",
+                "parentId": null,
+                "children": [],
+                "x": -792,
+                "y": -252,
+                "w": 300,
+                "h": 480,
+                "color": "#ea580c",
+                "icon": "cloud"
+              }
+            },
+            "aab08d5a-8fdc-4b87-8429-27e8258054ec": {
+              "before": null,
+              "after": {
+                "id": "aab08d5a-8fdc-4b87-8429-27e8258054ec",
+                "type": "component",
+                "text": "CDN & Cache",
+                "detail": "Static assets",
+                "parentId": null,
+                "children": [],
+                "x": -708,
+                "y": -192,
+                "color": "#ea580c",
+                "icon": "globe"
+              }
+            },
+            "4ab49d76-36ad-4078-ae72-7d0defe8f04b": {
+              "before": null,
+              "after": {
+                "id": "4ab49d76-36ad-4078-ae72-7d0defe8f04b",
+                "type": "component",
+                "text": "WAF / DDoS",
+                "detail": "Filtering, rate limit, bots",
+                "parentId": null,
+                "children": [],
+                "x": -708,
+                "y": -60,
+                "color": "#ea580c",
+                "icon": "firewall"
+              }
+            },
+            "ecb681e4-0b89-429d-ad92-3c4754a5dd22": {
+              "before": null,
+              "after": {
+                "id": "ecb681e4-0b89-429d-ad92-3c4754a5dd22",
+                "type": "component",
+                "text": "Tunnel / Access",
+                "detail": "Zero Trust, mTLS",
+                "parentId": null,
+                "children": [],
+                "x": -708,
+                "y": 72,
+                "color": "#ea580c",
+                "icon": "vpn"
+              }
+            },
+            "d5c9232d-6917-44f9-b5ac-891e64b8af95": {
+              "before": null,
+              "after": {
+                "id": "d5c9232d-6917-44f9-b5ac-891e64b8af95",
+                "type": "zone",
+                "text": "Private Network (no public IPs)",
+                "parentId": null,
+                "children": [],
+                "x": -372,
+                "y": -372,
+                "w": 840,
+                "h": 720,
+                "color": "#2563eb",
+                "icon": "network"
+              }
+            },
+            "1e0d62f1-7a7c-4e40-ba9d-5a937c26362d": {
+              "before": null,
+              "after": {
+                "id": "1e0d62f1-7a7c-4e40-ba9d-5a937c26362d",
+                "type": "zone",
+                "text": "Edge Subnet",
+                "parentId": null,
+                "children": [],
+                "x": -324,
+                "y": -312,
+                "w": 240,
+                "h": 600,
+                "color": "#0891b2",
+                "icon": "subnet"
+              }
+            },
+            "47dc05c4-5b5d-4b54-8210-d3c15bd11338": {
+              "before": null,
+              "after": {
+                "id": "47dc05c4-5b5d-4b54-8210-d3c15bd11338",
+                "type": "component",
+                "text": "cloudflared",
+                "detail": "Outbound-only tunnel",
+                "parentId": null,
+                "children": [],
+                "x": -268,
+                "y": -228,
+                "color": "#0891b2",
+                "icon": "plug"
+              }
+            },
+            "2adfb049-2d0c-4135-97b1-0e897de8250a": {
+              "before": null,
+              "after": {
+                "id": "2adfb049-2d0c-4135-97b1-0e897de8250a",
+                "type": "component",
+                "text": "Internal LB",
+                "detail": "Nginx / HAProxy",
+                "parentId": null,
+                "children": [],
+                "x": -268,
+                "y": -48,
+                "color": "#0891b2",
+                "icon": "balancer"
+              }
+            },
+            "1a1472b9-d6e1-4920-b09c-8d3d18ba5df0": {
+              "before": null,
+              "after": {
+                "id": "1a1472b9-d6e1-4920-b09c-8d3d18ba5df0",
+                "type": "component",
+                "text": "Security Groups",
+                "detail": "Allow only Cloudflare / internal",
+                "parentId": null,
+                "children": [],
+                "x": -268,
+                "y": 132,
+                "color": "#dc2626",
+                "icon": "shield"
+              }
+            },
+            "17d42254-92c9-4a32-b743-b5c1d3e88884": {
+              "before": null,
+              "after": {
+                "id": "17d42254-92c9-4a32-b743-b5c1d3e88884",
+                "type": "zone",
+                "text": "Application Subnet",
+                "parentId": null,
+                "children": [],
+                "x": -12,
+                "y": -312,
+                "w": 200,
+                "h": 600,
+                "color": "#16a34a",
+                "icon": "subnet"
+              }
+            },
+            "a5a62758-72df-4299-a936-aa63bdbd827f": {
+              "before": null,
+              "after": {
+                "id": "a5a62758-72df-4299-a936-aa63bdbd827f",
+                "type": "component",
+                "text": "Tomcat 1",
+                "detail": "Legacy Java app",
+                "parentId": null,
+                "children": [],
+                "x": 24,
+                "y": -228,
+                "color": "#16a34a",
+                "icon": "server"
+              }
+            },
+            "296972e7-a5f1-4a0a-b798-b44cd0273ab2": {
+              "before": null,
+              "after": {
+                "id": "296972e7-a5f1-4a0a-b798-b44cd0273ab2",
+                "type": "component",
+                "text": "Tomcat 2",
+                "detail": "Legacy Java app",
+                "parentId": null,
+                "children": [],
+                "x": 24,
+                "y": -72,
+                "color": "#16a34a",
+                "icon": "server"
+              }
+            },
+            "1f625b2e-521b-4fce-b5cb-d132739e2bb6": {
+              "before": null,
+              "after": {
+                "id": "1f625b2e-521b-4fce-b5cb-d132739e2bb6",
+                "type": "component",
+                "text": "Internal Services",
+                "detail": "Batch, SOAP/REST, queues",
+                "parentId": null,
+                "children": [],
+                "x": 24,
+                "y": 84,
+                "color": "#16a34a",
+                "icon": "cog"
+              }
+            },
+            "a7a52fcb-9896-4933-b026-2c73b57d916d": {
+              "before": null,
+              "after": {
+                "id": "a7a52fcb-9896-4933-b026-2c73b57d916d",
+                "type": "zone",
+                "text": "Data Subnet (isolated)",
+                "parentId": null,
+                "children": [],
+                "x": 252,
+                "y": -312,
+                "w": 180,
+                "h": 600,
+                "color": "#9333ea",
+                "icon": "subnet"
+              }
+            },
+            "6629fa9a-f27d-425c-9aa4-1d4bc72d8ba3": {
+              "before": null,
+              "after": {
+                "id": "6629fa9a-f27d-425c-9aa4-1d4bc72d8ba3",
+                "type": "component",
+                "text": "Oracle DB",
+                "detail": "Primary",
+                "parentId": null,
+                "children": [],
+                "x": 276,
+                "y": -228,
+                "color": "#9333ea",
+                "icon": "database"
+              }
+            },
+            "9347a7d7-0a2d-4af7-886e-b045c1cd0023": {
+              "before": null,
+              "after": {
+                "id": "9347a7d7-0a2d-4af7-886e-b045c1cd0023",
+                "type": "component",
+                "text": "PostgreSQL",
+                "detail": "Reporting",
+                "parentId": null,
+                "children": [],
+                "x": 276,
+                "y": -72,
+                "color": "#9333ea",
+                "icon": "database"
+              }
+            },
+            "ef4c7a9f-149a-49bf-822c-cc60c8d26a45": {
+              "before": null,
+              "after": {
+                "id": "ef4c7a9f-149a-49bf-822c-cc60c8d26a45",
+                "type": "component",
+                "text": "MySQL",
+                "detail": "Legacy modules",
+                "parentId": null,
+                "children": [],
+                "x": 276,
+                "y": 84,
+                "color": "#9333ea",
+                "icon": "database"
+              }
+            },
+            "ae2feef8-3a27-444f-a7b1-613fce4688ba": {
+              "before": null,
+              "after": {
+                "id": "ae2feef8-3a27-444f-a7b1-613fce4688ba",
+                "type": "note",
+                "text": "Origin has no public IP. Firewall only accepts the tunnel; direct access is denied. Only Cloudflare reaches the origin.",
+                "parentId": null,
+                "children": [],
+                "x": -763.266337985287,
+                "y": 271.2559755180427
+              }
+            }
+          },
+          "edges": {
+            "820ccc5f-c15a-4e48-b55a-11dd4208c8c8": {
+              "before": null,
+              "after": {
+                "source": "ba67756f-f57a-4c9d-991a-ac6e4f77a931",
+                "target": "aab08d5a-8fdc-4b87-8429-27e8258054ec",
+                "label": "HTTPS",
+                "animated": true,
+                "color": "#ea580c",
+                "id": "820ccc5f-c15a-4e48-b55a-11dd4208c8c8"
+              }
+            },
+            "fe23c298-ca6c-45df-854e-16ced6a21970": {
+              "before": null,
+              "after": {
+                "source": "aab08d5a-8fdc-4b87-8429-27e8258054ec",
+                "target": "4ab49d76-36ad-4078-ae72-7d0defe8f04b",
+                "color": "#ea580c",
+                "id": "fe23c298-ca6c-45df-854e-16ced6a21970"
+              }
+            },
+            "02d67cc2-e1e8-4381-9cb7-69b42d2911ec": {
+              "before": null,
+              "after": {
+                "source": "4ab49d76-36ad-4078-ae72-7d0defe8f04b",
+                "target": "ecb681e4-0b89-429d-ad92-3c4754a5dd22",
+                "color": "#ea580c",
+                "id": "02d67cc2-e1e8-4381-9cb7-69b42d2911ec"
+              }
+            },
+            "95960f50-36c3-448c-a321-5880d3f65da0": {
+              "before": null,
+              "after": {
+                "source": "47dc05c4-5b5d-4b54-8210-d3c15bd11338",
+                "target": "ecb681e4-0b89-429d-ad92-3c4754a5dd22",
+                "label": "outbound tunnel",
+                "arrow": "both",
+                "animated": true,
+                "color": "#0891b2",
+                "id": "95960f50-36c3-448c-a321-5880d3f65da0"
+              }
+            },
+            "339e137f-a6c1-47a0-a5c6-150a814efbc5": {
+              "before": null,
+              "after": {
+                "source": "47dc05c4-5b5d-4b54-8210-d3c15bd11338",
+                "target": "2adfb049-2d0c-4135-97b1-0e897de8250a",
+                "id": "339e137f-a6c1-47a0-a5c6-150a814efbc5"
+              }
+            },
+            "99de5afa-6ac4-4fcd-84f1-9abadc282a75": {
+              "before": null,
+              "after": {
+                "source": "2adfb049-2d0c-4135-97b1-0e897de8250a",
+                "target": "a5a62758-72df-4299-a936-aa63bdbd827f",
+                "label": "8080",
+                "id": "99de5afa-6ac4-4fcd-84f1-9abadc282a75"
+              }
+            },
+            "0b6adf7d-58ab-425f-9d01-33c0948ca94c": {
+              "before": null,
+              "after": {
+                "source": "2adfb049-2d0c-4135-97b1-0e897de8250a",
+                "target": "296972e7-a5f1-4a0a-b798-b44cd0273ab2",
+                "label": "8080",
+                "id": "0b6adf7d-58ab-425f-9d01-33c0948ca94c"
+              }
+            },
+            "5ae451d0-ad60-476f-af2d-99ecee0cdc0b": {
+              "before": null,
+              "after": {
+                "source": "a5a62758-72df-4299-a936-aa63bdbd827f",
+                "target": "1f625b2e-521b-4fce-b5cb-d132739e2bb6",
+                "style": "dashed",
+                "arrow": "both",
+                "id": "5ae451d0-ad60-476f-af2d-99ecee0cdc0b"
+              }
+            },
+            "57ef2186-0405-4c6e-90c2-d1714bcd7532": {
+              "before": null,
+              "after": {
+                "source": "296972e7-a5f1-4a0a-b798-b44cd0273ab2",
+                "target": "1f625b2e-521b-4fce-b5cb-d132739e2bb6",
+                "style": "dashed",
+                "arrow": "both",
+                "id": "57ef2186-0405-4c6e-90c2-d1714bcd7532"
+              }
+            },
+            "d6090d3c-0399-487a-ab74-c29e2c1d4ed8": {
+              "before": null,
+              "after": {
+                "source": "a5a62758-72df-4299-a936-aa63bdbd827f",
+                "target": "6629fa9a-f27d-425c-9aa4-1d4bc72d8ba3",
+                "label": "JDBC",
+                "color": "#9333ea",
+                "id": "d6090d3c-0399-487a-ab74-c29e2c1d4ed8"
+              }
+            },
+            "13569cc4-3196-49f3-a78e-e8d2d529ef23": {
+              "before": null,
+              "after": {
+                "source": "296972e7-a5f1-4a0a-b798-b44cd0273ab2",
+                "target": "9347a7d7-0a2d-4af7-886e-b045c1cd0023",
+                "label": "JDBC",
+                "color": "#9333ea",
+                "id": "13569cc4-3196-49f3-a78e-e8d2d529ef23"
+              }
+            },
+            "a403e4da-b388-4ae1-bdd1-57c0c9c8bd0d": {
+              "before": null,
+              "after": {
+                "source": "1f625b2e-521b-4fce-b5cb-d132739e2bb6",
+                "target": "ef4c7a9f-149a-49bf-822c-cc60c8d26a45",
+                "label": "JDBC",
+                "color": "#9333ea",
+                "id": "a403e4da-b388-4ae1-bdd1-57c0c9c8bd0d"
+              }
+            },
+            "49812e8d-eb35-4d5c-84b6-5da793b4d21d": {
+              "before": null,
+              "after": {
+                "source": "1a1472b9-d6e1-4920-b09c-8d3d18ba5df0",
+                "target": "2adfb049-2d0c-4135-97b1-0e897de8250a",
+                "style": "dotted",
+                "arrow": "none",
+                "color": "#dc2626",
+                "id": "49812e8d-eb35-4d5c-84b6-5da793b4d21d"
+              }
+            }
+          }
+        }
+      ]
     },
     "026586d4-d3f7-4730-b70c-8b2da2da083f": {
       "past": [
@@ -5638,6 +6061,37 @@
                 "children": [],
                 "x": -511.266337985287,
                 "y": 283.2559755180427
+              }
+            }
+          }
+        },
+        {
+          "at": 1797501538322,
+          "nodes": {
+            "3573bf67-0426-4c58-9641-b74977194d87": {
+              "before": {
+                "id": "3573bf67-0426-4c58-9641-b74977194d87",
+                "type": "component",
+                "text": "CDN & Cache",
+                "detail": "Static assets",
+                "parentId": null,
+                "children": [],
+                "x": -456,
+                "y": -180,
+                "color": "#ea580c",
+                "icon": "globe"
+              },
+              "after": {
+                "id": "3573bf67-0426-4c58-9641-b74977194d87",
+                "type": "component",
+                "text": "CDN & Cache",
+                "detail": "Static assets",
+                "parentId": null,
+                "children": [],
+                "x": -456.33944304217334,
+                "y": -184.83706335096977,
+                "color": "#ea580c",
+                "icon": "globe"
               }
             }
           }
