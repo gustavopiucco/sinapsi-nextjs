@@ -8,304 +8,169 @@
       "edges": {},
       "position": 0
     },
-    "b430ec3d-5921-457f-a45d-1e1ac97c41d7": {
-      "id": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
-      "title": "Multiplayer game backend",
+    "026586d4-d3f7-4730-b70c-8b2da2da083f": {
+      "id": "026586d4-d3f7-4730-b70c-8b2da2da083f",
+      "title": "Cloudflare-Protected Legacy Java Architecture",
       "rootId": "",
       "edges": {
-        "d481eb0c-c3ef-41fb-96f3-35663888a0b1": {
-          "id": "d481eb0c-c3ef-41fb-96f3-35663888a0b1",
-          "source": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
-          "target": "be785d3b-780e-4036-88e5-4def9fee99de"
+        "bf318c18-f1e9-4ae9-90ad-33f07d2b8827": {
+          "source": "aacfd45e-23a5-45da-b828-2c545f923115",
+          "target": "3573bf67-0426-4c58-9641-b74977194d87",
+          "label": "HTTPS",
+          "animated": true,
+          "color": "#ea580c",
+          "id": "bf318c18-f1e9-4ae9-90ad-33f07d2b8827"
         },
-        "616ca417-e104-470f-ba4a-30c041bb6b96": {
-          "id": "616ca417-e104-470f-ba4a-30c041bb6b96",
-          "source": "0af69d5f-836d-47ce-bc06-d6e09279df18",
-          "target": "be785d3b-780e-4036-88e5-4def9fee99de"
+        "7861dc4f-7978-4304-9e36-fc86ead045c5": {
+          "source": "3573bf67-0426-4c58-9641-b74977194d87",
+          "target": "e8b9d981-de32-4c34-b91b-55f77a5b5649",
+          "color": "#ea580c",
+          "id": "7861dc4f-7978-4304-9e36-fc86ead045c5"
         },
-        "387beed9-a63d-4f1f-ae41-4afefb4ff1ad": {
-          "id": "387beed9-a63d-4f1f-ae41-4afefb4ff1ad",
-          "source": "be785d3b-780e-4036-88e5-4def9fee99de",
-          "target": "4c258445-0a9a-4b3c-872a-c871a83f643c",
-          "label": "HTTPS"
+        "2bc852f6-8191-4236-98d8-1bc1399a7a6d": {
+          "source": "e8b9d981-de32-4c34-b91b-55f77a5b5649",
+          "target": "05471b77-ae2a-416e-82ee-f16b065715cd",
+          "color": "#ea580c",
+          "id": "2bc852f6-8191-4236-98d8-1bc1399a7a6d"
         },
-        "006359cc-0545-450e-8521-600cd2432f06": {
-          "id": "006359cc-0545-450e-8521-600cd2432f06",
-          "source": "4c258445-0a9a-4b3c-872a-c871a83f643c",
-          "target": "3dbef0e9-f693-427b-96ae-5df983c0e348",
-          "label": "ticket"
-        },
-        "85055720-e252-4c61-abed-73be400f6ca8": {
-          "id": "85055720-e252-4c61-abed-73be400f6ca8",
-          "source": "3dbef0e9-f693-427b-96ae-5df983c0e348",
-          "target": "f6d6958b-e491-4931-8a8b-2a48c921318a"
-        },
-        "acc3aea1-435c-4f66-8a9e-bd3817f9bc0e": {
-          "id": "acc3aea1-435c-4f66-8a9e-bd3817f9bc0e",
-          "source": "f6d6958b-e491-4931-8a8b-2a48c921318a",
-          "target": "b7c14dd9-8656-495f-b56a-574a7fa5fcb7",
-          "style": "dashed",
-          "label": "allocate"
-        },
-        "be33e99c-9953-417f-90fb-f21692c816be": {
-          "id": "be33e99c-9953-417f-90fb-f21692c816be",
-          "source": "be785d3b-780e-4036-88e5-4def9fee99de",
-          "target": "b7c14dd9-8656-495f-b56a-574a7fa5fcb7",
+        "781783ad-58f2-43cf-93f2-c9c3cc5e0309": {
+          "source": "33ff898d-a7e6-4ead-a6ab-cad457059022",
+          "target": "05471b77-ae2a-416e-82ee-f16b065715cd",
+          "label": "outbound tunnel",
           "arrow": "both",
           "animated": true,
-          "label": "UDP"
+          "color": "#0891b2",
+          "id": "781783ad-58f2-43cf-93f2-c9c3cc5e0309"
         },
-        "a17d511e-4bb7-4806-8a91-522ef7971e73": {
-          "id": "a17d511e-4bb7-4806-8a91-522ef7971e73",
-          "source": "be785d3b-780e-4036-88e5-4def9fee99de",
-          "target": "d20583ab-fac9-4867-b388-624d8494cbe6",
-          "style": "dashed"
+        "ff4f2eb3-8296-4153-9ceb-225983ad90fa": {
+          "source": "33ff898d-a7e6-4ead-a6ab-cad457059022",
+          "target": "13f85c7f-ad1d-4ea0-9e28-44d2565b37b8",
+          "id": "ff4f2eb3-8296-4153-9ceb-225983ad90fa"
         },
-        "23199544-79f8-482f-bf6a-27638d76762a": {
-          "id": "23199544-79f8-482f-bf6a-27638d76762a",
-          "source": "d20583ab-fac9-4867-b388-624d8494cbe6",
-          "target": "b7c14dd9-8656-495f-b56a-574a7fa5fcb7",
-          "style": "dashed"
+        "c0e85587-dfdb-4e88-b08f-394cd7ec4cfb": {
+          "source": "13f85c7f-ad1d-4ea0-9e28-44d2565b37b8",
+          "target": "3c127781-257e-4981-9146-313390fe8b0c",
+          "label": "8080",
+          "id": "c0e85587-dfdb-4e88-b08f-394cd7ec4cfb"
         },
-        "0643988c-c40b-4bea-a075-079f1d9849c8": {
-          "id": "0643988c-c40b-4bea-a075-079f1d9849c8",
-          "source": "b7c14dd9-8656-495f-b56a-574a7fa5fcb7",
-          "target": "26c18899-ed6d-4208-8b6e-39d8c02314c8",
+        "f7f120d9-aa37-447b-8ddd-7b2857c01dbe": {
+          "source": "13f85c7f-ad1d-4ea0-9e28-44d2565b37b8",
+          "target": "b429ae75-85bf-47df-b27b-9cb17cea3929",
+          "label": "8080",
+          "id": "f7f120d9-aa37-447b-8ddd-7b2857c01dbe"
+        },
+        "27a26296-d435-4ebe-843f-1ab38971fd38": {
+          "source": "3c127781-257e-4981-9146-313390fe8b0c",
+          "target": "22d70621-e5ea-4adf-82dd-55e5399489fa",
           "style": "dashed",
-          "label": "validation"
+          "arrow": "both",
+          "id": "27a26296-d435-4ebe-843f-1ab38971fd38"
         },
-        "39992534-0508-4dd8-84ec-1abc8283a6ab": {
-          "id": "39992534-0508-4dd8-84ec-1abc8283a6ab",
-          "source": "b7c14dd9-8656-495f-b56a-574a7fa5fcb7",
-          "target": "782711d3-c662-4e7e-972d-e531358f3413",
-          "label": "results"
-        },
-        "9eed692e-4786-477f-bfe7-4b48d4093d7d": {
-          "id": "9eed692e-4786-477f-bfe7-4b48d4093d7d",
-          "source": "782711d3-c662-4e7e-972d-e531358f3413",
-          "target": "afc6de18-ae55-42f9-93ab-6cd0e01e43de"
-        },
-        "0fc89141-53bb-4b71-b7c3-9054de193909": {
-          "id": "0fc89141-53bb-4b71-b7c3-9054de193909",
-          "source": "b7c14dd9-8656-495f-b56a-574a7fa5fcb7",
-          "target": "afc6de18-ae55-42f9-93ab-6cd0e01e43de",
-          "label": "progress"
-        },
-        "5bbbb9ec-b35d-401d-af35-655fbcfcb0a7": {
-          "id": "5bbbb9ec-b35d-401d-af35-655fbcfcb0a7",
-          "source": "b7c14dd9-8656-495f-b56a-574a7fa5fcb7",
-          "target": "d0a54d50-0f88-491e-9381-6b75400e9e0e",
-          "style": "dashed"
-        },
-        "43300238-8695-430c-8c0a-e44651608e08": {
-          "id": "43300238-8695-430c-8c0a-e44651608e08",
-          "source": "229d6e7f-b137-4fad-9de3-6d08759bb794",
-          "target": "f6d6958b-e491-4931-8a8b-2a48c921318a",
+        "c7350f86-91b1-44f4-90ec-aee5a082fbd6": {
+          "source": "b429ae75-85bf-47df-b27b-9cb17cea3929",
+          "target": "22d70621-e5ea-4adf-82dd-55e5399489fa",
           "style": "dashed",
-          "label": "events"
+          "arrow": "both",
+          "id": "c7350f86-91b1-44f4-90ec-aee5a082fbd6"
         },
-        "af7dc167-b433-4a17-a8b6-d103a975bb32": {
-          "id": "af7dc167-b433-4a17-a8b6-d103a975bb32",
-          "source": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-          "target": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
-          "routing": "curved",
-          "arrow": "none"
+        "aefc83f5-fcbf-44ae-a0b3-d1333fe8c97e": {
+          "source": "3c127781-257e-4981-9146-313390fe8b0c",
+          "target": "97978890-dd73-4d3d-ba8c-788d60bf0c35",
+          "label": "JDBC",
+          "color": "#9333ea",
+          "id": "aefc83f5-fcbf-44ae-a0b3-d1333fe8c97e"
+        },
+        "94468479-1780-412c-8c2b-c06243797cb7": {
+          "source": "b429ae75-85bf-47df-b27b-9cb17cea3929",
+          "target": "82ec36df-695b-4759-a642-837d79e36f03",
+          "label": "JDBC",
+          "color": "#9333ea",
+          "id": "94468479-1780-412c-8c2b-c06243797cb7"
+        },
+        "0b8fb031-05f7-43e8-9289-2182c01e035e": {
+          "source": "22d70621-e5ea-4adf-82dd-55e5399489fa",
+          "target": "3583e48d-ad89-4029-a08c-507b051df2e1",
+          "label": "JDBC",
+          "color": "#9333ea",
+          "id": "0b8fb031-05f7-43e8-9289-2182c01e035e"
+        },
+        "845db891-2bf3-4843-84b7-bc76ecc1858d": {
+          "source": "719925c5-8af6-42f1-beb5-f48291b1708b",
+          "target": "13f85c7f-ad1d-4ea0-9e28-44d2565b37b8",
+          "style": "dotted",
+          "arrow": "none",
+          "color": "#dc2626",
+          "id": "845db891-2bf3-4843-84b7-bc76ecc1858d"
         }
       },
-      "createdAt": 1797435518914,
-      "updatedAt": 1797439357525
+      "createdAt": 1797498519157,
+      "updatedAt": 1797498653824
+    },
+    "f2d7ff36-21e6-4c86-a4ba-a0988ce52f53": {
+      "id": "f2d7ff36-21e6-4c86-a4ba-a0988ce52f53",
+      "title": "Web MMORPG Architecture",
+      "rootId": "",
+      "edges": {
+        "a3d8a221-7294-489b-a290-965e11ba46ab": {
+          "source": "98cea20c-a026-41eb-880e-d5b54fc351ea",
+          "target": "376e4e11-9ef6-4fb6-9e4f-7ab1255d14f2",
+          "label": "Assets",
+          "id": "a3d8a221-7294-489b-a290-965e11ba46ab"
+        },
+        "749c9e9a-b7b2-428a-b523-32bbbaa02d56": {
+          "source": "98cea20c-a026-41eb-880e-d5b54fc351ea",
+          "target": "47c2c7c7-d97c-417d-b9df-9a41e238d53f",
+          "label": "HTTP / WS",
+          "animated": true,
+          "id": "749c9e9a-b7b2-428a-b523-32bbbaa02d56"
+        },
+        "fe18156c-1d77-4082-a62a-e6707237e30e": {
+          "source": "038b7ff9-bdb2-4740-9428-64061c79c24b",
+          "target": "9317cc5c-6ed3-461f-b736-8eee62e0dba3",
+          "label": "HTTP",
+          "arrow": "both",
+          "id": "fe18156c-1d77-4082-a62a-e6707237e30e"
+        },
+        "4d71b078-9d8d-4456-80e0-c3c8d920bcc2": {
+          "source": "038b7ff9-bdb2-4740-9428-64061c79c24b",
+          "target": "ebd7ebff-922a-4d7a-b4c5-101b271861b4",
+          "id": "4d71b078-9d8d-4456-80e0-c3c8d920bcc2"
+        },
+        "9e54fb66-bfff-4747-bd53-51e0b00aea16": {
+          "source": "9317cc5c-6ed3-461f-b736-8eee62e0dba3",
+          "target": "64c0a61e-1a48-46e7-8c43-fc7e6b92c4a8",
+          "id": "9e54fb66-bfff-4747-bd53-51e0b00aea16"
+        },
+        "b127db23-dde3-4b5a-b717-77dffad1cf7e": {
+          "source": "47c2c7c7-d97c-417d-b9df-9a41e238d53f",
+          "target": "a98e9d4b-4260-405e-b018-57b37710a786",
+          "label": "Tunnel (outbound)",
+          "arrow": "both",
+          "animated": true,
+          "color": "#ea580c",
+          "id": "b127db23-dde3-4b5a-b717-77dffad1cf7e"
+        },
+        "551e7e72-a5ab-4d0a-b46f-501bc750c892": {
+          "source": "a98e9d4b-4260-405e-b018-57b37710a786",
+          "target": "038b7ff9-bdb2-4740-9428-64061c79c24b",
+          "label": "HTTP",
+          "animated": true,
+          "id": "551e7e72-a5ab-4d0a-b46f-501bc750c892"
+        },
+        "f8da6e61-2ba6-456d-a3bc-cbf844787a0e": {
+          "source": "a98e9d4b-4260-405e-b018-57b37710a786",
+          "target": "9317cc5c-6ed3-461f-b736-8eee62e0dba3",
+          "label": "WebSocket",
+          "routing": "orthogonal",
+          "animated": true,
+          "id": "f8da6e61-2ba6-456d-a3bc-cbf844787a0e"
+        }
+      },
+      "createdAt": 1797498892501,
+      "updatedAt": 1797499140110
     }
   },
   "nodes": {
-    "242e3496-436a-4b7f-a174-ce3822e766e2": {
-      "id": "242e3496-436a-4b7f-a174-ce3822e766e2",
-      "type": "zone",
-      "x": 440,
-      "y": -150,
-      "w": 860,
-      "h": 700,
-      "text": "Game backend",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
-      "icon": "cloud",
-      "color": "#0284c7"
-    },
-    "87b8bb53-a907-4e4c-a353-32245e6efe49": {
-      "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-      "type": "component",
-      "text": "PC",
-      "parentId": null,
-      "children": [],
-      "collapsed": false,
-      "x": 50.30105330157687,
-      "y": -25.72966286136665,
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
-      "icon": "desktop",
-      "color": "#0ea5e9"
-    },
-    "f63b02c1-30b0-4dc7-adb3-01002adb702f": {
-      "id": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
-      "type": "component",
-      "x": 0,
-      "y": 200,
-      "text": "Console",
-      "parentId": null,
-      "children": [],
-      "collapsed": false,
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
-      "icon": "console",
-      "color": "#1e293b"
-    },
-    "0af69d5f-836d-47ce-bc06-d6e09279df18": {
-      "id": "0af69d5f-836d-47ce-bc06-d6e09279df18",
-      "type": "component",
-      "x": 0,
-      "y": 400,
-      "text": "Mobile app",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
-      "icon": "mobile",
-      "color": "#0ea5e9"
-    },
-    "be785d3b-780e-4036-88e5-4def9fee99de": {
-      "id": "be785d3b-780e-4036-88e5-4def9fee99de",
-      "type": "component",
-      "x": 220,
-      "y": 200,
-      "detail": "prediction · interpolation",
-      "text": "Client netcode",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
-      "icon": "netcode",
-      "color": "#6366f1"
-    },
-    "4c258445-0a9a-4b3c-872a-c871a83f643c": {
-      "id": "4c258445-0a9a-4b3c-872a-c871a83f643c",
-      "type": "component",
-      "x": 480,
-      "y": -100,
-      "text": "Authentication",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
-      "icon": "shield",
-      "color": "#0f766e"
-    },
-    "3dbef0e9-f693-427b-96ae-5df983c0e348": {
-      "id": "3dbef0e9-f693-427b-96ae-5df983c0e348",
-      "type": "component",
-      "x": 700,
-      "y": -100,
-      "detail": "skill-based",
-      "text": "Matchmaking",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
-      "icon": "matchmaking",
-      "color": "#db2777"
-    },
-    "f6d6958b-e491-4931-8a8b-2a48c921318a": {
-      "id": "f6d6958b-e491-4931-8a8b-2a48c921318a",
-      "type": "component",
-      "x": 920,
-      "y": -100,
-      "text": "Lobby / sessions",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
-      "icon": "lobby",
-      "color": "#0891b2"
-    },
-    "229d6e7f-b137-4fad-9de3-6d08759bb794": {
-      "id": "229d6e7f-b137-4fad-9de3-6d08759bb794",
-      "type": "component",
-      "x": 1140,
-      "y": -100,
-      "text": "Live ops / events",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
-      "icon": "liveOps",
-      "color": "#e11d48"
-    },
-    "b7c14dd9-8656-495f-b56a-574a7fa5fcb7": {
-      "id": "b7c14dd9-8656-495f-b56a-574a7fa5fcb7",
-      "type": "component",
-      "x": 700,
-      "y": 150,
-      "detail": "UDP · 60 Hz",
-      "text": "Dedicated server",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
-      "icon": "gameServer",
-      "color": "#ea580c"
-    },
-    "26c18899-ed6d-4208-8b6e-39d8c02314c8": {
-      "id": "26c18899-ed6d-4208-8b6e-39d8c02314c8",
-      "type": "component",
-      "x": 920,
-      "y": 150,
-      "text": "Anti-cheat",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
-      "icon": "antiCheat",
-      "color": "#b91c1c"
-    },
-    "d20583ab-fac9-4867-b388-624d8494cbe6": {
-      "id": "d20583ab-fac9-4867-b388-624d8494cbe6",
-      "type": "component",
-      "x": 480,
-      "y": 400,
-      "detail": "NAT fallback",
-      "text": "Relay server",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
-      "icon": "relayNode",
-      "color": "#8b5cf6"
-    },
-    "782711d3-c662-4e7e-972d-e531358f3413": {
-      "id": "782711d3-c662-4e7e-972d-e531358f3413",
-      "type": "component",
-      "x": 700,
-      "y": 400,
-      "text": "Leaderboard",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
-      "icon": "leaderboard",
-      "color": "#ca8a04"
-    },
-    "afc6de18-ae55-42f9-93ab-6cd0e01e43de": {
-      "id": "afc6de18-ae55-42f9-93ab-6cd0e01e43de",
-      "type": "component",
-      "x": 920,
-      "y": 400,
-      "detail": "PostgreSQL",
-      "text": "Player data",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
-      "icon": "database",
-      "color": "#2563eb"
-    },
-    "d0a54d50-0f88-491e-9381-6b75400e9e0e": {
-      "id": "d0a54d50-0f88-491e-9381-6b75400e9e0e",
-      "type": "component",
-      "x": 1140,
-      "y": 400,
-      "text": "Game telemetry",
-      "parentId": null,
-      "children": [],
-      "mapId": "b430ec3d-5921-457f-a45d-1e1ac97c41d7",
-      "icon": "chart",
-      "color": "#0891b2"
-    },
     "31a3a80a-8f0a-4e32-bfc9-0023251e519c": {
       "id": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "text": "CloudFlare CDN + Firewall",
@@ -2016,6 +1881,387 @@
       "collapsed": false,
       "type": "topic",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "aacfd45e-23a5-45da-b828-2c545f923115": {
+      "id": "aacfd45e-23a5-45da-b828-2c545f923115",
+      "type": "component",
+      "text": "Users",
+      "detail": "Public internet",
+      "parentId": null,
+      "children": [],
+      "x": -720,
+      "y": -60,
+      "color": "#475569",
+      "icon": "users",
+      "mapId": "026586d4-d3f7-4730-b70c-8b2da2da083f"
+    },
+    "a5e65ec7-df70-45ad-b383-273b4b7fdb3a": {
+      "id": "a5e65ec7-df70-45ad-b383-273b4b7fdb3a",
+      "type": "zone",
+      "text": "Cloudflare Network",
+      "parentId": null,
+      "children": [],
+      "x": -540,
+      "y": -240,
+      "w": 300,
+      "h": 480,
+      "color": "#ea580c",
+      "icon": "cloud",
+      "mapId": "026586d4-d3f7-4730-b70c-8b2da2da083f"
+    },
+    "3573bf67-0426-4c58-9641-b74977194d87": {
+      "id": "3573bf67-0426-4c58-9641-b74977194d87",
+      "type": "component",
+      "text": "CDN & Cache",
+      "detail": "Static assets",
+      "parentId": null,
+      "children": [],
+      "x": -456,
+      "y": -180,
+      "color": "#ea580c",
+      "icon": "globe",
+      "mapId": "026586d4-d3f7-4730-b70c-8b2da2da083f"
+    },
+    "e8b9d981-de32-4c34-b91b-55f77a5b5649": {
+      "id": "e8b9d981-de32-4c34-b91b-55f77a5b5649",
+      "type": "component",
+      "text": "WAF / DDoS",
+      "detail": "Filtering, rate limit, bots",
+      "parentId": null,
+      "children": [],
+      "x": -456,
+      "y": -48,
+      "color": "#ea580c",
+      "icon": "firewall",
+      "mapId": "026586d4-d3f7-4730-b70c-8b2da2da083f"
+    },
+    "05471b77-ae2a-416e-82ee-f16b065715cd": {
+      "id": "05471b77-ae2a-416e-82ee-f16b065715cd",
+      "type": "component",
+      "text": "Tunnel / Access",
+      "detail": "Zero Trust, mTLS",
+      "parentId": null,
+      "children": [],
+      "x": -456,
+      "y": 84,
+      "color": "#ea580c",
+      "icon": "vpn",
+      "mapId": "026586d4-d3f7-4730-b70c-8b2da2da083f"
+    },
+    "07bbc007-752b-4479-a38a-ff9781c6cd22": {
+      "id": "07bbc007-752b-4479-a38a-ff9781c6cd22",
+      "type": "zone",
+      "text": "Private Network (no public IPs)",
+      "parentId": null,
+      "children": [],
+      "x": -120,
+      "y": -360,
+      "w": 840,
+      "h": 720,
+      "color": "#2563eb",
+      "icon": "network",
+      "mapId": "026586d4-d3f7-4730-b70c-8b2da2da083f"
+    },
+    "0e2710e7-db63-4189-9e54-cddad005454c": {
+      "id": "0e2710e7-db63-4189-9e54-cddad005454c",
+      "type": "zone",
+      "text": "Edge Subnet",
+      "parentId": null,
+      "children": [],
+      "x": -72,
+      "y": -300,
+      "w": 240,
+      "h": 600,
+      "color": "#0891b2",
+      "icon": "subnet",
+      "mapId": "026586d4-d3f7-4730-b70c-8b2da2da083f"
+    },
+    "33ff898d-a7e6-4ead-a6ab-cad457059022": {
+      "id": "33ff898d-a7e6-4ead-a6ab-cad457059022",
+      "type": "component",
+      "text": "cloudflared",
+      "detail": "Outbound-only tunnel",
+      "parentId": null,
+      "children": [],
+      "x": -16,
+      "y": -216,
+      "color": "#0891b2",
+      "icon": "plug",
+      "mapId": "026586d4-d3f7-4730-b70c-8b2da2da083f"
+    },
+    "13f85c7f-ad1d-4ea0-9e28-44d2565b37b8": {
+      "id": "13f85c7f-ad1d-4ea0-9e28-44d2565b37b8",
+      "type": "component",
+      "text": "Internal LB",
+      "detail": "Nginx / HAProxy",
+      "parentId": null,
+      "children": [],
+      "x": -16,
+      "y": -36,
+      "color": "#0891b2",
+      "icon": "balancer",
+      "mapId": "026586d4-d3f7-4730-b70c-8b2da2da083f"
+    },
+    "719925c5-8af6-42f1-beb5-f48291b1708b": {
+      "id": "719925c5-8af6-42f1-beb5-f48291b1708b",
+      "type": "component",
+      "text": "Security Groups",
+      "detail": "Allow only Cloudflare / internal",
+      "parentId": null,
+      "children": [],
+      "x": -16,
+      "y": 144,
+      "color": "#dc2626",
+      "icon": "shield",
+      "mapId": "026586d4-d3f7-4730-b70c-8b2da2da083f"
+    },
+    "beb51e55-32d7-44c3-9291-abeb4acaa8da": {
+      "id": "beb51e55-32d7-44c3-9291-abeb4acaa8da",
+      "type": "zone",
+      "text": "Application Subnet",
+      "parentId": null,
+      "children": [],
+      "x": 240,
+      "y": -300,
+      "w": 200,
+      "h": 600,
+      "color": "#16a34a",
+      "icon": "subnet",
+      "mapId": "026586d4-d3f7-4730-b70c-8b2da2da083f"
+    },
+    "3c127781-257e-4981-9146-313390fe8b0c": {
+      "id": "3c127781-257e-4981-9146-313390fe8b0c",
+      "type": "component",
+      "text": "Tomcat 1",
+      "detail": "Legacy Java app",
+      "parentId": null,
+      "children": [],
+      "x": 276,
+      "y": -216,
+      "color": "#16a34a",
+      "icon": "server",
+      "mapId": "026586d4-d3f7-4730-b70c-8b2da2da083f"
+    },
+    "b429ae75-85bf-47df-b27b-9cb17cea3929": {
+      "id": "b429ae75-85bf-47df-b27b-9cb17cea3929",
+      "type": "component",
+      "text": "Tomcat 2",
+      "detail": "Legacy Java app",
+      "parentId": null,
+      "children": [],
+      "x": 276,
+      "y": -60,
+      "color": "#16a34a",
+      "icon": "server",
+      "mapId": "026586d4-d3f7-4730-b70c-8b2da2da083f"
+    },
+    "22d70621-e5ea-4adf-82dd-55e5399489fa": {
+      "id": "22d70621-e5ea-4adf-82dd-55e5399489fa",
+      "type": "component",
+      "text": "Internal Services",
+      "detail": "Batch, SOAP/REST, queues",
+      "parentId": null,
+      "children": [],
+      "x": 276,
+      "y": 96,
+      "color": "#16a34a",
+      "icon": "cog",
+      "mapId": "026586d4-d3f7-4730-b70c-8b2da2da083f"
+    },
+    "95861cc6-8a73-49ae-8f48-2f82c3b12b4f": {
+      "id": "95861cc6-8a73-49ae-8f48-2f82c3b12b4f",
+      "type": "zone",
+      "text": "Data Subnet (isolated)",
+      "parentId": null,
+      "children": [],
+      "x": 504,
+      "y": -300,
+      "w": 180,
+      "h": 600,
+      "color": "#9333ea",
+      "icon": "subnet",
+      "mapId": "026586d4-d3f7-4730-b70c-8b2da2da083f"
+    },
+    "97978890-dd73-4d3d-ba8c-788d60bf0c35": {
+      "id": "97978890-dd73-4d3d-ba8c-788d60bf0c35",
+      "type": "component",
+      "text": "Oracle DB",
+      "detail": "Primary",
+      "parentId": null,
+      "children": [],
+      "x": 528,
+      "y": -216,
+      "color": "#9333ea",
+      "icon": "database",
+      "mapId": "026586d4-d3f7-4730-b70c-8b2da2da083f"
+    },
+    "82ec36df-695b-4759-a642-837d79e36f03": {
+      "id": "82ec36df-695b-4759-a642-837d79e36f03",
+      "type": "component",
+      "text": "PostgreSQL",
+      "detail": "Reporting",
+      "parentId": null,
+      "children": [],
+      "x": 528,
+      "y": -60,
+      "color": "#9333ea",
+      "icon": "database",
+      "mapId": "026586d4-d3f7-4730-b70c-8b2da2da083f"
+    },
+    "3583e48d-ad89-4029-a08c-507b051df2e1": {
+      "id": "3583e48d-ad89-4029-a08c-507b051df2e1",
+      "type": "component",
+      "text": "MySQL",
+      "detail": "Legacy modules",
+      "parentId": null,
+      "children": [],
+      "x": 528,
+      "y": 96,
+      "color": "#9333ea",
+      "icon": "database",
+      "mapId": "026586d4-d3f7-4730-b70c-8b2da2da083f"
+    },
+    "1be347d4-9503-42f3-ab0e-b1475983a56d": {
+      "id": "1be347d4-9503-42f3-ab0e-b1475983a56d",
+      "type": "note",
+      "text": "Origin has no public IP. Firewall only accepts the tunnel; direct access is denied. Only Cloudflare reaches the origin.",
+      "parentId": null,
+      "children": [],
+      "x": -511.266337985287,
+      "y": 283.2559755180427,
+      "mapId": "026586d4-d3f7-4730-b70c-8b2da2da083f"
+    },
+    "98cea20c-a026-41eb-880e-d5b54fc351ea": {
+      "id": "98cea20c-a026-41eb-880e-d5b54fc351ea",
+      "type": "component",
+      "text": "Player",
+      "detail": "Web browser client",
+      "parentId": null,
+      "children": [],
+      "x": -720,
+      "y": -24,
+      "color": "#475569",
+      "icon": "browser",
+      "mapId": "f2d7ff36-21e6-4c86-a4ba-a0988ce52f53"
+    },
+    "e49d01d1-7d7b-4577-8648-dd86ca766419": {
+      "id": "e49d01d1-7d7b-4577-8648-dd86ca766419",
+      "type": "zone",
+      "text": "Cloudflare",
+      "parentId": null,
+      "children": [],
+      "x": -540,
+      "y": -228,
+      "w": 252,
+      "h": 456,
+      "color": "#ea580c",
+      "icon": "cloud",
+      "mapId": "f2d7ff36-21e6-4c86-a4ba-a0988ce52f53"
+    },
+    "376e4e11-9ef6-4fb6-9e4f-7ab1255d14f2": {
+      "id": "376e4e11-9ef6-4fb6-9e4f-7ab1255d14f2",
+      "type": "component",
+      "text": "CDN",
+      "detail": "Web assets",
+      "parentId": null,
+      "children": [],
+      "x": -480,
+      "y": -168,
+      "color": "#ea580c",
+      "icon": "globe",
+      "mapId": "f2d7ff36-21e6-4c86-a4ba-a0988ce52f53"
+    },
+    "47c2c7c7-d97c-417d-b9df-9a41e238d53f": {
+      "id": "47c2c7c7-d97c-417d-b9df-9a41e238d53f",
+      "type": "component",
+      "text": "Firewall (WAF)",
+      "detail": "All traffic filtered",
+      "parentId": null,
+      "children": [],
+      "x": -480,
+      "y": 24,
+      "color": "#ea580c",
+      "icon": "firewall",
+      "mapId": "f2d7ff36-21e6-4c86-a4ba-a0988ce52f53"
+    },
+    "6cf61cdc-af78-4ee8-b2a3-617cf2514dc1": {
+      "id": "6cf61cdc-af78-4ee8-b2a3-617cf2514dc1",
+      "type": "zone",
+      "text": "Private network",
+      "parentId": null,
+      "children": [],
+      "x": -180,
+      "y": -228,
+      "w": 1068,
+      "h": 456,
+      "color": "#16a34a",
+      "icon": "subnet",
+      "mapId": "f2d7ff36-21e6-4c86-a4ba-a0988ce52f53"
+    },
+    "038b7ff9-bdb2-4740-9428-64061c79c24b": {
+      "id": "038b7ff9-bdb2-4740-9428-64061c79c24b",
+      "type": "component",
+      "text": "Login server",
+      "detail": "HTTP",
+      "parentId": null,
+      "children": [],
+      "x": 120,
+      "y": -96,
+      "color": "#2563eb",
+      "icon": "server",
+      "mapId": "f2d7ff36-21e6-4c86-a4ba-a0988ce52f53"
+    },
+    "9317cc5c-6ed3-461f-b736-8eee62e0dba3": {
+      "id": "9317cc5c-6ed3-461f-b736-8eee62e0dba3",
+      "type": "component",
+      "text": "Game server",
+      "detail": "WebSockets",
+      "parentId": null,
+      "children": [],
+      "x": 408,
+      "y": -96,
+      "color": "#9333ea",
+      "icon": "gameServer",
+      "mapId": "f2d7ff36-21e6-4c86-a4ba-a0988ce52f53"
+    },
+    "ebd7ebff-922a-4d7a-b4c5-101b271861b4": {
+      "id": "ebd7ebff-922a-4d7a-b4c5-101b271861b4",
+      "type": "component",
+      "text": "Login DB",
+      "detail": "PostgreSQL",
+      "parentId": null,
+      "children": [],
+      "x": 120,
+      "y": 84,
+      "color": "#0891b2",
+      "icon": "database",
+      "mapId": "f2d7ff36-21e6-4c86-a4ba-a0988ce52f53"
+    },
+    "64c0a61e-1a48-46e7-8c43-fc7e6b92c4a8": {
+      "id": "64c0a61e-1a48-46e7-8c43-fc7e6b92c4a8",
+      "type": "component",
+      "text": "Game DB",
+      "detail": "PostgreSQL",
+      "parentId": null,
+      "children": [],
+      "x": 408,
+      "y": 84,
+      "color": "#0891b2",
+      "icon": "database",
+      "mapId": "f2d7ff36-21e6-4c86-a4ba-a0988ce52f53"
+    },
+    "a98e9d4b-4260-405e-b018-57b37710a786": {
+      "id": "a98e9d4b-4260-405e-b018-57b37710a786",
+      "type": "component",
+      "text": "cloudflared",
+      "detail": "Cloudflare Tunnel",
+      "parentId": null,
+      "children": [],
+      "x": -120,
+      "y": -6,
+      "color": "#ea580c",
+      "icon": "vpn",
+      "mapId": "f2d7ff36-21e6-4c86-a4ba-a0988ce52f53"
     }
   },
   "history": {
@@ -5080,577 +5326,946 @@
       ],
       "future": []
     },
-    "b430ec3d-5921-457f-a45d-1e1ac97c41d7": {
+    "026586d4-d3f7-4730-b70c-8b2da2da083f": {
       "past": [
         {
-          "at": 1797435600056,
+          "at": 1797498556315,
           "nodes": {
-            "26c18899-ed6d-4208-8b6e-39d8c02314c8": {
-              "before": {
-                "id": "26c18899-ed6d-4208-8b6e-39d8c02314c8",
-                "type": "component",
-                "x": 920,
-                "y": 150,
-                "text": "Anti-cheat",
-                "parentId": null,
-                "children": [],
-                "icon": "antiCheat",
-                "color": "#b91c1c"
-              },
-              "after": {
-                "id": "26c18899-ed6d-4208-8b6e-39d8c02314c8",
-                "type": "component",
-                "x": 920,
-                "y": 150,
-                "text": "Anti-cheat",
-                "parentId": null,
-                "children": [],
-                "detail": "asdasd",
-                "icon": "antiCheat",
-                "color": "#b91c1c"
-              }
-            }
-          }
-        },
-        {
-          "at": 1797435603785,
-          "nodes": {
-            "26c18899-ed6d-4208-8b6e-39d8c02314c8": {
-              "before": {
-                "id": "26c18899-ed6d-4208-8b6e-39d8c02314c8",
-                "type": "component",
-                "x": 920,
-                "y": 150,
-                "text": "Anti-cheat",
-                "parentId": null,
-                "children": [],
-                "detail": "asdasd",
-                "icon": "antiCheat",
-                "color": "#b91c1c"
-              },
-              "after": {
-                "id": "26c18899-ed6d-4208-8b6e-39d8c02314c8",
-                "type": "component",
-                "x": 920,
-                "y": 150,
-                "text": "Anti-cheat",
-                "parentId": null,
-                "children": [],
-                "icon": "antiCheat",
-                "color": "#b91c1c"
-              }
-            }
-          }
-        },
-        {
-          "at": 1797439202295,
-          "nodes": {
-            "87b8bb53-a907-4e4c-a353-32245e6efe49": {
-              "before": {
-                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "component",
-                "x": 0,
-                "y": 0,
-                "text": "PC",
-                "parentId": null,
-                "children": [],
-                "icon": "desktop",
-                "color": "#0ea5e9"
-              },
-              "after": {
-                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "component",
-                "x": 0,
-                "y": 0,
-                "text": "PC",
-                "parentId": null,
-                "children": [
-                  "d8974aaf-5021-4345-a263-ddf617de8c82"
-                ],
-                "collapsed": false,
-                "icon": "desktop",
-                "color": "#0ea5e9"
-              }
-            },
-            "d8974aaf-5021-4345-a263-ddf617de8c82": {
+            "aacfd45e-23a5-45da-b828-2c545f923115": {
               "before": null,
               "after": {
-                "type": "topic",
-                "text": "New topic",
-                "id": "d8974aaf-5021-4345-a263-ddf617de8c82",
-                "parentId": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "children": [],
-                "side": "right"
-              }
-            }
-          }
-        },
-        {
-          "at": 1797439205351,
-          "nodes": {
-            "87b8bb53-a907-4e4c-a353-32245e6efe49": {
-              "before": {
-                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "component",
-                "x": 0,
-                "y": 0,
-                "text": "PC",
-                "parentId": null,
-                "children": [
-                  "d8974aaf-5021-4345-a263-ddf617de8c82"
-                ],
-                "collapsed": false,
-                "icon": "desktop",
-                "color": "#0ea5e9"
-              },
-              "after": {
-                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "component",
-                "x": 0,
-                "y": 0,
-                "text": "PC",
-                "parentId": null,
-                "children": [],
-                "collapsed": false,
-                "icon": "desktop",
-                "color": "#0ea5e9"
-              }
-            },
-            "d8974aaf-5021-4345-a263-ddf617de8c82": {
-              "before": {
-                "type": "topic",
-                "text": "New topic",
-                "id": "d8974aaf-5021-4345-a263-ddf617de8c82",
-                "parentId": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "children": [],
-                "side": "right"
-              },
-              "after": null
-            }
-          }
-        },
-        {
-          "at": 1797439209888,
-          "nodes": {
-            "87b8bb53-a907-4e4c-a353-32245e6efe49": {
-              "before": {
-                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "component",
-                "x": 0,
-                "y": 0,
-                "text": "PC",
-                "parentId": null,
-                "children": [],
-                "collapsed": false,
-                "icon": "desktop",
-                "color": "#0ea5e9"
-              },
-              "after": {
-                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "component",
-                "x": 0,
-                "y": 0,
-                "text": "PC",
-                "parentId": null,
-                "children": [
-                  "ffb9c00d-1a3b-43b6-83a7-b3af7d8d6116"
-                ],
-                "collapsed": false,
-                "icon": "desktop",
-                "color": "#0ea5e9"
-              }
-            },
-            "ffb9c00d-1a3b-43b6-83a7-b3af7d8d6116": {
-              "before": null,
-              "after": {
+                "id": "aacfd45e-23a5-45da-b828-2c545f923115",
                 "type": "component",
                 "text": "Users",
-                "id": "ffb9c00d-1a3b-43b6-83a7-b3af7d8d6116",
-                "parentId": "87b8bb53-a907-4e4c-a353-32245e6efe49",
+                "detail": "Public internet",
+                "parentId": null,
                 "children": [],
-                "side": "right",
-                "icon": "users",
+                "x": -720,
+                "y": -60,
+                "color": "#475569",
+                "icon": "users"
+              }
+            },
+            "a5e65ec7-df70-45ad-b383-273b4b7fdb3a": {
+              "before": null,
+              "after": {
+                "id": "a5e65ec7-df70-45ad-b383-273b4b7fdb3a",
+                "type": "zone",
+                "text": "Cloudflare Network",
+                "parentId": null,
+                "children": [],
+                "x": -540,
+                "y": -240,
+                "w": 300,
+                "h": 480,
+                "color": "#ea580c",
+                "icon": "cloud"
+              }
+            },
+            "3573bf67-0426-4c58-9641-b74977194d87": {
+              "before": null,
+              "after": {
+                "id": "3573bf67-0426-4c58-9641-b74977194d87",
+                "type": "component",
+                "text": "CDN & Cache",
+                "detail": "Static assets",
+                "parentId": null,
+                "children": [],
+                "x": -456,
+                "y": -180,
+                "color": "#ea580c",
+                "icon": "globe"
+              }
+            },
+            "e8b9d981-de32-4c34-b91b-55f77a5b5649": {
+              "before": null,
+              "after": {
+                "id": "e8b9d981-de32-4c34-b91b-55f77a5b5649",
+                "type": "component",
+                "text": "WAF / DDoS",
+                "detail": "Filtering, rate limit, bots",
+                "parentId": null,
+                "children": [],
+                "x": -456,
+                "y": -48,
+                "color": "#ea580c",
+                "icon": "firewall"
+              }
+            },
+            "05471b77-ae2a-416e-82ee-f16b065715cd": {
+              "before": null,
+              "after": {
+                "id": "05471b77-ae2a-416e-82ee-f16b065715cd",
+                "type": "component",
+                "text": "Tunnel / Access",
+                "detail": "Zero Trust, mTLS",
+                "parentId": null,
+                "children": [],
+                "x": -456,
+                "y": 84,
+                "color": "#ea580c",
+                "icon": "vpn"
+              }
+            },
+            "07bbc007-752b-4479-a38a-ff9781c6cd22": {
+              "before": null,
+              "after": {
+                "id": "07bbc007-752b-4479-a38a-ff9781c6cd22",
+                "type": "zone",
+                "text": "Private Network (no public IPs)",
+                "parentId": null,
+                "children": [],
+                "x": -120,
+                "y": -360,
+                "w": 840,
+                "h": 720,
+                "color": "#2563eb",
+                "icon": "network"
+              }
+            },
+            "0e2710e7-db63-4189-9e54-cddad005454c": {
+              "before": null,
+              "after": {
+                "id": "0e2710e7-db63-4189-9e54-cddad005454c",
+                "type": "zone",
+                "text": "Edge Subnet",
+                "parentId": null,
+                "children": [],
+                "x": -72,
+                "y": -300,
+                "w": 240,
+                "h": 600,
+                "color": "#0891b2",
+                "icon": "subnet"
+              }
+            },
+            "33ff898d-a7e6-4ead-a6ab-cad457059022": {
+              "before": null,
+              "after": {
+                "id": "33ff898d-a7e6-4ead-a6ab-cad457059022",
+                "type": "component",
+                "text": "cloudflared",
+                "detail": "Outbound-only tunnel",
+                "parentId": null,
+                "children": [],
+                "x": -16,
+                "y": -216,
+                "color": "#0891b2",
+                "icon": "plug"
+              }
+            },
+            "13f85c7f-ad1d-4ea0-9e28-44d2565b37b8": {
+              "before": null,
+              "after": {
+                "id": "13f85c7f-ad1d-4ea0-9e28-44d2565b37b8",
+                "type": "component",
+                "text": "Internal LB",
+                "detail": "Nginx / HAProxy",
+                "parentId": null,
+                "children": [],
+                "x": -16,
+                "y": -36,
+                "color": "#0891b2",
+                "icon": "balancer"
+              }
+            },
+            "719925c5-8af6-42f1-beb5-f48291b1708b": {
+              "before": null,
+              "after": {
+                "id": "719925c5-8af6-42f1-beb5-f48291b1708b",
+                "type": "component",
+                "text": "Security Groups",
+                "detail": "Allow only Cloudflare / internal",
+                "parentId": null,
+                "children": [],
+                "x": -16,
+                "y": 144,
+                "color": "#dc2626",
+                "icon": "shield"
+              }
+            },
+            "beb51e55-32d7-44c3-9291-abeb4acaa8da": {
+              "before": null,
+              "after": {
+                "id": "beb51e55-32d7-44c3-9291-abeb4acaa8da",
+                "type": "zone",
+                "text": "Application Subnet",
+                "parentId": null,
+                "children": [],
+                "x": 240,
+                "y": -300,
+                "w": 200,
+                "h": 600,
+                "color": "#16a34a",
+                "icon": "subnet"
+              }
+            },
+            "3c127781-257e-4981-9146-313390fe8b0c": {
+              "before": null,
+              "after": {
+                "id": "3c127781-257e-4981-9146-313390fe8b0c",
+                "type": "component",
+                "text": "Tomcat 1",
+                "detail": "Legacy Java app",
+                "parentId": null,
+                "children": [],
+                "x": 276,
+                "y": -216,
+                "color": "#16a34a",
+                "icon": "server"
+              }
+            },
+            "b429ae75-85bf-47df-b27b-9cb17cea3929": {
+              "before": null,
+              "after": {
+                "id": "b429ae75-85bf-47df-b27b-9cb17cea3929",
+                "type": "component",
+                "text": "Tomcat 2",
+                "detail": "Legacy Java app",
+                "parentId": null,
+                "children": [],
+                "x": 276,
+                "y": -60,
+                "color": "#16a34a",
+                "icon": "server"
+              }
+            },
+            "22d70621-e5ea-4adf-82dd-55e5399489fa": {
+              "before": null,
+              "after": {
+                "id": "22d70621-e5ea-4adf-82dd-55e5399489fa",
+                "type": "component",
+                "text": "Internal Services",
+                "detail": "Batch, SOAP/REST, queues",
+                "parentId": null,
+                "children": [],
+                "x": 276,
+                "y": 96,
+                "color": "#16a34a",
+                "icon": "cog"
+              }
+            },
+            "95861cc6-8a73-49ae-8f48-2f82c3b12b4f": {
+              "before": null,
+              "after": {
+                "id": "95861cc6-8a73-49ae-8f48-2f82c3b12b4f",
+                "type": "zone",
+                "text": "Data Subnet (isolated)",
+                "parentId": null,
+                "children": [],
+                "x": 504,
+                "y": -300,
+                "w": 180,
+                "h": 600,
+                "color": "#9333ea",
+                "icon": "subnet"
+              }
+            },
+            "97978890-dd73-4d3d-ba8c-788d60bf0c35": {
+              "before": null,
+              "after": {
+                "id": "97978890-dd73-4d3d-ba8c-788d60bf0c35",
+                "type": "component",
+                "text": "Oracle DB",
+                "detail": "Primary",
+                "parentId": null,
+                "children": [],
+                "x": 528,
+                "y": -216,
+                "color": "#9333ea",
+                "icon": "database"
+              }
+            },
+            "82ec36df-695b-4759-a642-837d79e36f03": {
+              "before": null,
+              "after": {
+                "id": "82ec36df-695b-4759-a642-837d79e36f03",
+                "type": "component",
+                "text": "PostgreSQL",
+                "detail": "Reporting",
+                "parentId": null,
+                "children": [],
+                "x": 528,
+                "y": -60,
+                "color": "#9333ea",
+                "icon": "database"
+              }
+            },
+            "3583e48d-ad89-4029-a08c-507b051df2e1": {
+              "before": null,
+              "after": {
+                "id": "3583e48d-ad89-4029-a08c-507b051df2e1",
+                "type": "component",
+                "text": "MySQL",
+                "detail": "Legacy modules",
+                "parentId": null,
+                "children": [],
+                "x": 528,
+                "y": 96,
+                "color": "#9333ea",
+                "icon": "database"
+              }
+            },
+            "1be347d4-9503-42f3-ab0e-b1475983a56d": {
+              "before": null,
+              "after": {
+                "id": "1be347d4-9503-42f3-ab0e-b1475983a56d",
+                "type": "note",
+                "text": "Origin has no public IP. Firewall only accepts the tunnel; direct access is denied. Only Cloudflare reaches the origin.",
+                "parentId": null,
+                "children": [],
+                "x": -540,
+                "y": 290
+              }
+            }
+          },
+          "edges": {
+            "bf318c18-f1e9-4ae9-90ad-33f07d2b8827": {
+              "before": null,
+              "after": {
+                "source": "aacfd45e-23a5-45da-b828-2c545f923115",
+                "target": "3573bf67-0426-4c58-9641-b74977194d87",
+                "label": "HTTPS",
+                "animated": true,
+                "color": "#ea580c",
+                "id": "bf318c18-f1e9-4ae9-90ad-33f07d2b8827"
+              }
+            },
+            "7861dc4f-7978-4304-9e36-fc86ead045c5": {
+              "before": null,
+              "after": {
+                "source": "3573bf67-0426-4c58-9641-b74977194d87",
+                "target": "e8b9d981-de32-4c34-b91b-55f77a5b5649",
+                "color": "#ea580c",
+                "id": "7861dc4f-7978-4304-9e36-fc86ead045c5"
+              }
+            },
+            "2bc852f6-8191-4236-98d8-1bc1399a7a6d": {
+              "before": null,
+              "after": {
+                "source": "e8b9d981-de32-4c34-b91b-55f77a5b5649",
+                "target": "05471b77-ae2a-416e-82ee-f16b065715cd",
+                "color": "#ea580c",
+                "id": "2bc852f6-8191-4236-98d8-1bc1399a7a6d"
+              }
+            },
+            "781783ad-58f2-43cf-93f2-c9c3cc5e0309": {
+              "before": null,
+              "after": {
+                "source": "33ff898d-a7e6-4ead-a6ab-cad457059022",
+                "target": "05471b77-ae2a-416e-82ee-f16b065715cd",
+                "label": "outbound tunnel",
+                "arrow": "both",
+                "animated": true,
+                "color": "#0891b2",
+                "id": "781783ad-58f2-43cf-93f2-c9c3cc5e0309"
+              }
+            },
+            "ff4f2eb3-8296-4153-9ceb-225983ad90fa": {
+              "before": null,
+              "after": {
+                "source": "33ff898d-a7e6-4ead-a6ab-cad457059022",
+                "target": "13f85c7f-ad1d-4ea0-9e28-44d2565b37b8",
+                "id": "ff4f2eb3-8296-4153-9ceb-225983ad90fa"
+              }
+            },
+            "c0e85587-dfdb-4e88-b08f-394cd7ec4cfb": {
+              "before": null,
+              "after": {
+                "source": "13f85c7f-ad1d-4ea0-9e28-44d2565b37b8",
+                "target": "3c127781-257e-4981-9146-313390fe8b0c",
+                "label": "8080",
+                "id": "c0e85587-dfdb-4e88-b08f-394cd7ec4cfb"
+              }
+            },
+            "f7f120d9-aa37-447b-8ddd-7b2857c01dbe": {
+              "before": null,
+              "after": {
+                "source": "13f85c7f-ad1d-4ea0-9e28-44d2565b37b8",
+                "target": "b429ae75-85bf-47df-b27b-9cb17cea3929",
+                "label": "8080",
+                "id": "f7f120d9-aa37-447b-8ddd-7b2857c01dbe"
+              }
+            },
+            "27a26296-d435-4ebe-843f-1ab38971fd38": {
+              "before": null,
+              "after": {
+                "source": "3c127781-257e-4981-9146-313390fe8b0c",
+                "target": "22d70621-e5ea-4adf-82dd-55e5399489fa",
+                "style": "dashed",
+                "arrow": "both",
+                "id": "27a26296-d435-4ebe-843f-1ab38971fd38"
+              }
+            },
+            "c7350f86-91b1-44f4-90ec-aee5a082fbd6": {
+              "before": null,
+              "after": {
+                "source": "b429ae75-85bf-47df-b27b-9cb17cea3929",
+                "target": "22d70621-e5ea-4adf-82dd-55e5399489fa",
+                "style": "dashed",
+                "arrow": "both",
+                "id": "c7350f86-91b1-44f4-90ec-aee5a082fbd6"
+              }
+            },
+            "aefc83f5-fcbf-44ae-a0b3-d1333fe8c97e": {
+              "before": null,
+              "after": {
+                "source": "3c127781-257e-4981-9146-313390fe8b0c",
+                "target": "97978890-dd73-4d3d-ba8c-788d60bf0c35",
+                "label": "JDBC",
+                "color": "#9333ea",
+                "id": "aefc83f5-fcbf-44ae-a0b3-d1333fe8c97e"
+              }
+            },
+            "94468479-1780-412c-8c2b-c06243797cb7": {
+              "before": null,
+              "after": {
+                "source": "b429ae75-85bf-47df-b27b-9cb17cea3929",
+                "target": "82ec36df-695b-4759-a642-837d79e36f03",
+                "label": "JDBC",
+                "color": "#9333ea",
+                "id": "94468479-1780-412c-8c2b-c06243797cb7"
+              }
+            },
+            "0b8fb031-05f7-43e8-9289-2182c01e035e": {
+              "before": null,
+              "after": {
+                "source": "22d70621-e5ea-4adf-82dd-55e5399489fa",
+                "target": "3583e48d-ad89-4029-a08c-507b051df2e1",
+                "label": "JDBC",
+                "color": "#9333ea",
+                "id": "0b8fb031-05f7-43e8-9289-2182c01e035e"
+              }
+            },
+            "845db891-2bf3-4843-84b7-bc76ecc1858d": {
+              "before": null,
+              "after": {
+                "source": "719925c5-8af6-42f1-beb5-f48291b1708b",
+                "target": "13f85c7f-ad1d-4ea0-9e28-44d2565b37b8",
+                "style": "dotted",
+                "arrow": "none",
+                "color": "#dc2626",
+                "id": "845db891-2bf3-4843-84b7-bc76ecc1858d"
+              }
+            }
+          },
+          "meta": {
+            "before": {
+              "title": "New board",
+              "rootId": ""
+            },
+            "after": {
+              "title": "Cloudflare-Protected Legacy Java Architecture",
+              "rootId": ""
+            }
+          }
+        },
+        {
+          "at": 1797498629961,
+          "nodes": {
+            "1be347d4-9503-42f3-ab0e-b1475983a56d": {
+              "before": {
+                "id": "1be347d4-9503-42f3-ab0e-b1475983a56d",
+                "type": "note",
+                "text": "Origin has no public IP. Firewall only accepts the tunnel; direct access is denied. Only Cloudflare reaches the origin.",
+                "parentId": null,
+                "children": [],
+                "x": -540,
+                "y": 290
+              },
+              "after": {
+                "id": "1be347d4-9503-42f3-ab0e-b1475983a56d",
+                "type": "note",
+                "text": "Origin has no public IP. Firewall only accepts the tunnel; direct access is denied. Only Cloudflare reaches the origin.",
+                "parentId": null,
+                "children": [],
+                "x": -511.266337985287,
+                "y": 283.2559755180427
+              }
+            }
+          }
+        },
+        {
+          "at": 1797498641064,
+          "nodes": {
+            "1be347d4-9503-42f3-ab0e-b1475983a56d": {
+              "before": {
+                "id": "1be347d4-9503-42f3-ab0e-b1475983a56d",
+                "type": "note",
+                "text": "Origin has no public IP. Firewall only accepts the tunnel; direct access is denied. Only Cloudflare reaches the origin.",
+                "parentId": null,
+                "children": [],
+                "x": -511.266337985287,
+                "y": 283.2559755180427
+              },
+              "after": {
+                "id": "1be347d4-9503-42f3-ab0e-b1475983a56d",
+                "type": "note",
+                "text": "Origin has no public IP. Firewall only accepts the tunnel; direct access is denied. Only Cloudflare reaches the origin.",
+                "parentId": null,
+                "children": [],
+                "x": -511.266337985287,
+                "y": 283.2559755180427,
                 "color": "#475569"
               }
             }
           }
         },
         {
-          "at": 1797439219607,
+          "at": 1797498643046,
           "nodes": {
-            "87b8bb53-a907-4e4c-a353-32245e6efe49": {
+            "1be347d4-9503-42f3-ab0e-b1475983a56d": {
               "before": {
-                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "component",
-                "x": 0,
-                "y": 0,
-                "text": "PC",
-                "parentId": null,
-                "children": [
-                  "ffb9c00d-1a3b-43b6-83a7-b3af7d8d6116"
-                ],
-                "collapsed": false,
-                "icon": "desktop",
-                "color": "#0ea5e9"
-              },
-              "after": {
-                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "component",
-                "x": 0,
-                "y": 0,
-                "text": "PC",
+                "id": "1be347d4-9503-42f3-ab0e-b1475983a56d",
+                "type": "note",
+                "text": "Origin has no public IP. Firewall only accepts the tunnel; direct access is denied. Only Cloudflare reaches the origin.",
                 "parentId": null,
                 "children": [],
-                "collapsed": false,
-                "icon": "desktop",
-                "color": "#0ea5e9"
-              }
-            },
-            "ffb9c00d-1a3b-43b6-83a7-b3af7d8d6116": {
-              "before": {
-                "type": "component",
-                "text": "Users",
-                "id": "ffb9c00d-1a3b-43b6-83a7-b3af7d8d6116",
-                "parentId": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "children": [],
-                "side": "right",
-                "icon": "users",
+                "x": -511.266337985287,
+                "y": 283.2559755180427,
                 "color": "#475569"
               },
-              "after": null
+              "after": {
+                "id": "1be347d4-9503-42f3-ab0e-b1475983a56d",
+                "type": "note",
+                "text": "Origin has no public IP. Firewall only accepts the tunnel; direct access is denied. Only Cloudflare reaches the origin.",
+                "parentId": null,
+                "children": [],
+                "x": -511.266337985287,
+                "y": 283.2559755180427
+              }
             }
           }
-        },
+        }
+      ],
+      "future": []
+    },
+    "f2d7ff36-21e6-4c86-a4ba-a0988ce52f53": {
+      "past": [
         {
-          "at": 1797439225093,
+          "at": 1797498918149,
           "nodes": {
-            "87b8bb53-a907-4e4c-a353-32245e6efe49": {
-              "before": {
-                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "component",
-                "x": 0,
-                "y": 0,
-                "text": "PC",
-                "parentId": null,
-                "children": [],
-                "collapsed": false,
-                "icon": "desktop",
-                "color": "#0ea5e9"
-              },
-              "after": {
-                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "component",
-                "x": 0,
-                "y": 0,
-                "text": "PC",
-                "parentId": null,
-                "children": [],
-                "collapsed": false,
-                "color": "#2563eb",
-                "icon": "desktop"
-              }
-            }
-          }
-        },
-        {
-          "at": 1797439226671,
-          "nodes": {
-            "87b8bb53-a907-4e4c-a353-32245e6efe49": {
-              "before": {
-                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "component",
-                "x": 0,
-                "y": 0,
-                "text": "PC",
-                "parentId": null,
-                "children": [],
-                "collapsed": false,
-                "color": "#2563eb",
-                "icon": "desktop"
-              },
-              "after": {
-                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "component",
-                "x": 0,
-                "y": 0,
-                "text": "PC",
-                "parentId": null,
-                "children": [],
-                "collapsed": false,
-                "icon": "desktop",
-                "color": "#0ea5e9"
-              }
-            }
-          }
-        },
-        {
-          "at": 1797439295351,
-          "nodes": {
-            "87b8bb53-a907-4e4c-a353-32245e6efe49": {
-              "before": {
-                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "component",
-                "x": 0,
-                "y": 0,
-                "text": "PC",
-                "parentId": null,
-                "children": [],
-                "collapsed": false,
-                "icon": "desktop",
-                "color": "#0ea5e9"
-              },
-              "after": {
-                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "component",
-                "text": "PC",
-                "parentId": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
-                "children": [],
-                "collapsed": false,
-                "side": "right",
-                "icon": "desktop",
-                "color": "#0ea5e9"
-              }
-            },
-            "f63b02c1-30b0-4dc7-adb3-01002adb702f": {
-              "before": {
-                "id": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
-                "type": "component",
-                "x": 0,
-                "y": 200,
-                "text": "Console",
-                "parentId": null,
-                "children": [],
-                "icon": "console",
-                "color": "#1e293b"
-              },
-              "after": {
-                "id": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
-                "type": "component",
-                "x": 0,
-                "y": 200,
-                "text": "Console",
-                "parentId": null,
-                "children": [
-                  "87b8bb53-a907-4e4c-a353-32245e6efe49"
-                ],
-                "collapsed": false,
-                "icon": "console",
-                "color": "#1e293b"
-              }
-            }
-          }
-        },
-        {
-          "at": 1797439298900,
-          "nodes": {
-            "87b8bb53-a907-4e4c-a353-32245e6efe49": {
-              "before": {
-                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "component",
-                "text": "PC",
-                "parentId": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
-                "children": [],
-                "collapsed": false,
-                "side": "right",
-                "icon": "desktop",
-                "color": "#0ea5e9"
-              },
-              "after": {
-                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "component",
-                "text": "PC",
-                "parentId": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
-                "children": [],
-                "collapsed": false,
-                "side": "right",
-                "offset": {
-                  "x": -165.18535438567676,
-                  "y": -214.4786619168857
-                },
-                "icon": "desktop",
-                "color": "#0ea5e9"
-              }
-            }
-          }
-        },
-        {
-          "at": 1797439300333,
-          "nodes": {
-            "87b8bb53-a907-4e4c-a353-32245e6efe49": {
-              "before": {
-                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "component",
-                "text": "PC",
-                "parentId": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
-                "children": [],
-                "collapsed": false,
-                "side": "right",
-                "offset": {
-                  "x": -165.18535438567676,
-                  "y": -214.4786619168857
-                },
-                "icon": "desktop",
-                "color": "#0ea5e9"
-              },
-              "after": {
-                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "component",
-                "text": "PC",
-                "parentId": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
-                "children": [],
-                "collapsed": false,
-                "side": "right",
-                "offset": {
-                  "x": -149.69894669842313,
-                  "y": -225.72966286136665
-                },
-                "icon": "desktop",
-                "color": "#0ea5e9"
-              }
-            }
-          }
-        },
-        {
-          "at": 1797439306760,
-          "edges": {
-            "05e610bc-9513-4f2d-9574-931896b226b1": {
-              "before": {
-                "id": "05e610bc-9513-4f2d-9574-931896b226b1",
-                "source": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "target": "be785d3b-780e-4036-88e5-4def9fee99de"
-              },
-              "after": null
-            }
-          }
-        },
-        {
-          "at": 1797439319330,
-          "nodes": {
-            "87b8bb53-a907-4e4c-a353-32245e6efe49": {
-              "before": {
-                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "component",
-                "text": "PC",
-                "parentId": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
-                "children": [],
-                "collapsed": false,
-                "side": "right",
-                "offset": {
-                  "x": -149.69894669842313,
-                  "y": -225.72966286136665
-                },
-                "icon": "desktop",
-                "color": "#0ea5e9"
-              },
-              "after": {
-                "id": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "type": "component",
-                "text": "PC",
-                "parentId": null,
-                "children": [],
-                "collapsed": false,
-                "x": 50.30105330157687,
-                "y": -25.72966286136665,
-                "icon": "desktop",
-                "color": "#0ea5e9"
-              }
-            },
-            "f63b02c1-30b0-4dc7-adb3-01002adb702f": {
-              "before": {
-                "id": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
-                "type": "component",
-                "x": 0,
-                "y": 200,
-                "text": "Console",
-                "parentId": null,
-                "children": [
-                  "87b8bb53-a907-4e4c-a353-32245e6efe49"
-                ],
-                "collapsed": false,
-                "icon": "console",
-                "color": "#1e293b"
-              },
-              "after": {
-                "id": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
-                "type": "component",
-                "x": 0,
-                "y": 200,
-                "text": "Console",
-                "parentId": null,
-                "children": [],
-                "collapsed": false,
-                "icon": "console",
-                "color": "#1e293b"
-              }
-            }
-          }
-        },
-        {
-          "at": 1797439323271,
-          "edges": {
-            "af7dc167-b433-4a17-a8b6-d103a975bb32": {
+            "98cea20c-a026-41eb-880e-d5b54fc351ea": {
               "before": null,
               "after": {
-                "id": "af7dc167-b433-4a17-a8b6-d103a975bb32",
-                "source": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "target": "f63b02c1-30b0-4dc7-adb3-01002adb702f"
+                "id": "98cea20c-a026-41eb-880e-d5b54fc351ea",
+                "type": "component",
+                "text": "Player",
+                "detail": "Web browser client",
+                "parentId": null,
+                "children": [],
+                "x": -720,
+                "y": -24,
+                "color": "#475569",
+                "icon": "browser"
               }
+            },
+            "e49d01d1-7d7b-4577-8648-dd86ca766419": {
+              "before": null,
+              "after": {
+                "id": "e49d01d1-7d7b-4577-8648-dd86ca766419",
+                "type": "zone",
+                "text": "Cloudflare",
+                "parentId": null,
+                "children": [],
+                "x": -540,
+                "y": -228,
+                "w": 252,
+                "h": 456,
+                "color": "#ea580c",
+                "icon": "cloud"
+              }
+            },
+            "376e4e11-9ef6-4fb6-9e4f-7ab1255d14f2": {
+              "before": null,
+              "after": {
+                "id": "376e4e11-9ef6-4fb6-9e4f-7ab1255d14f2",
+                "type": "component",
+                "text": "CDN",
+                "detail": "Web assets",
+                "parentId": null,
+                "children": [],
+                "x": -480,
+                "y": -168,
+                "color": "#ea580c",
+                "icon": "globe"
+              }
+            },
+            "47c2c7c7-d97c-417d-b9df-9a41e238d53f": {
+              "before": null,
+              "after": {
+                "id": "47c2c7c7-d97c-417d-b9df-9a41e238d53f",
+                "type": "component",
+                "text": "Firewall (WAF)",
+                "detail": "All traffic filtered",
+                "parentId": null,
+                "children": [],
+                "x": -480,
+                "y": 24,
+                "color": "#ea580c",
+                "icon": "firewall"
+              }
+            },
+            "6cf61cdc-af78-4ee8-b2a3-617cf2514dc1": {
+              "before": null,
+              "after": {
+                "id": "6cf61cdc-af78-4ee8-b2a3-617cf2514dc1",
+                "type": "zone",
+                "text": "Private network",
+                "parentId": null,
+                "children": [],
+                "x": -180,
+                "y": -228,
+                "w": 828,
+                "h": 456,
+                "color": "#16a34a",
+                "icon": "subnet"
+              }
+            },
+            "038b7ff9-bdb2-4740-9428-64061c79c24b": {
+              "before": null,
+              "after": {
+                "id": "038b7ff9-bdb2-4740-9428-64061c79c24b",
+                "type": "component",
+                "text": "Login server",
+                "detail": "HTTP",
+                "parentId": null,
+                "children": [],
+                "x": -120,
+                "y": -96,
+                "color": "#2563eb",
+                "icon": "server"
+              }
+            },
+            "9317cc5c-6ed3-461f-b736-8eee62e0dba3": {
+              "before": null,
+              "after": {
+                "id": "9317cc5c-6ed3-461f-b736-8eee62e0dba3",
+                "type": "component",
+                "text": "Game server",
+                "detail": "WebSockets",
+                "parentId": null,
+                "children": [],
+                "x": 168,
+                "y": -96,
+                "color": "#9333ea",
+                "icon": "gameServer"
+              }
+            },
+            "ebd7ebff-922a-4d7a-b4c5-101b271861b4": {
+              "before": null,
+              "after": {
+                "id": "ebd7ebff-922a-4d7a-b4c5-101b271861b4",
+                "type": "component",
+                "text": "Login DB",
+                "detail": "PostgreSQL",
+                "parentId": null,
+                "children": [],
+                "x": -120,
+                "y": 84,
+                "color": "#0891b2",
+                "icon": "database"
+              }
+            },
+            "64c0a61e-1a48-46e7-8c43-fc7e6b92c4a8": {
+              "before": null,
+              "after": {
+                "id": "64c0a61e-1a48-46e7-8c43-fc7e6b92c4a8",
+                "type": "component",
+                "text": "Game DB",
+                "detail": "PostgreSQL",
+                "parentId": null,
+                "children": [],
+                "x": 168,
+                "y": 84,
+                "color": "#0891b2",
+                "icon": "database"
+              }
+            }
+          },
+          "edges": {
+            "a3d8a221-7294-489b-a290-965e11ba46ab": {
+              "before": null,
+              "after": {
+                "source": "98cea20c-a026-41eb-880e-d5b54fc351ea",
+                "target": "376e4e11-9ef6-4fb6-9e4f-7ab1255d14f2",
+                "label": "Assets",
+                "id": "a3d8a221-7294-489b-a290-965e11ba46ab"
+              }
+            },
+            "749c9e9a-b7b2-428a-b523-32bbbaa02d56": {
+              "before": null,
+              "after": {
+                "source": "98cea20c-a026-41eb-880e-d5b54fc351ea",
+                "target": "47c2c7c7-d97c-417d-b9df-9a41e238d53f",
+                "label": "HTTP / WS",
+                "animated": true,
+                "id": "749c9e9a-b7b2-428a-b523-32bbbaa02d56"
+              }
+            },
+            "a0980f95-f16d-41ff-b8c4-67aa6bf95a2a": {
+              "before": null,
+              "after": {
+                "source": "47c2c7c7-d97c-417d-b9df-9a41e238d53f",
+                "target": "038b7ff9-bdb2-4740-9428-64061c79c24b",
+                "label": "HTTP",
+                "animated": true,
+                "id": "a0980f95-f16d-41ff-b8c4-67aa6bf95a2a"
+              }
+            },
+            "1340229c-b54e-4bfb-afc2-21d761840237": {
+              "before": null,
+              "after": {
+                "source": "47c2c7c7-d97c-417d-b9df-9a41e238d53f",
+                "target": "9317cc5c-6ed3-461f-b736-8eee62e0dba3",
+                "label": "WebSocket",
+                "routing": "orthogonal",
+                "animated": true,
+                "id": "1340229c-b54e-4bfb-afc2-21d761840237"
+              }
+            },
+            "fe18156c-1d77-4082-a62a-e6707237e30e": {
+              "before": null,
+              "after": {
+                "source": "038b7ff9-bdb2-4740-9428-64061c79c24b",
+                "target": "9317cc5c-6ed3-461f-b736-8eee62e0dba3",
+                "label": "HTTP",
+                "arrow": "both",
+                "id": "fe18156c-1d77-4082-a62a-e6707237e30e"
+              }
+            },
+            "4d71b078-9d8d-4456-80e0-c3c8d920bcc2": {
+              "before": null,
+              "after": {
+                "source": "038b7ff9-bdb2-4740-9428-64061c79c24b",
+                "target": "ebd7ebff-922a-4d7a-b4c5-101b271861b4",
+                "id": "4d71b078-9d8d-4456-80e0-c3c8d920bcc2"
+              }
+            },
+            "9e54fb66-bfff-4747-bd53-51e0b00aea16": {
+              "before": null,
+              "after": {
+                "source": "9317cc5c-6ed3-461f-b736-8eee62e0dba3",
+                "target": "64c0a61e-1a48-46e7-8c43-fc7e6b92c4a8",
+                "id": "9e54fb66-bfff-4747-bd53-51e0b00aea16"
+              }
+            }
+          },
+          "meta": {
+            "before": {
+              "title": "New board",
+              "rootId": ""
+            },
+            "after": {
+              "title": "Web MMORPG Architecture",
+              "rootId": ""
             }
           }
         },
         {
-          "at": 1797439327937,
-          "edges": {
-            "af7dc167-b433-4a17-a8b6-d103a975bb32": {
+          "at": 1797499101882,
+          "nodes": {
+            "6cf61cdc-af78-4ee8-b2a3-617cf2514dc1": {
               "before": {
-                "id": "af7dc167-b433-4a17-a8b6-d103a975bb32",
-                "source": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "target": "f63b02c1-30b0-4dc7-adb3-01002adb702f"
+                "id": "6cf61cdc-af78-4ee8-b2a3-617cf2514dc1",
+                "type": "zone",
+                "text": "Private network",
+                "parentId": null,
+                "children": [],
+                "x": -180,
+                "y": -228,
+                "w": 828,
+                "h": 456,
+                "color": "#16a34a",
+                "icon": "subnet"
               },
               "after": {
-                "id": "af7dc167-b433-4a17-a8b6-d103a975bb32",
-                "source": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "target": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
-                "routing": "straight"
+                "id": "6cf61cdc-af78-4ee8-b2a3-617cf2514dc1",
+                "type": "zone",
+                "text": "Private network",
+                "parentId": null,
+                "children": [],
+                "x": -180,
+                "y": -228,
+                "w": 1068,
+                "h": 456,
+                "color": "#16a34a",
+                "icon": "subnet"
+              }
+            },
+            "038b7ff9-bdb2-4740-9428-64061c79c24b": {
+              "before": {
+                "id": "038b7ff9-bdb2-4740-9428-64061c79c24b",
+                "type": "component",
+                "text": "Login server",
+                "detail": "HTTP",
+                "parentId": null,
+                "children": [],
+                "x": -120,
+                "y": -96,
+                "color": "#2563eb",
+                "icon": "server"
+              },
+              "after": {
+                "id": "038b7ff9-bdb2-4740-9428-64061c79c24b",
+                "type": "component",
+                "text": "Login server",
+                "detail": "HTTP",
+                "parentId": null,
+                "children": [],
+                "x": 120,
+                "y": -96,
+                "color": "#2563eb",
+                "icon": "server"
+              }
+            },
+            "9317cc5c-6ed3-461f-b736-8eee62e0dba3": {
+              "before": {
+                "id": "9317cc5c-6ed3-461f-b736-8eee62e0dba3",
+                "type": "component",
+                "text": "Game server",
+                "detail": "WebSockets",
+                "parentId": null,
+                "children": [],
+                "x": 168,
+                "y": -96,
+                "color": "#9333ea",
+                "icon": "gameServer"
+              },
+              "after": {
+                "id": "9317cc5c-6ed3-461f-b736-8eee62e0dba3",
+                "type": "component",
+                "text": "Game server",
+                "detail": "WebSockets",
+                "parentId": null,
+                "children": [],
+                "x": 408,
+                "y": -96,
+                "color": "#9333ea",
+                "icon": "gameServer"
+              }
+            },
+            "ebd7ebff-922a-4d7a-b4c5-101b271861b4": {
+              "before": {
+                "id": "ebd7ebff-922a-4d7a-b4c5-101b271861b4",
+                "type": "component",
+                "text": "Login DB",
+                "detail": "PostgreSQL",
+                "parentId": null,
+                "children": [],
+                "x": -120,
+                "y": 84,
+                "color": "#0891b2",
+                "icon": "database"
+              },
+              "after": {
+                "id": "ebd7ebff-922a-4d7a-b4c5-101b271861b4",
+                "type": "component",
+                "text": "Login DB",
+                "detail": "PostgreSQL",
+                "parentId": null,
+                "children": [],
+                "x": 120,
+                "y": 84,
+                "color": "#0891b2",
+                "icon": "database"
+              }
+            },
+            "64c0a61e-1a48-46e7-8c43-fc7e6b92c4a8": {
+              "before": {
+                "id": "64c0a61e-1a48-46e7-8c43-fc7e6b92c4a8",
+                "type": "component",
+                "text": "Game DB",
+                "detail": "PostgreSQL",
+                "parentId": null,
+                "children": [],
+                "x": 168,
+                "y": 84,
+                "color": "#0891b2",
+                "icon": "database"
+              },
+              "after": {
+                "id": "64c0a61e-1a48-46e7-8c43-fc7e6b92c4a8",
+                "type": "component",
+                "text": "Game DB",
+                "detail": "PostgreSQL",
+                "parentId": null,
+                "children": [],
+                "x": 408,
+                "y": 84,
+                "color": "#0891b2",
+                "icon": "database"
+              }
+            },
+            "a98e9d4b-4260-405e-b018-57b37710a786": {
+              "before": null,
+              "after": {
+                "id": "a98e9d4b-4260-405e-b018-57b37710a786",
+                "type": "component",
+                "text": "cloudflared",
+                "detail": "Cloudflare Tunnel",
+                "parentId": null,
+                "children": [],
+                "x": -120,
+                "y": -6,
+                "color": "#ea580c",
+                "icon": "vpn"
               }
             }
-          }
-        },
-        {
-          "at": 1797439329741,
+          },
           "edges": {
-            "af7dc167-b433-4a17-a8b6-d103a975bb32": {
+            "a0980f95-f16d-41ff-b8c4-67aa6bf95a2a": {
               "before": {
-                "id": "af7dc167-b433-4a17-a8b6-d103a975bb32",
-                "source": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "target": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
-                "routing": "straight"
+                "source": "47c2c7c7-d97c-417d-b9df-9a41e238d53f",
+                "target": "038b7ff9-bdb2-4740-9428-64061c79c24b",
+                "label": "HTTP",
+                "animated": true,
+                "id": "a0980f95-f16d-41ff-b8c4-67aa6bf95a2a"
               },
+              "after": null
+            },
+            "1340229c-b54e-4bfb-afc2-21d761840237": {
+              "before": {
+                "source": "47c2c7c7-d97c-417d-b9df-9a41e238d53f",
+                "target": "9317cc5c-6ed3-461f-b736-8eee62e0dba3",
+                "label": "WebSocket",
+                "routing": "orthogonal",
+                "animated": true,
+                "id": "1340229c-b54e-4bfb-afc2-21d761840237"
+              },
+              "after": null
+            },
+            "b127db23-dde3-4b5a-b717-77dffad1cf7e": {
+              "before": null,
               "after": {
-                "id": "af7dc167-b433-4a17-a8b6-d103a975bb32",
-                "source": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "target": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
-                "routing": "curved"
+                "source": "47c2c7c7-d97c-417d-b9df-9a41e238d53f",
+                "target": "a98e9d4b-4260-405e-b018-57b37710a786",
+                "label": "Tunnel (outbound)",
+                "arrow": "both",
+                "animated": true,
+                "color": "#ea580c",
+                "id": "b127db23-dde3-4b5a-b717-77dffad1cf7e"
               }
-            }
-          }
-        },
-        {
-          "at": 1797439331429,
-          "edges": {
-            "af7dc167-b433-4a17-a8b6-d103a975bb32": {
-              "before": {
-                "id": "af7dc167-b433-4a17-a8b6-d103a975bb32",
-                "source": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "target": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
-                "routing": "curved"
-              },
+            },
+            "551e7e72-a5ab-4d0a-b46f-501bc750c892": {
+              "before": null,
               "after": {
-                "id": "af7dc167-b433-4a17-a8b6-d103a975bb32",
-                "source": "87b8bb53-a907-4e4c-a353-32245e6efe49",
-                "target": "f63b02c1-30b0-4dc7-adb3-01002adb702f",
-                "routing": "curved",
-                "arrow": "none"
+                "source": "a98e9d4b-4260-405e-b018-57b37710a786",
+                "target": "038b7ff9-bdb2-4740-9428-64061c79c24b",
+                "label": "HTTP",
+                "animated": true,
+                "id": "551e7e72-a5ab-4d0a-b46f-501bc750c892"
+              }
+            },
+            "f8da6e61-2ba6-456d-a3bc-cbf844787a0e": {
+              "before": null,
+              "after": {
+                "source": "a98e9d4b-4260-405e-b018-57b37710a786",
+                "target": "9317cc5c-6ed3-461f-b736-8eee62e0dba3",
+                "label": "WebSocket",
+                "routing": "orthogonal",
+                "animated": true,
+                "id": "f8da6e61-2ba6-456d-a3bc-cbf844787a0e"
               }
             }
           }
