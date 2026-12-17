@@ -4,7 +4,7 @@
       "id": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d",
       "rootId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "createdAt": 1797263044213,
-      "updatedAt": 1797520305058,
+      "updatedAt": 1797520614742,
       "edges": {
         "17a29203-cfa3-4483-a84b-6662964648e4": {
           "source": "f5bc4734-b1be-475c-a9bd-b0dc7e13a496",
@@ -646,8 +646,8 @@
       "text": "Comparativo Pro × Business: mesma posição = mesmo critério. Recomendação: começar no Pro.",
       "parentId": null,
       "children": [],
-      "x": -720,
-      "y": 952,
+      "x": -887.7279272390458,
+      "y": 1088.9110599923736,
       "w": 408,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
@@ -931,25 +931,6 @@
   "history": {
     "e0e77d4a-6924-42d9-87e9-4dc00c7c967d": {
       "past": [
-        {
-          "at": 1797432354461,
-          "nodes": {
-            "7c637851-aa84-431e-805c-01dfebb542d6": {
-              "before": null,
-              "after": {
-                "type": "component",
-                "x": -228,
-                "y": -600,
-                "id": "7c637851-aa84-431e-805c-01dfebb542d6",
-                "text": "Texture",
-                "parentId": null,
-                "children": [],
-                "icon": "texture",
-                "color": "#db2777"
-              }
-            }
-          }
-        },
         {
           "at": 1797432357143,
           "nodes": {
@@ -12225,6 +12206,33 @@
                 "x": 1754.7934873350082,
                 "y": 1139.1056603624443,
                 "w": 360
+              }
+            }
+          }
+        },
+        {
+          "at": 1797520614742,
+          "nodes": {
+            "09ce8e75-6a31-4db6-9e7c-ddae00f2374b": {
+              "before": {
+                "id": "09ce8e75-6a31-4db6-9e7c-ddae00f2374b",
+                "type": "note",
+                "text": "Comparativo Pro × Business: mesma posição = mesmo critério. Recomendação: começar no Pro.",
+                "parentId": null,
+                "children": [],
+                "x": -720,
+                "y": 952,
+                "w": 408
+              },
+              "after": {
+                "id": "09ce8e75-6a31-4db6-9e7c-ddae00f2374b",
+                "type": "note",
+                "text": "Comparativo Pro × Business: mesma posição = mesmo critério. Recomendação: começar no Pro.",
+                "parentId": null,
+                "children": [],
+                "x": -887.7279272390458,
+                "y": 1088.9110599923736,
+                "w": 408
               }
             }
           }
