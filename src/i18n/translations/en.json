@@ -389,6 +389,8 @@
     "components": "Components",
     "componentsTitle": "Show/hide the component palette",
     "searchIcons": "Search icons…",
+    "iconsSection": "Icons",
+    "emojisSection": "Emojis",
     "noResults": "Nothing found",
     "quickAdd": "Add component…",
     "snap": "Grid",

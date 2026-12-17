@@ -5,7 +5,7 @@ import { adaptInk, isDark, ROOT_COLOR } from "@/lib/colors";
 import { computeLayout, type LayoutBox } from "@/lib/layout";
 import { colorOf, iconOf, shapeDef } from "@/lib/diagram/catalog";
 import { edgePath, type Box } from "@/lib/diagram/geometry";
-import { TechIcon } from "@/components/diagram/icons";
+import { TechIcon } from "@/components/icons";
 import { isTopic, type MindMap } from "@/lib/types";
 import { plainText } from "@/lib/richtext";
 

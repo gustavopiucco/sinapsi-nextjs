@@ -1,12 +1,12 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useMemo, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { DIAGRAM_COLORS, iconOf, isNodeType, MIN_SIZE, shapeDef } from "@/lib/diagram/catalog";
-import { PRESETS, type PresetId } from "@/lib/diagram/presets";
 import { BRANCH_COLORS } from "@/lib/colors";
 import type { BoardNode, DiagramEdge, EdgeArrow, EdgeRouting, EdgeStyle } from "@/lib/types";
-import { ICON_NAMES, TechIcon } from "./icons";
+import { TechIcon } from "@/components/icons";
+import { IconPicker } from "@/components/icons/IconPicker";
 import { RichTextEditor } from "./RichText";
 import { DEFAULT_EDGE_COLOR } from "./DiagramEdges";
 
@@ -99,54 +99,6 @@ function Colors({
 
 /** Light backgrounds (and two dark ones) offered for cards, icon tiles and zones. */
 const BACKGROUNDS = ["#ffffff", "#f1f5f9", "#dbeafe", "#cffafe", "#dcfce7", "#fef9c3", "#ffedd5", "#fee2e2", "#fce7f3", "#f3e8ff", "#334155", "#0f172a"];
-
-const normalize = (s: string) =>
-  s
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase();
-
-/**
- * Searchable grid of every icon. Besides its name, an icon is found by the translated names of the
- * presets that use it (e.g. "banco de dados" finds `database`).
- */
-function IconPicker({ value, onChange, noneLabel }: { value?: string; onChange: (icon: string | undefined) => void; noneLabel?: string }) {
-  const t = useTranslations("diagram");
-  const [query, setQuery] = useState("");
-  const words = useMemo(() => {
-    const out: Record<string, string> = {};
-    for (const [id, p] of Object.entries(PRESETS)) out[p.icon] = `${out[p.icon] ?? ""} ${t(`shapes.${id as PresetId}`)}`;
-    return Object.fromEntries(ICON_NAMES.map((name) => [name, normalize(`${name} ${out[name] ?? ""}`)]));
-  }, [t]);
-  const q = normalize(query.trim());
-  const icons = q ? ICON_NAMES.filter((name) => q.split(/\s+/).every((w) => words[name].includes(w))) : ICON_NAMES;
-  return (
-    <div>
-      <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("searchIcons")} className={`${input} mb-1.5 py-1 text-xs`} />
-      <div className="grid max-h-40 grid-cols-8 gap-0.5 overflow-y-auto">
-        {icons.map((name) => (
-          <button
-            key={name}
-            type="button"
-            title={name}
-            onClick={() => onChange(name)}
-            className={`flex h-7 w-7 items-center justify-center rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 ${
-              value === name ? "bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300" : ""
-            }`}
-          >
-            <TechIcon name={name} className="h-4 w-4" />
-          </button>
-        ))}
-        {icons.length === 0 && <p className="col-span-8 py-2 text-center text-xs text-slate-400 dark:text-slate-500">{t("noResults")}</p>}
-      </div>
-      {noneLabel && value && (
-        <button type="button" className="mt-1 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200" onClick={() => onChange(undefined)}>
-          {noneLabel}
-        </button>
-      )}
-    </div>
-  );
-}
 
 /**
  * Width and height of an element, saved when the field is left or Enter is pressed (not on every

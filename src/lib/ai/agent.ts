@@ -1,5 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { ICON_NAMES } from "../../components/diagram/icons";
+import { ICON_NAMES, isIcon } from "../../components/icons";
 import { DIAGRAM_COLORS, ELEMENT_TYPES } from "../diagram/catalog";
 import { computeLayout, type LayoutBox } from "../layout";
 import { isZone, type Size } from "../nodes";
@@ -35,7 +35,7 @@ Topic texts, element labels and detail lines (except a code block's file name an
 **Connections** link any two elements, with an optional label, a routing (curved, straight, orthogonal), a line style (solid, dashed, dotted), arrows (none, end, both), animated dashes for flows, and a color. A parent and its children are already linked by the tree: connections are for other relations.
 
 Colors: use #rrggbb. The palette the editor offers is ${DIAGRAM_COLORS.join(", ")}. Give each component and zone an icon and a color that suit it, using the same color for things of the same kind; leave bg and iconBg out unless asked for a particular look.
-Icons (for components, zones and topics): ${ICON_NAMES.join(", ")}.
+Icons (for components, zones and topics): ${ICON_NAMES.join(", ")}. An icon can also be a single emoji (for example 🚀), when it fits better than a drawn icon or the person asks for emojis.
 
 ## How the board is given to you
 
@@ -85,7 +85,7 @@ const TOOLS: Anthropic.Beta.BetaTool[] = [
         x: num("New trees only: center of the root topic."),
         y: num("New trees only: center of the root topic."),
         color: str("Optional #rrggbb color (inherited by the branch)."),
-        icon: str("Optional icon name, from the list of icons."),
+        icon: str("Optional icon name, from the list of icons, or a single emoji."),
       },
       required: ["ref", "parent", "text"],
       additionalProperties: false,
@@ -101,7 +101,7 @@ const TOOLS: Anthropic.Beta.BetaTool[] = [
         ref: str("Id you choose for the new element, unique on the board (e.g. n1)."),
         type: { type: "string", enum: ELEMENT_TYPES },
         label: str("Name of the element; the text of a note or of free text; the file name of a code block."),
-        icon: str("Components and zones: icon name, from the list of icons."),
+        icon: str("Components and zones: icon name, from the list of icons, or a single emoji."),
         detail: str("Optional secondary line (technology, version, CIDR…), or the code of a code block."),
         parent: str("Optional id or ref of the parent element: the new element goes in its tree, and x/y are not used."),
         x: num("Free elements: left edge."),
@@ -144,7 +144,7 @@ const TOOLS: Anthropic.Beta.BetaTool[] = [
         detail: str("Diagram elements: new detail line or code."),
         type: { type: "string", enum: [TOPIC, ...ELEMENT_TYPES], description: "New type." },
         color: { type: ["string", "null"], description: "#rrggbb, or null for the default." },
-        icon: { type: ["string", "null"], description: "Icon name from the list, or null for the default (none on a topic)." },
+        icon: { type: ["string", "null"], description: "Icon name from the list or a single emoji, or null for the default (none on a topic)." },
         bg: { type: ["string", "null"], description: "Components and zones: #rrggbb background, or null for the default." },
         iconBg: { type: ["string", "null"], description: "Components: #rrggbb icon tile background, or null for the default." },
         x: num("Roots: a topic's center, another element's left edge."),
@@ -470,7 +470,7 @@ const optNum = (v: unknown, name: string) => {
 
 const optIcon = (v: unknown) => {
   const icon = optStr(v, "icon");
-  if (icon !== undefined && !ICON_NAMES.includes(icon)) throw new OpError(`unknown icon "${icon}"`);
+  if (icon !== undefined && !isIcon(icon)) throw new OpError(`unknown icon "${icon}": use a name from the list of icons or a single emoji`);
   return icon;
 };
 

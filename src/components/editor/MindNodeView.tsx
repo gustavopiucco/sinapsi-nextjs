@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { memo, useEffect, useRef, useState } from "react";
 import { useEditor, useMaps } from "@/lib/store";
 import type { Side } from "@/lib/types";
-import { TechIcon } from "@/components/diagram/icons";
+import { TechIcon } from "@/components/icons";
 import { RichTextView } from "@/components/diagram/RichText";
 
 export type MindNodeProps = {

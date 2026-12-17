@@ -19,7 +19,7 @@ import {
   type TemplateId,
 } from "@/lib/diagram/templates";
 import { instantiateMindTemplate, MIND_TEMPLATES, MIND_TEMPLATE_IDS, type MindTemplateId } from "@/lib/mindTemplates";
-import { TechIcon } from "@/components/diagram/icons";
+import { TechIcon } from "@/components/icons";
 import BoardCard, { type BoardView } from "@/components/BoardCard";
 
 /** Categories of the new-board chooser: every template, mind maps and diagrams alike, in one list. */

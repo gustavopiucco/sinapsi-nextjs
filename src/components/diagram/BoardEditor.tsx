@@ -29,7 +29,7 @@ import { Handles, ShapeView, type ShapeViewProps } from "./ShapeView";
 import { DiagramEdges } from "./DiagramEdges";
 import { DRAG_MIME, Palette, QuickAdd } from "./Palette";
 import { EdgeInspector, NodeInspector, ShapeInspector } from "./Inspector";
-import { TechIcon } from "./icons";
+import { TechIcon } from "@/components/icons";
 import { BoardSearch, type SearchItem } from "./BoardSearch";
 import { contextOf, useAI } from "@/lib/ai/client";
 import { beginStep, endStep, loadHistory, redo, undo, useCanRedo, useCanUndo, useHistory } from "@/lib/history";

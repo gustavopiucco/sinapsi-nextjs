@@ -26,7 +26,7 @@ export interface BoardNode {
    * a component's icon, a zone's frame, a note's paper, a code block's top bar, free text's ink.
    */
   color?: string;
-  /** Icon (a name from components/diagram/icons): optional on topics; a component's or zone's glyph (default: its type's). */
+  /** Icon (a glyph name or an emoji, see components/icons): optional on topics; a component's or zone's glyph (default: its type's). */
   icon?: string;
   /** Components and zones: background color (default: the surface for a card, a light tint of `color` for a zone). */
   bg?: string;

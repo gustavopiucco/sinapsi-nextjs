@@ -4,7 +4,7 @@ import { memo, useEffect, useRef, useState, type ReactNode } from "react";
 import { adaptInk, isDark } from "@/lib/colors";
 import { CODE_WIDTH, COMPONENT_WIDTH, iconOf, NOTE_WIDTH, shapeDef } from "@/lib/diagram/catalog";
 import type { BoardNode } from "@/lib/types";
-import { TechIcon } from "./icons";
+import { TechIcon } from "@/components/icons";
 import { RichTextView } from "./RichText";
 
 export type ConnectStart = (sourceId: string, e: React.PointerEvent) => void;

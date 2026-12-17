@@ -389,6 +389,8 @@
     "components": "Componenti",
     "componentsTitle": "Mostra/nascondi la palette dei componenti",
     "searchIcons": "Cerca icona…",
+    "iconsSection": "Icone",
+    "emojisSection": "Emoji",
     "noResults": "Nessun risultato",
     "quickAdd": "Aggiungi componente…",
     "snap": "Griglia",

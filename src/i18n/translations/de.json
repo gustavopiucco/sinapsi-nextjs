@@ -389,6 +389,8 @@
     "components": "Komponenten",
     "componentsTitle": "Komponentenpalette ein-/ausblenden",
     "searchIcons": "Symbol suchen…",
+    "iconsSection": "Symbole",
+    "emojisSection": "Emojis",
     "noResults": "Nichts gefunden",
     "quickAdd": "Komponente hinzufügen…",
     "snap": "Raster",

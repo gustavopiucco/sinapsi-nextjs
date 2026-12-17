@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { createSearchIndex, type Ranges } from "@/lib/search";
-import { TechIcon } from "./icons";
+import { TechIcon } from "@/components/icons";
 
 /** Something on the board that can be found: a mind map topic or a diagram element. */
 export interface SearchItem {

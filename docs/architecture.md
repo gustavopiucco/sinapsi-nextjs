@@ -73,7 +73,8 @@ src/
     MapList.tsx                 página inicial: criar, abrir, renomear, excluir, importar
     BoardCard.tsx, BoardPreview.tsx   cartão e miniatura (SVG) de cada board
     editor/                     Editor (carga), MindNodeView (tópico), MindEdges (ligações da árvore)
-    diagram/                    BoardEditor (o editor), ShapeView, DiagramEdges, Palette, Inspector, RichText, BoardSearch, icons
+    diagram/                    BoardEditor (o editor), ShapeView, DiagramEdges, Palette, Inspector, RichText, BoardSearch
+    icons/                      ícones e emojis, num lugar só (veja "Ícones")
     canvas/                     canvas genérico: viewport, pan/zoom, NodeFrame, ResizeHandles, MiniMap, ContextMenu, widgets
     ai/                         CommandBar (caixa da IA, ações rápidas do painel, barra de revisão), Markdown
     LocaleSwitcher, ThemeToggle, Flag, Loading
@@ -120,7 +121,7 @@ BoardNode {
   offset?                    // só filhos: ajuste manual sobre o layout, aplicado à subárvore
   w?, h?                     // zonas: tamanho; demais nós (inclusive tópicos): largura e altura mínima (opcionais)
   color?                     // cor principal (ícone do componente, moldura da zona, papel da nota…)
-  icon?                      // ícone (nome de components/diagram/icons); opcional nos tópicos
+  icon?                      // ícone: nome de um glifo ou um emoji (components/icons); opcional nos tópicos
   bg?                        // componentes e zonas: fundo
   iconBg?                    // componentes: fundo do quadrado do ícone
   collapsed?
@@ -136,7 +137,7 @@ BoardNode {
 - **Tipos.** Há só seis tipos (`NODE_TYPES` em `lib/diagram/catalog.ts`), que definem como o nó é
   desenhado (`shapeDef(type).kind`): `topic`, `component`, `zone` (moldura com `w`/`h`), `note`,
   `code` e `text`. **Componentes e zonas são genéricos**: não há um tipo por coisa (servidor, banco,
-  usuário…); cada nó escolhe o seu ícone (`icon`, qualquer um de `ICON_NAMES`), as suas cores
+  usuário…); cada nó escolhe o seu ícone (`icon`: um glifo de `ICON_NAMES` ou um emoji, veja "Ícones"), as suas cores
   (`color` para o ícone, `iconBg`, `bg`). Sem valor próprio vale o
   padrão do tipo (`iconOf`, `colorOf`). Com `bg` próprio, o texto do card fica escuro ou claro
   conforme a luminância do fundo (`isDark` em `lib/colors.ts`), em qualquer tema. Tipos
@@ -442,8 +443,8 @@ desfeita na hora (Strict Mode) não perca o pedido.
    **alterar o que já existe em vez de recriar**: reorganizar é editar, trocar tipo, pai, lado, ordem
    e posição, mantendo ids e conexões; só cria o que falta e só apaga o que o pedido remove. A
    descrição do board mostra o `side` dos filhos diretos de uma raiz. `add_shape` cria
-   um dos tipos genéricos, e a IA escolhe o ícone (a lista de `ICON_NAMES` vai no system prompt; um
-   nome desconhecido volta como erro) e as cores (`color`, `bg`, `iconBg`) e o tamanho.
+   um dos tipos genéricos, e a IA escolhe o ícone (a lista de `ICON_NAMES` vai no system prompt, e
+   qualquer emoji também vale; o resto volta como erro, via `isIcon`) e as cores (`color`, `bg`, `iconBg`) e o tamanho.
 4. Cada chamada de ferramenta é convertida numa operação (`AIOp`, `lib/ai/ops.ts`: `add_node`,
    `connect`, `update`, `move`, `delete`, `rename_board`) e aplicada pela
    mesma função `applyOp` numa cópia do board no servidor. Se falhar, o erro volta ao Claude para
@@ -487,6 +488,27 @@ tokens.
 O stream é NDJSON: um `AIEvent` por linha (`op`, `message`, `error`, `done`). Erros da API são
 convertidos em códigos (`auth`, `rate_limit`, `overloaded`…) traduzidos na interface. A chave da
 API vem de `ANTHROPIC_API_KEY` (veja `.env.example`).
+
+## Ícones (`components/icons`)
+
+Todos os ícones ficam num só lugar. O `icon` de um nó é o **nome de um glifo** ou **um emoji**.
+
+- `glyphs.tsx`: os glifos (SVG 24×24 de traço, na cor atual), por nome (`GLYPHS`).
+- `keywords.ts`: palavras de busca de cada glifo, em português e inglês, além do próprio nome
+  (que é quebrado nas maiúsculas: `trendUp` → "trend up").
+- `emojis.ts`: os emojis oferecidos no seletor, por grupo, com palavras de busca em português e
+  inglês. Qualquer emoji é aceito como ícone; esta lista é só o que o seletor mostra.
+- `index.tsx`: `TechIcon` (desenha um glifo, ou o emoji como `<text>` dentro do mesmo SVG, então
+  funciona igual em todo lugar, inclusive na miniatura e na exportação; um nome desconhecido vira
+  `grid`), `ICON_NAMES`, `isGlyph`, `isEmoji` (um único grafema pictográfico), `isIcon` e a busca
+  (`ICON_ENTRIES`, `searchIcons`: todas as palavras da busca precisam aparecer, sem acento nem
+  caixa; palavras exatas vêm primeiro).
+- `IconPicker.tsx`: o seletor do Inspector (componentes, zonas e tópicos), com busca e duas
+  seções, ícones e emojis. Os glifos também são achados pelos nomes traduzidos dos presets que os
+  usam.
+
+Para adicionar um ícone: o desenho em `glyphs.tsx` e as palavras em `keywords.ts`; um emoji: uma
+linha em `emojis.ts`.
 
 ## Exportação, importação e impressão (`lib/export.ts`)
 

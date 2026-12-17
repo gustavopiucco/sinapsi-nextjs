@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { adaptInk } from "@/lib/colors";
 import { NODE_TYPES, shapeDef, type NodeType } from "@/lib/diagram/catalog";
-import { TechIcon } from "./icons";
+import { TechIcon } from "@/components/icons";
 import { tint } from "./ShapeView";
 
 export const DRAG_MIME = "application/x-sinapsi-shape";

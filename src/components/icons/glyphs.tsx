@@ -1,10 +1,11 @@
-import { memo, type ReactNode, type SVGProps } from "react";
+import type { ReactNode } from "react";
 
 /**
- * Generic, vendor-neutral tech glyphs drawn on a 24×24 grid with round 2px strokes.
- * Keys are referenced by the catalog (lib/diagram/catalog) and by mind map node icons.
+ * Generic, vendor-neutral glyphs drawn on a 24×24 grid with round strokes (drawn by `TechIcon`,
+ * in ./index). Keys are referenced by the catalog (lib/diagram/catalog), by templates and by the
+ * nodes' `icon`; their search words are in ./keywords.
  */
-const ICONS: Record<string, ReactNode> = {
+export const GLYPHS: Record<string, ReactNode> = {
   user: (
     <>
       <circle cx="12" cy="8" r="4" />
@@ -966,23 +967,245 @@ const ICONS: Record<string, ReactNode> = {
   puzzle: (
     <path d="M4 7h3.5a2 2 0 1 1 4 0H15v3.5a2 2 0 1 1 0 4V18h-3.5a2 2 0 1 0-4 0H4v-3.5a2 2 0 1 0 0-4z" />
   ),
+
+  // ---- General purpose ----
+  home: <path d="M3 10.5 12 3l9 7.5M5 9v11.5h5v-6h4v6h5V9" />,
+  heart: <path d="M12 20s-7.5-4.6-9.2-9.3C1.7 7.6 3.6 4.5 6.9 4.5c2 0 3.4 1.1 5.1 3 1.7-1.9 3.1-3 5.1-3 3.3 0 5.2 3.1 4.1 6.2C19.5 15.4 12 20 12 20z" />,
+  flag: <path d="M5 21V3.5M5 4h12l-2.5 4.5L17 13H5" />,
+  phone: <path d="M5 3h3.5l2 5-2.5 1.5a11 11 0 0 0 6.5 6.5L16 13.5l5 2V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z" />,
+  chat: <path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.3A8.5 8.5 0 1 1 21 12z" />,
+  send: <path d="M21.5 2.5 10.5 13.5M21.5 2.5l-7 19-4-8-8-4z" />,
+  paperclip: <path d="M21 11.5 12.5 20a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6L15 7" />,
+  video: (
+    <>
+      <rect x="2" y="6" width="14" height="12" rx="2" />
+      <path d="m16 10.5 6-3.5v10l-6-3.5" />
+    </>
+  ),
+  image: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <circle cx="9" cy="9" r="2" />
+      <path d="m21 15-5-5L5 21" />
+    </>
+  ),
+  film: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M7.5 3v18M16.5 3v18M3 7.5h4.5M3 12h18M3 16.5h4.5M16.5 7.5H21M16.5 16.5H21" />
+    </>
+  ),
+  headphones: <path d="M3 18v-6a9 9 0 0 1 18 0v6M21 19a2 2 0 0 1-2 2h-1.5v-6.5H21zM3 19a2 2 0 0 0 2 2h1.5v-6.5H3z" />,
+  play: <path d="M7 4.5v15l12-7.5z" />,
+  pause: <path d="M8 5v14M16 5v14" />,
+  lock: (
+    <>
+      <rect x="4" y="11" width="16" height="10" rx="2" />
+      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+    </>
+  ),
+  unlock: (
+    <>
+      <rect x="4" y="11" width="16" height="10" rx="2" />
+      <path d="M8 11V7a4 4 0 0 1 7.7-1.5" />
+    </>
+  ),
+  eye: (
+    <>
+      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+      <circle cx="12" cy="12" r="3" />
+    </>
+  ),
+  trash: <path d="M3 6h18M8.5 6V3.5h7V6M5.5 6l1 15h11l1-15M10 10.5v6M14 10.5v6" />,
+  link: <path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" />,
+  copy: (
+    <>
+      <rect x="8" y="8" width="13" height="13" rx="2" />
+      <path d="M16 8V4.5A1.5 1.5 0 0 0 14.5 3h-10A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H8" />
+    </>
+  ),
+  bookmark: <path d="M6 3h12v18l-6-4.5L6 21z" />,
+  list: <path d="M8.5 6H21M8.5 12H21M8.5 18H21M3.5 6h.01M3.5 12h.01M3.5 18h.01" />,
+  sliders: <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1.5 14h5M9.5 8h5M17.5 16h5" />,
+  hash: <path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18" />,
+  at: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" />
+    </>
+  ),
+  info: (
+    <>
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="M12 11v6M12 7.5h.01" />
+    </>
+  ),
+  help: (
+    <>
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="M9.3 9a2.8 2.8 0 0 1 5.4 1c0 2-2.7 2.5-2.7 4M12 17.5h.01" />
+    </>
+  ),
+  alert: <path d="M10.3 3.9 1.8 18.5a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9.5V14M12 17.5h.01" />,
+  close: <path d="M6 6l12 12M18 6 6 18" />,
+  plus: <path d="M12 5v14M5 12h14" />,
+  minus: <path d="M5 12h14" />,
+  arrowRight: <path d="M4 12h16M14 6l6 6-6 6" />,
+  arrowLeft: <path d="M20 12H4M10 6l-6 6 6 6" />,
+  arrowUp: <path d="M12 20V4M6 10l6-6 6 6" />,
+  arrowDown: <path d="M12 4v16M6 14l6 6 6-6" />,
+  refresh: <path d="M20 11a8 8 0 0 0-14.5-4.5L3 9M3 4v5h5M4 13a8 8 0 0 0 14.5 4.5L21 15M21 20v-5h-5" />,
+  download: <path d="M12 3v12M7 10l5 5 5-5M4 17v3.5h16V17" />,
+  upload: <path d="M12 15V3M7 8l5-5 5 5M4 17v3.5h16V17" />,
+  folder: <path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z" />,
+  file: <path d="M14 2.5H6.5A1.5 1.5 0 0 0 5 4v16a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20V7.5zM14 2.5v5h5" />,
+  clipboard: (
+    <>
+      <rect x="5" y="4" width="14" height="17.5" rx="2" />
+      <path d="M9 2.5h6v3H9zM8.5 11h7M8.5 15h5" />
+    </>
+  ),
+  printer: (
+    <>
+      <path d="M6 9V3h12v6M6 18H4a1.5 1.5 0 0 1-1.5-1.5v-6A1.5 1.5 0 0 1 4 9h16a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 20 18h-2" />
+      <rect x="6" y="14" width="12" height="7" />
+    </>
+  ),
+  archive: (
+    <>
+      <rect x="2.5" y="3.5" width="19" height="5" rx="1" />
+      <path d="M4.5 8.5V20h15V8.5M10 12.5h4" />
+    </>
+  ),
+  timer: (
+    <>
+      <circle cx="12" cy="13.5" r="8" />
+      <path d="M12 9.5v4l2.5 2M9.5 2.5h5" />
+    </>
+  ),
+  hourglass: <path d="M6 2.5h12M6 21.5h12M7 2.5c0 4 5 5.5 5 9.5 0-4 5-5.5 5-9.5M7 21.5c0-4 5-5.5 5-9.5 0 4 5 5.5 5 9.5" />,
+  pieChart: <path d="M21 12.5A9 9 0 1 1 11.5 3v9.5zM14.5 2.6A9 9 0 0 1 21.4 9.5h-6.9z" />,
+  cart: (
+    <>
+      <circle cx="9" cy="20" r="1.5" />
+      <circle cx="18" cy="20" r="1.5" />
+      <path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h8.8a1.5 1.5 0 0 0 1.5-1.2L21 8H6" />
+    </>
+  ),
+  gift: (
+    <>
+      <rect x="3" y="8" width="18" height="4" rx="1" />
+      <path d="M5 12v9h14v-9M12 8v13M12 8S10.5 3 7.5 3a2.5 2.5 0 0 0 0 5M12 8s1.5-5 4.5-5a2.5 2.5 0 0 1 0 5" />
+    </>
+  ),
+  briefcase: (
+    <>
+      <rect x="2.5" y="7" width="19" height="13" rx="2" />
+      <path d="M8.5 7V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v2M2.5 13h19" />
+    </>
+  ),
+  graduation: <path d="M2 9.5 12 4.5l10 5-10 5zM6 11.5V17c3.5 2.5 8.5 2.5 12 0v-5.5M22 9.5V15" />,
+  trophy: <path d="M7 3.5h10v6a5 5 0 0 1-10 0zM7 5.5H3.5V7A3.5 3.5 0 0 0 7 10.5M17 5.5h3.5V7a3.5 3.5 0 0 1-3.5 3.5M12 14.5V18M9.5 18h5v3h-5zM7.5 21h9" />,
+  crown: <path d="M3 7.5 7.5 12 12 5l4.5 7L21 7.5 19 18H5zM5 21h14" />,
+  diamond: <path d="M6 3.5h12l3.5 5L12 21 2.5 8.5zM2.5 8.5h19M9.5 3.5 8 8.5l4 12.5 4-12.5-1.5-5" />,
+  thumbsUp: <path d="M7 10v11H3.5V10zM7 10l4-7.5a2.5 2.5 0 0 1 3 2.5L13.5 9H19a2 2 0 0 1 2 2.3l-1.4 8a2 2 0 0 1-2 1.7H7" />,
+  smile: (
+    <>
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="M8 14.5s1.5 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01" />
+    </>
+  ),
+  brain: <path d="M12 5a3 3 0 0 0-5.6-1.5A3 3 0 0 0 3.5 8a3 3 0 0 0 0 5 3 3 0 0 0 3 4.5A3 3 0 0 0 12 19zM12 5a3 3 0 0 1 5.6-1.5A3 3 0 0 1 20.5 8a3 3 0 0 1 0 5 3 3 0 0 1-3 4.5A3 3 0 0 1 12 19zM12 5v14" />,
+  robot: (
+    <>
+      <rect x="4" y="8" width="16" height="12" rx="3" />
+      <path d="M12 8V4.5M12 3.5h.01M2 13v3M22 13v3M9 13.5v1M15 13.5v1" />
+    </>
+  ),
+  truck: (
+    <>
+      <path d="M2 5h12v11H2zM14 9h4l4 4v3h-8" />
+      <circle cx="6.5" cy="18" r="2" />
+      <circle cx="17.5" cy="18" r="2" />
+    </>
+  ),
+  car: (
+    <>
+      <path d="M3 17v-5l2-5.5A2 2 0 0 1 6.9 5h10.2a2 2 0 0 1 1.9 1.5L21 12v5zM3 12h18" />
+      <circle cx="7" cy="17" r="2" />
+      <circle cx="17" cy="17" r="2" />
+    </>
+  ),
+  plane: <path d="M21 15.5v-2L13.5 9V4a1.5 1.5 0 0 0-3 0v5L3 13.5v2l7.5-2.5v5L8 19.5V21l4-1 4 1v-1.5L13.5 18v-5z" />,
+  map: <path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20" />,
+  compass: (
+    <>
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="m15.5 8.5-2 5-5 2 2-5z" />
+    </>
+  ),
+  anchor: (
+    <>
+      <circle cx="12" cy="5" r="2.5" />
+      <path d="M12 7.5V21M8 11h8M4 13c0 4.5 3.6 8 8 8s8-3.5 8-8" />
+    </>
+  ),
+  umbrella: <path d="M2.5 12a9.5 9.5 0 0 1 19 0zM12 12v7a2 2 0 0 1-4 0" />,
+  sun: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </>
+  ),
+  moon: <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z" />,
+  flame: <path d="M12 22c4 0 7-2.8 7-6.8 0-3.7-2.5-6-4-8.7-.6 2-1.6 3.2-3 3.7.3-3.3-1-6.2-3.5-8.2.2 3.5-1.7 5.6-3.3 7.6A8.3 8.3 0 0 0 5 15.2C5 19.2 8 22 12 22z" />,
+  leaf: <path d="M5 21c0-9 5-15 16-16-1 11-7 16-16 16zM5 21l8-8" />,
+  tree: <path d="M12 22v-5M12 2.5 5 12h3l-3 5h14l-3-5h3z" />,
+  mountain: <path d="m2 20 7.5-13 4.5 7.5 2.5-3.5L22 20z" />,
+  droplet: <path d="M12 2.5S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.5 12 2.5z" />,
+  palette: (
+    <>
+      <path d="M12 2.5a9.5 9.5 0 0 0 0 19c1.4 0 2-1 2-2 0-1.5-1-1.7-1-3a2 2 0 0 1 2-2h2.5a4 4 0 0 0 4-4c0-4.4-4.3-8-9.5-8z" />
+      <circle cx="7.5" cy="11" r="1" />
+      <circle cx="10" cy="7" r="1" />
+      <circle cx="15" cy="7.5" r="1" />
+    </>
+  ),
+  scissors: (
+    <>
+      <circle cx="6" cy="6" r="3" />
+      <circle cx="6" cy="18" r="3" />
+      <path d="M8.2 8.2 20 20M8.2 15.8 20 4" />
+    </>
+  ),
+  magnet: <path d="M5 3h4v8a3 3 0 0 0 6 0V3h4v8a7 7 0 0 1-14 0zM5 7h4M15 7h4" />,
+  atom: (
+    <>
+      <circle cx="12" cy="12" r="1.5" />
+      <ellipse cx="12" cy="12" rx="10" ry="4" />
+      <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" />
+      <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" />
+    </>
+  ),
+  dna: <path d="M7 2.5c0 6 10 7 10 13v6M17 2.5c0 6-10 7-10 13v6M8.5 6h7M7.5 18.5h9M9.5 9.5h5" />,
+  pill: (
+    <>
+      <rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-45 12 12)" />
+      <path d="m8.5 8.5 7 7" />
+    </>
+  ),
+  stethoscope: (
+    <>
+      <path d="M5 3H4v5a5 5 0 0 0 10 0V3h-1M9 13v2a5 5 0 0 0 10 0v-2" />
+      <circle cx="19" cy="11" r="2" />
+    </>
+  ),
+  medical: (
+    <>
+      <rect x="3" y="4" width="18" height="17" rx="2" />
+      <path d="M12 8.5v8M8 12.5h8" />
+    </>
+  ),
+  coffee: <path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9.5h1.5a2.5 2.5 0 0 1 0 5H17M7 2.5V5M10.5 2.5V5M14 2.5V5" />,
+  infinity: <path d="M12 12c-2-2.7-3.7-4-5.5-4a4 4 0 0 0 0 8c1.8 0 3.5-1.3 5.5-4zm0 0c2 2.7 3.7 4 5.5 4a4 4 0 0 0 0-8c-1.8 0-3.5 1.3-5.5 4z" />,
 };
-
-export const ICON_NAMES = Object.keys(ICONS);
-
-export const TechIcon = memo(function TechIcon({ name, ...props }: { name: string } & SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.8}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-      {...props}
-    >
-      {ICONS[name] ?? ICONS.grid}
-    </svg>
-  );
-});
