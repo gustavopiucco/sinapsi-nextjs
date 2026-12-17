@@ -89,6 +89,7 @@ src/
     colors.ts, theme.ts         paleta dos ramos; tema claro/escuro
     export.ts                   exportar PNG/JSON, imprimir
     search.ts                   busca fuzzy client-side (usada pela busca do editor)
+    clipboard.ts                copiar/colar elementos pelo clipboard do sistema (entre abas e boards)
     richtext.ts                 texto rico das notas e do texto livre (Markdown leve ↔ HTML do editor)
     mindTemplates.ts            modelos de mapa mental do modal "novo" (árvores de tópicos traduzidas)
     diagram/                    tipos de nó (catalog), presets (tipos antigos), templates, geometria das conexões
@@ -324,8 +325,21 @@ O componente central. Em resumo:
    ignorado, pois já vai com a subárvore), movido pelas setas, excluído (um passo do histórico;
    confirma se apagar uma árvore inteira), copiado/colado e duplicado, e tem menu de contexto próprio
    (inclusive fixar no contexto da IA, que também recebe o grupo como seleção). Copiar/duplicar gera
-   um `Snapshot` com os nós, suas subárvores e as conexões internas; ao colar (`addElements`, ids
-   novos), cada nó copiado vira uma raiz, no lugar onde estava a sua caixa.
+   um `BoardClip` com os nós, suas subárvores e as conexões internas; ao colar (`addElements`, ids
+   novos), cada nó copiado vira uma raiz, no lugar onde estava a sua caixa (o grupo centrado no
+   ponteiro ou no clique do menu), com todos os campos idênticos (texto rico, ícones, cores, tamanhos).
+   **Clipboard entre abas e boards (`lib/clipboard.ts`):** copiar grava o `BoardClip` no clipboard
+   do sistema como texto JSON marcado (`{"type":"sinapsi/clipboard","version":1,…}`), então dá para
+   colar em outra aba, em outro board ou em outra instância do Sinapsi. ⌘C/⌘V usam os eventos nativos
+   `copy`/`paste` (sem pedir permissão; campos de texto, edição, apresentação e preview da IA ficam de
+   fora); o "Copiar" do menu usa `navigator.clipboard.writeText` (ou `execCommand("copy")` fora de
+   https/localhost). Ao colar, `parseClip` valida o conteúdo (versão, nós via `isNode`/`migrateNode`,
+   árvores e conexões fechadas no recorte); se não for compatível, nada acontece. Os menus (fundo,
+   nó e seleção múltipla) têm "Colar aqui": ao abrir, o menu lê o clipboard (`peekClip`) se a
+   permissão de leitura já foi concedida (Chromium), e o item fica desabilitado ("incompatível") se
+   ele não tiver elementos do Sinapsi. Se não dá para ler sem perguntar (permissão ainda não dada,
+   Firefox, Safari), o item fica habilitado e lê ao clicar (`readClip`, que pode pedir a permissão;
+   conteúdo incompatível não cola nada). Sem acesso ao clipboard, vale a última cópia da própria aba.
 4. **Modos:** apresentação (somente leitura, controles somem), tela cheia, minimapa. Os toggles
    Componentes (paleta), Grade (snap) e Minimapa sempre começam desligados ao abrir o editor.
 5. **Barra de ferramentas:** busca, desfazer/refazer, renomear, reorganizar, expandir/recolher tudo,

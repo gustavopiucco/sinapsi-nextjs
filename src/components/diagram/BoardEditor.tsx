@@ -35,6 +35,7 @@ import { beginStep, endStep, loadHistory, redo, undo, useCanRedo, useCanUndo, us
 import { CommandBar, QuickActions, ReviewBar, type AIContext, type AISubject } from "@/components/ai/CommandBar";
 import { DEFAULT_EDGE_COLOR } from "./DiagramEdges";
 import { plainText } from "@/lib/richtext";
+import { clipFromEvent, peekClip, readClip, writeClip, type BoardClip } from "@/lib/clipboard";
 
 const FIT = { padding: 0.25, maxZoom: 1 };
 const GRID = 12;
@@ -102,18 +103,20 @@ const selectedIds = (): string[] => {
 
 const sameIds = (a: string[], b: string[]) => a.length === b.length && a.every((id, i) => id === b[i]);
 
-/**
- * Nodes copied with ⌘C / the context menu (shared by every board, kept for the session). Each copied node
- * carries its subtree and becomes a root of its own when pasted (`tops`, placed where its box was).
- */
-type Snapshot = { nodes: BoardNode[]; tops: string[]; edges: DiagramEdge[]; bounds: Box };
-let clipboard: Snapshot | null = null;
+/** Copied or duplicated nodes (see `BoardClip`; copies go on the system clipboard, `lib/clipboard.ts`). */
+type Snapshot = BoardClip;
 
 /** Whether a node has no parent on the board (it is placed freely, with its tree around it). */
 const isRootIn = (map: MindMap, id: string) => {
   const p = map.nodes[id]?.parentId;
   return !p || !map.nodes[p];
 };
+
+/**
+ * What the clipboard holds for the context menu: compatible elements, nothing compatible (read and
+ * checked), "unknown" (it can't be read without asking: read on click) or "checking" (being read).
+ */
+type ClipState = BoardClip | null | "unknown" | "checking";
 
 /** What a right click landed on. */
 type MenuTarget = { kind: "canvas" } | { kind: "multi" } | { kind: "node" | "edge"; id: string };
@@ -215,7 +218,12 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
       offMulti();
     };
   }, []);
-  const closeMenu = useCallback(() => setMenu(null), []);
+  /** The menu the clipboard check that is running belongs to. */
+  const menuToken = useRef<object | null>(null);
+  const closeMenu = useCallback(() => {
+    menuToken.current = null;
+    setMenu(null);
+  }, []);
   /** Last pointer position over the board (client px), where ⌘V pastes. */
   const lastPointer = useRef<Pt | null>(null);
   /** Routing/style of the last edited connection, reused for new ones. */
@@ -658,20 +666,20 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     },
     [snapshot, insertSnapshot],
   );
+  /** Copies nodes to the system clipboard (from a ⌘C `copy` event, or a menu), to paste in any tab or board. */
   const copyItems = useCallback(
-    (ids: string[]) => {
+    (ids: string[], event?: ClipboardEvent) => {
       const snap = snapshot(ids);
-      if (snap) clipboard = snap;
+      if (snap) writeClip(snap, event);
     },
     [snapshot],
   );
-  /** Pastes the copied items centered on `at` (world), or next to where they were copied from. */
+  /** Pastes copied items (from any board) centered on `at` (world), or next to where they were copied from. */
   const paste = useCallback(
-    (at?: Pt) => {
-      if (!clipboard) return;
-      const b = clipboard.bounds;
+    (clip: BoardClip, at?: Pt) => {
+      const b = clip.bounds;
       const delta = at ? { x: snap(at.x - (b.x + b.w / 2)), y: snap(at.y - (b.y + b.h / 2)) } : { x: 24, y: 24 };
-      insertSnapshot(clipboard, delta);
+      insertSnapshot(clip, delta);
     },
     [insertSnapshot],
   );
@@ -1008,18 +1016,8 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         else ai.openBar();
         return;
       }
-      if (mod && e.key.toLowerCase() === "v" && clipboard) {
-        e.preventDefault();
-        const p = lastPointer.current;
-        paste(p ? toWorld(p.x, p.y) : undefined);
-        return;
-      }
+      // ⌘C / ⌘V: the `copy` / `paste` events below.
       const chosen = selectedIds();
-      if (mod && e.key.toLowerCase() === "c" && chosen.length && !window.getSelection()?.toString()) {
-        e.preventDefault();
-        copyItems(chosen);
-        return;
-      }
       if (mod && e.key.toLowerCase() === "d" && chosen.length) {
         e.preventDefault();
         duplicate(chosen);
@@ -1120,7 +1118,38 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [mapId, newTopic, deleteSelection, deleteNode, duplicate, copyItems, paste, collectGroup, toWorld, stopPresenting, toggleFullscreen, stepHistory]);
+  }, [mapId, newTopic, deleteSelection, deleteNode, duplicate, collectGroup, toWorld, stopPresenting, toggleFullscreen, stepHistory]);
+
+  // ⌘C / ⌘V go through the system clipboard (the browser's own copy/paste events, which need no
+  // permission), so elements copied here can be pasted in another tab or board, and back.
+  useEffect(() => {
+    /** Whether the board, not a text field, a dialog or a mode where it can't change, gets the event. */
+    const boardTarget = (e: Event) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable)) return false;
+      if (useBoardUI.getState().editing || useEditor.getState().editing || presentingRef.current) return false;
+      return useAI.getState().mapId !== mapId;
+    };
+    const onCopy = (e: ClipboardEvent) => {
+      if (!boardTarget(e) || window.getSelection()?.toString()) return;
+      const chosen = selectedIds();
+      if (chosen.length) copyItems(chosen, e);
+    };
+    const onPaste = (e: ClipboardEvent) => {
+      if (!boardTarget(e)) return;
+      const clip = clipFromEvent(e);
+      if (!clip) return;
+      e.preventDefault();
+      const p = lastPointer.current;
+      paste(clip, p ? toWorld(p.x, p.y) : undefined);
+    };
+    window.addEventListener("copy", onCopy);
+    window.addEventListener("paste", onPaste);
+    return () => {
+      window.removeEventListener("copy", onCopy);
+      window.removeEventListener("paste", onPaste);
+    };
+  }, [mapId, copyItems, paste, toWorld]);
 
   if (!map) return null;
   const title = getTitle(map, tDefaults("untitled"));
@@ -1188,7 +1217,15 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     useEditor.getState().stopEdit();
     useBoardUI.getState().edit(null);
     const screen = toLocal(e.clientX, e.clientY);
-    setMenu({ screen, entries: menuEntries(menuTarget, screen, toWorld(e.clientX, e.clientY)) });
+    const world = toWorld(e.clientX, e.clientY);
+    const build = (clip: ClipState) => menuEntries(menuTarget, screen, world, clip);
+    setMenu({ screen, entries: build("checking") });
+    // "Paste" is enabled once the clipboard is known to hold Sinapsi elements (from any tab or board).
+    const token = {};
+    menuToken.current = token;
+    peekClip().then((clip) => {
+      if (menuToken.current === token) setMenu((m) => m && { ...m, entries: build(clip === undefined ? "unknown" : clip) });
+    });
   };
 
   const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
@@ -1218,7 +1255,15 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     ],
   });
 
-  const menuEntries = (target: MenuTarget, screen: Pt, world: Pt): MenuEntry[] => {
+  /** "Paste": copied elements, compatible ones only, at `world` (or a disabled item saying why not). */
+  const pasteItem = (clip: ClipState, world: Pt): MenuEntry => {
+    if (clip === "unknown")
+      return { type: "item", label: tm("paste"), hint: `${mod}V`, onSelect: () => void readClip().then((c) => c && paste(c, world)) };
+    if (clip && clip !== "checking") return { type: "item", label: tm("paste"), hint: `${mod}V`, onSelect: () => paste(clip, world) };
+    return { type: "item", label: tm("paste"), disabled: true, hint: clip === "checking" ? "…" : tm("pasteIncompatible"), onSelect: () => {} };
+  };
+
+  const menuEntries = (target: MenuTarget, screen: Pt, world: Pt, clip: ClipState): MenuEntry[] => {
     if (target.kind === "canvas") {
       return [
         {
@@ -1234,7 +1279,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
           }),
         },
         { type: "item", label: tm("addComponent"), icon: "+", hint: tm("doubleClick"), onSelect: () => setQuickAdd({ screen, world, source: null }) },
-        { type: "item", label: tm("paste"), disabled: !clipboard, hint: `${mod}V`, onSelect: () => paste(world) },
+        pasteItem(clip, world),
         { type: "sep" },
         { type: "item", label: tEditor("undo"), disabled: !canUndo, hint: `${mod}Z`, onSelect: () => stepHistory("undo") },
         { type: "item", label: tEditor("redo"), disabled: !canRedo, hint: `⇧${mod}Z`, onSelect: () => stepHistory("redo") },
@@ -1254,6 +1299,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         { type: "header", label: tm("selected", { count: ids.length }) },
         { type: "item", label: ti("duplicate"), icon: "⧉", hint: `${mod}D`, onSelect: () => duplicate(ids) },
         { type: "item", label: tm("copy"), hint: `${mod}C`, onSelect: () => copyItems(ids) },
+        pasteItem(clip, world),
         { type: "sep" },
         {
           type: "item",
@@ -1327,6 +1373,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
         ...(root ? [] : [{ type: "item" as const, label: tm("detach"), icon: "⤴", onSelect: () => detach(node.id) }]),
         { type: "item", label: ti("duplicate"), icon: "⧉", hint: `${mod}D`, onSelect: () => duplicate([node.id]) },
         { type: "item", label: tm("copy"), hint: `${mod}C`, onSelect: () => copyItems([node.id]) },
+        pasteItem(clip, world),
         { type: "sep" },
         pinItem(node.id),
         { type: "sep" },

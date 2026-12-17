@@ -1,9 +1,9 @@
 import { migrateHistory, migrateMap } from "./migrate";
-import type { MapHistory, MindMap } from "./types";
+import type { BoardNode, MapHistory, MindMap } from "./types";
 
-const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
+export const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 
-const isNode = (n: unknown) =>
+export const isNode = (n: unknown): n is BoardNode =>
   isRecord(n) &&
   typeof n.id === "string" &&
   typeof n.type === "string" &&
