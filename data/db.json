@@ -4,7 +4,7 @@
       "id": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d",
       "rootId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "createdAt": 1797263044213,
-      "updatedAt": 1797514245981,
+      "updatedAt": 1797514565134,
       "edges": {
         "5b7bf260-6e72-4905-a631-e866b2c3876c": {
           "source": "524cacf1-d414-4648-a756-ee7c13eb675a",
@@ -717,123 +717,6 @@
   "history": {
     "e0e77d4a-6924-42d9-87e9-4dc00c7c967d": {
       "past": [
-        {
-          "at": 1797427187602,
-          "nodes": {
-            "cb099b53-02bc-4823-b073-00369401385d": {
-              "before": {
-                "id": "cb099b53-02bc-4823-b073-00369401385d",
-                "text": "DNS failover to the on-premises server",
-                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
-                "children": [
-                  "102a2b32-c190-4b7d-b2b7-99fd68526e36",
-                  "c3408f3d-5252-4b65-bed7-daf512b784c6",
-                  "b0528a32-df83-48f6-abb3-6762f9a43e90"
-                ],
-                "side": "left",
-                "icon": "server",
-                "color": "#ef4444",
-                "type": "topic"
-              },
-              "after": {
-                "id": "cb099b53-02bc-4823-b073-00369401385d",
-                "text": "DNS failover to the on-premises server",
-                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
-                "children": [
-                  "102a2b32-c190-4b7d-b2b7-99fd68526e36",
-                  "c3408f3d-5252-4b65-bed7-daf512b784c6",
-                  "b0528a32-df83-48f6-abb3-6762f9a43e90"
-                ],
-                "side": "left",
-                "icon": "server",
-                "color": "#ef4444",
-                "offset": {
-                  "x": 12.073790140440224,
-                  "y": 13.54797603892905
-                },
-                "type": "topic"
-              }
-            }
-          }
-        },
-        {
-          "at": 1797428993928,
-          "nodes": {
-            "6ab4afa7-b4f6-48bb-acfb-1abfa76211cf": {
-              "before": {
-                "id": "6ab4afa7-b4f6-48bb-acfb-1abfa76211cf",
-                "text": "Chosen model: 1 Business + 3 Free",
-                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
-                "children": [
-                  "47bc91bf-c102-4a61-a21f-de826c27aa21",
-                  "718ac7ce-6714-4c60-850f-d56aece55bd1",
-                  "8783f4fb-a15b-4c84-8860-15c01f9dc401",
-                  "f2fc7a3f-142f-419a-b506-89331f201747",
-                  "dfb718f2-4d66-4435-9290-6645ec6a9426"
-                ],
-                "side": "right",
-                "icon": "target",
-                "color": "#10b981",
-                "collapsed": true,
-                "type": "topic"
-              },
-              "after": {
-                "id": "6ab4afa7-b4f6-48bb-acfb-1abfa76211cf",
-                "text": "Chosen model: 1 Business + 3 Free",
-                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
-                "children": [
-                  "47bc91bf-c102-4a61-a21f-de826c27aa21",
-                  "718ac7ce-6714-4c60-850f-d56aece55bd1",
-                  "8783f4fb-a15b-4c84-8860-15c01f9dc401",
-                  "f2fc7a3f-142f-419a-b506-89331f201747",
-                  "dfb718f2-4d66-4435-9290-6645ec6a9426"
-                ],
-                "side": "right",
-                "icon": "target",
-                "collapsed": true,
-                "type": "topic"
-              }
-            }
-          }
-        },
-        {
-          "at": 1797431976789,
-          "nodes": {
-            "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4": {
-              "before": null,
-              "after": {
-                "type": "component",
-                "x": -672,
-                "y": -444,
-                "id": "b49a87f9-1ba6-4a73-b3b6-40b603ec0aa4",
-                "text": "Console",
-                "parentId": null,
-                "children": [],
-                "icon": "console",
-                "color": "#1e293b"
-              }
-            }
-          }
-        },
-        {
-          "at": 1797432002551,
-          "nodes": {
-            "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a": {
-              "before": null,
-              "after": {
-                "type": "component",
-                "x": -528,
-                "y": -420,
-                "id": "5a5a0fe2-ec8a-4895-bd91-d56b77a9270a",
-                "text": "Tick rate / simulation",
-                "parentId": null,
-                "children": [],
-                "icon": "tick",
-                "color": "#475569"
-              }
-            }
-          }
-        },
         {
           "at": 1797432005039,
           "nodes": {
@@ -9855,6 +9738,96 @@
                 "type": "topic",
                 "text": "6. Excluir APIs e apps móveis do Super Bot Fight Mode e do cache; revisar o plano após 3 meses",
                 "parentId": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
+                "children": []
+              }
+            }
+          }
+        },
+        {
+          "at": 1797514559122,
+          "nodes": {
+            "890032df-356e-4fe9-a4b7-b3e9e8041bcf": {
+              "before": {
+                "id": "890032df-356e-4fe9-a4b7-b3e9e8041bcf",
+                "type": "topic",
+                "text": "Todos os domínios apontam para os mesmos servidores",
+                "parentId": "7d016aa1-beb4-431b-97a1-0d679a65d164",
+                "children": []
+              },
+              "after": {
+                "id": "890032df-356e-4fe9-a4b7-b3e9e8041bcf",
+                "type": "topic",
+                "text": "Todos os domínios apontam para os mesmos servidores",
+                "parentId": "7d016aa1-beb4-431b-97a1-0d679a65d164",
+                "children": [],
+                "w": 111
+              }
+            }
+          }
+        },
+        {
+          "at": 1797514561190,
+          "nodes": {
+            "890032df-356e-4fe9-a4b7-b3e9e8041bcf": {
+              "before": {
+                "id": "890032df-356e-4fe9-a4b7-b3e9e8041bcf",
+                "type": "topic",
+                "text": "Todos os domínios apontam para os mesmos servidores",
+                "parentId": "7d016aa1-beb4-431b-97a1-0d679a65d164",
+                "children": [],
+                "w": 111
+              },
+              "after": {
+                "id": "890032df-356e-4fe9-a4b7-b3e9e8041bcf",
+                "type": "topic",
+                "text": "Todos os domínios apontam para os mesmos servidores",
+                "parentId": "7d016aa1-beb4-431b-97a1-0d679a65d164",
+                "children": [],
+                "w": 108
+              }
+            }
+          }
+        },
+        {
+          "at": 1797514562847,
+          "nodes": {
+            "890032df-356e-4fe9-a4b7-b3e9e8041bcf": {
+              "before": {
+                "id": "890032df-356e-4fe9-a4b7-b3e9e8041bcf",
+                "type": "topic",
+                "text": "Todos os domínios apontam para os mesmos servidores",
+                "parentId": "7d016aa1-beb4-431b-97a1-0d679a65d164",
+                "children": [],
+                "w": 108
+              },
+              "after": {
+                "id": "890032df-356e-4fe9-a4b7-b3e9e8041bcf",
+                "type": "topic",
+                "text": "Todos os domínios apontam para os mesmos servidores",
+                "parentId": "7d016aa1-beb4-431b-97a1-0d679a65d164",
+                "children": [],
+                "w": 99
+              }
+            }
+          }
+        },
+        {
+          "at": 1797514565134,
+          "nodes": {
+            "890032df-356e-4fe9-a4b7-b3e9e8041bcf": {
+              "before": {
+                "id": "890032df-356e-4fe9-a4b7-b3e9e8041bcf",
+                "type": "topic",
+                "text": "Todos os domínios apontam para os mesmos servidores",
+                "parentId": "7d016aa1-beb4-431b-97a1-0d679a65d164",
+                "children": [],
+                "w": 99
+              },
+              "after": {
+                "id": "890032df-356e-4fe9-a4b7-b3e9e8041bcf",
+                "type": "topic",
+                "text": "Todos os domínios apontam para os mesmos servidores",
+                "parentId": "7d016aa1-beb4-431b-97a1-0d679a65d164",
                 "children": []
               }
             }
