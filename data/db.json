@@ -4,7 +4,7 @@
       "id": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d",
       "rootId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "createdAt": 1797263044213,
-      "updatedAt": 1797521712532,
+      "updatedAt": 1797521981185,
       "edges": {},
       "position": 0
     },
@@ -101,385 +101,6 @@
     }
   },
   "nodes": {
-    "31a3a80a-8f0a-4e32-bfc9-0023251e519c": {
-      "id": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
-      "text": "CloudFlare CDN + Firewall",
-      "parentId": null,
-      "children": [
-        "7d016aa1-beb4-431b-97a1-0d679a65d164",
-        "12d20435-3280-4fd5-9fcc-c037b66e2389",
-        "5d94ff8b-8663-4a68-86fe-d5ee8cec4329",
-        "6fbd5cfa-72cf-4c18-95bb-6187472f03b1",
-        "d608a870-1490-4523-b72c-796e9777e1ec",
-        "bf89f1bc-40ca-47c8-908f-812432d3c65a",
-        "cd51a663-d849-4864-8b0e-14ba2b422564"
-      ],
-      "collapsed": false,
-      "color": "#f97316",
-      "type": "topic",
-      "x": -189.09874989844445,
-      "y": -894.3388294446117,
-      "h": 59,
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "7d016aa1-beb4-431b-97a1-0d679a65d164": {
-      "id": "7d016aa1-beb4-431b-97a1-0d679a65d164",
-      "type": "topic",
-      "text": "Model: 1 main domain + 3 aliases",
-      "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
-      "children": [
-        "890032df-356e-4fe9-a4b7-b3e9e8041bcf",
-        "06ab041e-f706-4920-b698-2dbe8a165436",
-        "d85b8c4c-d5d9-42dd-9dc3-80c8cddda13d",
-        "3b95efbd-92c1-4868-b3c0-8bb8e39ca764",
-        "95b02f9b-53ef-4402-80b9-61c76c618136"
-      ],
-      "color": "#2563eb",
-      "icon": "target",
-      "side": "right",
-      "collapsed": false,
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "890032df-356e-4fe9-a4b7-b3e9e8041bcf": {
-      "id": "890032df-356e-4fe9-a4b7-b3e9e8041bcf",
-      "type": "topic",
-      "text": "All domains point to the same servers",
-      "parentId": "7d016aa1-beb4-431b-97a1-0d679a65d164",
-      "children": [],
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "06ab041e-f706-4920-b698-2dbe8a165436": {
-      "id": "06ab041e-f706-4920-b698-2dbe8a165436",
-      "type": "topic",
-      "text": "Main domain: Pro plan, holds the CDN, WAF, bots and rules",
-      "parentId": "7d016aa1-beb4-431b-97a1-0d679a65d164",
-      "children": [],
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "d85b8c4c-d5d9-42dd-9dc3-80c8cddda13d": {
-      "id": "d85b8c4c-d5d9-42dd-9dc3-80c8cddda13d",
-      "type": "topic",
-      "text": "Other 3 domains: Free plan (US$ 0), proxied record + 301 Redirect Rule to the main domain, keeping path and query; the redirect is served at the edge and never reaches the origins",
-      "parentId": "7d016aa1-beb4-431b-97a1-0d679a65d164",
-      "children": [],
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "3b95efbd-92c1-4868-b3c0-8bb8e39ca764": {
-      "id": "3b95efbd-92c1-4868-b3c0-8bb8e39ca764",
-      "type": "topic",
-      "text": "Warning: a plain CNAME breaks SSL and skips the main domain's rules; APIs/apps must move to the main domain (POST does not follow a 301)",
-      "parentId": "7d016aa1-beb4-431b-97a1-0d679a65d164",
-      "children": [],
-      "color": "#ef4444",
-      "icon": "risk",
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "12d20435-3280-4fd5-9fcc-c037b66e2389": {
-      "id": "12d20435-3280-4fd5-9fcc-c037b66e2389",
-      "type": "topic",
-      "text": "What we need and how Cloudflare covers it",
-      "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
-      "children": [
-        "595a9f8f-d66b-4dc9-b3a4-906062c9eaad",
-        "30ed6409-9add-4db7-83ae-a5a06bcb483b",
-        "c429ae9d-04ea-4d29-9f82-9c2b92ba53e2",
-        "91fbac79-2100-4898-8f8b-47954592cc43",
-        "172efbd4-f76c-47e9-a494-01f76692e2e0",
-        "7a387f34-6ecd-4ac7-b445-0772c1272405",
-        "4f8fa613-ce30-4c64-826d-dc8580c5cfd0"
-      ],
-      "color": "#ea580c",
-      "icon": "checks",
-      "side": "left",
-      "collapsed": false,
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "595a9f8f-d66b-4dc9-b3a4-906062c9eaad": {
-      "id": "595a9f8f-d66b-4dc9-b3a4-906062c9eaad",
-      "type": "topic",
-      "text": "DDoS protection: unmetered L3/4/7 on every plan",
-      "parentId": "12d20435-3280-4fd5-9fcc-c037b66e2389",
-      "children": [],
-      "icon": "shield",
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "30ed6409-9add-4db7-83ae-a5a06bcb483b": {
-      "id": "30ed6409-9add-4db7-83ae-a5a06bcb483b",
-      "type": "topic",
-      "text": "WAF: Free has only the Free Managed Ruleset and 5 rules; Pro brings the full Managed Ruleset + OWASP and 20 rules, essential for unpatched legacy Java (Log4Shell, Struts, Spring)",
-      "parentId": "12d20435-3280-4fd5-9fcc-c037b66e2389",
-      "children": [],
-      "icon": "firewall",
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "c429ae9d-04ea-4d29-9f82-9c2b92ba53e2": {
-      "id": "c429ae9d-04ea-4d29-9f82-9c2b92ba53e2",
-      "type": "topic",
-      "text": "Bots: Bot Fight Mode (Free, no exceptions: breaks APIs) · Super Bot Fight Mode (Pro, lets APIs and apps through) · ML bot detection (Business)",
-      "parentId": "12d20435-3280-4fd5-9fcc-c037b66e2389",
-      "children": [],
-      "icon": "bug",
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "91fbac79-2100-4898-8f8b-47954592cc43": {
-      "id": "91fbac79-2100-4898-8f8b-47954592cc43",
-      "type": "topic",
-      "text": "Brute force: rate limiting on logins (e.g. 5 POSTs/min per IP → block) + Managed Challenge; one rule covers every login path. Free 1 rule · Pro 2 · Business 5",
-      "parentId": "12d20435-3280-4fd5-9fcc-c037b66e2389",
-      "children": [],
-      "icon": "gauge",
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "172efbd4-f76c-47e9-a494-01f76692e2e0": {
-      "id": "172efbd4-f76c-47e9-a494-01f76692e2e0",
-      "type": "topic",
-      "text": "Monitoring: Analytics, Security Events and logs (Log Explorer US$ 1/GB after 10 GB)",
-      "parentId": "12d20435-3280-4fd5-9fcc-c037b66e2389",
-      "children": [],
-      "icon": "activity",
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "5d94ff8b-8663-4a68-86fe-d5ee8cec4329": {
-      "id": "5d94ff8b-8663-4a68-86fe-d5ee8cec4329",
-      "type": "topic",
-      "text": "Server isolation through Tunnel",
-      "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
-      "children": [
-        "a2bd518c-f0a9-43f3-a4b6-498d0aff1505",
-        "ba741f7b-37a5-4eea-8c0a-a4af97bf914a",
-        "6bb2a394-bc09-4502-8263-d205596992c9",
-        "83d7848b-9d71-4f73-973f-a79e8e26263f",
-        "a194de60-eba1-44a9-8c0e-a296222bca48",
-        "aebd0ee5-32e2-4656-9c26-fdc0de88b13a",
-        "f498460a-e306-4f3e-a167-673a815fb58b"
-      ],
-      "color": "#16a34a",
-      "icon": "vpn",
-      "side": "right",
-      "collapsed": false,
-      "offset": {
-        "x": 35.375642914339686,
-        "y": 3.783980781865978
-      },
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "a2bd518c-f0a9-43f3-a4b6-498d0aff1505": {
-      "id": "a2bd518c-f0a9-43f3-a4b6-498d0aff1505",
-      "type": "topic",
-      "text": "cloudflared only makes outbound connections to Cloudflare; no public ports open (80, 443 and 22 closed)",
-      "parentId": "5d94ff8b-8663-4a68-86fe-d5ee8cec4329",
-      "children": [],
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "ba741f7b-37a5-4eea-8c0a-a4af97bf914a": {
-      "id": "ba741f7b-37a5-4eea-8c0a-a4af97bf914a",
-      "type": "topic",
-      "text": "Origins without public IPs; firewall / security groups deny all direct access",
-      "parentId": "5d94ff8b-8663-4a68-86fe-d5ee8cec4329",
-      "children": [],
-      "icon": "firewall",
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "6bb2a394-bc09-4502-8263-d205596992c9": {
-      "id": "6bb2a394-bc09-4502-8263-d205596992c9",
-      "type": "topic",
-      "text": "If the real IP was already exposed in DNS, change it",
-      "parentId": "5d94ff8b-8663-4a68-86fe-d5ee8cec4329",
-      "children": [],
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "83d7848b-9d71-4f73-973f-a79e8e26263f": {
-      "id": "83d7848b-9d71-4f73-973f-a79e8e26263f",
-      "type": "topic",
-      "text": "Every HTTP record proxied (orange cloud); DNS-only skips the CDN and WAF",
-      "parentId": "5d94ff8b-8663-4a68-86fe-d5ee8cec4329",
-      "children": [],
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "d608a870-1490-4523-b72c-796e9777e1ec": {
-      "id": "d608a870-1490-4523-b72c-796e9777e1ec",
-      "type": "topic",
-      "text": "Plan and cost",
-      "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
-      "children": [
-        "fca51955-db58-46f6-bd3f-a0040d80da3f",
-        "b51e363c-8291-4846-ba8a-29771014e052",
-        "317278a9-4acc-47e0-8869-e097a283f264",
-        "1f473bae-4683-482d-afc5-e565ddd2e994",
-        "59ba4c30-1cde-4fa2-8e3e-41c2991e843b"
-      ],
-      "color": "#9333ea",
-      "icon": "scale",
-      "side": "left",
-      "collapsed": false,
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "b51e363c-8291-4846-ba8a-29771014e052": {
-      "id": "b51e363c-8291-4846-ba8a-29771014e052",
-      "type": "topic",
-      "text": "Pro — US$ 240/year (US$ 20/month billed yearly; monthly billing costs more): full managed WAF + 20 rules, Super Bot Fight Mode, 2 rate limits",
-      "parentId": "d608a870-1490-4523-b72c-796e9777e1ec",
-      "children": [],
-      "icon": "check",
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "317278a9-4acc-47e0-8869-e097a283f264": {
-      "id": "317278a9-4acc-47e0-8869-e097a283f264",
-      "type": "topic",
-      "text": "Business — US$ 2,400/year: only if we need regex and 100 rules, ML bot detection, 5 rate limits, PCI DSS or partial DNS (CNAME)",
-      "parentId": "d608a870-1490-4523-b72c-796e9777e1ec",
-      "children": [],
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "1f473bae-4683-482d-afc5-e565ddd2e994": {
-      "id": "1f473bae-4683-482d-afc5-e565ddd2e994",
-      "type": "topic",
-      "text": "Recommendation: Pro on the main domain only + Free on the 3 aliases = US$ 240/year (vs US$ 960 with 4× Pro); upgrading to Business is prorated, no new migration",
-      "parentId": "d608a870-1490-4523-b72c-796e9777e1ec",
-      "children": [],
-      "icon": "star",
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "bf89f1bc-40ca-47c8-908f-812432d3c65a": {
-      "id": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
-      "type": "topic",
-      "text": "Rollout",
-      "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
-      "children": [
-        "3ab6782f-1514-4131-9af0-75cf9aabe595",
-        "3867a2dc-22a4-4034-ab45-61e620ff4bed",
-        "d261e039-67aa-48da-81f0-660bff453809",
-        "3c35b222-9e6c-40c4-bbce-39123ecac4ed",
-        "2e8088b1-a442-4487-a656-9a39fce336c6",
-        "03a9528f-d2b2-4ab5-aa89-1f89a803cc07",
-        "91daec2a-8766-45f0-a659-14aeb90e5416"
-      ],
-      "color": "#0891b2",
-      "icon": "listTree",
-      "side": "right",
-      "collapsed": false,
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "3ab6782f-1514-4131-9af0-75cf9aabe595": {
-      "id": "3ab6782f-1514-4131-9af0-75cf9aabe595",
-      "type": "topic",
-      "text": "1. Add the 4 domains to Cloudflare (authoritative DNS): main on Pro, 3 aliases on Free",
-      "parentId": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
-      "children": [],
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "3867a2dc-22a4-4034-ab45-61e620ff4bed": {
-      "id": "3867a2dc-22a4-4034-ab45-61e620ff4bed",
-      "type": "topic",
-      "text": "2. Create the Tunnel (cloudflared) in each network pointing to Apache/nginx; restore the real IP (CF-Connecting-IP)",
-      "parentId": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
-      "children": [],
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "3c35b222-9e6c-40c4-bbce-39123ecac4ed": {
-      "id": "3c35b222-9e6c-40c4-bbce-39123ecac4ed",
-      "type": "topic",
-      "text": "4. Set up 301 redirects on the 3 secondary domains",
-      "parentId": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
-      "children": [],
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "2e8088b1-a442-4487-a656-9a39fce336c6": {
-      "id": "2e8088b1-a442-4487-a656-9a39fce336c6",
-      "type": "topic",
-      "text": "5. Set up the CDN: Cache Rules for static files, compression and Tiered Cache",
-      "parentId": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
-      "children": [],
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "03a9528f-d2b2-4ab5-aa89-1f89a803cc07": {
-      "id": "03a9528f-d2b2-4ab5-aa89-1f89a803cc07",
-      "type": "topic",
-      "text": "6. WAF and login rate limiting in Log/Challenge mode for the first weeks, then Block",
-      "parentId": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
-      "children": [],
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "cd51a663-d849-4864-8b0e-14ba2b422564": {
-      "id": "cd51a663-d849-4864-8b0e-14ba2b422564",
-      "type": "topic",
-      "text": "CDN and cache",
-      "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
-      "children": [
-        "b67bc79d-deca-4312-931d-0914d37439b1",
-        "5209398d-efc4-4f4c-9d1a-97671a5d975c",
-        "e8d67c6c-66d9-4a65-ad46-d12a4f391db4",
-        "454483a8-7eff-4e63-be1c-ec8b77572d13",
-        "9274459b-4fc3-4ca5-a19d-4bb5337b25d0",
-        "4cb43657-bed1-4446-af1e-8fcc280c79ab"
-      ],
-      "color": "#db2777",
-      "icon": "globe",
-      "side": "left",
-      "collapsed": false,
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "b67bc79d-deca-4312-931d-0914d37439b1": {
-      "id": "b67bc79d-deca-4312-931d-0914d37439b1",
-      "type": "topic",
-      "text": "Cloudflare's global network serves content at the edge on every plan, Free included",
-      "parentId": "cd51a663-d849-4864-8b0e-14ba2b422564",
-      "children": [],
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "5209398d-efc4-4f4c-9d1a-97671a5d975c": {
-      "id": "5209398d-efc4-4f4c-9d1a-97671a5d975c",
-      "type": "topic",
-      "text": "Cache Rules: static files (images, JS, CSS) cached; dynamic HTML and APIs not cached",
-      "parentId": "cd51a663-d849-4864-8b0e-14ba2b422564",
-      "children": [],
-      "icon": "layers",
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "454483a8-7eff-4e63-be1c-ec8b77572d13": {
-      "id": "454483a8-7eff-4e63-be1c-ec8b77572d13",
-      "type": "topic",
-      "text": "Less load and traffic on the origins; faster for users",
-      "parentId": "cd51a663-d849-4864-8b0e-14ba2b422564",
-      "children": [],
-      "icon": "rocket",
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "9274459b-4fc3-4ca5-a19d-4bb5337b25d0": {
-      "id": "9274459b-4fc3-4ca5-a19d-4bb5337b25d0",
-      "type": "topic",
-      "text": "Compression, HTTP/3, cache purge by URL/tag and Tiered Cache to raise the hit ratio",
-      "parentId": "cd51a663-d849-4864-8b0e-14ba2b422564",
-      "children": [],
-      "icon": "zap",
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "4cb43657-bed1-4446-af1e-8fcc280c79ab": {
-      "id": "4cb43657-bed1-4446-af1e-8fcc280c79ab",
-      "type": "topic",
-      "text": "Works through the Tunnel: the cache lives at the edge and the origins stay closed",
-      "parentId": "cd51a663-d849-4864-8b0e-14ba2b422564",
-      "children": [],
-      "icon": "vpn",
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "7a387f34-6ecd-4ac7-b445-0772c1272405": {
-      "id": "7a387f34-6ecd-4ac7-b445-0772c1272405",
-      "type": "topic",
-      "text": "CDN and cache: see the \"CDN and cache\" branch",
-      "parentId": "12d20435-3280-4fd5-9fcc-c037b66e2389",
-      "children": [],
-      "icon": "globe",
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "91daec2a-8766-45f0-a659-14aeb90e5416": {
-      "id": "91daec2a-8766-45f0-a659-14aeb90e5416",
-      "type": "topic",
-      "text": "7. Exclude APIs and mobile apps from Super Bot Fight Mode and from the cache; review the plan after 3 months",
-      "parentId": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
-      "children": [],
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
     "5dab7747-48fd-483a-8bb1-02165caaec47": {
       "id": "5dab7747-48fd-483a-8bb1-02165caaec47",
       "type": "zone",
@@ -501,7 +122,7 @@
       "parentId": null,
       "children": [],
       "x": 1453.6170193188177,
-      "y": 0.0,
+      "y": 0,
       "w": 672,
       "h": 348,
       "color": "#ea580c",
@@ -600,7 +221,7 @@
       "parentId": null,
       "children": [],
       "x": 1493.6170193188177,
-      "y": 48.0,
+      "y": 48,
       "w": 156,
       "color": "#ea580c",
       "icon": "dollar",
@@ -614,7 +235,7 @@
       "parentId": null,
       "children": [],
       "x": 1709.6170193188177,
-      "y": 48.0,
+      "y": 48,
       "w": 156,
       "color": "#ea580c",
       "icon": "firewall",
@@ -628,7 +249,7 @@
       "parentId": null,
       "children": [],
       "x": 1925.6170193188177,
-      "y": 48.0,
+      "y": 48,
       "w": 156,
       "color": "#ea580c",
       "icon": "braces",
@@ -642,7 +263,7 @@
       "parentId": null,
       "children": [],
       "x": 1493.6170193188177,
-      "y": 212.0,
+      "y": 212,
       "w": 156,
       "color": "#ea580c",
       "icon": "bug",
@@ -656,7 +277,7 @@
       "parentId": null,
       "children": [],
       "x": 1709.6170193188177,
-      "y": 212.0,
+      "y": 212,
       "w": 156,
       "color": "#ea580c",
       "icon": "gauge",
@@ -670,7 +291,7 @@
       "parentId": null,
       "children": [],
       "x": 1925.6170193188177,
-      "y": 212.0,
+      "y": 212,
       "w": 156,
       "color": "#ea580c",
       "icon": "shield",
@@ -682,7 +303,7 @@
       "text": "Free × Pro × Business comparison: same position = same criterion. Recommendation: Pro on the main domain + Free on the 3 aliases = US$ 240/year.",
       "parentId": null,
       "children": [],
-      "x": 5.0,
+      "x": 5,
       "y": 395.82806373247456,
       "w": 408,
       "mapId": "90a15051-0487-4557-96db-c7da6bba1e9b"
@@ -707,8 +328,8 @@
       "text": "Origin (datacenter / VPC, no public IP)",
       "parentId": null,
       "children": [],
-      "x": 940.0,
-      "y": 0.0,
+      "x": 940,
+      "y": 0,
       "w": 660,
       "h": 560,
       "color": "#16a34a",
@@ -721,8 +342,8 @@
       "text": "Web users",
       "parentId": null,
       "children": [],
-      "x": 0.0,
-      "y": 120.0,
+      "x": 0,
+      "y": 120,
       "color": "#2563eb",
       "icon": "browser",
       "mapId": "a9916a64-62a8-4f6b-9001-a17d630f1e50"
@@ -733,8 +354,8 @@
       "text": "Mobile apps / APIs",
       "parentId": null,
       "children": [],
-      "x": 0.0,
-      "y": 288.0,
+      "x": 0,
+      "y": 288,
       "color": "#2563eb",
       "icon": "mobile",
       "mapId": "a9916a64-62a8-4f6b-9001-a17d630f1e50"
@@ -745,8 +366,8 @@
       "text": "Bots / attackers",
       "parentId": null,
       "children": [],
-      "x": 0.0,
-      "y": 456.0,
+      "x": 0,
+      "y": 456,
       "color": "#dc2626",
       "icon": "bug",
       "mapId": "a9916a64-62a8-4f6b-9001-a17d630f1e50"
@@ -872,8 +493,8 @@
       "detail": "Outbound only · 1 per network",
       "parentId": null,
       "children": [],
-      "x": 984.0,
-      "y": 228.0,
+      "x": 984,
+      "y": 228,
       "color": "#16a34a",
       "icon": "vpn",
       "mapId": "a9916a64-62a8-4f6b-9001-a17d630f1e50"
@@ -885,8 +506,8 @@
       "detail": "Server 1 · Apache/nginx → Tomcat",
       "parentId": null,
       "children": [],
-      "x": 1200.0,
-      "y": 60.0,
+      "x": 1200,
+      "y": 60,
       "color": "#2563eb",
       "icon": "server",
       "mapId": "a9916a64-62a8-4f6b-9001-a17d630f1e50"
@@ -898,8 +519,8 @@
       "detail": "Server 2 · Apache/nginx → Tomcat",
       "parentId": null,
       "children": [],
-      "x": 1200.0,
-      "y": 228.0,
+      "x": 1200,
+      "y": 228,
       "color": "#2563eb",
       "icon": "server",
       "mapId": "a9916a64-62a8-4f6b-9001-a17d630f1e50"
@@ -911,8 +532,8 @@
       "detail": "Server N · Apache/nginx → Tomcat",
       "parentId": null,
       "children": [],
-      "x": 1200.0,
-      "y": 396.0,
+      "x": 1200,
+      "y": 396,
       "color": "#2563eb",
       "icon": "server",
       "mapId": "a9916a64-62a8-4f6b-9001-a17d630f1e50"
@@ -923,8 +544,8 @@
       "text": "MySQL",
       "parentId": null,
       "children": [],
-      "x": 1416.0,
-      "y": 60.0,
+      "x": 1416,
+      "y": 60,
       "color": "#9333ea",
       "icon": "database",
       "mapId": "a9916a64-62a8-4f6b-9001-a17d630f1e50"
@@ -935,8 +556,8 @@
       "text": "PostgreSQL",
       "parentId": null,
       "children": [],
-      "x": 1416.0,
-      "y": 228.0,
+      "x": 1416,
+      "y": 228,
       "color": "#9333ea",
       "icon": "database",
       "mapId": "a9916a64-62a8-4f6b-9001-a17d630f1e50"
@@ -947,8 +568,8 @@
       "text": "Oracle DB",
       "parentId": null,
       "children": [],
-      "x": 1416.0,
-      "y": 396.0,
+      "x": 1416,
+      "y": 396,
       "color": "#9333ea",
       "icon": "database",
       "mapId": "a9916a64-62a8-4f6b-9001-a17d630f1e50"
@@ -959,10 +580,506 @@
       "text": "Firewall / security groups deny all direct access: DNS used to point at the servers' IPs; now only the Tunnel reaches the origins. SSH only through Access too. Databases are never exposed.",
       "parentId": null,
       "children": [],
-      "x": 1000.0,
-      "y": 600.0,
+      "x": 1000,
+      "y": 600,
       "w": 360,
       "mapId": "a9916a64-62a8-4f6b-9001-a17d630f1e50"
+    },
+    "70635e4c-7fad-4b7d-a042-8aa6ef35c72c": {
+      "id": "70635e4c-7fad-4b7d-a042-8aa6ef35c72c",
+      "parentId": null,
+      "children": [],
+      "type": "zone",
+      "text": "Free",
+      "x": 0,
+      "y": 7.165043622997132,
+      "w": 672,
+      "h": 348,
+      "color": "#16a34a",
+      "icon": "cloud",
+      "mapId": "90a15051-0487-4557-96db-c7da6bba1e9b"
+    },
+    "6ae39f3d-128c-4381-9eac-0c2144419d8f": {
+      "id": "6ae39f3d-128c-4381-9eac-0c2144419d8f",
+      "parentId": null,
+      "children": [],
+      "type": "component",
+      "text": "Price",
+      "detail": "US$ 0 (3 aliases)",
+      "x": 40,
+      "y": 55.16504362299713,
+      "w": 156,
+      "color": "#16a34a",
+      "icon": "dollar",
+      "mapId": "90a15051-0487-4557-96db-c7da6bba1e9b"
+    },
+    "c290a6da-566a-4aa4-9a9b-aed453c014ac": {
+      "id": "c290a6da-566a-4aa4-9a9b-aed453c014ac",
+      "parentId": null,
+      "children": [],
+      "type": "component",
+      "text": "WAF rules",
+      "detail": "5 rules, Free Managed only",
+      "x": 256,
+      "y": 55.16504362299713,
+      "w": 156,
+      "color": "#16a34a",
+      "icon": "firewall",
+      "mapId": "90a15051-0487-4557-96db-c7da6bba1e9b"
+    },
+    "4af12066-732b-499f-82d8-1aff5e4a840b": {
+      "id": "4af12066-732b-499f-82d8-1aff5e4a840b",
+      "parentId": null,
+      "children": [],
+      "type": "component",
+      "text": "Regex",
+      "detail": "No",
+      "x": 472,
+      "y": 55.16504362299713,
+      "w": 156,
+      "color": "#16a34a",
+      "icon": "braces",
+      "mapId": "90a15051-0487-4557-96db-c7da6bba1e9b"
+    },
+    "af71fb4f-5618-4b99-8528-e3da6f9e2c58": {
+      "id": "af71fb4f-5618-4b99-8528-e3da6f9e2c58",
+      "parentId": null,
+      "children": [],
+      "type": "component",
+      "text": "Bots",
+      "detail": "Bot Fight Mode, no exceptions",
+      "x": 40,
+      "y": 219.16504362299713,
+      "w": 156,
+      "color": "#16a34a",
+      "icon": "bug",
+      "mapId": "90a15051-0487-4557-96db-c7da6bba1e9b"
+    },
+    "9d2da185-f5a5-4192-8ba1-9aff7ff657cd": {
+      "id": "9d2da185-f5a5-4192-8ba1-9aff7ff657cd",
+      "parentId": null,
+      "children": [],
+      "type": "component",
+      "text": "Rate limiting",
+      "detail": "1 rule",
+      "x": 256,
+      "y": 219.16504362299713,
+      "w": 156,
+      "color": "#16a34a",
+      "icon": "gauge",
+      "mapId": "90a15051-0487-4557-96db-c7da6bba1e9b"
+    },
+    "0f184a39-3ba7-4fb6-8755-a42ada4f5350": {
+      "id": "0f184a39-3ba7-4fb6-8755-a42ada4f5350",
+      "parentId": null,
+      "children": [],
+      "type": "component",
+      "text": "PCI DSS / partial DNS",
+      "detail": "No",
+      "x": 472,
+      "y": 219.16504362299713,
+      "w": 156,
+      "color": "#16a34a",
+      "icon": "shield",
+      "mapId": "90a15051-0487-4557-96db-c7da6bba1e9b"
+    },
+    "131e2c37-c68d-4e87-94ad-ea6f21304eee": {
+      "id": "131e2c37-c68d-4e87-94ad-ea6f21304eee",
+      "parentId": null,
+      "children": [],
+      "type": "component",
+      "text": "Access (Zero Trust)",
+      "detail": "SSH and panels, MFA",
+      "x": 275.70675894722217,
+      "y": 590.6487532227454,
+      "color": "#475569",
+      "icon": "key",
+      "mapId": "a9916a64-62a8-4f6b-9001-a17d630f1e50"
+    },
+    "23635c3e-6d0f-4c0b-a5ed-4f9caa91db6a": {
+      "id": "23635c3e-6d0f-4c0b-a5ed-4f9caa91db6a",
+      "parentId": null,
+      "children": [],
+      "type": "component",
+      "text": "Team / admins",
+      "x": 0,
+      "y": 624,
+      "color": "#475569",
+      "icon": "terminal",
+      "mapId": "a9916a64-62a8-4f6b-9001-a17d630f1e50"
+    },
+    "31a3a80a-8f0a-4e32-bfc9-0023251e519c": {
+      "id": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+      "text": "CloudFlare CDN + Firewall",
+      "parentId": null,
+      "children": [
+        "7d016aa1-beb4-431b-97a1-0d679a65d164",
+        "12d20435-3280-4fd5-9fcc-c037b66e2389",
+        "5d94ff8b-8663-4a68-86fe-d5ee8cec4329",
+        "6fbd5cfa-72cf-4c18-95bb-6187472f03b1",
+        "d608a870-1490-4523-b72c-796e9777e1ec",
+        "bf89f1bc-40ca-47c8-908f-812432d3c65a",
+        "cd51a663-d849-4864-8b0e-14ba2b422564"
+      ],
+      "color": "#f97316",
+      "type": "topic",
+      "x": -189.09874989844445,
+      "y": -894.3388294446117,
+      "h": 59,
+      "collapsed": false,
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "7d016aa1-beb4-431b-97a1-0d679a65d164": {
+      "id": "7d016aa1-beb4-431b-97a1-0d679a65d164",
+      "type": "topic",
+      "text": "Model: 1 main domain + 3 aliases",
+      "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+      "children": [
+        "890032df-356e-4fe9-a4b7-b3e9e8041bcf",
+        "06ab041e-f706-4920-b698-2dbe8a165436",
+        "d85b8c4c-d5d9-42dd-9dc3-80c8cddda13d",
+        "3b95efbd-92c1-4868-b3c0-8bb8e39ca764",
+        "95b02f9b-53ef-4402-80b9-61c76c618136"
+      ],
+      "color": "#2563eb",
+      "icon": "target",
+      "side": "right",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "890032df-356e-4fe9-a4b7-b3e9e8041bcf": {
+      "id": "890032df-356e-4fe9-a4b7-b3e9e8041bcf",
+      "type": "topic",
+      "text": "All domains point to the same servers",
+      "parentId": "7d016aa1-beb4-431b-97a1-0d679a65d164",
+      "children": [],
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "06ab041e-f706-4920-b698-2dbe8a165436": {
+      "id": "06ab041e-f706-4920-b698-2dbe8a165436",
+      "type": "topic",
+      "text": "Main domain: Pro plan, holds the CDN, WAF, bots and rules",
+      "parentId": "7d016aa1-beb4-431b-97a1-0d679a65d164",
+      "children": [],
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "d85b8c4c-d5d9-42dd-9dc3-80c8cddda13d": {
+      "id": "d85b8c4c-d5d9-42dd-9dc3-80c8cddda13d",
+      "type": "topic",
+      "text": "Other 3 domains: Free plan (US$ 0), proxied record + 301 Redirect Rule to the main domain, keeping path and query; the redirect is served at the edge and never reaches the origins",
+      "parentId": "7d016aa1-beb4-431b-97a1-0d679a65d164",
+      "children": [],
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "3b95efbd-92c1-4868-b3c0-8bb8e39ca764": {
+      "id": "3b95efbd-92c1-4868-b3c0-8bb8e39ca764",
+      "type": "topic",
+      "text": "Warning: a plain CNAME breaks SSL and skips the main domain's rules; APIs/apps must move to the main domain (POST does not follow a 301)",
+      "parentId": "7d016aa1-beb4-431b-97a1-0d679a65d164",
+      "children": [],
+      "color": "#ef4444",
+      "icon": "risk",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "12d20435-3280-4fd5-9fcc-c037b66e2389": {
+      "id": "12d20435-3280-4fd5-9fcc-c037b66e2389",
+      "type": "topic",
+      "text": "What we need and how Cloudflare covers it",
+      "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+      "children": [
+        "595a9f8f-d66b-4dc9-b3a4-906062c9eaad",
+        "30ed6409-9add-4db7-83ae-a5a06bcb483b",
+        "c429ae9d-04ea-4d29-9f82-9c2b92ba53e2",
+        "91fbac79-2100-4898-8f8b-47954592cc43",
+        "172efbd4-f76c-47e9-a494-01f76692e2e0",
+        "7a387f34-6ecd-4ac7-b445-0772c1272405",
+        "4f8fa613-ce30-4c64-826d-dc8580c5cfd0"
+      ],
+      "color": "#ea580c",
+      "icon": "checks",
+      "side": "left",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "595a9f8f-d66b-4dc9-b3a4-906062c9eaad": {
+      "id": "595a9f8f-d66b-4dc9-b3a4-906062c9eaad",
+      "type": "topic",
+      "text": "DDoS protection: unmetered L3/4/7 on every plan",
+      "parentId": "12d20435-3280-4fd5-9fcc-c037b66e2389",
+      "children": [],
+      "icon": "shield",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "30ed6409-9add-4db7-83ae-a5a06bcb483b": {
+      "id": "30ed6409-9add-4db7-83ae-a5a06bcb483b",
+      "type": "topic",
+      "text": "WAF: Free has only the Free Managed Ruleset and 5 rules; Pro brings the full Managed Ruleset + OWASP and 20 rules, essential for unpatched legacy Java (Log4Shell, Struts, Spring)",
+      "parentId": "12d20435-3280-4fd5-9fcc-c037b66e2389",
+      "children": [],
+      "icon": "firewall",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "c429ae9d-04ea-4d29-9f82-9c2b92ba53e2": {
+      "id": "c429ae9d-04ea-4d29-9f82-9c2b92ba53e2",
+      "type": "topic",
+      "text": "Bots: Bot Fight Mode (Free, no exceptions: breaks APIs) · Super Bot Fight Mode (Pro, lets APIs and apps through) · ML bot detection (Business)",
+      "parentId": "12d20435-3280-4fd5-9fcc-c037b66e2389",
+      "children": [],
+      "icon": "bug",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "91fbac79-2100-4898-8f8b-47954592cc43": {
+      "id": "91fbac79-2100-4898-8f8b-47954592cc43",
+      "type": "topic",
+      "text": "Brute force: rate limiting on logins (e.g. 5 POSTs/min per IP → block) + Managed Challenge; one rule covers every login path. Free 1 rule · Pro 2 · Business 5",
+      "parentId": "12d20435-3280-4fd5-9fcc-c037b66e2389",
+      "children": [],
+      "icon": "gauge",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "172efbd4-f76c-47e9-a494-01f76692e2e0": {
+      "id": "172efbd4-f76c-47e9-a494-01f76692e2e0",
+      "type": "topic",
+      "text": "Monitoring: Analytics, Security Events and logs (Log Explorer US$ 1/GB after 10 GB)",
+      "parentId": "12d20435-3280-4fd5-9fcc-c037b66e2389",
+      "children": [],
+      "icon": "activity",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "5d94ff8b-8663-4a68-86fe-d5ee8cec4329": {
+      "id": "5d94ff8b-8663-4a68-86fe-d5ee8cec4329",
+      "type": "topic",
+      "text": "Server isolation through Tunnel",
+      "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+      "children": [
+        "a2bd518c-f0a9-43f3-a4b6-498d0aff1505",
+        "ba741f7b-37a5-4eea-8c0a-a4af97bf914a",
+        "6bb2a394-bc09-4502-8263-d205596992c9",
+        "83d7848b-9d71-4f73-973f-a79e8e26263f",
+        "a194de60-eba1-44a9-8c0e-a296222bca48",
+        "aebd0ee5-32e2-4656-9c26-fdc0de88b13a",
+        "f498460a-e306-4f3e-a167-673a815fb58b"
+      ],
+      "color": "#16a34a",
+      "icon": "vpn",
+      "side": "right",
+      "offset": {
+        "x": 35.375642914339686,
+        "y": 3.783980781865978
+      },
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "a2bd518c-f0a9-43f3-a4b6-498d0aff1505": {
+      "id": "a2bd518c-f0a9-43f3-a4b6-498d0aff1505",
+      "type": "topic",
+      "text": "cloudflared only makes outbound connections to Cloudflare; no public ports open (80, 443 and 22 closed)",
+      "parentId": "5d94ff8b-8663-4a68-86fe-d5ee8cec4329",
+      "children": [],
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "ba741f7b-37a5-4eea-8c0a-a4af97bf914a": {
+      "id": "ba741f7b-37a5-4eea-8c0a-a4af97bf914a",
+      "type": "topic",
+      "text": "Origins without public IPs; firewall / security groups deny all direct access",
+      "parentId": "5d94ff8b-8663-4a68-86fe-d5ee8cec4329",
+      "children": [],
+      "icon": "firewall",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "6bb2a394-bc09-4502-8263-d205596992c9": {
+      "id": "6bb2a394-bc09-4502-8263-d205596992c9",
+      "type": "topic",
+      "text": "If the real IP was already exposed in DNS, change it",
+      "parentId": "5d94ff8b-8663-4a68-86fe-d5ee8cec4329",
+      "children": [],
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "83d7848b-9d71-4f73-973f-a79e8e26263f": {
+      "id": "83d7848b-9d71-4f73-973f-a79e8e26263f",
+      "type": "topic",
+      "text": "Every HTTP record proxied (orange cloud); DNS-only skips the CDN and WAF",
+      "parentId": "5d94ff8b-8663-4a68-86fe-d5ee8cec4329",
+      "children": [],
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "d608a870-1490-4523-b72c-796e9777e1ec": {
+      "id": "d608a870-1490-4523-b72c-796e9777e1ec",
+      "type": "topic",
+      "text": "Plan and cost",
+      "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+      "children": [
+        "fca51955-db58-46f6-bd3f-a0040d80da3f",
+        "b51e363c-8291-4846-ba8a-29771014e052",
+        "317278a9-4acc-47e0-8869-e097a283f264",
+        "1f473bae-4683-482d-afc5-e565ddd2e994",
+        "59ba4c30-1cde-4fa2-8e3e-41c2991e843b"
+      ],
+      "color": "#9333ea",
+      "icon": "scale",
+      "side": "left",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "b51e363c-8291-4846-ba8a-29771014e052": {
+      "id": "b51e363c-8291-4846-ba8a-29771014e052",
+      "type": "topic",
+      "text": "Pro — US$ 240/year (US$ 20/month billed yearly; monthly billing costs more): full managed WAF + 20 rules, Super Bot Fight Mode, 2 rate limits",
+      "parentId": "d608a870-1490-4523-b72c-796e9777e1ec",
+      "children": [],
+      "icon": "check",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "317278a9-4acc-47e0-8869-e097a283f264": {
+      "id": "317278a9-4acc-47e0-8869-e097a283f264",
+      "type": "topic",
+      "text": "Business — US$ 2,400/year: only if we need regex and 100 rules, ML bot detection, 5 rate limits, PCI DSS or partial DNS (CNAME)",
+      "parentId": "d608a870-1490-4523-b72c-796e9777e1ec",
+      "children": [],
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "1f473bae-4683-482d-afc5-e565ddd2e994": {
+      "id": "1f473bae-4683-482d-afc5-e565ddd2e994",
+      "type": "topic",
+      "text": "Recommendation: Pro on the main domain only + Free on the 3 aliases = US$ 240/year (vs US$ 960 with 4× Pro); upgrading to Business is prorated, no new migration",
+      "parentId": "d608a870-1490-4523-b72c-796e9777e1ec",
+      "children": [],
+      "icon": "star",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "bf89f1bc-40ca-47c8-908f-812432d3c65a": {
+      "id": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
+      "type": "topic",
+      "text": "Rollout",
+      "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+      "children": [
+        "3ab6782f-1514-4131-9af0-75cf9aabe595",
+        "3867a2dc-22a4-4034-ab45-61e620ff4bed",
+        "d261e039-67aa-48da-81f0-660bff453809",
+        "3c35b222-9e6c-40c4-bbce-39123ecac4ed",
+        "2e8088b1-a442-4487-a656-9a39fce336c6",
+        "03a9528f-d2b2-4ab5-aa89-1f89a803cc07",
+        "91daec2a-8766-45f0-a659-14aeb90e5416"
+      ],
+      "color": "#0891b2",
+      "icon": "listTree",
+      "side": "right",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "3ab6782f-1514-4131-9af0-75cf9aabe595": {
+      "id": "3ab6782f-1514-4131-9af0-75cf9aabe595",
+      "type": "topic",
+      "text": "1. Add the 4 domains to Cloudflare (authoritative DNS): main on Pro, 3 aliases on Free",
+      "parentId": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
+      "children": [],
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "3867a2dc-22a4-4034-ab45-61e620ff4bed": {
+      "id": "3867a2dc-22a4-4034-ab45-61e620ff4bed",
+      "type": "topic",
+      "text": "2. Create the Tunnel (cloudflared) in each network pointing to Apache/nginx; restore the real IP (CF-Connecting-IP)",
+      "parentId": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
+      "children": [],
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "3c35b222-9e6c-40c4-bbce-39123ecac4ed": {
+      "id": "3c35b222-9e6c-40c4-bbce-39123ecac4ed",
+      "type": "topic",
+      "text": "4. Set up 301 redirects on the 3 secondary domains",
+      "parentId": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
+      "children": [],
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "2e8088b1-a442-4487-a656-9a39fce336c6": {
+      "id": "2e8088b1-a442-4487-a656-9a39fce336c6",
+      "type": "topic",
+      "text": "5. Set up the CDN: Cache Rules for static files, compression and Tiered Cache",
+      "parentId": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
+      "children": [],
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "03a9528f-d2b2-4ab5-aa89-1f89a803cc07": {
+      "id": "03a9528f-d2b2-4ab5-aa89-1f89a803cc07",
+      "type": "topic",
+      "text": "6. WAF and login rate limiting in Log/Challenge mode for the first weeks, then Block",
+      "parentId": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
+      "children": [],
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "cd51a663-d849-4864-8b0e-14ba2b422564": {
+      "id": "cd51a663-d849-4864-8b0e-14ba2b422564",
+      "type": "topic",
+      "text": "CDN and cache",
+      "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+      "children": [
+        "b67bc79d-deca-4312-931d-0914d37439b1",
+        "5209398d-efc4-4f4c-9d1a-97671a5d975c",
+        "e8d67c6c-66d9-4a65-ad46-d12a4f391db4",
+        "454483a8-7eff-4e63-be1c-ec8b77572d13",
+        "9274459b-4fc3-4ca5-a19d-4bb5337b25d0",
+        "4cb43657-bed1-4446-af1e-8fcc280c79ab"
+      ],
+      "color": "#db2777",
+      "icon": "globe",
+      "side": "left",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "b67bc79d-deca-4312-931d-0914d37439b1": {
+      "id": "b67bc79d-deca-4312-931d-0914d37439b1",
+      "type": "topic",
+      "text": "Cloudflare's global network serves content at the edge on every plan, Free included",
+      "parentId": "cd51a663-d849-4864-8b0e-14ba2b422564",
+      "children": [],
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "5209398d-efc4-4f4c-9d1a-97671a5d975c": {
+      "id": "5209398d-efc4-4f4c-9d1a-97671a5d975c",
+      "type": "topic",
+      "text": "Cache Rules: static files (images, JS, CSS) cached; dynamic HTML and APIs not cached",
+      "parentId": "cd51a663-d849-4864-8b0e-14ba2b422564",
+      "children": [],
+      "icon": "layers",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "454483a8-7eff-4e63-be1c-ec8b77572d13": {
+      "id": "454483a8-7eff-4e63-be1c-ec8b77572d13",
+      "type": "topic",
+      "text": "Less load and traffic on the origins; faster for users",
+      "parentId": "cd51a663-d849-4864-8b0e-14ba2b422564",
+      "children": [],
+      "icon": "rocket",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "9274459b-4fc3-4ca5-a19d-4bb5337b25d0": {
+      "id": "9274459b-4fc3-4ca5-a19d-4bb5337b25d0",
+      "type": "topic",
+      "text": "Compression, HTTP/3, cache purge by URL/tag and Tiered Cache to raise the hit ratio",
+      "parentId": "cd51a663-d849-4864-8b0e-14ba2b422564",
+      "children": [],
+      "icon": "zap",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "4cb43657-bed1-4446-af1e-8fcc280c79ab": {
+      "id": "4cb43657-bed1-4446-af1e-8fcc280c79ab",
+      "type": "topic",
+      "text": "Works through the Tunnel: the cache lives at the edge and the origins stay closed",
+      "parentId": "cd51a663-d849-4864-8b0e-14ba2b422564",
+      "children": [],
+      "icon": "vpn",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "7a387f34-6ecd-4ac7-b445-0772c1272405": {
+      "id": "7a387f34-6ecd-4ac7-b445-0772c1272405",
+      "type": "topic",
+      "text": "CDN and cache: see the \"CDN and cache\" branch",
+      "parentId": "12d20435-3280-4fd5-9fcc-c037b66e2389",
+      "children": [],
+      "icon": "globe",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "91daec2a-8766-45f0-a659-14aeb90e5416": {
+      "id": "91daec2a-8766-45f0-a659-14aeb90e5416",
+      "type": "topic",
+      "text": "7. Exclude APIs and mobile apps from Super Bot Fight Mode and from the cache; review the plan after 3 months",
+      "parentId": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
+      "children": [],
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "95b02f9b-53ef-4402-80b9-61c76c618136": {
       "id": "95b02f9b-53ef-4402-80b9-61c76c618136",
@@ -1039,7 +1156,6 @@
       "color": "#475569",
       "icon": "terminal",
       "side": "right",
-      "collapsed": false,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "f1a0c969-36a2-47e5-9754-1e49f464bfa9": {
@@ -1102,129 +1218,6 @@
       "children": [],
       "icon": "image",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "70635e4c-7fad-4b7d-a042-8aa6ef35c72c": {
-      "id": "70635e4c-7fad-4b7d-a042-8aa6ef35c72c",
-      "parentId": null,
-      "children": [],
-      "type": "zone",
-      "text": "Free",
-      "x": 0.0,
-      "y": 7.165043622997132,
-      "w": 672,
-      "h": 348,
-      "color": "#16a34a",
-      "icon": "cloud",
-      "mapId": "90a15051-0487-4557-96db-c7da6bba1e9b"
-    },
-    "6ae39f3d-128c-4381-9eac-0c2144419d8f": {
-      "id": "6ae39f3d-128c-4381-9eac-0c2144419d8f",
-      "parentId": null,
-      "children": [],
-      "type": "component",
-      "text": "Price",
-      "detail": "US$ 0 (3 aliases)",
-      "x": 40.0,
-      "y": 55.16504362299713,
-      "w": 156,
-      "color": "#16a34a",
-      "icon": "dollar",
-      "mapId": "90a15051-0487-4557-96db-c7da6bba1e9b"
-    },
-    "c290a6da-566a-4aa4-9a9b-aed453c014ac": {
-      "id": "c290a6da-566a-4aa4-9a9b-aed453c014ac",
-      "parentId": null,
-      "children": [],
-      "type": "component",
-      "text": "WAF rules",
-      "detail": "5 rules, Free Managed only",
-      "x": 256.0,
-      "y": 55.16504362299713,
-      "w": 156,
-      "color": "#16a34a",
-      "icon": "firewall",
-      "mapId": "90a15051-0487-4557-96db-c7da6bba1e9b"
-    },
-    "4af12066-732b-499f-82d8-1aff5e4a840b": {
-      "id": "4af12066-732b-499f-82d8-1aff5e4a840b",
-      "parentId": null,
-      "children": [],
-      "type": "component",
-      "text": "Regex",
-      "detail": "No",
-      "x": 472.0,
-      "y": 55.16504362299713,
-      "w": 156,
-      "color": "#16a34a",
-      "icon": "braces",
-      "mapId": "90a15051-0487-4557-96db-c7da6bba1e9b"
-    },
-    "af71fb4f-5618-4b99-8528-e3da6f9e2c58": {
-      "id": "af71fb4f-5618-4b99-8528-e3da6f9e2c58",
-      "parentId": null,
-      "children": [],
-      "type": "component",
-      "text": "Bots",
-      "detail": "Bot Fight Mode, no exceptions",
-      "x": 40.0,
-      "y": 219.16504362299713,
-      "w": 156,
-      "color": "#16a34a",
-      "icon": "bug",
-      "mapId": "90a15051-0487-4557-96db-c7da6bba1e9b"
-    },
-    "9d2da185-f5a5-4192-8ba1-9aff7ff657cd": {
-      "id": "9d2da185-f5a5-4192-8ba1-9aff7ff657cd",
-      "parentId": null,
-      "children": [],
-      "type": "component",
-      "text": "Rate limiting",
-      "detail": "1 rule",
-      "x": 256.0,
-      "y": 219.16504362299713,
-      "w": 156,
-      "color": "#16a34a",
-      "icon": "gauge",
-      "mapId": "90a15051-0487-4557-96db-c7da6bba1e9b"
-    },
-    "0f184a39-3ba7-4fb6-8755-a42ada4f5350": {
-      "id": "0f184a39-3ba7-4fb6-8755-a42ada4f5350",
-      "parentId": null,
-      "children": [],
-      "type": "component",
-      "text": "PCI DSS / partial DNS",
-      "detail": "No",
-      "x": 472.0,
-      "y": 219.16504362299713,
-      "w": 156,
-      "color": "#16a34a",
-      "icon": "shield",
-      "mapId": "90a15051-0487-4557-96db-c7da6bba1e9b"
-    },
-    "131e2c37-c68d-4e87-94ad-ea6f21304eee": {
-      "id": "131e2c37-c68d-4e87-94ad-ea6f21304eee",
-      "parentId": null,
-      "children": [],
-      "type": "component",
-      "text": "Access (Zero Trust)",
-      "detail": "SSH and panels, MFA",
-      "x": 275.70675894722217,
-      "y": 590.6487532227454,
-      "color": "#475569",
-      "icon": "key",
-      "mapId": "a9916a64-62a8-4f6b-9001-a17d630f1e50"
-    },
-    "23635c3e-6d0f-4c0b-a5ed-4f9caa91db6a": {
-      "id": "23635c3e-6d0f-4c0b-a5ed-4f9caa91db6a",
-      "parentId": null,
-      "children": [],
-      "type": "component",
-      "text": "Team / admins",
-      "x": 0.0,
-      "y": 624.0,
-      "color": "#475569",
-      "icon": "terminal",
-      "mapId": "a9916a64-62a8-4f6b-9001-a17d630f1e50"
     }
   },
   "history": {
