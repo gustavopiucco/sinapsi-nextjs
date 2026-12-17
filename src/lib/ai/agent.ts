@@ -51,7 +51,8 @@ Sometimes the person pins part of the board as the context of the request. The s
 - When the person refers to "this", "these" or "the selection", they mean the selected elements.
 - Write labels and topics in the language the person writes in, or the language of the board if they ask in another one.
 - If a tool returns an error, fix the call and go on.
-- Creating or updating an element returns its estimated box (x,y wxh) after the change and, for an element in a tree, the box its whole tree now occupies. Boxes are estimates (the real size depends on the rendered text), and a later call in the same batch can still shift a tree's children. Use them to place what you create next clear of what is already there.
+- Creating or updating an element returns its estimated box (x,y wxh) after the change and, for an element in a tree, the box its whole tree now occupies. Boxes are estimates (the real size depends on the rendered text), and a later call in the same batch can still shift a tree's children. Use them to place what you create next clear of what is already there. When a change makes an element overlap another one it didn't overlap before, the result ends with a warning listing them: fix it in your next step (move the root, or change the parent, side or index), unless the overlap is intended (for example, an element placed fully inside a zone, which is never reported).
+- The snapshot gives the box that all the content of the board spans. "To the right of", "below" or "next to" the board, or a part of it, means outside that box (or that part's box), leaving at least 80px.
 - When asked to review or critique, place notes next to the elements concerned (connected to them with a dashed connection when that helps) instead of only describing the problems.
 - **Change what is there instead of rebuilding it.** When the person asks to reorganize, rearrange, tidy, fix, improve, extend or convert what is on the board, keep the existing elements, with their ids, children and connections, and change them in place: edit their text, update their type, regroup them under another parent, move them to the other side or to another place among their siblings, and move the roots. Delete only what the request removes or what is truly redundant, and add only what is missing. Recreate elements only when the person asks for something new or explicitly asks to start over.
 - To change what an element is (a topic into a note or a component, a component into a topic…), update its type: it keeps its id, text, children and connections. Turning a mind map into a laid-out diagram means retyping its elements and making the ones that need a place of their own free roots (parent null with x,y), not recreating them.
@@ -446,7 +447,9 @@ function describeBoard(req: AIRequest, ids: Ids): string {
   }
 
   if (!roots.length) lines.push("", "The board is empty.");
-  lines.push("", `Visible area: ${fmtBox(req.view)}`);
+  const content = union(Object.keys(map.nodes).flatMap((id) => (boxes[id] ? [boxes[id]] : [])));
+  if (content) lines.push("", `Board content spans: ${fmtBox(content)} (everything on the board lies inside this box)`);
+  lines.push(`Visible area: ${fmtBox(req.view)}`);
   const selected = req.selection.filter((id) => ids.has(ids.short(id))).map((id) => ids.short(id));
   lines.push(selected.length ? `Selected: ${selected.join(", ")}` : "Nothing is selected.");
   return lines.join("\n");
@@ -571,34 +574,86 @@ function clean(node: BoardNode): BoardNode {
 
 // ---- Tool results ----
 
-/** The tree members of a root that the layout placed (collapsed branches are left out). */
-function treeBox(board: MindMap, layout: Record<string, LayoutBox>, rootId: string): Box | null {
-  const members: Box[] = [];
-  const visit = (id: string) => {
-    const b = layout[id];
-    if (!b || members.length > Object.keys(board.nodes).length) return;
-    members.push(b);
-    for (const c of board.nodes[id]?.children ?? []) visit(c);
-  };
-  visit(rootId);
-  return union(members);
-}
-
-/**
- * What a created or updated element tells the AI: its estimated box and, in a tree, the tree's
- * box, so it can place what comes next without the browser having measured anything yet.
- */
-function placedResult(board: MindMap, sizes: Record<string, Size>, id: string): string {
-  const layout = computeLayout(board, sizes);
-  const box = layout[id];
-  if (!box) return "ok (not shown: a parent is collapsed)";
+/** The root of the tree an element is in. */
+function rootIdOf(board: MindMap, id: string): string {
   let root = id;
   for (let i = 0; board.nodes[root]?.parentId && board.nodes[board.nodes[root].parentId!] && i < 10000; i++) {
     root = board.nodes[root].parentId!;
   }
-  const out = `ok, box ${fmtBox(box)}`;
-  const tree = root !== id || board.nodes[id].children.length ? treeBox(board, layout, root) : null;
-  return tree ? `${out}; its tree now occupies ${fmtBox(tree)}` : out;
+  return root;
+}
+
+/** The members of a root's tree that the layout placed (collapsed branches are left out). */
+function treeMembers(board: MindMap, layout: Record<string, LayoutBox>, rootId: string): string[] {
+  const members: string[] = [];
+  const seen = new Set<string>();
+  const visit = (id: string) => {
+    if (seen.has(id) || !layout[id]) return;
+    seen.add(id);
+    members.push(id);
+    for (const c of board.nodes[id]?.children ?? []) visit(c);
+  };
+  visit(rootId);
+  return members;
+}
+
+const intersects = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+/**
+ * Pairs "member|other" of a tree's elements overlapping elements outside the tree. Lying fully
+ * inside a zone (or a zone fully inside another) is grouping, not overlapping.
+ */
+function overlaps(board: MindMap, layout: Record<string, LayoutBox>, members: string[]): Map<string, [string, string]> {
+  const inTree = new Set(members);
+  const out = new Map<string, [string, string]>();
+  for (const id of members) {
+    const a = layout[id];
+    for (const [other, b] of Object.entries(layout)) {
+      if (inTree.has(other) || !intersects(a, b)) continue;
+      if ((isZone(board.nodes[id]) || isZone(board.nodes[other])) && (inBox(a, b) || inBox(b, a))) continue;
+      out.set(`${id}|${other}`, [id, other]);
+    }
+  }
+  return out;
+}
+
+const MAX_OVERLAPS = 6;
+
+/**
+ * What a created, updated or moved element tells the AI: its estimated box and, in a tree, the
+ * tree's box, so it can place what comes next without the browser having measured anything yet;
+ * plus a warning for each element its tree now overlaps that it didn't overlap before the change.
+ */
+function placedResult(before: MindMap, board: MindMap, sizes: Record<string, Size>, id: string, ids: Ids): string {
+  const layout = computeLayout(board, sizes);
+  const box = layout[id];
+  if (!box) return "ok (not shown: a parent is collapsed)";
+  const root = rootIdOf(board, id);
+  const members = treeMembers(board, layout, root);
+  let out = `ok, box ${fmtBox(box)}`;
+  if (root !== id || board.nodes[id].children.length) {
+    const tree = union(members.map((m) => layout[m]));
+    if (tree) out += `; its tree now occupies ${fmtBox(tree)}`;
+  }
+
+  const prevLayout = computeLayout(before, sizes);
+  // Before the change: the element's old tree and the tree it is in now (a new child's tree).
+  const prevMembers = new Set(treeMembers(before, prevLayout, rootIdOf(before, id)));
+  if (before.nodes[root]) for (const m of treeMembers(before, prevLayout, root)) prevMembers.add(m);
+  const prev = overlaps(before, prevLayout, [...prevMembers]);
+  const fresh = [...overlaps(board, layout, members)].filter(([key]) => !prev.has(key)).map(([, pair]) => pair);
+  if (!fresh.length) return out;
+
+  const name = (nid: string) => {
+    const n = board.nodes[nid];
+    return `${ids.alias(nid, isTopic(n) ? "t" : "s")} ${quote(n.text, 40)}`;
+  };
+  const list = fresh.slice(0, MAX_OVERLAPS).map(([mine, other]) => {
+    const who = mine === id ? "" : `its tree's ${name(mine)} `;
+    return `${who}overlaps ${name(other)} at ${fmtBox(layout[other])}`;
+  });
+  const more = fresh.length > MAX_OVERLAPS ? `; and ${fresh.length - MAX_OVERLAPS} more` : "";
+  return `${out}\nWarning: ${list.join("; ")}${more}. Move it (or its tree) clear of them, unless the overlap is intended.`;
 }
 
 /** Changes after which a measured size no longer holds (text, look, size or depth in its tree). */
@@ -652,16 +707,17 @@ export async function runBoardAgent(req: AIRequest, emit: (e: AIEvent) => void, 
       const refWasFree = ref !== null && !ids.has(ref);
       try {
         const op = toOp(block.name, input, ids);
+        const before = board;
         board = applyOp(board, op).map;
         emit({ type: "op", op });
         let content = "ok";
         if (op.op === "connect") content = `ok, connection ${ids.alias(op.edge.id, "e")}`;
-        else if (op.op === "add_node") content = placedResult(board, sizes, op.node.id);
+        else if (op.op === "add_node") content = placedResult(before, board, sizes, op.node.id, ids);
         else if (op.op === "update" && board.nodes[op.id]) {
           if (RESIZING.some((k) => k in op.patch)) delete sizes[op.id];
-          content = placedResult(board, sizes, op.id);
+          content = placedResult(before, board, sizes, op.id, ids);
         } else if (op.op === "move") {
-          content = op.ids.map((id) => `${ids.short(id)}: ${placedResult(board, sizes, id)}`).join("\n");
+          content = op.ids.map((id) => `${ids.short(id)}: ${placedResult(before, board, sizes, id, ids)}`).join("\n");
         }
         results.set(block.id, { type: "tool_result", tool_use_id: block.id, content });
       } catch (err) {

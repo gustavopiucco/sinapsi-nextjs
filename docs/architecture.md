@@ -432,7 +432,8 @@ desfeita na hora (Strict Mode) não perca o pedido.
    `useAI.pending` (veja acima).
 3. No servidor, `runBoardAgent` (`lib/ai/agent.ts`) descreve o board em texto: os nós como
    árvores (cada raiz com seus filhos indentados), com ids curtos (`t…` tópicos, `s…` outros
-   elementos, `e…` conexões). Depois roda um loop de até 8 turnos com o Claude, que altera o board
+   elementos, `e…` conexões). Também informa a caixa que todo o conteúdo do board ocupa (mesmo com contexto
+   fixado) e a área visível, para pedidos como "à direita do board". Depois roda um loop de até 8 turnos com o Claude, que altera o board
    por **ferramentas** (`add_topic`, `add_shape`, `connect`, `update`, `move`, `delete`, `rename_board`).
    `add_topic` e `add_shape` aceitam como pai qualquer elemento; `update` troca o tipo (inclusive
    tópico ↔ elemento), move para outro pai ou solta (`parent: null` com `x`/`y`), e posiciona o nó
@@ -452,6 +453,10 @@ desfeita na hora (Strict Mode) não perca o pedido.
    `computeLayout` sobre a cópia com os tamanhos medidos que vieram no pedido (`boxes`) e, para os
    nós novos ou cujo tamanho a mudança invalidou (texto, tipo, ícone, `w`/`h`, pai), `estimateSize`.
    Assim a IA posiciona o que cria em seguida sem sobrepor o que acabou de criar.
+   Se a mudança fizer a árvore do nó passar a sobrepor algum elemento de fora dela (comparando o
+   layout antes e depois, para não repetir sobreposições que já existiam), o resultado termina com
+   um aviso listando os elementos atingidos e suas caixas, para a IA corrigir no turno seguinte.
+   Ficar inteiramente dentro de uma zona (ou uma zona dentro de outra) não conta como sobreposição.
 5. O navegador aplica cada operação recebida com o mesmo `applyOp` sobre uma cópia (`preview`). O
    editor mostra a cópia em modo somente leitura, destacando o que foi adicionado ou alterado.
 6. Ao final, a `ReviewBar` permite **aceitar** (`replaceMap(preview)`, que vira um passo do
