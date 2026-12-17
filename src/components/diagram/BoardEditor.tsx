@@ -1618,7 +1618,11 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
                 className={`nodrag absolute z-20 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white dark:border-slate-900 shadow-md transition-colors ${
                   panelFor === panelTarget ? "bg-sky-600 text-white" : "bg-white text-slate-600 hover:bg-sky-50 hover:text-sky-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
                 }`}
-                style={{ left: panelButtonBox.x + panelButtonBox.w - 10, top: panelButtonBox.y - 14 }}
+                // Diagonally outside the top-right corner, clear of the corner resize handle at any zoom (the gap is in screen px).
+                style={{
+                  left: `calc(${panelButtonBox.x + panelButtonBox.w}px + 6px / var(--zoom, 1))`,
+                  top: `calc(${panelButtonBox.y - 24}px - 6px / var(--zoom, 1))`,
+                }}
               >
                 <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round">
                   <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />

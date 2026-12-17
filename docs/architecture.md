@@ -324,7 +324,7 @@ O componente central. Em resumo:
    pela árvore, mas movem um elemento solto (raiz que não é tópico). Excluir um nó leva a
    subárvore (uma raiz com filhos pede confirmação).
    Um clique só seleciona. O painel do elemento (inspector, editor rico e ações rápidas da IA) abre
-   pelo botãozinho que aparece no canto da caixa selecionada (tópico ou elemento) ou pelo clique do
+   pelo botãozinho que aparece na diagonal do canto superior direito da caixa selecionada (fora dela, para não cobrir a alça de redimensionar) (tópico ou elemento) ou pelo clique do
    botão do meio sobre a caixa (seleciona e abre); fica em
    `panelFor` e fecha quando a seleção muda (inclusive pelo clique direito, que só abre o menu).
    Conexões abrem o painel direto ao serem clicadas. O duplo clique é a edição rápida em texto
