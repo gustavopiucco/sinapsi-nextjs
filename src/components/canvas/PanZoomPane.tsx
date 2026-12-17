@@ -34,6 +34,11 @@ export interface PanZoomPaneProps {
   onNodeDragEnd?: (id: string) => void;
   onPaneClick?: (mods: SelectModifiers) => void;
   /**
+   * A node that a press on the background grabs (world units), e.g. inside a selected zone, whose inside
+   * otherwise lets presses through. Dragging it is a node drag; a click without moving stays a pane click.
+   */
+  grabAt?: (world: Point) => string | undefined;
+  /**
    * Selection rectangle drawn by dragging the background with the left mouse button (world units), reported on every
    * move and once more with `done` on release. Without it, the left button pans the background like the middle one.
    */
@@ -43,7 +48,7 @@ export interface PanZoomPaneProps {
 type Gesture =
   | { kind: "pan"; start: Point; origin: Point; moved: boolean; silent: boolean; node?: string }
   | { kind: "marquee"; start: Point; end: Point; moved: boolean; additive: boolean }
-  | { kind: "node"; id: string; start: Point; origin: Point; draggable: boolean; moved: boolean }
+  | { kind: "node"; id: string; start: Point; origin: Point; draggable: boolean; moved: boolean; grabbed?: boolean }
   | { kind: "pinch"; distance: number; zoom: number; world: Point };
 
 /**
@@ -189,12 +194,17 @@ export function PanZoomPane(props: PanZoomPaneProps) {
       if (pointers.size > 2) return;
 
       const nodeEl = target.closest<HTMLElement>("[data-node-id]");
-      const { getNodePosition, isNodeDraggable } = propsRef.current;
+      const { getNodePosition, isNodeDraggable, grabAt } = propsRef.current;
+      const s = vp.get();
+      const grab = nodeEl ? undefined : grabAt?.({ x: (p.x - s.x) / s.zoom, y: (p.y - s.y) / s.zoom });
+      const grabPos = grab ? getNodePosition(grab) : undefined;
       if (nodeEl) {
         const id = nodeEl.dataset.nodeId!;
         const pos = getNodePosition(id);
         if (!pos) return;
         gesture = { kind: "node", id, start: p, origin: pos, draggable: isNodeDraggable?.(id) ?? true, moved: false };
+      } else if (grab && grabPos) {
+        gesture = { kind: "node", id: grab, start: p, origin: grabPos, draggable: isNodeDraggable?.(grab) ?? true, moved: false, grabbed: true };
       } else if (mouse && propsRef.current.onMarquee) {
         gesture = { kind: "marquee", start: p, end: p, moved: false, additive: additive(e) };
       } else {
@@ -257,7 +267,7 @@ export function PanZoomPane(props: PanZoomPaneProps) {
         return;
       }
       const mods = { additive: additive(e) };
-      if (g.kind === "node") propsRef.current.onNodeClick?.(g.id, mods);
+      if (g.kind === "node" && !g.grabbed) propsRef.current.onNodeClick?.(g.id, mods);
       else propsRef.current.onPaneClick?.(mods);
     };
     // Keeps the browser from starting its middle-click autoscroll (or pasting, on Linux).

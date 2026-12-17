@@ -777,6 +777,24 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
     [mapId],
   );
   const getNodePosition = useCallback((id: string) => layoutRef.current[id], []);
+  /**
+   * With several items selected, a press inside one of the selected zones (whose inside otherwise lets
+   * presses through to the canvas) grabs it, so the whole selection is dragged from there.
+   */
+  const grabAt = useCallback(
+    (pt: Pt) => {
+      const multi = useBoardUI.getState().multi;
+      const nodes = useMaps.getState().maps[mapId]?.nodes ?? {};
+      let best: { id: string; area: number } | null = null;
+      for (const id of multi) {
+        const b = boxesRef.current[id];
+        if (!b || !isZone(nodes[id]) || !contains(b, { x: pt.x, y: pt.y, w: 0, h: 0 })) continue;
+        if (!best || b.w * b.h < best.area) best = { id, area: b.w * b.h };
+      }
+      return best?.id;
+    },
+    [mapId],
+  );
   const onNodeDragStart = useCallback(
     (id: string) => {
       dragGroup.current = null;
@@ -1513,6 +1531,7 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
             onNodeDrag={locked ? undefined : onNodeDrag}
             onNodeDragEnd={onNodeDragEnd}
             onPaneClick={locked ? undefined : onPaneClick}
+            grabAt={locked ? undefined : grabAt}
             onMarquee={locked ? undefined : onMarquee}
           >
             {ordered.zones.map(renderShape)}

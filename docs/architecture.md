@@ -320,8 +320,10 @@ O componente central. Em resumo:
    quando há dois ou mais; com um só, vale a seleção simples (`selectMany` decide). Entra pelo
    retângulo (pega o que ele toca; zonas só se ficarem inteiras dentro, pois o retângulo costuma
    começar dentro delas), por Shift/⌘+clique (alterna o item; Shift no retângulo soma) e por ⌘/Ctrl+A.
-   O grupo ganha contorno `.multi-selected` e pode ser arrastado junto (raízes pela posição, filhos
-   pelo `offset`; zonas levam as raízes que contêm; um nó cujo ancestral também está no grupo é
+   O grupo ganha contorno `.multi-selected` e pode ser arrastado junto, a partir de qualquer item dele
+   (dentro de uma zona selecionada também: `grabAt` faz o `PanZoomPane` agarrar a zona, cujo interior
+   normalmente deixa o clique passar para o canvas; um clique sem arrastar ali continua limpando a
+   seleção) (raízes pela posição, filhos pelo `offset`; zonas levam as raízes que contêm; um nó cujo ancestral também está no grupo é
    ignorado, pois já vai com a subárvore), movido pelas setas, excluído (um passo do histórico;
    confirma se apagar uma árvore inteira), copiado/colado e duplicado, e tem menu de contexto próprio,
    aberto pelo clique direito num item do grupo ou no fundo (que mantém a seleção) (inclusive fixar no contexto da IA, que também recebe o grupo como seleção). Copiar/duplicar gera
