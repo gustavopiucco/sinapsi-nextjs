@@ -4,7 +4,7 @@
       "id": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d",
       "rootId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "createdAt": 1797263044213,
-      "updatedAt": 1797521981185,
+      "updatedAt": 1797526571849,
       "edges": {},
       "position": 0
     },
@@ -13,7 +13,7 @@
       "title": "Cloudflare plans: Free × Pro × Business",
       "rootId": "",
       "createdAt": 1797521712532,
-      "updatedAt": 1797521712532,
+      "updatedAt": 1797526571849,
       "edges": {},
       "position": 1
     },
@@ -22,7 +22,7 @@
       "title": "Cloudflare infrastructure",
       "rootId": "",
       "createdAt": 1797521712532,
-      "updatedAt": 1797521712532,
+      "updatedAt": 1797526571849,
       "edges": {
         "17a29203-cfa3-4483-a84b-6662964648e4": {
           "source": "f5bc4734-b1be-475c-a9bd-b0dc7e13a496",
@@ -95,6 +95,42 @@
           "label": "SSH via Access",
           "color": "#475569",
           "id": "ca7ce789-11ac-449b-943f-c470f2f25fc6"
+        },
+        "1c98bd45-ea5d-4897-af21-16bc3c979a2b": {
+          "source": "286949b6-d944-426b-b466-72e09842c478",
+          "target": "4d2ba427-a654-4dc7-8987-a822ff202aaf",
+          "label": "normal: CNAME → cdn.cloudflare.net",
+          "color": "#f59e0b",
+          "id": "1c98bd45-ea5d-4897-af21-16bc3c979a2b"
+        },
+        "e4e472e0-4470-4a7a-9c68-126e3c48a898": {
+          "source": "286949b6-d944-426b-b466-72e09842c478",
+          "target": "6290bddc-51c0-4e0b-b480-06aefdd6fe16",
+          "label": "emergency: A → gateway IP",
+          "style": "dashed",
+          "color": "#dc2626",
+          "id": "e4e472e0-4470-4a7a-9c68-126e3c48a898"
+        },
+        "925bb2fc-0346-496c-9103-d940f9bd7ba3": {
+          "source": "6290bddc-51c0-4e0b-b480-06aefdd6fe16",
+          "target": "ea47fc23-4447-422d-b1e2-f5f0a558db47",
+          "style": "dashed",
+          "color": "#dc2626",
+          "id": "925bb2fc-0346-496c-9103-d940f9bd7ba3"
+        },
+        "e48aba05-2fdf-47ae-8552-002eb11f0ce7": {
+          "source": "6290bddc-51c0-4e0b-b480-06aefdd6fe16",
+          "target": "cc23a999-d83e-4ddf-a1ec-e46f8fa1fd30",
+          "style": "dashed",
+          "color": "#dc2626",
+          "id": "e48aba05-2fdf-47ae-8552-002eb11f0ce7"
+        },
+        "94c1c8d0-e4ed-475a-8ec6-b593dd29ae07": {
+          "source": "6290bddc-51c0-4e0b-b480-06aefdd6fe16",
+          "target": "02b468e4-d0e0-44b4-88f0-87f8140c68d6",
+          "style": "dashed",
+          "color": "#dc2626",
+          "id": "94c1c8d0-e4ed-475a-8ec6-b593dd29ae07"
         }
       },
       "position": 2
@@ -133,7 +169,7 @@
       "id": "cfe2f326-a763-4f65-a0ba-3d94fb68f460",
       "type": "component",
       "text": "Price",
-      "detail": "US$ 240/year (main)",
+      "detail": "US$ 240/year",
       "parentId": null,
       "children": [],
       "x": 766.8000000000001,
@@ -202,7 +238,7 @@
     "9686ceb4-cdf7-4e07-bbad-153eadb3b30e": {
       "id": "9686ceb4-cdf7-4e07-bbad-153eadb3b30e",
       "type": "component",
-      "text": "PCI DSS / partial DNS",
+      "text": "Partial DNS (CNAME) / PCI DSS",
       "detail": "No",
       "parentId": null,
       "children": [],
@@ -217,7 +253,7 @@
       "id": "eb3d9985-cfdf-4111-9f8e-1ae1f9f6715c",
       "type": "component",
       "text": "Price",
-      "detail": "US$ 2,400/year",
+      "detail": "US$ 2,400/year (main)",
       "parentId": null,
       "children": [],
       "x": 1493.6170193188177,
@@ -286,8 +322,8 @@
     "b4e07633-5275-4b6f-8c63-9df8fc956f26": {
       "id": "b4e07633-5275-4b6f-8c63-9df8fc956f26",
       "type": "component",
-      "text": "PCI DSS / partial DNS",
-      "detail": "Yes",
+      "text": "Partial DNS (CNAME) / PCI DSS",
+      "detail": "Yes, enables DNS redundancy",
       "parentId": null,
       "children": [],
       "x": 1925.6170193188177,
@@ -300,12 +336,12 @@
     "09ce8e75-6a31-4db6-9e7c-ddae00f2374b": {
       "id": "09ce8e75-6a31-4db6-9e7c-ddae00f2374b",
       "type": "note",
-      "text": "Free × Pro × Business comparison: same position = same criterion. Recommendation: Pro on the main domain + Free on the 3 aliases = US$ 240/year.",
+      "text": "Free × Pro × Business comparison: same position = same criterion. Recommendation: Business on the main domain (CNAME setup enables DNS redundancy outside Cloudflare) + Free on the 3 aliases = US$ 2,400/year. Without the redundancy requirement, Pro would be enough (US$ 240/year).",
       "parentId": null,
       "children": [],
       "x": 5,
       "y": 395.82806373247456,
-      "w": 408,
+      "w": 560,
       "mapId": "90a15051-0487-4557-96db-c7da6bba1e9b"
     },
     "4d2ba427-a654-4dc7-8987-a822ff202aaf": {
@@ -376,7 +412,7 @@
       "id": "e540bd51-02fc-43a4-ae9d-66a216dc5324",
       "type": "component",
       "text": "DNS proxied",
-      "detail": "4 domains, orange cloud",
+      "detail": "main via Route 53 (CNAME) + 3 aliases",
       "parentId": null,
       "children": [],
       "x": 275.70675894722217,
@@ -577,7 +613,7 @@
     "6a1850da-1974-4025-952d-f7caab7fd190": {
       "id": "6a1850da-1974-4025-952d-f7caab7fd190",
       "type": "note",
-      "text": "Firewall / security groups deny all direct access: DNS used to point at the servers' IPs; now only the Tunnel reaches the origins. SSH only through Access too. Databases are never exposed.",
+      "text": "Firewall / security groups deny all direct access: DNS used to point at the servers' IPs; now only the Tunnel reaches the origins. SSH only through Access too. Databases are never exposed. Exception: the emergency gateways below, opened only during a Cloudflare outage.",
       "parentId": null,
       "children": [],
       "x": 1000,
@@ -674,7 +710,7 @@
       "parentId": null,
       "children": [],
       "type": "component",
-      "text": "PCI DSS / partial DNS",
+      "text": "Partial DNS (CNAME) / PCI DSS",
       "detail": "No",
       "x": 472,
       "y": 219.16504362299713,
@@ -718,6 +754,7 @@
         "5d94ff8b-8663-4a68-86fe-d5ee8cec4329",
         "6fbd5cfa-72cf-4c18-95bb-6187472f03b1",
         "d608a870-1490-4523-b72c-796e9777e1ec",
+        "4e33866b-ea46-4bbc-a361-88332523ddf5",
         "bf89f1bc-40ca-47c8-908f-812432d3c65a",
         "cd51a663-d849-4864-8b0e-14ba2b422564"
       ],
@@ -757,7 +794,7 @@
     "06ab041e-f706-4920-b698-2dbe8a165436": {
       "id": "06ab041e-f706-4920-b698-2dbe8a165436",
       "type": "topic",
-      "text": "Main domain: Pro plan, holds the CDN, WAF, bots and rules",
+      "text": "Main domain: Business plan (CNAME setup with DNS on Route 53, for redundancy), holds the CDN, WAF, bots and rules",
       "parentId": "7d016aa1-beb4-431b-97a1-0d679a65d164",
       "children": [],
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
@@ -792,7 +829,8 @@
         "91fbac79-2100-4898-8f8b-47954592cc43",
         "172efbd4-f76c-47e9-a494-01f76692e2e0",
         "7a387f34-6ecd-4ac7-b445-0772c1272405",
-        "4f8fa613-ce30-4c64-826d-dc8580c5cfd0"
+        "4f8fa613-ce30-4c64-826d-dc8580c5cfd0",
+        "e9e47e43-59ab-4277-b719-dea106e077cb"
       ],
       "color": "#ea580c",
       "icon": "checks",
@@ -878,7 +916,7 @@
     "ba741f7b-37a5-4eea-8c0a-a4af97bf914a": {
       "id": "ba741f7b-37a5-4eea-8c0a-a4af97bf914a",
       "type": "topic",
-      "text": "Origins without public IPs; firewall / security groups deny all direct access",
+      "text": "Origins without public IPs; firewall / security groups deny all direct access (except the emergency gateways, opened only during a Cloudflare outage)",
       "parentId": "5d94ff8b-8663-4a68-86fe-d5ee8cec4329",
       "children": [],
       "icon": "firewall",
@@ -910,7 +948,8 @@
         "b51e363c-8291-4846-ba8a-29771014e052",
         "317278a9-4acc-47e0-8869-e097a283f264",
         "1f473bae-4683-482d-afc5-e565ddd2e994",
-        "59ba4c30-1cde-4fa2-8e3e-41c2991e843b"
+        "59ba4c30-1cde-4fa2-8e3e-41c2991e843b",
+        "410be573-6710-479a-b6ff-3ed51cd3a507"
       ],
       "color": "#9333ea",
       "icon": "scale",
@@ -929,7 +968,7 @@
     "317278a9-4acc-47e0-8869-e097a283f264": {
       "id": "317278a9-4acc-47e0-8869-e097a283f264",
       "type": "topic",
-      "text": "Business — US$ 2,400/year: only if we need regex and 100 rules, ML bot detection, 5 rate limits, PCI DSS or partial DNS (CNAME)",
+      "text": "Business — US$ 2,400/year: required for the CNAME setup (DNS outside Cloudflare → redundancy); also regex and 100 rules, ML bot detection, 5 rate limits, PCI DSS",
       "parentId": "d608a870-1490-4523-b72c-796e9777e1ec",
       "children": [],
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
@@ -937,7 +976,7 @@
     "1f473bae-4683-482d-afc5-e565ddd2e994": {
       "id": "1f473bae-4683-482d-afc5-e565ddd2e994",
       "type": "topic",
-      "text": "Recommendation: Pro on the main domain only + Free on the 3 aliases = US$ 240/year (vs US$ 960 with 4× Pro); upgrading to Business is prorated, no new migration",
+      "text": "Recommendation: Business on the main domain (DNS redundancy) + Free on the 3 aliases = US$ 2,400/year; without the redundancy requirement, Pro would do (US$ 240/year)",
       "parentId": "d608a870-1490-4523-b72c-796e9777e1ec",
       "children": [],
       "icon": "star",
@@ -955,7 +994,8 @@
         "3c35b222-9e6c-40c4-bbce-39123ecac4ed",
         "2e8088b1-a442-4487-a656-9a39fce336c6",
         "03a9528f-d2b2-4ab5-aa89-1f89a803cc07",
-        "91daec2a-8766-45f0-a659-14aeb90e5416"
+        "91daec2a-8766-45f0-a659-14aeb90e5416",
+        "1583b61e-9fdb-4628-9f02-8a31033edbe8"
       ],
       "color": "#0891b2",
       "icon": "listTree",
@@ -965,7 +1005,7 @@
     "3ab6782f-1514-4131-9af0-75cf9aabe595": {
       "id": "3ab6782f-1514-4131-9af0-75cf9aabe595",
       "type": "topic",
-      "text": "1. Add the 4 domains to Cloudflare (authoritative DNS): main on Pro, 3 aliases on Free",
+      "text": "1. Add the 4 domains to Cloudflare: main on Business in CNAME setup (DNS on Route 53), 3 aliases on Free (authoritative DNS)",
       "parentId": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
       "children": [],
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
@@ -1218,6 +1258,292 @@
       "children": [],
       "icon": "image",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "e9e47e43-59ab-4277-b719-dea106e077cb": {
+      "id": "e9e47e43-59ab-4277-b719-dea106e077cb",
+      "type": "topic",
+      "text": "DNS redundancy: see the \"DNS redundancy (Cloudflare outage)\" branch",
+      "parentId": "12d20435-3280-4fd5-9fcc-c037b66e2389",
+      "children": [],
+      "icon": "risk",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "410be573-6710-479a-b6ff-3ed51cd3a507": {
+      "id": "410be573-6710-479a-b6ff-3ed51cd3a507",
+      "type": "topic",
+      "text": "Redundancy extras: Route 53 ~US$ 0.50/zone + ~US$ 1–2 per health check per month; emergency gateways: small VMs or existing servers with a reserved IP",
+      "parentId": "d608a870-1490-4523-b72c-796e9777e1ec",
+      "children": [],
+      "icon": "dollar",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "1583b61e-9fdb-4628-9f02-8a31033edbe8": {
+      "id": "1583b61e-9fdb-4628-9f02-8a31033edbe8",
+      "type": "topic",
+      "text": "8. DNS redundancy: emergency gateways, Route 53 records and scripts, health check + alarm; rehearse the switch every quarter",
+      "parentId": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
+      "children": [],
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "4e33866b-ea46-4bbc-a361-88332523ddf5": {
+      "id": "4e33866b-ea46-4bbc-a361-88332523ddf5",
+      "type": "topic",
+      "text": "DNS redundancy (Cloudflare outage)",
+      "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+      "children": [
+        "33b00171-125e-4587-8058-262e3afaccda",
+        "fb652833-eb8e-4bd0-ab85-38d3cba8e99e",
+        "9a76d5fd-4357-49bd-8b66-959166fefc4e",
+        "d579cbff-5932-4099-853e-b8eea30ae245",
+        "686a8f2d-9acb-4d0a-85c9-11a1cc2a1a04",
+        "266c805d-90d1-4ac1-9568-61664fcfc164",
+        "ea532e73-af4e-49bf-9ae9-0cb6b142d8ca",
+        "665ac295-80a1-43ea-91fc-ccdd82595cd9",
+        "50ec856e-9d75-4baa-8709-099d03e5b1d9",
+        "8386d98d-1eb5-4458-bd2e-03d1cec4cdb7",
+        "847a05ba-bd73-41ea-a026-8cab02730ab2",
+        "77bdb384-b9bc-41ad-8580-8a2f83496a78",
+        "5203d65e-579b-4e6e-8c64-4d7b9269481c",
+        "53517f47-3476-4dc0-9ed7-64b3fe9aee10",
+        "f9b54b00-1ad2-4e17-9a96-781dd623648a",
+        "743fdc40-8ca0-4dfc-bc5e-73bc8ab73d78"
+      ],
+      "color": "#dc2626",
+      "icon": "risk",
+      "side": "left",
+      "collapsed": false,
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "33b00171-125e-4587-8058-262e3afaccda": {
+      "id": "33b00171-125e-4587-8058-262e3afaccda",
+      "type": "topic",
+      "text": "Goal: if Cloudflare fails, the main domain's traffic goes straight to our servers, which become public only for the emergency",
+      "parentId": "4e33866b-ea46-4bbc-a361-88332523ddf5",
+      "children": [],
+      "icon": "target",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "fb652833-eb8e-4bd0-ab85-38d3cba8e99e": {
+      "id": "fb652833-eb8e-4bd0-ab85-38d3cba8e99e",
+      "type": "topic",
+      "text": "The switch must live outside Cloudflare: in the Nov 2025 outage the proxy returned errors and the dashboard was hard to reach; changing nameservers at the registrar takes hours to 2 days (TLD caching)",
+      "parentId": "4e33866b-ea46-4bbc-a361-88332523ddf5",
+      "children": [],
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "9a76d5fd-4357-49bd-8b66-959166fefc4e": {
+      "id": "9a76d5fd-4357-49bd-8b66-959166fefc4e",
+      "type": "topic",
+      "text": "Technology: Cloudflare CNAME setup (partial, Business plan) + AWS Route 53 as the authoritative DNS; Cloudflare keeps proxying, but the DNS answer is ours",
+      "parentId": "4e33866b-ea46-4bbc-a361-88332523ddf5",
+      "children": [],
+      "icon": "globe",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "d579cbff-5932-4099-853e-b8eea30ae245": {
+      "id": "d579cbff-5932-4099-853e-b8eea30ae245",
+      "type": "topic",
+      "text": "Normal: www CNAME → www.example.com.cdn.cloudflare.net · Emergency: www A → gateway public IP; TTL 60s, so the switch takes ~1–5 min",
+      "parentId": "4e33866b-ea46-4bbc-a361-88332523ddf5",
+      "children": [],
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "686a8f2d-9acb-4d0a-85c9-11a1cc2a1a04": {
+      "id": "686a8f2d-9acb-4d0a-85c9-11a1cc2a1a04",
+      "type": "topic",
+      "text": "Detection: Route 53 health check on https://www.example.com/healthz through Cloudflare + CloudWatch alarm → on-call; the switch is manual on purpose, so a false alarm never exposes the origins",
+      "parentId": "4e33866b-ea46-4bbc-a361-88332523ddf5",
+      "children": [],
+      "icon": "activity",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "266c805d-90d1-4ac1-9568-61664fcfc164": {
+      "id": "266c805d-90d1-4ac1-9568-61664fcfc164",
+      "type": "topic",
+      "text": "Switch: failover.sh opens 443 on the gateways and applies dns/emergency.json in Route 53; failback.sh reverts it",
+      "parentId": "4e33866b-ea46-4bbc-a361-88332523ddf5",
+      "children": [],
+      "icon": "terminal",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "ea532e73-af4e-49bf-9ae9-0cb6b142d8ca": {
+      "id": "ea532e73-af4e-49bf-9ae9-0cb6b142d8ca",
+      "type": "topic",
+      "text": "Emergency gateway: one nginx per network (on-prem and each cloud) with a reserved public IP and the same routing as the Tunnel ingress; firewall closed and IP unpublished in normal times",
+      "parentId": "4e33866b-ea46-4bbc-a361-88332523ddf5",
+      "children": [],
+      "icon": "server",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "665ac295-80a1-43ea-91fc-ccdd82595cd9": {
+      "id": "665ac295-80a1-43ea-91fc-ccdd82595cd9",
+      "type": "topic",
+      "text": "Without Cloudflare's WAF: ModSecurity + OWASP CRS, nginx limit_req on logins, fail2ban; AWS Shield Standard on gateways hosted in AWS",
+      "parentId": "4e33866b-ea46-4bbc-a361-88332523ddf5",
+      "children": [],
+      "icon": "firewall",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "50ec856e-9d75-4baa-8709-099d03e5b1d9": {
+      "id": "50ec856e-9d75-4baa-8709-099d03e5b1d9",
+      "type": "topic",
+      "text": "Public TLS certificates on the gateways (Let's Encrypt via DNS-01 on Route 53); a Cloudflare Origin CA certificate is not trusted by browsers",
+      "parentId": "4e33866b-ea46-4bbc-a361-88332523ddf5",
+      "children": [],
+      "icon": "lock",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "8386d98d-1eb5-4458-bd2e-03d1cec4cdb7": {
+      "id": "8386d98d-1eb5-4458-bd2e-03d1cec4cdb7",
+      "type": "topic",
+      "text": "Break-glass admin access independent of Cloudflare (cloud console / our own VPN): Access and SSH through the Tunnel go down with it",
+      "parentId": "4e33866b-ea46-4bbc-a361-88332523ddf5",
+      "children": [],
+      "icon": "key",
+      "color": "#ef4444",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "847a05ba-bd73-41ea-a026-8cab02730ab2": {
+      "id": "847a05ba-bd73-41ea-a026-8cab02730ab2",
+      "type": "topic",
+      "text": "Apex (example.com): Route 53 has no CNAME at the apex, so A records to Cloudflare's anycast IPs in normal times, or use www as the canonical host",
+      "parentId": "4e33866b-ea46-4bbc-a361-88332523ddf5",
+      "children": [],
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "77bdb384-b9bc-41ad-8580-8a2f83496a78": {
+      "id": "77bdb384-b9bc-41ad-8580-8a2f83496a78",
+      "type": "topic",
+      "text": "After the incident: failback, close the firewall and rotate the gateway IPs, since they were exposed",
+      "parentId": "4e33866b-ea46-4bbc-a361-88332523ddf5",
+      "children": [],
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "5203d65e-579b-4e6e-8c64-4d7b9269481c": {
+      "id": "5203d65e-579b-4e6e-8c64-4d7b9269481c",
+      "type": "topic",
+      "text": "Scope: only the main domain; the 3 aliases (Free, full setup) just redirect and stay down during the outage",
+      "parentId": "4e33866b-ea46-4bbc-a361-88332523ddf5",
+      "children": [],
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "53517f47-3476-4dc0-9ed7-64b3fe9aee10": {
+      "id": "53517f47-3476-4dc0-9ed7-64b3fe9aee10",
+      "type": "topic",
+      "text": "Rehearse the switch every quarter with a test hostname (e.g. dr-test.example.com)",
+      "parentId": "4e33866b-ea46-4bbc-a361-88332523ddf5",
+      "children": [],
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "f9b54b00-1ad2-4e17-9a96-781dd623648a": {
+      "id": "f9b54b00-1ad2-4e17-9a96-781dd623648a",
+      "type": "topic",
+      "text": "Cheaper fallback (Pro, no Route 53): a script that flips records to DNS-only through the Cloudflare API; only works if Cloudflare's DNS and API are up",
+      "parentId": "4e33866b-ea46-4bbc-a361-88332523ddf5",
+      "children": [],
+      "icon": "dollar",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "743fdc40-8ca0-4dfc-bc5e-73bc8ab73d78": {
+      "id": "743fdc40-8ca0-4dfc-bc5e-73bc8ab73d78",
+      "type": "topic",
+      "text": "Example: see the code blocks in the \"Cloudflare infrastructure\" board",
+      "parentId": "4e33866b-ea46-4bbc-a361-88332523ddf5",
+      "children": [],
+      "icon": "braces",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "286949b6-d944-426b-b466-72e09842c478": {
+      "id": "286949b6-d944-426b-b466-72e09842c478",
+      "parentId": null,
+      "children": [],
+      "type": "component",
+      "text": "AWS Route 53",
+      "detail": "Authoritative DNS · health check",
+      "x": 0,
+      "y": 820,
+      "color": "#f59e0b",
+      "icon": "globe",
+      "mapId": "a9916a64-62a8-4f6b-9001-a17d630f1e50"
+    },
+    "1e854acb-f825-46b9-9f20-05f5d17e904f": {
+      "id": "1e854acb-f825-46b9-9f20-05f5d17e904f",
+      "parentId": null,
+      "children": [],
+      "type": "zone",
+      "text": "Emergency path (only during a Cloudflare outage)",
+      "x": 940,
+      "y": 780,
+      "w": 660,
+      "h": 220,
+      "color": "#dc2626",
+      "icon": "risk",
+      "mapId": "a9916a64-62a8-4f6b-9001-a17d630f1e50"
+    },
+    "6290bddc-51c0-4e0b-b480-06aefdd6fe16": {
+      "id": "6290bddc-51c0-4e0b-b480-06aefdd6fe16",
+      "parentId": null,
+      "children": [],
+      "type": "component",
+      "text": "Emergency gateway",
+      "detail": "nginx + ModSecurity · reserved public IP",
+      "x": 984,
+      "y": 850,
+      "color": "#dc2626",
+      "icon": "server",
+      "mapId": "a9916a64-62a8-4f6b-9001-a17d630f1e50"
+    },
+    "75c60eb7-125d-44ba-9e5a-3837dc4f3dc9": {
+      "id": "75c60eb7-125d-44ba-9e5a-3837dc4f3dc9",
+      "parentId": null,
+      "children": [],
+      "type": "component",
+      "text": "Break-glass access",
+      "detail": "Cloud console / own VPN",
+      "x": 1300,
+      "y": 850,
+      "color": "#475569",
+      "icon": "key",
+      "mapId": "a9916a64-62a8-4f6b-9001-a17d630f1e50"
+    },
+    "2e09eda3-0846-4431-8e76-28f116b81d55": {
+      "id": "2e09eda3-0846-4431-8e76-28f116b81d55",
+      "parentId": null,
+      "children": [],
+      "type": "code",
+      "text": "route53 · example.com",
+      "detail": "; Route 53 hosted zone example.com (Cloudflare in CNAME setup)\n\n; dns/normal.json (live in normal times, TTL 60)\nwww  CNAME  www.example.com.cdn.cloudflare.net\napp  CNAME  app.example.com.cdn.cloudflare.net\n@    A      <Cloudflare anycast IPs for example.com>\n\n; dns/emergency.json (applied by failover.sh, TTL 60)\nwww  A  203.0.113.10    ; on-prem gateway\napp  A  198.51.100.20   ; cloud gateway\n@    A  203.0.113.10\n\n; always present\ncloudflare-verify  TXT  \"<token>\"   ; required by the CNAME setup\n; health check hc-cloudflare: HTTPS www.example.com/healthz,\n; 30s interval, 3 failures → CloudWatch alarm → on-call",
+      "x": 0,
+      "y": 1080,
+      "w": 480,
+      "color": "#f59e0b",
+      "mapId": "a9916a64-62a8-4f6b-9001-a17d630f1e50"
+    },
+    "423b3be5-0d86-4108-96c4-31b91627c959": {
+      "id": "423b3be5-0d86-4108-96c4-31b91627c959",
+      "parentId": null,
+      "children": [],
+      "type": "code",
+      "text": "failover.sh",
+      "detail": "#!/usr/bin/env bash\n# Run by on-call when the hc-cloudflare alarm fires and\n# cloudflarestatus.com confirms the outage.\nset -euo pipefail\nZONE=Z0123456789EXAMPLE\n\n# 1. open the emergency gateways to the internet (443 only)\naws ec2 authorize-security-group-ingress --group-id sg-emergency-gw \\\n  --protocol tcp --port 443 --cidr 0.0.0.0/0\n# on-prem gateway: through the break-glass VPN, not Cloudflare Access\nssh ops@10.0.0.5 'sudo nft add rule inet filter input tcp dport 443 accept'\n\n# 2. point DNS straight at the gateways\naws route53 change-resource-record-sets --hosted-zone-id \"$ZONE\" \\\n  --change-batch file://dns/emergency.json\n\n# 3. check: answers the gateway IP within ~1-5 min\ndig +short www.example.com @1.1.1.1 @8.8.8.8\n\n# failback.sh: apply dns/normal.json, close 443, rotate the gateway IPs",
+      "x": 520,
+      "y": 1080,
+      "w": 560,
+      "color": "#dc2626",
+      "mapId": "a9916a64-62a8-4f6b-9001-a17d630f1e50"
+    },
+    "65389b3a-b9c3-44b5-9620-9bcd00879920": {
+      "id": "65389b3a-b9c3-44b5-9620-9bcd00879920",
+      "parentId": null,
+      "children": [],
+      "type": "code",
+      "text": "emergency.conf (nginx)",
+      "detail": "# /etc/nginx/conf.d/emergency.conf (on-prem gateway)\nlimit_req_zone $binary_remote_addr zone=login:10m rate=5r/m;\n\nserver {\n  listen 443 ssl;\n  server_name example.com www.example.com;\n  # public certificate, renewed by DNS-01 on Route 53\n  ssl_certificate     /etc/letsencrypt/live/example.com/fullchain.pem;\n  ssl_certificate_key /etc/letsencrypt/live/example.com/privkey.pem;\n\n  modsecurity on;                      # OWASP CRS\n  modsecurity_rules_file /etc/nginx/modsec/main.conf;\n\n  # same routing as the Tunnel ingress\n  location ~ ^/(login|j_security_check) {\n    limit_req zone=login burst=5 nodelay;\n    proxy_pass http://10.0.1.11;       # Legacy Java A (Apache → Tomcat)\n  }\n  location / { proxy_pass http://10.0.1.11; }\n}",
+      "x": 1120,
+      "y": 1080,
+      "w": 520,
+      "color": "#16a34a",
+      "mapId": "a9916a64-62a8-4f6b-9001-a17d630f1e50"
     }
   },
   "history": {
