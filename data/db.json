@@ -4,7 +4,7 @@
       "id": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d",
       "rootId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "createdAt": 1797263044213,
-      "updatedAt": 1797514110416,
+      "updatedAt": 1797514245981,
       "edges": {
         "5b7bf260-6e72-4905-a631-e866b2c3876c": {
           "source": "524cacf1-d414-4648-a756-ee7c13eb675a",
@@ -109,7 +109,8 @@
         "12d20435-3280-4fd5-9fcc-c037b66e2389",
         "5d94ff8b-8663-4a68-86fe-d5ee8cec4329",
         "d608a870-1490-4523-b72c-796e9777e1ec",
-        "bf89f1bc-40ca-47c8-908f-812432d3c65a"
+        "bf89f1bc-40ca-47c8-908f-812432d3c65a",
+        "cd51a663-d849-4864-8b0e-14ba2b422564"
       ],
       "collapsed": false,
       "color": "#f97316",
@@ -395,7 +396,7 @@
     "06ab041e-f706-4920-b698-2dbe8a165436": {
       "id": "06ab041e-f706-4920-b698-2dbe8a165436",
       "type": "topic",
-      "text": "Domínio principal: plano pago, concentra WAF, bots e regras",
+      "text": "Domínio principal: plano pago, concentra CDN, WAF, bots e regras",
       "parentId": "7d016aa1-beb4-431b-97a1-0d679a65d164",
       "children": [],
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
@@ -428,7 +429,8 @@
         "30ed6409-9add-4db7-83ae-a5a06bcb483b",
         "c429ae9d-04ea-4d29-9f82-9c2b92ba53e2",
         "91fbac79-2100-4898-8f8b-47954592cc43",
-        "172efbd4-f76c-47e9-a494-01f76692e2e0"
+        "172efbd4-f76c-47e9-a494-01f76692e2e0",
+        "7a387f34-6ecd-4ac7-b445-0772c1272405"
       ],
       "color": "#ea580c",
       "icon": "checks",
@@ -466,7 +468,7 @@
     "91fbac79-2100-4898-8f8b-47954592cc43": {
       "id": "91fbac79-2100-4898-8f8b-47954592cc43",
       "type": "topic",
-      "text": "Controle de tráfego: rate limiting (Pro 2 regras · Business 5) + CDN/cache",
+      "text": "Controle de tráfego: rate limiting (Pro 2 regras · Business 5)",
       "parentId": "12d20435-3280-4fd5-9fcc-c037b66e2389",
       "children": [],
       "icon": "gauge",
@@ -583,7 +585,8 @@
         "3867a2dc-22a4-4034-ab45-61e620ff4bed",
         "3c35b222-9e6c-40c4-bbce-39123ecac4ed",
         "2e8088b1-a442-4487-a656-9a39fce336c6",
-        "03a9528f-d2b2-4ab5-aa89-1f89a803cc07"
+        "03a9528f-d2b2-4ab5-aa89-1f89a803cc07",
+        "91daec2a-8766-45f0-a659-14aeb90e5416"
       ],
       "color": "#0891b2",
       "icon": "listTree",
@@ -618,7 +621,7 @@
     "2e8088b1-a442-4487-a656-9a39fce336c6": {
       "id": "2e8088b1-a442-4487-a656-9a39fce336c6",
       "type": "topic",
-      "text": "4. WAF em modo Log/Challenge nas primeiras semanas, depois Block",
+      "text": "4. Configurar CDN: Cache Rules para estáticos, compressão e Tiered Cache",
       "parentId": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
       "children": [],
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
@@ -626,7 +629,86 @@
     "03a9528f-d2b2-4ab5-aa89-1f89a803cc07": {
       "id": "03a9528f-d2b2-4ab5-aa89-1f89a803cc07",
       "type": "topic",
-      "text": "5. Excluir APIs e apps móveis do Super Bot Fight Mode; revisar o plano após 3 meses",
+      "text": "5. WAF em modo Log/Challenge nas primeiras semanas, depois Block",
+      "parentId": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
+      "children": [],
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "cd51a663-d849-4864-8b0e-14ba2b422564": {
+      "id": "cd51a663-d849-4864-8b0e-14ba2b422564",
+      "type": "topic",
+      "text": "CDN e cache",
+      "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+      "children": [
+        "b67bc79d-deca-4312-931d-0914d37439b1",
+        "5209398d-efc4-4f4c-9d1a-97671a5d975c",
+        "454483a8-7eff-4e63-be1c-ec8b77572d13",
+        "9274459b-4fc3-4ca5-a19d-4bb5337b25d0",
+        "4cb43657-bed1-4446-af1e-8fcc280c79ab"
+      ],
+      "color": "#db2777",
+      "icon": "globe",
+      "side": "left",
+      "collapsed": false,
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "b67bc79d-deca-4312-931d-0914d37439b1": {
+      "id": "b67bc79d-deca-4312-931d-0914d37439b1",
+      "type": "topic",
+      "text": "Rede global do Cloudflare entrega conteúdo na borda, em todos os planos (inclusive Free)",
+      "parentId": "cd51a663-d849-4864-8b0e-14ba2b422564",
+      "children": [],
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "5209398d-efc4-4f4c-9d1a-97671a5d975c": {
+      "id": "5209398d-efc4-4f4c-9d1a-97671a5d975c",
+      "type": "topic",
+      "text": "Cache Rules: estáticos (imagens, JS, CSS) em cache; HTML dinâmico e APIs sem cache",
+      "parentId": "cd51a663-d849-4864-8b0e-14ba2b422564",
+      "children": [],
+      "icon": "layers",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "454483a8-7eff-4e63-be1c-ec8b77572d13": {
+      "id": "454483a8-7eff-4e63-be1c-ec8b77572d13",
+      "type": "topic",
+      "text": "Menos carga e menos tráfego nas origens; mais velocidade para o usuário",
+      "parentId": "cd51a663-d849-4864-8b0e-14ba2b422564",
+      "children": [],
+      "icon": "rocket",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "9274459b-4fc3-4ca5-a19d-4bb5337b25d0": {
+      "id": "9274459b-4fc3-4ca5-a19d-4bb5337b25d0",
+      "type": "topic",
+      "text": "Compressão, HTTP/3, purge de cache por URL/tag e Tiered Cache para elevar o hit ratio",
+      "parentId": "cd51a663-d849-4864-8b0e-14ba2b422564",
+      "children": [],
+      "icon": "zap",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "4cb43657-bed1-4446-af1e-8fcc280c79ab": {
+      "id": "4cb43657-bed1-4446-af1e-8fcc280c79ab",
+      "type": "topic",
+      "text": "Funciona via Tunnel: o cache fica na borda e as origens continuam fechadas",
+      "parentId": "cd51a663-d849-4864-8b0e-14ba2b422564",
+      "children": [],
+      "icon": "vpn",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "7a387f34-6ecd-4ac7-b445-0772c1272405": {
+      "id": "7a387f34-6ecd-4ac7-b445-0772c1272405",
+      "type": "topic",
+      "text": "CDN e cache: veja o ramo \"CDN e cache\"",
+      "parentId": "12d20435-3280-4fd5-9fcc-c037b66e2389",
+      "children": [],
+      "icon": "globe",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "91daec2a-8766-45f0-a659-14aeb90e5416": {
+      "id": "91daec2a-8766-45f0-a659-14aeb90e5416",
+      "type": "topic",
+      "text": "6. Excluir APIs e apps móveis do Super Bot Fight Mode e do cache; revisar o plano após 3 meses",
       "parentId": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
       "children": [],
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
@@ -635,25 +717,6 @@
   "history": {
     "e0e77d4a-6924-42d9-87e9-4dc00c7c967d": {
       "past": [
-        {
-          "at": 1797426858437,
-          "nodes": {
-            "a80ee9d7-ce93-49d6-9f0d-c0341ea65213": {
-              "before": {
-                "type": "component",
-                "x": -408,
-                "y": -492,
-                "id": "a80ee9d7-ce93-49d6-9f0d-c0341ea65213",
-                "text": "Secrets",
-                "parentId": null,
-                "children": [],
-                "icon": "browser",
-                "color": "#0ea5e9"
-              },
-              "after": null
-            }
-          }
-        },
         {
           "at": 1797427187602,
           "nodes": {
@@ -9514,6 +9577,283 @@
                 "id": "03a9528f-d2b2-4ab5-aa89-1f89a803cc07",
                 "type": "topic",
                 "text": "5. Excluir APIs e apps móveis do Super Bot Fight Mode; revisar o plano após 3 meses",
+                "parentId": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
+                "children": []
+              }
+            }
+          }
+        },
+        {
+          "at": 1797514245981,
+          "nodes": {
+            "31a3a80a-8f0a-4e32-bfc9-0023251e519c": {
+              "before": {
+                "id": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "text": "CloudFlare CDN + Firewall",
+                "parentId": null,
+                "children": [
+                  "7d016aa1-beb4-431b-97a1-0d679a65d164",
+                  "12d20435-3280-4fd5-9fcc-c037b66e2389",
+                  "5d94ff8b-8663-4a68-86fe-d5ee8cec4329",
+                  "d608a870-1490-4523-b72c-796e9777e1ec",
+                  "bf89f1bc-40ca-47c8-908f-812432d3c65a"
+                ],
+                "collapsed": false,
+                "color": "#f97316",
+                "type": "topic",
+                "x": -200.90234375,
+                "y": -135.7109375
+              },
+              "after": {
+                "id": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "text": "CloudFlare CDN + Firewall",
+                "parentId": null,
+                "children": [
+                  "7d016aa1-beb4-431b-97a1-0d679a65d164",
+                  "12d20435-3280-4fd5-9fcc-c037b66e2389",
+                  "5d94ff8b-8663-4a68-86fe-d5ee8cec4329",
+                  "d608a870-1490-4523-b72c-796e9777e1ec",
+                  "bf89f1bc-40ca-47c8-908f-812432d3c65a",
+                  "cd51a663-d849-4864-8b0e-14ba2b422564"
+                ],
+                "collapsed": false,
+                "color": "#f97316",
+                "type": "topic",
+                "x": -200.90234375,
+                "y": -135.7109375
+              }
+            },
+            "06ab041e-f706-4920-b698-2dbe8a165436": {
+              "before": {
+                "id": "06ab041e-f706-4920-b698-2dbe8a165436",
+                "type": "topic",
+                "text": "Domínio principal: plano pago, concentra WAF, bots e regras",
+                "parentId": "7d016aa1-beb4-431b-97a1-0d679a65d164",
+                "children": []
+              },
+              "after": {
+                "id": "06ab041e-f706-4920-b698-2dbe8a165436",
+                "type": "topic",
+                "text": "Domínio principal: plano pago, concentra CDN, WAF, bots e regras",
+                "parentId": "7d016aa1-beb4-431b-97a1-0d679a65d164",
+                "children": []
+              }
+            },
+            "12d20435-3280-4fd5-9fcc-c037b66e2389": {
+              "before": {
+                "id": "12d20435-3280-4fd5-9fcc-c037b66e2389",
+                "type": "topic",
+                "text": "O que precisamos e como o Cloudflare atende",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "595a9f8f-d66b-4dc9-b3a4-906062c9eaad",
+                  "30ed6409-9add-4db7-83ae-a5a06bcb483b",
+                  "c429ae9d-04ea-4d29-9f82-9c2b92ba53e2",
+                  "91fbac79-2100-4898-8f8b-47954592cc43",
+                  "172efbd4-f76c-47e9-a494-01f76692e2e0"
+                ],
+                "color": "#ea580c",
+                "icon": "checks",
+                "side": "left",
+                "collapsed": false
+              },
+              "after": {
+                "id": "12d20435-3280-4fd5-9fcc-c037b66e2389",
+                "type": "topic",
+                "text": "O que precisamos e como o Cloudflare atende",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "595a9f8f-d66b-4dc9-b3a4-906062c9eaad",
+                  "30ed6409-9add-4db7-83ae-a5a06bcb483b",
+                  "c429ae9d-04ea-4d29-9f82-9c2b92ba53e2",
+                  "91fbac79-2100-4898-8f8b-47954592cc43",
+                  "172efbd4-f76c-47e9-a494-01f76692e2e0",
+                  "7a387f34-6ecd-4ac7-b445-0772c1272405"
+                ],
+                "color": "#ea580c",
+                "icon": "checks",
+                "side": "left",
+                "collapsed": false
+              }
+            },
+            "91fbac79-2100-4898-8f8b-47954592cc43": {
+              "before": {
+                "id": "91fbac79-2100-4898-8f8b-47954592cc43",
+                "type": "topic",
+                "text": "Controle de tráfego: rate limiting (Pro 2 regras · Business 5) + CDN/cache",
+                "parentId": "12d20435-3280-4fd5-9fcc-c037b66e2389",
+                "children": [],
+                "icon": "gauge"
+              },
+              "after": {
+                "id": "91fbac79-2100-4898-8f8b-47954592cc43",
+                "type": "topic",
+                "text": "Controle de tráfego: rate limiting (Pro 2 regras · Business 5)",
+                "parentId": "12d20435-3280-4fd5-9fcc-c037b66e2389",
+                "children": [],
+                "icon": "gauge"
+              }
+            },
+            "bf89f1bc-40ca-47c8-908f-812432d3c65a": {
+              "before": {
+                "id": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
+                "type": "topic",
+                "text": "Implantação",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "3ab6782f-1514-4131-9af0-75cf9aabe595",
+                  "3867a2dc-22a4-4034-ab45-61e620ff4bed",
+                  "3c35b222-9e6c-40c4-bbce-39123ecac4ed",
+                  "2e8088b1-a442-4487-a656-9a39fce336c6",
+                  "03a9528f-d2b2-4ab5-aa89-1f89a803cc07"
+                ],
+                "color": "#0891b2",
+                "icon": "listTree",
+                "side": "right",
+                "collapsed": false
+              },
+              "after": {
+                "id": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
+                "type": "topic",
+                "text": "Implantação",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "3ab6782f-1514-4131-9af0-75cf9aabe595",
+                  "3867a2dc-22a4-4034-ab45-61e620ff4bed",
+                  "3c35b222-9e6c-40c4-bbce-39123ecac4ed",
+                  "2e8088b1-a442-4487-a656-9a39fce336c6",
+                  "03a9528f-d2b2-4ab5-aa89-1f89a803cc07",
+                  "91daec2a-8766-45f0-a659-14aeb90e5416"
+                ],
+                "color": "#0891b2",
+                "icon": "listTree",
+                "side": "right",
+                "collapsed": false
+              }
+            },
+            "2e8088b1-a442-4487-a656-9a39fce336c6": {
+              "before": {
+                "id": "2e8088b1-a442-4487-a656-9a39fce336c6",
+                "type": "topic",
+                "text": "4. WAF em modo Log/Challenge nas primeiras semanas, depois Block",
+                "parentId": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
+                "children": []
+              },
+              "after": {
+                "id": "2e8088b1-a442-4487-a656-9a39fce336c6",
+                "type": "topic",
+                "text": "4. Configurar CDN: Cache Rules para estáticos, compressão e Tiered Cache",
+                "parentId": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
+                "children": []
+              }
+            },
+            "03a9528f-d2b2-4ab5-aa89-1f89a803cc07": {
+              "before": {
+                "id": "03a9528f-d2b2-4ab5-aa89-1f89a803cc07",
+                "type": "topic",
+                "text": "5. Excluir APIs e apps móveis do Super Bot Fight Mode; revisar o plano após 3 meses",
+                "parentId": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
+                "children": []
+              },
+              "after": {
+                "id": "03a9528f-d2b2-4ab5-aa89-1f89a803cc07",
+                "type": "topic",
+                "text": "5. WAF em modo Log/Challenge nas primeiras semanas, depois Block",
+                "parentId": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
+                "children": []
+              }
+            },
+            "cd51a663-d849-4864-8b0e-14ba2b422564": {
+              "before": null,
+              "after": {
+                "id": "cd51a663-d849-4864-8b0e-14ba2b422564",
+                "type": "topic",
+                "text": "CDN e cache",
+                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
+                "children": [
+                  "b67bc79d-deca-4312-931d-0914d37439b1",
+                  "5209398d-efc4-4f4c-9d1a-97671a5d975c",
+                  "454483a8-7eff-4e63-be1c-ec8b77572d13",
+                  "9274459b-4fc3-4ca5-a19d-4bb5337b25d0",
+                  "4cb43657-bed1-4446-af1e-8fcc280c79ab"
+                ],
+                "color": "#db2777",
+                "icon": "globe",
+                "side": "left",
+                "collapsed": false
+              }
+            },
+            "b67bc79d-deca-4312-931d-0914d37439b1": {
+              "before": null,
+              "after": {
+                "id": "b67bc79d-deca-4312-931d-0914d37439b1",
+                "type": "topic",
+                "text": "Rede global do Cloudflare entrega conteúdo na borda, em todos os planos (inclusive Free)",
+                "parentId": "cd51a663-d849-4864-8b0e-14ba2b422564",
+                "children": []
+              }
+            },
+            "5209398d-efc4-4f4c-9d1a-97671a5d975c": {
+              "before": null,
+              "after": {
+                "id": "5209398d-efc4-4f4c-9d1a-97671a5d975c",
+                "type": "topic",
+                "text": "Cache Rules: estáticos (imagens, JS, CSS) em cache; HTML dinâmico e APIs sem cache",
+                "parentId": "cd51a663-d849-4864-8b0e-14ba2b422564",
+                "children": [],
+                "icon": "layers"
+              }
+            },
+            "454483a8-7eff-4e63-be1c-ec8b77572d13": {
+              "before": null,
+              "after": {
+                "id": "454483a8-7eff-4e63-be1c-ec8b77572d13",
+                "type": "topic",
+                "text": "Menos carga e menos tráfego nas origens; mais velocidade para o usuário",
+                "parentId": "cd51a663-d849-4864-8b0e-14ba2b422564",
+                "children": [],
+                "icon": "rocket"
+              }
+            },
+            "9274459b-4fc3-4ca5-a19d-4bb5337b25d0": {
+              "before": null,
+              "after": {
+                "id": "9274459b-4fc3-4ca5-a19d-4bb5337b25d0",
+                "type": "topic",
+                "text": "Compressão, HTTP/3, purge de cache por URL/tag e Tiered Cache para elevar o hit ratio",
+                "parentId": "cd51a663-d849-4864-8b0e-14ba2b422564",
+                "children": [],
+                "icon": "zap"
+              }
+            },
+            "4cb43657-bed1-4446-af1e-8fcc280c79ab": {
+              "before": null,
+              "after": {
+                "id": "4cb43657-bed1-4446-af1e-8fcc280c79ab",
+                "type": "topic",
+                "text": "Funciona via Tunnel: o cache fica na borda e as origens continuam fechadas",
+                "parentId": "cd51a663-d849-4864-8b0e-14ba2b422564",
+                "children": [],
+                "icon": "vpn"
+              }
+            },
+            "7a387f34-6ecd-4ac7-b445-0772c1272405": {
+              "before": null,
+              "after": {
+                "id": "7a387f34-6ecd-4ac7-b445-0772c1272405",
+                "type": "topic",
+                "text": "CDN e cache: veja o ramo \"CDN e cache\"",
+                "parentId": "12d20435-3280-4fd5-9fcc-c037b66e2389",
+                "children": [],
+                "icon": "globe"
+              }
+            },
+            "91daec2a-8766-45f0-a659-14aeb90e5416": {
+              "before": null,
+              "after": {
+                "id": "91daec2a-8766-45f0-a659-14aeb90e5416",
+                "type": "topic",
+                "text": "6. Excluir APIs e apps móveis do Super Bot Fight Mode e do cache; revisar o plano após 3 meses",
                 "parentId": "bf89f1bc-40ca-47c8-908f-812432d3c65a",
                 "children": []
               }
