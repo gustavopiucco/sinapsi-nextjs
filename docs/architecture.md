@@ -73,7 +73,7 @@ src/
     MapList.tsx                 página inicial: criar, abrir, renomear, excluir, importar
     BoardCard.tsx, BoardPreview.tsx   cartão e miniatura (SVG) de cada board
     editor/                     Editor (carga), MindNodeView (tópico), MindEdges (ligações da árvore)
-    diagram/                    BoardEditor (o editor), ShapeView, DiagramEdges, Palette, Inspector, RichText, BoardSearch
+    diagram/                    BoardEditor (o editor), ShapeView, DiagramEdges, Palette, Inspector, RichText, BoardSearch, BoardSwitcher
     icons/                      ícones e emojis, num lugar só (veja "Ícones")
     canvas/                     canvas genérico: viewport, pan/zoom, NodeFrame, ResizeHandles, MiniMap, ContextMenu, widgets
     ai/                         CommandBar (caixa da IA, ações rápidas do painel, barra de revisão), Markdown
@@ -398,6 +398,13 @@ contra uma palavra (distância de edição ≤ 1, para palavras de 4+ letras). O
 detalhe e o tipo. Navegar pelos resultados centraliza e contorna (`.search-hit`) cada um; um
 tópico dentro de ramo recolhido mostra o ramo sem expandi-lo. Enter/clique seleciona o resultado,
 expandindo os ramos acima dele (no preview da IA, só centraliza).
+
+### Troca rápida de board (`BoardSwitcher`)
+
+No painel do canto superior esquerdo, ao lado do botão que volta à lista, um botão de setas abre um
+modal com os outros boards (editados mais recentemente primeiro), filtráveis pelo título com o
+mesmo `createSearchIndex`. Setas/Tab navegam, Enter ou clique abre o board escolhido via
+`router.push("/map/[id]")` (navegação no cliente; o `Editor` remonta o `BoardEditor` pela `key`).
 
 O modal "novo" da página inicial não separa mapa mental de diagrama: tem os cards "Em
 branco" (um board vazio) e "Criar com IA" (veja abaixo) e uma lista de modelos com abas por categoria (`CHOOSER_CATEGORIES` em

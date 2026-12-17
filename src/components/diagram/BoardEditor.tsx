@@ -31,6 +31,7 @@ import { DRAG_MIME, Palette, QuickAdd } from "./Palette";
 import { EdgeInspector, NodeInspector, ShapeInspector } from "./Inspector";
 import { TechIcon } from "@/components/icons";
 import { BoardSearch, type SearchItem } from "./BoardSearch";
+import { BoardSwitcher } from "./BoardSwitcher";
 import { contextOf, useAI } from "@/lib/ai/client";
 import { beginStep, endStep, loadHistory, redo, undo, useCanRedo, useCanUndo, useHistory } from "@/lib/history";
 import { CommandBar, QuickActions, ReviewBar, type AIContext, type AISubject } from "@/components/ai/CommandBar";
@@ -179,6 +180,8 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
   const [showHelp, setShowHelp] = useState(false);
   const [showMiniMap, setShowMiniMap] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  /** The quick board switcher (modal to open another board without going back to the list). */
+  const [switcherOpen, setSwitcherOpen] = useState(false);
   /** Search result being looked at (outlined on the canvas). */
   const [searchActive, setSearchActive] = useState<string | null>(null);
   /** Presentation mode: only the board is shown, read-only. */
@@ -1676,6 +1679,14 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
               </ToolIcon>
               <span className={lbl}>{tEditor("maps")}</span>
             </Link>
+            <button className={btn} title={tEditor("switchBoardTitle")} aria-label={tEditor("switchBoard")} aria-haspopup="dialog" onClick={() => setSwitcherOpen(true)}>
+              <ToolIcon>
+                <path d="M7 4 3 8l4 4" />
+                <path d="M3 8h13" />
+                <path d="m17 12 4 4-4 4" />
+                <path d="M21 16H8" />
+              </ToolIcon>
+            </button>
             <div className="mx-0.5 h-5 w-px bg-slate-200 dark:bg-slate-700" />
             {renaming ? (
               <input
@@ -1699,6 +1710,8 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
             )}
           </div>
         </Panel>
+
+        {switcherOpen && <BoardSwitcher currentId={mapId} onClose={() => setSwitcherOpen(false)} />}
 
         {paletteOpen && !previewing && (
           <Panel position="top-left" style={{ top: 68, bottom: 120 }}>
