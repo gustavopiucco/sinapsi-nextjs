@@ -30,7 +30,7 @@ export function IconPicker({ value, onChange, noneLabel }: { value?: string; onC
       type="button"
       title={e.kind === "glyph" ? e.value : e.words.split(" ").slice(0, 3).join(" ")}
       onClick={() => onChange(e.value)}
-      className={`flex h-7 w-7 items-center justify-center rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 ${
+      className={`flex h-7 w-full min-w-0 items-center justify-center rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 ${
         value === e.value ? "bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300" : ""
       }`}
     >
@@ -48,7 +48,7 @@ export function IconPicker({ value, onChange, noneLabel }: { value?: string; onC
   return (
     <div>
       <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("searchIcons")} className={`${input} mb-1.5`} />
-      <div className="grid max-h-56 grid-cols-8 gap-0.5 overflow-y-auto">
+      <div className="grid max-h-56 grid-cols-8 gap-0.5 overflow-y-auto overflow-x-hidden">
         {section(t("iconsSection"), glyphs)}
         {section(t("emojisSection"), emojis)}
         {found.length === 0 && <p className="col-span-8 py-2 text-center text-xs text-slate-400 dark:text-slate-500">{t("noResults")}</p>}
