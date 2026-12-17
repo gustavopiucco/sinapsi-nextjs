@@ -298,7 +298,8 @@ O componente central. Em resumo:
    posição, os descendentes pela árvore, todos com o tamanho medido (ou estimado, `estimateSize`;
    zonas usam `w`/`h`). Tudo vira um único mapa de caixas `boxes` (id → x, y, w, h), usado por
    conexões, seleção, minimapa, exportação e IA.
-2. **Renderização:** zonas atrás (maiores primeiro), depois conexões, ligações das árvores,
+2. **Renderização:** zonas atrás (maiores primeiro; a caixa inteira da zona é clicável, como um
+   fundo: um clique onde não há outro elemento por cima seleciona/arrasta a zona), depois conexões, ligações das árvores,
    elementos e tópicos (`ShapeView`, `MindNodeView`, `DiagramEdges`, `MindEdges`). Um elemento com
    filhos ganha o botão de recolher/expandir (tópicos têm o seu).
 3. **Interação:** seleção (um nó de qualquer tipo fica em `useEditor`, em `store.ts`; conexões e a
@@ -332,12 +333,10 @@ O componente central. Em resumo:
    salva).
    **Seleção múltipla:** `useBoardUI.multi` guarda os ids (nós, nunca conexões)
    quando há dois ou mais; com um só, vale a seleção simples (`selectMany` decide). Entra pelo
-   retângulo (pega o que ele toca; zonas só se ficarem inteiras dentro, pois o retângulo costuma
-   começar dentro delas), por Shift/⌘+clique (alterna o item; Shift no retângulo soma) e por ⌘/Ctrl+A.
+   retângulo (pega o que ele toca; zonas só se ficarem inteiras dentro, para que um retângulo em volta do
+   que está numa zona não a pegue junto), por Shift/⌘+clique (alterna o item; Shift no retângulo soma) e por ⌘/Ctrl+A.
    O grupo ganha contorno `.multi-selected` e pode ser arrastado junto, a partir de qualquer item dele
-   (dentro de uma zona selecionada também: `grabAt` faz o `PanZoomPane` agarrar a zona, cujo interior
-   normalmente deixa o clique passar para o canvas; um clique sem arrastar ali continua limpando a
-   seleção) (raízes pela posição, filhos pelo `offset`; zonas levam as raízes que contêm; um nó cujo ancestral também está no grupo é
+   (raízes pela posição, filhos pelo `offset`; zonas levam as raízes que contêm; um nó cujo ancestral também está no grupo é
    ignorado, pois já vai com a subárvore), movido pelas setas, excluído (um passo do histórico;
    confirma se apagar uma árvore inteira), copiado/colado e duplicado, e tem menu de contexto próprio,
    aberto pelo clique direito num item do grupo ou no fundo (que mantém a seleção) (inclusive fixar no contexto da IA, que também recebe o grupo como seleção). Copiar/duplicar gera

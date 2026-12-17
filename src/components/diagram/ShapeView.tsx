@@ -163,11 +163,11 @@ function ShapeViewInner(p: ShapeViewProps) {
   if (def.kind === "zone") {
     return (
       <div className="pointer-events-none relative" style={{ width: shape.w, height: shape.h }}>
+        {/* The whole box grabs the zone (it sits behind everything else); the strips widen the border a bit. */}
         <div
-          className={`absolute inset-0 rounded-2xl border-2 border-dashed ${ring}`}
+          className={`pointer-events-auto absolute inset-0 rounded-2xl border-2 border-dashed ${ring}`}
           style={{ borderColor: tint(color, 70), background: shape.bg ?? tint(color, 5, "transparent") }}
         />
-        {/* Only the border strips and the header grab the zone; its inside lets the canvas pan. */}
         <div className="pointer-events-auto absolute inset-x-0 -top-1 h-3" />
         <div className="pointer-events-auto absolute inset-x-0 -bottom-1 h-3" />
         <div className="pointer-events-auto absolute inset-y-0 -left-1 w-3" />
