@@ -4,7 +4,7 @@
       "id": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d",
       "rootId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "createdAt": 1797263044213,
-      "updatedAt": 1797609667310,
+      "updatedAt": 1797609671693,
       "edges": {},
       "position": 0
     },
@@ -1551,237 +1551,67 @@
       "y": -1101,
       "id": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
       "parentId": null,
-      "children": [],
+      "children": [
+        "bd7b50c9-1eaf-4c19-aef3-1a2a09a7533d",
+        "d10bd775-30f8-497c-9f2a-aada6af8d513",
+        "5b90e0f1-a55c-4c9b-ab9b-46d068848c81",
+        "0add5c8d-e43b-43fe-9d7c-93d94ca99c26",
+        "c3cc8b1c-ed5a-4c4c-a38a-f192291c7325"
+      ],
       "collapsed": false,
       "w": 195,
       "h": 55,
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "bd7b50c9-1eaf-4c19-aef3-1a2a09a7533d": {
+      "type": "topic",
+      "text": "New topic",
+      "id": "bd7b50c9-1eaf-4c19-aef3-1a2a09a7533d",
+      "parentId": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+      "children": [],
+      "side": "right",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "d10bd775-30f8-497c-9f2a-aada6af8d513": {
+      "type": "topic",
+      "text": "New topic",
+      "id": "d10bd775-30f8-497c-9f2a-aada6af8d513",
+      "parentId": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+      "children": [],
+      "side": "right",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "5b90e0f1-a55c-4c9b-ab9b-46d068848c81": {
+      "type": "topic",
+      "text": "New topic",
+      "id": "5b90e0f1-a55c-4c9b-ab9b-46d068848c81",
+      "parentId": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+      "children": [],
+      "side": "right",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "0add5c8d-e43b-43fe-9d7c-93d94ca99c26": {
+      "type": "topic",
+      "text": "New topic",
+      "id": "0add5c8d-e43b-43fe-9d7c-93d94ca99c26",
+      "parentId": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+      "children": [],
+      "side": "right",
+      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
+    },
+    "c3cc8b1c-ed5a-4c4c-a38a-f192291c7325": {
+      "type": "topic",
+      "text": "New topic",
+      "id": "c3cc8b1c-ed5a-4c4c-a38a-f192291c7325",
+      "parentId": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+      "children": [],
+      "side": "right",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     }
   },
   "history": {
     "e0e77d4a-6924-42d9-87e9-4dc00c7c967d": {
       "past": [
-        {
-          "at": 1797511448930,
-          "nodes": {
-            "026d82af-deee-478f-8ce4-30d759a58266": {
-              "before": {
-                "id": "026d82af-deee-478f-8ce4-30d759a58266",
-                "text": "When Enterprise (Externa) is worth it",
-                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
-                "children": [
-                  "7ea1b611-7fa6-4aae-af4d-e4e12986ea5c",
-                  "77dd1b64-885f-4535-a7a4-b53fab2ef20c",
-                  "e9aa976c-1bf2-42c4-abd2-fbef50975f23",
-                  "910897c9-e4e5-42fe-b70e-eb52c766e116"
-                ],
-                "side": "left",
-                "icon": "building",
-                "collapsed": true,
-                "type": "topic"
-              },
-              "after": {
-                "id": "026d82af-deee-478f-8ce4-30d759a58266",
-                "text": "When Enterprise (Externa) is worth it",
-                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
-                "children": [
-                  "7ea1b611-7fa6-4aae-af4d-e4e12986ea5c",
-                  "77dd1b64-885f-4535-a7a4-b53fab2ef20c",
-                  "e9aa976c-1bf2-42c4-abd2-fbef50975f23",
-                  "910897c9-e4e5-42fe-b70e-eb52c766e116"
-                ],
-                "side": "left",
-                "icon": "building",
-                "collapsed": true,
-                "type": "topic",
-                "w": 322,
-                "h": 44,
-                "offset": {
-                  "x": 0,
-                  "y": -6.5
-                }
-              }
-            }
-          }
-        },
-        {
-          "at": 1797511453081,
-          "nodes": {
-            "026d82af-deee-478f-8ce4-30d759a58266": {
-              "before": {
-                "id": "026d82af-deee-478f-8ce4-30d759a58266",
-                "text": "When Enterprise (Externa) is worth it",
-                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
-                "children": [
-                  "7ea1b611-7fa6-4aae-af4d-e4e12986ea5c",
-                  "77dd1b64-885f-4535-a7a4-b53fab2ef20c",
-                  "e9aa976c-1bf2-42c4-abd2-fbef50975f23",
-                  "910897c9-e4e5-42fe-b70e-eb52c766e116"
-                ],
-                "side": "left",
-                "icon": "building",
-                "collapsed": true,
-                "type": "topic",
-                "w": 322,
-                "h": 44,
-                "offset": {
-                  "x": 0,
-                  "y": -6.5
-                }
-              },
-              "after": {
-                "id": "026d82af-deee-478f-8ce4-30d759a58266",
-                "text": "When Enterprise (Externa) is worth it",
-                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
-                "children": [
-                  "7ea1b611-7fa6-4aae-af4d-e4e12986ea5c",
-                  "77dd1b64-885f-4535-a7a4-b53fab2ef20c",
-                  "e9aa976c-1bf2-42c4-abd2-fbef50975f23",
-                  "910897c9-e4e5-42fe-b70e-eb52c766e116"
-                ],
-                "side": "left",
-                "icon": "building",
-                "collapsed": true,
-                "type": "topic",
-                "w": 322,
-                "h": 44,
-                "offset": {
-                  "x": -1.0100102454437092,
-                  "y": 1.7332857648247
-                }
-              }
-            }
-          }
-        },
-        {
-          "at": 1797511463894,
-          "nodes": {
-            "026d82af-deee-478f-8ce4-30d759a58266": {
-              "before": {
-                "id": "026d82af-deee-478f-8ce4-30d759a58266",
-                "text": "When Enterprise (Externa) is worth it",
-                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
-                "children": [
-                  "7ea1b611-7fa6-4aae-af4d-e4e12986ea5c",
-                  "77dd1b64-885f-4535-a7a4-b53fab2ef20c",
-                  "e9aa976c-1bf2-42c4-abd2-fbef50975f23",
-                  "910897c9-e4e5-42fe-b70e-eb52c766e116"
-                ],
-                "side": "left",
-                "icon": "building",
-                "collapsed": true,
-                "type": "topic",
-                "w": 322,
-                "h": 44,
-                "offset": {
-                  "x": -1.0100102454437092,
-                  "y": 1.7332857648247
-                }
-              },
-              "after": {
-                "id": "026d82af-deee-478f-8ce4-30d759a58266",
-                "text": "**When Enterprise (Externa) is worth it**",
-                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
-                "children": [
-                  "7ea1b611-7fa6-4aae-af4d-e4e12986ea5c",
-                  "77dd1b64-885f-4535-a7a4-b53fab2ef20c",
-                  "e9aa976c-1bf2-42c4-abd2-fbef50975f23",
-                  "910897c9-e4e5-42fe-b70e-eb52c766e116"
-                ],
-                "side": "left",
-                "icon": "building",
-                "collapsed": true,
-                "type": "topic",
-                "w": 322,
-                "h": 44,
-                "offset": {
-                  "x": -1.0100102454437092,
-                  "y": 1.7332857648247
-                }
-              }
-            }
-          }
-        },
-        {
-          "at": 1797511468134,
-          "nodes": {
-            "026d82af-deee-478f-8ce4-30d759a58266": {
-              "before": {
-                "id": "026d82af-deee-478f-8ce4-30d759a58266",
-                "text": "**When Enterprise (Externa) is worth it**",
-                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
-                "children": [
-                  "7ea1b611-7fa6-4aae-af4d-e4e12986ea5c",
-                  "77dd1b64-885f-4535-a7a4-b53fab2ef20c",
-                  "e9aa976c-1bf2-42c4-abd2-fbef50975f23",
-                  "910897c9-e4e5-42fe-b70e-eb52c766e116"
-                ],
-                "side": "left",
-                "icon": "building",
-                "collapsed": true,
-                "type": "topic",
-                "w": 322,
-                "h": 44,
-                "offset": {
-                  "x": -1.0100102454437092,
-                  "y": 1.7332857648247
-                }
-              },
-              "after": {
-                "id": "026d82af-deee-478f-8ce4-30d759a58266",
-                "text": "When Enterprise (Externa) is worth it",
-                "parentId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
-                "children": [
-                  "7ea1b611-7fa6-4aae-af4d-e4e12986ea5c",
-                  "77dd1b64-885f-4535-a7a4-b53fab2ef20c",
-                  "e9aa976c-1bf2-42c4-abd2-fbef50975f23",
-                  "910897c9-e4e5-42fe-b70e-eb52c766e116"
-                ],
-                "side": "left",
-                "icon": "building",
-                "collapsed": true,
-                "type": "topic",
-                "w": 322,
-                "h": 44,
-                "offset": {
-                  "x": -1.0100102454437092,
-                  "y": 1.7332857648247
-                }
-              }
-            }
-          }
-        },
-        {
-          "at": 1797512859181,
-          "nodes": {
-            "0140e2a2-b704-4d10-9416-94583d931d9e": {
-              "before": {
-                "id": "0140e2a2-b704-4d10-9416-94583d931d9e",
-                "type": "component",
-                "text": "CDN & Cache",
-                "detail": "Static assets",
-                "parentId": null,
-                "children": [],
-                "x": -811.6595449762114,
-                "y": 259.8183296229955,
-                "color": "#ea580c",
-                "icon": "globe"
-              },
-              "after": {
-                "id": "0140e2a2-b704-4d10-9416-94583d931d9e",
-                "type": "component",
-                "text": "~~CDN & Cache~~",
-                "detail": "Static assets",
-                "parentId": null,
-                "children": [],
-                "x": -811.6595449762114,
-                "y": 259.8183296229955,
-                "color": "#ea580c",
-                "icon": "globe"
-              }
-            }
-          }
-        },
         {
           "at": 1797512862525,
           "nodes": {
@@ -11179,6 +11009,250 @@
                 }
               },
               "after": null
+            }
+          }
+        },
+        {
+          "at": 1797609668181,
+          "nodes": {
+            "548ff5ca-d9f8-41c7-ad15-acce6ae56df6": {
+              "before": {
+                "type": "topic",
+                "text": "CloudFlare  Practical Setup",
+                "x": -1834,
+                "y": -1101,
+                "id": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+                "parentId": null,
+                "children": [],
+                "collapsed": false,
+                "w": 195,
+                "h": 55
+              },
+              "after": {
+                "type": "topic",
+                "text": "CloudFlare  Practical Setup",
+                "x": -1834,
+                "y": -1101,
+                "id": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+                "parentId": null,
+                "children": [
+                  "bd7b50c9-1eaf-4c19-aef3-1a2a09a7533d"
+                ],
+                "collapsed": false,
+                "w": 195,
+                "h": 55
+              }
+            },
+            "bd7b50c9-1eaf-4c19-aef3-1a2a09a7533d": {
+              "before": null,
+              "after": {
+                "type": "topic",
+                "text": "New topic",
+                "id": "bd7b50c9-1eaf-4c19-aef3-1a2a09a7533d",
+                "parentId": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+                "children": [],
+                "side": "right"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797609669566,
+          "nodes": {
+            "548ff5ca-d9f8-41c7-ad15-acce6ae56df6": {
+              "before": {
+                "type": "topic",
+                "text": "CloudFlare  Practical Setup",
+                "x": -1834,
+                "y": -1101,
+                "id": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+                "parentId": null,
+                "children": [
+                  "bd7b50c9-1eaf-4c19-aef3-1a2a09a7533d"
+                ],
+                "collapsed": false,
+                "w": 195,
+                "h": 55
+              },
+              "after": {
+                "type": "topic",
+                "text": "CloudFlare  Practical Setup",
+                "x": -1834,
+                "y": -1101,
+                "id": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+                "parentId": null,
+                "children": [
+                  "bd7b50c9-1eaf-4c19-aef3-1a2a09a7533d",
+                  "d10bd775-30f8-497c-9f2a-aada6af8d513"
+                ],
+                "collapsed": false,
+                "w": 195,
+                "h": 55
+              }
+            },
+            "d10bd775-30f8-497c-9f2a-aada6af8d513": {
+              "before": null,
+              "after": {
+                "type": "topic",
+                "text": "New topic",
+                "id": "d10bd775-30f8-497c-9f2a-aada6af8d513",
+                "parentId": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+                "children": [],
+                "side": "right"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797609670351,
+          "nodes": {
+            "548ff5ca-d9f8-41c7-ad15-acce6ae56df6": {
+              "before": {
+                "type": "topic",
+                "text": "CloudFlare  Practical Setup",
+                "x": -1834,
+                "y": -1101,
+                "id": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+                "parentId": null,
+                "children": [
+                  "bd7b50c9-1eaf-4c19-aef3-1a2a09a7533d",
+                  "d10bd775-30f8-497c-9f2a-aada6af8d513"
+                ],
+                "collapsed": false,
+                "w": 195,
+                "h": 55
+              },
+              "after": {
+                "type": "topic",
+                "text": "CloudFlare  Practical Setup",
+                "x": -1834,
+                "y": -1101,
+                "id": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+                "parentId": null,
+                "children": [
+                  "bd7b50c9-1eaf-4c19-aef3-1a2a09a7533d",
+                  "d10bd775-30f8-497c-9f2a-aada6af8d513",
+                  "5b90e0f1-a55c-4c9b-ab9b-46d068848c81"
+                ],
+                "collapsed": false,
+                "w": 195,
+                "h": 55
+              }
+            },
+            "5b90e0f1-a55c-4c9b-ab9b-46d068848c81": {
+              "before": null,
+              "after": {
+                "type": "topic",
+                "text": "New topic",
+                "id": "5b90e0f1-a55c-4c9b-ab9b-46d068848c81",
+                "parentId": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+                "children": [],
+                "side": "right"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797609671189,
+          "nodes": {
+            "548ff5ca-d9f8-41c7-ad15-acce6ae56df6": {
+              "before": {
+                "type": "topic",
+                "text": "CloudFlare  Practical Setup",
+                "x": -1834,
+                "y": -1101,
+                "id": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+                "parentId": null,
+                "children": [
+                  "bd7b50c9-1eaf-4c19-aef3-1a2a09a7533d",
+                  "d10bd775-30f8-497c-9f2a-aada6af8d513",
+                  "5b90e0f1-a55c-4c9b-ab9b-46d068848c81"
+                ],
+                "collapsed": false,
+                "w": 195,
+                "h": 55
+              },
+              "after": {
+                "type": "topic",
+                "text": "CloudFlare  Practical Setup",
+                "x": -1834,
+                "y": -1101,
+                "id": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+                "parentId": null,
+                "children": [
+                  "bd7b50c9-1eaf-4c19-aef3-1a2a09a7533d",
+                  "d10bd775-30f8-497c-9f2a-aada6af8d513",
+                  "5b90e0f1-a55c-4c9b-ab9b-46d068848c81",
+                  "0add5c8d-e43b-43fe-9d7c-93d94ca99c26"
+                ],
+                "collapsed": false,
+                "w": 195,
+                "h": 55
+              }
+            },
+            "0add5c8d-e43b-43fe-9d7c-93d94ca99c26": {
+              "before": null,
+              "after": {
+                "type": "topic",
+                "text": "New topic",
+                "id": "0add5c8d-e43b-43fe-9d7c-93d94ca99c26",
+                "parentId": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+                "children": [],
+                "side": "right"
+              }
+            }
+          }
+        },
+        {
+          "at": 1797609671693,
+          "nodes": {
+            "548ff5ca-d9f8-41c7-ad15-acce6ae56df6": {
+              "before": {
+                "type": "topic",
+                "text": "CloudFlare  Practical Setup",
+                "x": -1834,
+                "y": -1101,
+                "id": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+                "parentId": null,
+                "children": [
+                  "bd7b50c9-1eaf-4c19-aef3-1a2a09a7533d",
+                  "d10bd775-30f8-497c-9f2a-aada6af8d513",
+                  "5b90e0f1-a55c-4c9b-ab9b-46d068848c81",
+                  "0add5c8d-e43b-43fe-9d7c-93d94ca99c26"
+                ],
+                "collapsed": false,
+                "w": 195,
+                "h": 55
+              },
+              "after": {
+                "type": "topic",
+                "text": "CloudFlare  Practical Setup",
+                "x": -1834,
+                "y": -1101,
+                "id": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+                "parentId": null,
+                "children": [
+                  "bd7b50c9-1eaf-4c19-aef3-1a2a09a7533d",
+                  "d10bd775-30f8-497c-9f2a-aada6af8d513",
+                  "5b90e0f1-a55c-4c9b-ab9b-46d068848c81",
+                  "0add5c8d-e43b-43fe-9d7c-93d94ca99c26",
+                  "c3cc8b1c-ed5a-4c4c-a38a-f192291c7325"
+                ],
+                "collapsed": false,
+                "w": 195,
+                "h": 55
+              }
+            },
+            "c3cc8b1c-ed5a-4c4c-a38a-f192291c7325": {
+              "before": null,
+              "after": {
+                "type": "topic",
+                "text": "New topic",
+                "id": "c3cc8b1c-ed5a-4c4c-a38a-f192291c7325",
+                "parentId": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+                "children": [],
+                "side": "right"
+              }
             }
           }
         }
