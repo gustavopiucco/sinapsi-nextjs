@@ -4,7 +4,7 @@
       "id": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d",
       "rootId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "createdAt": 1797263044213,
-      "updatedAt": 1797608425926,
+      "updatedAt": 1797609667310,
       "edges": {},
       "position": 0
     },
@@ -1546,353 +1546,21 @@
     },
     "548ff5ca-d9f8-41c7-ad15-acce6ae56df6": {
       "type": "topic",
-      "text": "CloudFlare Setup",
-      "x": -1788,
-      "y": -1104,
+      "text": "CloudFlare  Practical Setup",
+      "x": -1834,
+      "y": -1101,
       "id": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
       "parentId": null,
-      "children": [
-        "aed56ba0-e43d-4295-9b1d-83c6fab7de36"
-      ],
-      "collapsed": false,
-      "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "aed56ba0-e43d-4295-9b1d-83c6fab7de36": {
-      "type": "topic",
-      "text": "New topic",
-      "id": "aed56ba0-e43d-4295-9b1d-83c6fab7de36",
-      "parentId": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
       "children": [],
-      "side": "right",
-      "offset": {
-        "x": 13.666151789294872,
-        "y": -65.1290456342906
-      },
+      "collapsed": false,
+      "w": 195,
+      "h": 55,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     }
   },
   "history": {
     "e0e77d4a-6924-42d9-87e9-4dc00c7c967d": {
       "past": [
-        {
-          "at": 1797502943039,
-          "nodes": {
-            "51b4d41c-0c88-43b7-a57d-e9e9e88df983": {
-              "before": {
-                "id": "51b4d41c-0c88-43b7-a57d-e9e9e88df983",
-                "type": "zone",
-                "text": "Private Network (no public IPs)",
-                "parentId": null,
-                "children": [],
-                "x": -412.8078646468101,
-                "y": 189.94973180475972,
-                "w": 831.7801163886185,
-                "h": 686.7954521837867,
-                "color": "#2563eb",
-                "icon": "network"
-              },
-              "after": {
-                "id": "51b4d41c-0c88-43b7-a57d-e9e9e88df983",
-                "type": "zone",
-                "text": "Private Network (no public IPs)",
-                "parentId": null,
-                "children": [],
-                "x": -412.8078646468101,
-                "y": 190.7451839885464,
-                "w": 831.7801163886185,
-                "h": 686,
-                "color": "#2563eb",
-                "icon": "network"
-              }
-            }
-          }
-        },
-        {
-          "at": 1797508290437,
-          "nodes": {
-            "524cacf1-d414-4648-a756-ee7c13eb675a": {
-              "before": {
-                "id": "524cacf1-d414-4648-a756-ee7c13eb675a",
-                "type": "component",
-                "text": "Users",
-                "detail": "Public internet",
-                "parentId": null,
-                "children": [],
-                "x": -1027.4795665426168,
-                "y": 438.27995498948223,
-                "color": "#475569",
-                "icon": "users"
-              },
-              "after": {
-                "id": "524cacf1-d414-4648-a756-ee7c13eb675a",
-                "type": "component",
-                "text": "Users",
-                "detail": "Public internet",
-                "parentId": null,
-                "children": [],
-                "x": -1029.3561916350234,
-                "y": 445.10282764687463,
-                "color": "#475569",
-                "icon": "users"
-              }
-            },
-            "0140e2a2-b704-4d10-9416-94583d931d9e": {
-              "before": {
-                "id": "0140e2a2-b704-4d10-9416-94583d931d9e",
-                "type": "component",
-                "text": "CDN & Cache",
-                "detail": "Static assets",
-                "parentId": null,
-                "children": [],
-                "x": -763.8190095847901,
-                "y": 313.4428916385125,
-                "color": "#ea580c",
-                "icon": "globe"
-              },
-              "after": {
-                "id": "0140e2a2-b704-4d10-9416-94583d931d9e",
-                "type": "component",
-                "text": "CDN & Cache",
-                "detail": "Static assets",
-                "parentId": null,
-                "children": [],
-                "x": -765.6956346771967,
-                "y": 320.2657642959049,
-                "color": "#ea580c",
-                "icon": "globe"
-              }
-            },
-            "6ae1b3e7-8955-42e0-9218-0369e9282daf": {
-              "before": {
-                "id": "6ae1b3e7-8955-42e0-9218-0369e9282daf",
-                "type": "component",
-                "text": "WAF / DDoS",
-                "detail": "Filtering, rate limit, bots",
-                "parentId": null,
-                "children": [],
-                "x": -763.4795665426168,
-                "y": 450.27995498948223,
-                "color": "#ea580c",
-                "icon": "firewall"
-              },
-              "after": {
-                "id": "6ae1b3e7-8955-42e0-9218-0369e9282daf",
-                "type": "component",
-                "text": "WAF / DDoS",
-                "detail": "Filtering, rate limit, bots",
-                "parentId": null,
-                "children": [],
-                "x": -765.3561916350234,
-                "y": 457.10282764687463,
-                "color": "#ea580c",
-                "icon": "firewall"
-              }
-            },
-            "957d59b5-7800-4458-9959-25f8268285c7": {
-              "before": {
-                "id": "957d59b5-7800-4458-9959-25f8268285c7",
-                "type": "component",
-                "text": "Tunnel / Access",
-                "detail": "Zero Trust, mTLS",
-                "parentId": null,
-                "children": [],
-                "x": -763.4795665426168,
-                "y": 582.2799549894822,
-                "color": "#ea580c",
-                "icon": "vpn"
-              },
-              "after": {
-                "id": "957d59b5-7800-4458-9959-25f8268285c7",
-                "type": "component",
-                "text": "Tunnel / Access",
-                "detail": "Zero Trust, mTLS",
-                "parentId": null,
-                "children": [],
-                "x": -765.3561916350234,
-                "y": 589.1028276468746,
-                "color": "#ea580c",
-                "icon": "vpn"
-              }
-            },
-            "41a0f174-1ca6-4552-b262-84cc243c3c34": {
-              "before": {
-                "id": "41a0f174-1ca6-4552-b262-84cc243c3c34",
-                "type": "note",
-                "text": "Origin has no public IP. Firewall only accepts the tunnel; direct access is denied. Only Cloudflare reaches the origin.",
-                "parentId": null,
-                "children": [],
-                "x": -818.7459045279038,
-                "y": 781.535930507525
-              },
-              "after": {
-                "id": "41a0f174-1ca6-4552-b262-84cc243c3c34",
-                "type": "note",
-                "text": "Origin has no public IP. Firewall only accepts the tunnel; direct access is denied. Only Cloudflare reaches the origin.",
-                "parentId": null,
-                "children": [],
-                "x": -820.6225296203104,
-                "y": 788.3588031649174
-              }
-            }
-          }
-        },
-        {
-          "at": 1797508297521,
-          "nodes": {
-            "524cacf1-d414-4648-a756-ee7c13eb675a": {
-              "before": {
-                "id": "524cacf1-d414-4648-a756-ee7c13eb675a",
-                "type": "component",
-                "text": "Users",
-                "detail": "Public internet",
-                "parentId": null,
-                "children": [],
-                "x": -1029.3561916350234,
-                "y": 445.10282764687463,
-                "color": "#475569",
-                "icon": "users"
-              },
-              "after": {
-                "id": "524cacf1-d414-4648-a756-ee7c13eb675a",
-                "type": "component",
-                "text": "Users",
-                "detail": "Public internet",
-                "parentId": null,
-                "children": [],
-                "x": -1075.3201019340381,
-                "y": 384.65539297396526,
-                "color": "#475569",
-                "icon": "users"
-              }
-            },
-            "cbc22afc-7648-4eea-be60-13d38969f810": {
-              "before": {
-                "id": "cbc22afc-7648-4eea-be60-13d38969f810",
-                "type": "zone",
-                "text": "Cloudflare Network",
-                "parentId": null,
-                "children": [],
-                "x": -846.9478876420391,
-                "y": 289.1513176320957,
-                "w": 291,
-                "h": 450,
-                "color": "#ea580c",
-                "icon": "cloud"
-              },
-              "after": {
-                "id": "cbc22afc-7648-4eea-be60-13d38969f810",
-                "type": "zone",
-                "text": "Cloudflare Network",
-                "parentId": null,
-                "children": [],
-                "x": -892.9117979410537,
-                "y": 228.70388295918633,
-                "w": 291,
-                "h": 450,
-                "color": "#ea580c",
-                "icon": "cloud"
-              }
-            },
-            "0140e2a2-b704-4d10-9416-94583d931d9e": {
-              "before": {
-                "id": "0140e2a2-b704-4d10-9416-94583d931d9e",
-                "type": "component",
-                "text": "CDN & Cache",
-                "detail": "Static assets",
-                "parentId": null,
-                "children": [],
-                "x": -765.6956346771967,
-                "y": 320.2657642959049,
-                "color": "#ea580c",
-                "icon": "globe"
-              },
-              "after": {
-                "id": "0140e2a2-b704-4d10-9416-94583d931d9e",
-                "type": "component",
-                "text": "CDN & Cache",
-                "detail": "Static assets",
-                "parentId": null,
-                "children": [],
-                "x": -811.6595449762114,
-                "y": 259.8183296229955,
-                "color": "#ea580c",
-                "icon": "globe"
-              }
-            },
-            "6ae1b3e7-8955-42e0-9218-0369e9282daf": {
-              "before": {
-                "id": "6ae1b3e7-8955-42e0-9218-0369e9282daf",
-                "type": "component",
-                "text": "WAF / DDoS",
-                "detail": "Filtering, rate limit, bots",
-                "parentId": null,
-                "children": [],
-                "x": -765.3561916350234,
-                "y": 457.10282764687463,
-                "color": "#ea580c",
-                "icon": "firewall"
-              },
-              "after": {
-                "id": "6ae1b3e7-8955-42e0-9218-0369e9282daf",
-                "type": "component",
-                "text": "WAF / DDoS",
-                "detail": "Filtering, rate limit, bots",
-                "parentId": null,
-                "children": [],
-                "x": -811.320101934038,
-                "y": 396.65539297396526,
-                "color": "#ea580c",
-                "icon": "firewall"
-              }
-            },
-            "957d59b5-7800-4458-9959-25f8268285c7": {
-              "before": {
-                "id": "957d59b5-7800-4458-9959-25f8268285c7",
-                "type": "component",
-                "text": "Tunnel / Access",
-                "detail": "Zero Trust, mTLS",
-                "parentId": null,
-                "children": [],
-                "x": -765.3561916350234,
-                "y": 589.1028276468746,
-                "color": "#ea580c",
-                "icon": "vpn"
-              },
-              "after": {
-                "id": "957d59b5-7800-4458-9959-25f8268285c7",
-                "type": "component",
-                "text": "Tunnel / Access",
-                "detail": "Zero Trust, mTLS",
-                "parentId": null,
-                "children": [],
-                "x": -811.320101934038,
-                "y": 528.6553929739653,
-                "color": "#ea580c",
-                "icon": "vpn"
-              }
-            },
-            "41a0f174-1ca6-4552-b262-84cc243c3c34": {
-              "before": {
-                "id": "41a0f174-1ca6-4552-b262-84cc243c3c34",
-                "type": "note",
-                "text": "Origin has no public IP. Firewall only accepts the tunnel; direct access is denied. Only Cloudflare reaches the origin.",
-                "parentId": null,
-                "children": [],
-                "x": -820.6225296203104,
-                "y": 788.3588031649174
-              },
-              "after": {
-                "id": "41a0f174-1ca6-4552-b262-84cc243c3c34",
-                "type": "note",
-                "text": "Origin has no public IP. Firewall only accepts the tunnel; direct access is denied. Only Cloudflare reaches the origin.",
-                "parentId": null,
-                "children": [],
-                "x": -866.586439919325,
-                "y": 727.911368492008
-              }
-            }
-          }
-        },
         {
           "at": 1797511448930,
           "nodes": {
@@ -11399,6 +11067,118 @@
                   "y": -65.1290456342906
                 }
               }
+            }
+          }
+        },
+        {
+          "at": 1797609345098,
+          "nodes": {
+            "548ff5ca-d9f8-41c7-ad15-acce6ae56df6": {
+              "before": {
+                "type": "topic",
+                "text": "CloudFlare Setup",
+                "x": -1788,
+                "y": -1104,
+                "id": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+                "parentId": null,
+                "children": [
+                  "aed56ba0-e43d-4295-9b1d-83c6fab7de36"
+                ],
+                "collapsed": false
+              },
+              "after": {
+                "type": "topic",
+                "text": "CloudFlare  Practical Setup",
+                "x": -1788,
+                "y": -1104,
+                "id": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+                "parentId": null,
+                "children": [
+                  "aed56ba0-e43d-4295-9b1d-83c6fab7de36"
+                ],
+                "collapsed": false
+              }
+            }
+          }
+        },
+        {
+          "at": 1797609354328,
+          "nodes": {
+            "548ff5ca-d9f8-41c7-ad15-acce6ae56df6": {
+              "before": {
+                "type": "topic",
+                "text": "CloudFlare  Practical Setup",
+                "x": -1788,
+                "y": -1104,
+                "id": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+                "parentId": null,
+                "children": [
+                  "aed56ba0-e43d-4295-9b1d-83c6fab7de36"
+                ],
+                "collapsed": false
+              },
+              "after": {
+                "type": "topic",
+                "text": "CloudFlare  Practical Setup",
+                "x": -1834,
+                "y": -1101,
+                "id": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+                "parentId": null,
+                "children": [
+                  "aed56ba0-e43d-4295-9b1d-83c6fab7de36"
+                ],
+                "collapsed": false,
+                "w": 195,
+                "h": 55
+              }
+            }
+          }
+        },
+        {
+          "at": 1797609667310,
+          "nodes": {
+            "548ff5ca-d9f8-41c7-ad15-acce6ae56df6": {
+              "before": {
+                "type": "topic",
+                "text": "CloudFlare  Practical Setup",
+                "x": -1834,
+                "y": -1101,
+                "id": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+                "parentId": null,
+                "children": [
+                  "aed56ba0-e43d-4295-9b1d-83c6fab7de36"
+                ],
+                "collapsed": false,
+                "w": 195,
+                "h": 55
+              },
+              "after": {
+                "type": "topic",
+                "text": "CloudFlare  Practical Setup",
+                "x": -1834,
+                "y": -1101,
+                "id": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+                "parentId": null,
+                "children": [],
+                "collapsed": false,
+                "w": 195,
+                "h": 55
+              }
+            },
+            "aed56ba0-e43d-4295-9b1d-83c6fab7de36": {
+              "before": {
+                "type": "topic",
+                "text": "New topic",
+                "id": "aed56ba0-e43d-4295-9b1d-83c6fab7de36",
+                "parentId": "548ff5ca-d9f8-41c7-ad15-acce6ae56df6",
+                "children": [],
+                "side": "right",
+                "offset": {
+                  "x": 13.666151789294872,
+                  "y": -65.1290456342906
+                }
+              },
+              "after": null
             }
           }
         }
