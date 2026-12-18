@@ -593,8 +593,8 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
       }
       // A code block's detail is its code: it doesn't carry over to or from other types.
       if ((kind === "code") !== (kindOf(n) === "code")) patch.detail = undefined;
-      // Sizes and backgrounds are the old type's look: a zone gets the default size, the others their natural one.
-      Object.assign(patch, kind === "zone" ? ZONE_SIZE : { w: undefined, h: undefined }, { bg: undefined, iconBg: undefined });
+      // Sizes, backgrounds and a topic's look are the old type's: a zone gets the default size, the others their natural one.
+      Object.assign(patch, kind === "zone" ? ZONE_SIZE : { w: undefined, h: undefined }, { bg: undefined, iconBg: undefined, fill: undefined, ink: undefined, border: undefined });
       const box = boxesRef.current[id];
       if (!n.parentId && box) Object.assign(patch, rootPosition(type, box, estimateSize({ ...n, ...patch } as BoardNode, 0)));
       useMaps.getState().updateNode(mapId, id, patch);
@@ -1581,6 +1581,10 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
                       depth={b.depth}
                       side={b.side}
                       color={b.color}
+                      fill={n.fill}
+                      bg={n.bg}
+                      ink={n.ink}
+                      border={n.border}
                       childCount={n.children.length}
                       collapsed={!!n.collapsed}
                       w={n.w}
@@ -1918,6 +1922,8 @@ export default function BoardEditor({ mapId }: { mapId: string }) {
                   onText={(text) => useMaps.getState().updateText(mapId, selectedTopic.id, text)}
                   onIcon={(icon) => useMaps.getState().setIcon(mapId, selectedTopic.id, icon)}
                   onColor={(color) => useMaps.getState().setColor(mapId, selectedTopic.id, color)}
+                  depth={layout[selectedTopic.id]?.depth ?? 0}
+                  onLook={(patch) => useMaps.getState().updateNode(mapId, selectedTopic.id, patch)}
                   onSize={(patch) => useMaps.getState().updateNode(mapId, selectedTopic.id, patch)}
                   onAddChild={() => {
                     const id = useMaps.getState().addChild(mapId, selectedTopic.id, newTopic);

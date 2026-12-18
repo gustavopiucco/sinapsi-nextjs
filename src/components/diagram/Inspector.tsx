@@ -3,8 +3,8 @@
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { DIAGRAM_COLORS, iconOf, isNodeType, MIN_SIZE, shapeDef } from "@/lib/diagram/catalog";
-import { BRANCH_COLORS } from "@/lib/colors";
-import type { BoardNode, DiagramEdge, EdgeArrow, EdgeRouting, EdgeStyle } from "@/lib/types";
+import { BRANCH_COLORS, ROOT_COLOR, topicLook } from "@/lib/colors";
+import type { BoardNode, DiagramEdge, EdgeArrow, EdgeRouting, EdgeStyle, TopicFill } from "@/lib/types";
 import { TechIcon } from "@/components/icons";
 import { IconPicker } from "@/components/icons/IconPicker";
 import { RichTextEditor } from "./RichText";
@@ -74,7 +74,7 @@ function Colors({
           key={c}
           type="button"
           onClick={() => onChange(c)}
-          className={`h-5 w-5 rounded-full ${current === c ? "ring-2 ring-slate-400 dark:ring-slate-500 ring-offset-1" : ""}`}
+          className={`h-5 w-5 rounded-full border border-black/10 dark:border-white/15 ${current === c ? "ring-2 ring-slate-400 dark:ring-slate-500 ring-offset-1" : ""}`}
           style={{ background: c }}
         />
       ))}
@@ -99,6 +99,10 @@ function Colors({
 
 /** Light backgrounds (and two dark ones) offered for cards, icon tiles and zones. */
 const BACKGROUNDS = ["#ffffff", "#f1f5f9", "#dbeafe", "#cffafe", "#dcfce7", "#fef9c3", "#ffedd5", "#fee2e2", "#fce7f3", "#f3e8ff", "#334155", "#0f172a"];
+
+/** Colors offered for a topic's own background, and for its text and outline. */
+const TOPIC_BACKGROUNDS = ["#ffffff", "#f1f5f9", "#fef9c3", "#dcfce7", "#dbeafe", "#fce7f3", ROOT_COLOR, ...BRANCH_COLORS];
+const TOPIC_INKS = ["#ffffff", ROOT_COLOR, ...BRANCH_COLORS];
 
 /**
  * Width and height of an element, saved when the field is left or Enter is pressed (not on every
@@ -358,6 +362,8 @@ export function NodeInspector({
   onText,
   onIcon,
   onColor,
+  depth,
+  onLook,
   onSize,
   onAddChild,
   onAddSibling,
@@ -370,6 +376,10 @@ export function NodeInspector({
   onText: (text: string) => void;
   onIcon: (icon: string | undefined) => void;
   onColor: (color: string | undefined) => void;
+  /** Depth in its tree (0 = a root): it decides the default look. */
+  depth: number;
+  /** The topic's own look (never inherited): undefined goes back to the default. */
+  onLook: (patch: Pick<BoardNode, "fill" | "bg" | "ink" | "border">) => void;
   onSize: (patch: { w?: number; h?: number }) => void;
   onAddChild: () => void;
   onAddSibling: () => void;
@@ -379,11 +389,12 @@ export function NodeInspector({
   const ti = useTranslations("diagram.inspector");
   const te = useTranslations("editor");
   const isRoot = !node.parentId;
+  const look = topicLook(node, depth, color);
   const btn = "flex-1 rounded-lg px-3 py-1.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800";
   return (
     <Card>
       <div className="flex items-center gap-2">
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg text-white" style={{ background: color }}>
+        <span className="flex h-8 w-8 items-center justify-center rounded-lg border-2" style={{ background: look.bg, color: look.plain ? look.accent : look.ink, borderColor: look.border ?? "transparent" }}>
           <TechIcon name={node.icon ?? "lightbulb"} className="h-[18px] w-[18px]" />
         </span>
         <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">{isRoot ? ti("rootTopic") : ti("topic")}</span>
@@ -404,8 +415,29 @@ export function NodeInspector({
       <RichField label={te("icon")}>
         <IconPicker value={node.icon} onChange={onIcon} noneLabel={te("noIcon")} />
       </RichField>
-      <RichField label={ti("color")}>
+      <RichField label={ti("branchColor")}>
         <Colors value={node.color} auto={color} onChange={onColor} autoLabel={ti("auto")} palette={isRoot ? ["#1e293b", ...BRANCH_COLORS] : BRANCH_COLORS} />
+      </RichField>
+      <RichField label={ti("style")}>
+        <Segmented<TopicFill>
+          value={look.filled ? "solid" : "outline"}
+          // The default of its depth isn't stored, so the topic keeps following it. An own background
+          // would hide the change, so the style's background takes its place.
+          onChange={(fill) => onLook({ fill: fill === (depth <= 1 ? "solid" : "outline") ? undefined : fill, bg: undefined })}
+          options={[
+            { value: "solid", title: ti("filled"), label: ti("filled") },
+            { value: "outline", title: ti("outline"), label: ti("outline") },
+          ]}
+        />
+      </RichField>
+      <RichField label={ti("background")}>
+        <Colors value={node.bg} auto={look.bg} onChange={(bg) => onLook({ bg })} autoLabel={ti("auto")} palette={TOPIC_BACKGROUNDS} />
+      </RichField>
+      <RichField label={ti("textColor")}>
+        <Colors value={node.ink} auto={look.ink} onChange={(ink) => onLook({ ink })} autoLabel={ti("auto")} palette={TOPIC_INKS} />
+      </RichField>
+      <RichField label={ti("border")}>
+        <Colors value={node.border} auto={look.border ?? ""} onChange={(border) => onLook({ border })} autoLabel={ti("auto")} palette={TOPIC_INKS} />
       </RichField>
       <RichField label={ti("size")}>
         <SizeFields key={node.id} w={node.w} h={node.h} min={MIN_SIZE.topic} autoLabel={ti("auto")} onChange={onSize} />

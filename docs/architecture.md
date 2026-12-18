@@ -122,8 +122,9 @@ BoardNode {
   w?, h?                     // zonas: tamanho; demais nós (inclusive tópicos): largura e altura mínima (opcionais)
   color?                     // cor principal (ícone do componente, moldura da zona, papel da nota…)
   icon?                      // ícone: nome de um glifo ou um emoji (components/icons); opcional nos tópicos
-  bg?                        // componentes e zonas: fundo
+  bg?                        // componentes, zonas e tópicos: fundo
   iconBg?                    // componentes: fundo do quadrado do ícone
+  fill?, ink?, border?       // só tópicos: caixa preenchida ("solid") ou contorno ("outline"), cor do texto, cor do contorno
   collapsed?
 }
 ```
@@ -161,6 +162,15 @@ BoardNode {
   templates e como palavras de busca no seletor de ícones ("banco de dados" acha `database`).
 - **Cor.** A cor de um tópico é herdada pelo seu ramo; a de um elemento é só a sua aparência. Os
   filhos diretos de uma raiz recebem as cores de ramo (`BRANCH_COLORS`).
+- **Aparência do tópico.** Por padrão a raiz e os seus filhos diretos são caixas preenchidas com a
+  cor do ramo (texto branco) e os níveis abaixo só têm o contorno nessa cor. Cada tópico pode ter a
+  sua própria aparência, **nunca herdada**: `fill` (preenchido ou contorno), `bg` (fundo), `ink`
+  (texto) e `border` (contorno), editados no `NodeInspector` (o padrão do nível não é gravado).
+  `topicLook` (`lib/colors.ts`) resolve cada um com o padrão da profundidade e é usado pelo
+  `MindNodeView`, pela miniatura/minimapa (`BoardScene`) e pelo inspector; com `bg` próprio e sem
+  `ink`, o texto segue a luminância do fundo. Toda caixa de tópico tem borda de 2px (transparente
+  sem contorno), então o tamanho não muda com a aparência. Converter o nó para outro tipo descarta
+  esses campos (`fitToType` na IA, `convertNode` no editor).
 - O `text` de todos os nós (menos o nome do arquivo de um bloco de código) é **texto rico** num
   subconjunto de Markdown (veja "Texto rico"), assim como o `label` das conexões.
 - **Conexões (`DiagramEdge`)** ligam dois nós quaisquer, com rótulo, roteamento
@@ -457,7 +467,8 @@ desfeita na hora (Strict Mode) não perca o pedido.
    e posição, mantendo ids e conexões; só cria o que falta e só apaga o que o pedido remove. A
    descrição do board mostra o `side` dos filhos diretos de uma raiz. `add_shape` cria
    um dos tipos genéricos, e a IA escolhe o ícone (a lista de `ICON_NAMES` vai no system prompt, e
-   qualquer emoji também vale; o resto volta como erro, via `isIcon`) e as cores (`color`, `bg`, `iconBg`) e o tamanho.
+   qualquer emoji também vale; o resto volta como erro, via `isIcon`) e as cores (`color`, `bg`, `iconBg`) e o tamanho. Em tópicos (`add_topic`/`update`) a IA também pode
+   definir `fill`, `bg`, `ink` e `border`.
 4. Cada chamada de ferramenta é convertida numa operação (`AIOp`, `lib/ai/ops.ts`: `add_node`,
    `connect`, `update`, `move`, `delete`, `rename_board`) e aplicada pela
    mesma função `applyOp` numa cópia do board no servidor. Se falhar, o erro volta ao Claude para

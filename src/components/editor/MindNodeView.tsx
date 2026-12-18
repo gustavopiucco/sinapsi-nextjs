@@ -3,7 +3,8 @@
 import { useTranslations } from "next-intl";
 import { memo, useEffect, useRef, useState } from "react";
 import { useEditor, useMaps } from "@/lib/store";
-import type { Side } from "@/lib/types";
+import type { Side, TopicFill } from "@/lib/types";
+import { topicLook } from "@/lib/colors";
 import { TechIcon } from "@/components/icons";
 import { RichTextView } from "@/components/diagram/RichText";
 
@@ -14,7 +15,13 @@ export type MindNodeProps = {
   icon?: string;
   depth: number;
   side: Side | "center";
+  /** Branch color (inherited): the default fill or outline of the box. */
   color: string;
+  /** The topic's own look, when it has one (see `topicLook`). */
+  fill?: TopicFill;
+  bg?: string;
+  ink?: string;
+  border?: string;
   childCount: number;
   collapsed: boolean;
   /** Own width and minimum height (the content is centered vertically); without them, the box fits its text. */
@@ -92,7 +99,7 @@ function NodeEditor({ mapId, id, initial, seed, className }: { mapId: string; id
   );
 }
 
-function MindNodeViewInner({ id, mapId, text, icon, depth, side, color, childCount, collapsed, w, h }: MindNodeProps) {
+function MindNodeViewInner({ id, mapId, text, icon, depth, side, color, fill, bg, ink, border, childCount, collapsed, w, h }: MindNodeProps) {
   const selected = useEditor((s) => s.selectedId === id);
   const editing = useEditor((s) => (s.editing?.id === id ? s.editing : null));
   const isRoot = depth === 0;
@@ -100,17 +107,11 @@ function MindNodeViewInner({ id, mapId, text, icon, depth, side, color, childCou
 
   const textClass = isRoot ? "text-lg font-semibold leading-snug" : depth === 1 ? "text-[15px] font-medium leading-snug" : "text-sm leading-snug";
 
-  const boxStyle: React.CSSProperties = isRoot
-    ? { background: color, color: "#fff" }
-    : depth === 1
-      ? { background: color, color: "#fff" }
-      : { background: "var(--surface)", color: "var(--ink)", borderColor: color };
+  const look = topicLook({ fill, bg, ink, border }, depth, color);
+  const boxStyle: React.CSSProperties = { background: look.bg, color: look.ink, borderColor: look.border ?? "transparent" };
 
-  const boxClass = isRoot
-    ? "rounded-2xl px-6 py-3 shadow-md"
-    : depth === 1
-      ? "rounded-xl px-4 py-2 shadow-sm"
-      : "rounded-lg border-2 px-3 py-1.5";
+  // Every box has a 2px border (transparent without an outline), so its size doesn't depend on its look.
+  const boxClass = `border-2 ${isRoot ? "rounded-2xl px-[22px] py-2.5 shadow-md" : depth === 1 ? "rounded-xl px-3.5 py-1.5 shadow-sm" : "rounded-lg px-3 py-1.5"}`;
 
   const outer = side === "left" ? "left" : "right";
 
@@ -121,12 +122,12 @@ function MindNodeViewInner({ id, mapId, text, icon, depth, side, color, childCou
         style={{ ...boxStyle, width: w, minHeight: h }}
       >
         <div className="flex items-start gap-2">
-          {icon && <TechIcon name={icon} className={`shrink-0 ${isRoot ? "mt-0.5 h-6 w-6" : depth === 1 ? "mt-0.5 h-[18px] w-[18px]" : "mt-0.5 h-4 w-4"}`} style={depth > 1 ? { color } : undefined} />}
+          {icon && <TechIcon name={icon} className={`shrink-0 ${isRoot ? "mt-0.5 h-6 w-6" : depth === 1 ? "mt-0.5 h-[18px] w-[18px]" : "mt-0.5 h-4 w-4"}`} style={look.plain ? { color: look.accent } : undefined} />}
           <div className="min-w-0 flex-1">
             {editing ? (
               <NodeEditor mapId={mapId} id={id} initial={text} seed={editing.seed} className={textClass} />
             ) : (
-              <RichTextView value={text || " "} className={textClass} inheritLinks={depth < 2} />
+              <RichTextView value={text || " "} className={textClass} inheritLinks={!look.plain} />
             )}
           </div>
         </div>

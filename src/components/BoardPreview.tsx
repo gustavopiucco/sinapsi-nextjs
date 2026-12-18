@@ -1,7 +1,7 @@
 "use client";
 
 import { memo } from "react";
-import { adaptInk, isDark, ROOT_COLOR } from "@/lib/colors";
+import { adaptInk, isDark, ROOT_COLOR, topicLook } from "@/lib/colors";
 import { computeLayout, type LayoutBox } from "@/lib/layout";
 import { colorOf, iconOf, shapeDef } from "@/lib/diagram/catalog";
 import { branchPath, edgePath, type Box } from "@/lib/diagram/geometry";
@@ -178,15 +178,30 @@ export const BoardScene = memo(function BoardScene({
         const b = layout[n.id];
         const root = b.depth === 0;
         const color = b.color;
-        return root ? (
+        const look = topicLook(n, b.depth, color);
+        // The default root is near-black: on the dark canvas it turns light, and so its text dark.
+        const inkRoot = root && look.filled && !n.bg && color === ROOT_COLOR;
+        return (
           <g key={n.id}>
-            <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={14} style={{ fill: adaptInk(color) }} />
-            {label(plainText(n.text), b.x + b.w / 2, b.y + b.h / 2, b.w - 24, 18, color === ROOT_COLOR ? "fill-white dark:fill-slate-900" : "fill-white")}
-          </g>
-        ) : (
-          <g key={n.id}>
-            <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={10} style={{ fill: "var(--surface)" }} stroke={color} strokeWidth={sw(2.5)} />
-            {label(plainText(n.text), b.x + b.w / 2, b.y + b.h / 2, b.w - 20, 14, "fill-slate-700 dark:fill-slate-200")}
+            <rect
+              x={b.x}
+              y={b.y}
+              width={b.w}
+              height={b.h}
+              rx={root ? 14 : 10}
+              style={{ fill: inkRoot ? adaptInk(color) : look.bg, stroke: look.border }}
+              strokeWidth={look.border ? sw(2.5) : undefined}
+            />
+            {label(
+              plainText(n.text),
+              b.x + b.w / 2,
+              b.y + b.h / 2,
+              b.w - (root ? 24 : 20),
+              root ? 18 : 14,
+              inkRoot && !n.ink ? "fill-white dark:fill-slate-900" : "",
+              "middle",
+              inkRoot && !n.ink ? undefined : look.ink,
+            )}
           </g>
         );
       })}

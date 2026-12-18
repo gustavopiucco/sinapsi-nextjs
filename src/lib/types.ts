@@ -1,4 +1,5 @@
 export type Side = "left" | "right";
+export type TopicFill = "solid" | "outline";
 
 /** Type of the mind map topics; the element types are in lib/diagram/catalog. */
 export const TOPIC = "topic";
@@ -28,8 +29,17 @@ export interface BoardNode {
   color?: string;
   /** Icon (a glyph name or an emoji, see components/icons): optional on topics; a component's or zone's glyph (default: its type's). */
   icon?: string;
-  /** Components and zones: background color (default: the surface for a card, a light tint of `color` for a zone). */
+  /**
+   * Background color. Components and zones: default the surface for a card, a light tint of `color`
+   * for a zone. Topics: default by their `fill` (see `topicLook` in lib/colors). Never inherited.
+   */
   bg?: string;
+  /** Topics: whether the box is filled with its color or only outlined (default: filled on a root and its direct children, outlined below). */
+  fill?: TopicFill;
+  /** Topics: text color (default: white on a filled box, the theme's ink on an outlined one, by luminance on an own `bg`). */
+  ink?: string;
+  /** Topics: outline color (default: none on a filled box, `color` on an outlined one). */
+  border?: string;
   /** Components: background of the icon tile (default: a light tint of `color`). */
   iconBg?: string;
   /** Children hidden (a view preference, not recorded in the history). */

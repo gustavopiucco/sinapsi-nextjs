@@ -19,7 +19,7 @@ const SYSTEM = `You are the AI assistant inside Sinapsi, a visual board editor. 
 
 **Everything is an element**, of one type: \`topic\` (a mind map topic) or a diagram type. Any element can be the parent of others, whatever their types (only zones are never children). An element without a parent is a **root**, placed freely on the board; its descendants are laid out automatically around it as a mind map tree, branches to the left and right, so you never position children: you only choose their parent. So a mind map can grow out of a component, and a topic can have notes, code blocks or components as children (for longer texts, details or a small diagram of that branch).
 
-A topic root's x,y is the center of the topic; any other root's x,y is its top-left corner, in pixels, with y growing downwards. A topic's color is inherited by its whole branch, so set it on first-level topics when you want branch colors; another element's color is only its own look.
+A topic root's x,y is the center of the topic; any other root's x,y is its top-left corner, in pixels, with y growing downwards. A topic's color is inherited by its whole branch, so set it on first-level topics when you want branch colors; another element's color is only its own look. By default a root topic and its direct children are boxes filled with that color with white text, and deeper topics are outlined with it; each topic can also have a look of its own, never inherited: fill (solid or outline), bg (background), ink (text color) and border (outline color). Leave these out unless asked for a particular look.
 
 Types:
 - topic: a mind map topic, sized by its text, with an optional icon;
@@ -86,6 +86,10 @@ const TOOLS: Anthropic.Beta.BetaTool[] = [
         y: num("New trees only: center of the root topic."),
         color: str("Optional #rrggbb color (inherited by the branch)."),
         icon: str("Optional icon name, from the list of icons, or a single emoji."),
+        fill: { type: "string", enum: ["solid", "outline"], description: "Optional: a box filled with the color, or only outlined (default: by depth)." },
+        bg: str("Optional #rrggbb background of this topic only."),
+        ink: str("Optional #rrggbb text color of this topic only."),
+        border: str("Optional #rrggbb outline color of this topic only."),
       },
       required: ["ref", "parent", "text"],
       additionalProperties: false,
@@ -135,7 +139,7 @@ const TOOLS: Anthropic.Beta.BetaTool[] = [
   {
     name: "update",
     description:
-      "Changes an existing element or connection. Only the given fields change. `type` turns an element into another type (topic included), keeping its text, children and connections. `parent` moves an element (with its subtree) under another element; parent null with x and y makes it a free root. x/y move a root (and its tree). `side` and `index` place an element in its tree. color, icon, bg or iconBg null resets it.",
+      "Changes an existing element or connection. Only the given fields change. `type` turns an element into another type (topic included), keeping its text, children and connections. `parent` moves an element (with its subtree) under another element; parent null with x and y makes it a free root. x/y move a root (and its tree). `side` and `index` place an element in its tree. color, icon, bg, iconBg, fill, ink or border null resets it.",
     input_schema: {
       type: "object",
       properties: {
@@ -145,7 +149,10 @@ const TOOLS: Anthropic.Beta.BetaTool[] = [
         type: { type: "string", enum: [TOPIC, ...ELEMENT_TYPES], description: "New type." },
         color: { type: ["string", "null"], description: "#rrggbb, or null for the default." },
         icon: { type: ["string", "null"], description: "Icon name from the list or a single emoji, or null for the default (none on a topic)." },
-        bg: { type: ["string", "null"], description: "Components and zones: #rrggbb background, or null for the default." },
+        bg: { type: ["string", "null"], description: "Components, zones and topics: #rrggbb background, or null for the default." },
+        fill: { type: ["string", "null"], enum: ["solid", "outline", null], description: "Topics: a box filled with its color, or only outlined; null for the default of its depth." },
+        ink: { type: ["string", "null"], description: "Topics: #rrggbb text color, or null for the default." },
+        border: { type: ["string", "null"], description: "Topics: #rrggbb outline color, or null for the default." },
         iconBg: { type: ["string", "null"], description: "Components: #rrggbb icon tile background, or null for the default." },
         x: num("Roots: a topic's center, another element's left edge."),
         y: num("Roots: a topic's center, another element's top edge."),
@@ -330,6 +337,9 @@ function describeBoard(req: AIRequest, ids: Ids): string {
       n.icon && `icon=${n.icon}`,
       n.bg && `bg=${n.bg}`,
       n.iconBg && `iconBg=${n.iconBg}`,
+      n.fill && `fill=${n.fill}`,
+      n.ink && `ink=${n.ink}`,
+      n.border && `border=${n.border}`,
       !root && n.side && !map.nodes[n.parentId!]?.parentId && `side=${n.side}`,
       n.collapsed && "collapsed",
       zone && (ids.has(ids.short(zone.id)) ? `in=${ids.short(zone.id)}` : `in zone ${quote(zone.text, 60)}`),
@@ -486,6 +496,10 @@ function toOp(name: string, input: Record<string, unknown>, ids: Ids): AIOp {
         children: [],
         color: optStr(input.color, "color"),
         icon: optIcon(input.icon),
+        fill: optStr(input.fill, "fill") as BoardNode["fill"],
+        bg: optStr(input.bg, "bg"),
+        ink: optStr(input.ink, "ink"),
+        border: optStr(input.border, "border"),
       };
       if (parentId === null) Object.assign(node, { x: optNum(input.x, "x") ?? 0, y: optNum(input.y, "y") ?? 0 });
       node.id = ids.create(input.ref);
@@ -539,6 +553,9 @@ function toOp(name: string, input: Record<string, unknown>, ids: Ids): AIOp {
       if (input.icon !== undefined) patch.icon = input.icon === null ? null : optIcon(input.icon);
       if (input.bg !== undefined) patch.bg = input.bg === null ? null : optStr(input.bg, "bg");
       if (input.iconBg !== undefined) patch.iconBg = input.iconBg === null ? null : optStr(input.iconBg, "iconBg");
+      if (input.fill !== undefined) patch.fill = input.fill === null ? null : (optStr(input.fill, "fill") as AIPatch["fill"]);
+      if (input.ink !== undefined) patch.ink = input.ink === null ? null : optStr(input.ink, "ink");
+      if (input.border !== undefined) patch.border = input.border === null ? null : optStr(input.border, "border");
       for (const k of ["x", "y", "w", "h"] as const) patch[k] = optNum(input[k], k);
       if (input.parent !== undefined) patch.parentId = input.parent === null ? null : ids.real(input.parent);
       patch.side = optStr(input.side, "side") as AIPatch["side"];

@@ -1,6 +1,6 @@
 import { isNodeType, ZONE_SIZE } from "../diagram/catalog";
 import { addNodeIn, attachError, estimateSize, hasBackground, isZone, moveNodeIn, primaryRoot, removeIn, rootCorner, rootPosition, topNodes } from "../nodes";
-import { TOPIC, type BoardNode, type DiagramEdge, type EdgeArrow, type EdgeRouting, type EdgeStyle, type MindMap, type Side } from "../types";
+import { TOPIC, type BoardNode, type DiagramEdge, type EdgeArrow, type EdgeRouting, type EdgeStyle, type MindMap, type Side, type TopicFill } from "../types";
 
 /**
  * Board changes made by the AI, with real element ids. The server checks each one against its
@@ -28,6 +28,10 @@ export interface AIPatch {
   icon?: string | null;
   bg?: string | null;
   iconBg?: string | null;
+  /** Topics: filled or outlined box, text color and outline color; null goes back to the default. */
+  fill?: TopicFill | null;
+  ink?: string | null;
+  border?: string | null;
   /** Roots: new position (a topic's center, another node's top-left corner). Also where a detached node goes. */
   x?: number;
   y?: number;
@@ -57,6 +61,7 @@ export class OpError extends Error {}
 const ROUTINGS: readonly string[] = ["curved", "straight", "orthogonal"];
 const STYLES: readonly string[] = ["solid", "dashed", "dotted"];
 const ARROWS: readonly string[] = ["none", "end", "both"];
+const FILLS: readonly string[] = ["solid", "outline"];
 const HEX = /^#[0-9a-fA-F]{6}$/;
 
 function checkColor(c: string | null | undefined) {
@@ -78,6 +83,11 @@ function fitToType(n: BoardNode) {
   }
   if (!hasBackground(n)) delete n.bg;
   if (n.type !== "component") delete n.iconBg;
+  if (n.type !== TOPIC) {
+    delete n.fill;
+    delete n.ink;
+    delete n.border;
+  }
 }
 
 /** The side a direct child of a root is laid out on (as `computeLayout` decides it). */
@@ -129,7 +139,8 @@ export function applyOp(map: MindMap, op: AIOp): { map: MindMap; touched: Touche
       if (nodes[n.id] || edges[n.id]) throw new OpError(`id ${n.id} already exists`);
       checkType(n.type);
       if (n.type === TOPIC && !n.text.trim()) throw new OpError("text is empty");
-      for (const c of [n.color, n.bg, n.iconBg]) checkColor(c);
+      for (const c of [n.color, n.bg, n.iconBg, n.ink, n.border]) checkColor(c);
+      if (n.fill && !FILLS.includes(n.fill)) throw new OpError("invalid fill");
       for (const k of ["x", "y", "w", "h"] as const) checkNumber(n[k], k);
       fitToType(n);
       if (n.parentId) {
@@ -166,7 +177,8 @@ export function applyOp(map: MindMap, op: AIOp): { map: MindMap; touched: Touche
 
     case "update": {
       const p = op.patch;
-      for (const c of [p.color, p.bg, p.iconBg]) checkColor(c);
+      for (const c of [p.color, p.bg, p.iconBg, p.ink, p.border]) checkColor(c);
+      if (p.fill && !FILLS.includes(p.fill)) throw new OpError("invalid fill");
       for (const k of ["x", "y", "w", "h"] as const) checkNumber(p[k], k);
       if (nodes[op.id]) {
         // Moving first: x/y then apply to the node where it ends up.
@@ -193,6 +205,8 @@ export function applyOp(map: MindMap, op: AIOp): { map: MindMap; touched: Touche
             const corner = rootCorner(n, estimateSize(n, 0));
             Object.assign(n, rootPosition(p.type, corner, estimateSize(next, 0)));
           }
+          // A background is the old type's look: it doesn't carry over between a topic and an element.
+          if ((n.type === TOPIC) !== (p.type === TOPIC)) delete n.bg;
           n.type = p.type;
           fitToType(n);
         }
@@ -201,10 +215,14 @@ export function applyOp(map: MindMap, op: AIOp): { map: MindMap; touched: Touche
           if (p.detail) n.detail = p.detail;
           else delete n.detail;
         }
-        for (const k of ["color", "icon", "bg", "iconBg"] as const) {
+        for (const k of ["color", "icon", "bg", "iconBg", "ink", "border"] as const) {
           if (p[k] === undefined) continue;
           if (p[k]) n[k] = p[k];
           else delete n[k];
+        }
+        if (p.fill !== undefined) {
+          if (p.fill) n.fill = p.fill;
+          else delete n.fill;
         }
         if ((p.x !== undefined || p.y !== undefined) && !detached) {
           if (n.parentId) throw new OpError("x/y only apply to roots: this element is laid out in its tree");

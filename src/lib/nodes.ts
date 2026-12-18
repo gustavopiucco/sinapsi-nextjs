@@ -13,8 +13,8 @@ type Nodes = Record<string, BoardNode>;
 
 export const kindOf = (n: Pick<BoardNode, "type">) => shapeDef(n.type).kind;
 export const isZone = (n: Pick<BoardNode, "type"> | undefined) => !!n && kindOf(n) === "zone";
-/** Whether a node can have a background of its own (`bg`): zones and components. */
-export const hasBackground = (n: Pick<BoardNode, "type">) => kindOf(n) === "zone" || kindOf(n) === "component";
+/** Whether a node can have a background of its own (`bg`): zones, components and topics. */
+export const hasBackground = (n: Pick<BoardNode, "type">) => kindOf(n) === "zone" || kindOf(n) === "component" || kindOf(n) === "topic";
 
 /** Size of a node before it is measured (and the size of a zone, which is never measured). `depth` 0 = a root. */
 export function estimateSize(n: Pick<BoardNode, "type" | "text" | "w" | "h">, depth = 1): Size {
