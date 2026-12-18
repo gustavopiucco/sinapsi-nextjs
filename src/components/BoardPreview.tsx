@@ -4,7 +4,7 @@ import { memo } from "react";
 import { adaptInk, isDark, ROOT_COLOR } from "@/lib/colors";
 import { computeLayout, type LayoutBox } from "@/lib/layout";
 import { colorOf, iconOf, shapeDef } from "@/lib/diagram/catalog";
-import { edgePath, type Box } from "@/lib/diagram/geometry";
+import { branchPath, edgePath, type Box } from "@/lib/diagram/geometry";
 import { TechIcon } from "@/components/icons";
 import { isTopic, type MindMap } from "@/lib/types";
 import { plainText } from "@/lib/richtext";
@@ -114,13 +114,7 @@ export const BoardScene = memo(function BoardScene({
         if (!n.parentId || !layout[n.parentId]) return null;
         const p = layout[n.parentId];
         const c = layout[n.id];
-        const left = c.x + c.w / 2 < p.x + p.w / 2;
-        const x1 = left ? p.x : p.x + p.w;
-        const x2 = left ? c.x + c.w : c.x;
-        const y1 = p.y + p.h / 2;
-        const y2 = c.y + c.h / 2;
-        const mx = (x1 + x2) / 2;
-        return <path key={n.id} d={`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`} fill="none" stroke={c.color} strokeWidth={sw(3)} strokeLinecap="round" />;
+        return <path key={n.id} d={branchPath(p, c)} fill="none" stroke={c.color} strokeWidth={sw(3)} strokeLinecap="round" />;
       })}
 
       {Object.values(map.edges ?? {}).map((e) => {

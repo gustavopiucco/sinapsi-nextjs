@@ -116,7 +116,7 @@ BoardNode {
   text                       // texto rico; num bloco de código, o nome do arquivo
   detail?                    // linha secundária de componente/zona, ou o código do bloco de código
   parentId, children         // árvore: qualquer nó pode ser pai de qualquer nó (menos zonas como filhas)
-  side?                      // lado (esquerda/direita) dos filhos diretos de uma raiz
+  side?                      // lado (esquerda/direita) dos filhos diretos de uma raiz; um filho novo vai para a direita
   x?, y?                     // só raízes: posição no board (centro de um tópico; canto superior esquerdo dos demais)
   offset?                    // só filhos: ajuste manual sobre o layout, aplicado à subárvore
   w?, h?                     // zonas: tamanho; demais nós (inclusive tópicos): largura e altura mínima (opcionais)
@@ -130,7 +130,13 @@ BoardNode {
 
 - **Raízes e árvores.** Um nó sem pai é uma raiz, posicionada livremente (`x`/`y`). Seus descendentes,
   de qualquer tipo, são posicionados pelo layout automático (`lib/layout.ts`) como uma árvore de
-  mapa mental, ramos à esquerda e à direita, cada um com o tamanho medido da sua caixa. Assim um
+  mapa mental, ramos à esquerda e à direita, cada um com o tamanho medido da sua caixa. Um filho
+  novo de uma raiz vai sempre para a direita (`addNodeIn`/`moveNodeIn` em `lib/nodes.ts`); só fica
+  à esquerda com `side: "left"` explícito (IA, modelos). A ligação pai–filho (`branchPath` em
+  `lib/diagram/geometry.ts`, usada por `MindEdges` e pela miniatura) sai dos lados que se encaram
+  nas posições finais das caixas: se o filho foi arrastado para cima ou para baixo do pai (as
+  larguras se sobrepõem), liga em cima/embaixo; senão, à esquerda/direita, conforme o lado em que
+  ele está. Assim um
   mapa mental pode sair de um componente, e um tópico pode ter notas, blocos de código ou
   componentes como filhos. Zonas nunca são filhas (`attachError` em `lib/nodes.ts` também impede
   ciclos). `collapsed` esconde os filhos e é preferência de visualização (não entra no histórico).

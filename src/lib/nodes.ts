@@ -55,16 +55,8 @@ export function primaryRoot(nodes: Nodes, keep?: string): string {
   return Object.values(nodes).find((n) => !n.parentId && isTopic(n))?.id ?? "";
 }
 
-/** The side of a root a new child goes on: the one with fewer children. */
-export function pickRootSide(nodes: Nodes, root: BoardNode): Side {
-  let left = 0;
-  let right = 0;
-  for (const c of root.children) {
-    if (nodes[c]?.side === "left") left++;
-    else right++;
-  }
-  return right <= left ? "right" : "left";
-}
+/** The side of a root a new child goes on, unless it asks for one. */
+const DEFAULT_SIDE: Side = "right";
 
 /** A node and all of its descendants. */
 export function subtreeOf(nodes: Nodes, id: string): string[] {
@@ -100,11 +92,11 @@ export function attachError(nodes: Nodes, childId: string, parentId: string): st
   return null;
 }
 
-/** Appends a new node `node` (with its `parentId` already set) to its parent, picking its side under a root. */
+/** Appends a new node `node` (with its `parentId` already set) to its parent; under a root it goes on the right, unless it has a side. */
 export function addNodeIn(nodes: Nodes, node: BoardNode) {
   const parent = node.parentId ? nodes[node.parentId] : undefined;
   if (parent) {
-    nodes[node.id] = { ...node, side: parent.parentId ? undefined : (node.side ?? pickRootSide(nodes, parent)) };
+    nodes[node.id] = { ...node, side: parent.parentId ? undefined : (node.side ?? DEFAULT_SIDE) };
     nodes[parent.id] = { ...parent, collapsed: false, children: [...parent.children, node.id] };
   } else {
     nodes[node.id] = { ...node, parentId: null };
@@ -130,7 +122,7 @@ export function moveNodeIn(nodes: Nodes, id: string, parentId: string | null, at
   if (parentId && nodes[parentId]) {
     const parent = nodes[parentId];
     next.parentId = parentId;
-    if (!parent.parentId) next.side = pickRootSide(nodes, parent);
+    if (!parent.parentId) next.side = DEFAULT_SIDE;
     nodes[parentId] = { ...parent, collapsed: false, children: [...parent.children, id] };
   } else {
     next.parentId = null;

@@ -91,6 +91,33 @@ export function edgePath(from: Box, to: Box, routing: EdgeRouting = "curved"): {
   return { d: `M${a.x},${a.y} C${c1.x},${c1.y} ${c2.x},${c2.y} ${b.x},${b.y}`, mid };
 }
 
+/** Bezier from `a` to `b` that leaves and enters along one axis (`dir` is the way from `a` to `b` on it). */
+function axisBezier(a: Pt, b: Pt, horizontal: boolean, dir: 1 | -1): string {
+  const d = (horizontal ? b.x - a.x : b.y - a.y) * dir;
+  const k = dir * (d >= 0 ? d / 2 : 6.25 * Math.sqrt(-d));
+  const c1 = horizontal ? { x: a.x + k, y: a.y } : { x: a.x, y: a.y + k };
+  const c2 = horizontal ? { x: b.x - k, y: b.y } : { x: b.x, y: b.y - k };
+  return `M${a.x},${a.y} C${c1.x},${c1.y} ${c2.x},${c2.y} ${b.x},${b.y}`;
+}
+
+/**
+ * Path of the link from a node to its child in a tree, between the sides that face each other:
+ * top and bottom when the child sits above or below its parent (their widths overlap), left and
+ * right otherwise.
+ */
+export function branchPath(parent: Box, child: Box): string {
+  const pc = center(parent);
+  const cc = center(child);
+  const overlapX = child.x < parent.x + parent.w && parent.x < child.x + child.w;
+  const overlapY = child.y < parent.y + parent.h && parent.y < child.y + child.h;
+  if (overlapX && !overlapY) {
+    const dir = cc.y >= pc.y ? 1 : -1;
+    return axisBezier({ x: pc.x, y: pc.y + (dir * parent.h) / 2 }, { x: cc.x, y: cc.y - (dir * child.h) / 2 }, false, dir);
+  }
+  const dir = cc.x >= pc.x ? 1 : -1;
+  return axisBezier({ x: pc.x + (dir * parent.w) / 2, y: pc.y }, { x: cc.x - (dir * child.w) / 2, y: cc.y }, true, dir);
+}
+
 /** Path from a box to a free point (while dragging a new connection). */
 export function pendingPath(from: Box, to: Pt): string {
   const s = anchor(from, to);
