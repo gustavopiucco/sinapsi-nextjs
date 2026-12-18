@@ -4,7 +4,7 @@
       "id": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d",
       "rootId": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "createdAt": 1797263044213,
-      "updatedAt": 1797590282427,
+      "updatedAt": 1797607439934,
       "edges": {},
       "position": 0
     },
@@ -783,6 +783,19 @@
       "color": "#16a34a",
       "mapId": "a9916a64-62a8-4f6b-9001-a17d630f1e50"
     },
+    "c5fe7fa1-e8ac-4a7c-8455-46e4a8a63427": {
+      "id": "c5fe7fa1-e8ac-4a7c-8455-46e4a8a63427",
+      "type": "component",
+      "text": "VPN (WireGuard)",
+      "detail": "SSH and DBAs only",
+      "parentId": null,
+      "children": [],
+      "x": 984,
+      "y": 420,
+      "color": "#475569",
+      "icon": "key",
+      "mapId": "a9916a64-62a8-4f6b-9001-a17d630f1e50"
+    },
     "31a3a80a-8f0a-4e32-bfc9-0023251e519c": {
       "id": "31a3a80a-8f0a-4e32-bfc9-0023251e519c",
       "text": "CloudFlare CDN + Firewall",
@@ -875,7 +888,7 @@
       "color": "#ea580c",
       "icon": "checks",
       "side": "left",
-      "collapsed": true,
+      "collapsed": false,
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
     },
     "595a9f8f-d66b-4dc9-b3a4-906062c9eaad": {
@@ -1530,19 +1543,6 @@
       "children": [],
       "icon": "lock",
       "mapId": "e0e77d4a-6924-42d9-87e9-4dc00c7c967d"
-    },
-    "c5fe7fa1-e8ac-4a7c-8455-46e4a8a63427": {
-      "id": "c5fe7fa1-e8ac-4a7c-8455-46e4a8a63427",
-      "type": "component",
-      "text": "VPN (WireGuard)",
-      "detail": "SSH and DBAs only",
-      "parentId": null,
-      "children": [],
-      "x": 984,
-      "y": 420,
-      "color": "#475569",
-      "icon": "key",
-      "mapId": "a9916a64-62a8-4f6b-9001-a17d630f1e50"
     }
   },
   "history": {
